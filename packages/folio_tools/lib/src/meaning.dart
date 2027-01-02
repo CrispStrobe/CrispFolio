@@ -379,7 +379,9 @@ class MeaningIndex {
     if (limit <= 0) {
       return (semantic: const [], contextual: const [], related: const [], counterpart: null);
     }
-    final candidates = crossLanguageHits(passage, target, limit: max(150, limit), minimum: minimum);
+    // Keep reader and benchmark shortlists identical through 300 results.
+    final depth = max(300, limit);
+    final candidates = crossLanguageHits(passage, target, limit: depth, minimum: minimum);
     final semantic = candidates.take(limit).toList();
     if (candidates.isEmpty) {
       return (semantic: const [], contextual: const [], related: const [], counterpart: null);
@@ -419,7 +421,26 @@ class MeaningIndex {
         }
       }
     }
-    double contextualScore(MeaningHit hit) => hit.score + 0.25 * (support[hit.passage] ?? 0);
+    // A sustained quotation can match both immediate neighbours. Look
+    // farther out to distinguish its source translation from the quotation.
+    // These votes only break competing alignments, never confirm one.
+    final outer = <int, double>{};
+    if (sideHits.length > 1) {
+      for (final step in [-3, 3]) {
+        final next = passage + step;
+        if (next < 0 || next >= pack.passageCount) continue;
+        final dir = direction(pack.start(next), pack.end(next));
+        if (dir == null) continue;
+        final wanted = {for (final p in sideHits.keys) p + step};
+        for (final h in target.nearest(dir, limit: wanted.length, where: wanted.contains)) {
+          if (h.score < 0.30) continue;
+          final p = h.passage - step;
+          outer[p] = (outer[p] ?? 0) + h.score;
+        }
+      }
+    }
+    double contextualScore(MeaningHit hit) =>
+        hit.score + 0.25 * (support[hit.passage] ?? 0) + 0.35 * (outer[hit.passage] ?? 0);
     final anchor = candidates.reduce((a, b) => contextualScore(a) >= contextualScore(b) ? a : b);
 
     // Gate counterpart suppression on neighbourhood alignment confidence so
@@ -535,13 +556,17 @@ class MeaningIndex {
     final pivot = target.direction(anchor.start, anchor.end);
     final nearby = pivot == null
         ? <int, double>{}
-        : {for (final h in target.nearest(pivot, limit: max(150, limit))) h.passage: h.score};
+        : {for (final h in target.nearest(pivot, limit: depth)) h.passage: h.score};
     final lexicalHits = anchorProfile.isEmpty
         ? <int, double>{}
-        : lexical.topMatches(anchorProfile, limit: max(150, limit), exclude: excluded);
+        : lexical.topMatches(anchorProfile, limit: depth, exclude: excluded);
 
+    // A translated clause can share a passage with the next quotation, or
+    // spill into the passage after a strong lexical hit. Recover candidates
+    // before applying the normal vector and exclusion filters.
+    final bridges = lexical.bridges(anchor.passage, lexicalHits, excluded);
     final byPassage = {for (final h in candidates) h.passage: h};
-    final extraIds = <int>{...nearby.keys, ...lexicalHits.keys}
+    final extraIds = <int>{...nearby.keys, ...lexicalHits.keys, ...bridges.keys}
       ..removeAll(byPassage.keys)
       ..removeAll(excluded);
     if (extraIds.isNotEmpty) {
@@ -585,15 +610,58 @@ class MeaningIndex {
     // semantic candidates also get exact lexical corroboration in rank fusion.
     // A reporting cue (e.g. "written", "fulfilled") contributes only when
     // independent multi-term wording evidence is already present.
+    // A quotation can continue across a passage break. Compare the preceding
+    // and following passages in order, within the confirmed target edition.
+    final flanks = {
+      for (final step in [-1, 1])
+        if (lexical.sameSection(anchor.passage, step)) step: lexical.profile(anchor.passage + step),
+    };
+    final continuity = <int, double>{};
+    final attributed = <int>{};
     final lexScores = <int, double>{};
     final cue = _attribution[target.pack.info.language.split('-').first.toLowerCase()];
     if (!anchorProfile.isEmpty) {
       for (final h in pool) {
         var s = lexicalHits[h.passage] ?? lexical.containment(anchorProfile, h.passage);
+        if (s >= 0.16 && anchorProfile.terms.length >= 2) {
+          var support = lexical.boundarySupport(anchorProfile, h.passage);
+          if (cue != null &&
+              s >= 0.25 &&
+              lexical.sameSection(h.passage, -1) &&
+              lexical.containment(anchorProfile, h.passage - 1) < 0.16 &&
+              cue.hasMatch(
+                fold(target.pack.passageText(h.passage - 1), target.pack.info.language),
+              )) {
+            support = max(support, 0.35);
+          }
+          // When a single source passage is divided in two, reward only
+          // complementary wording. A repeated phrase in commentary is weak.
+          for (final step in [-1, 1]) {
+            if (!lexical.sameSection(h.passage, step)) continue;
+            final adjacent = h.passage + step;
+            final other = lexical.containment(anchorProfile, adjacent);
+            if (other < 0.22 || !lexical.orderedPair(anchorProfile, adjacent)) continue;
+            final overlap = lexical.containment(lexical.profile(h.passage), adjacent);
+            if (overlap < 0.16) support = max(support, min(other, s));
+          }
+          for (final entry in flanks.entries) {
+            if (entry.value.terms.length < 2 || !lexical.sameSection(h.passage, entry.key)) {
+              continue;
+            }
+            final adjacent = h.passage + entry.key;
+            // Require distinct evidence on the other side of the break.
+            final aligned = lexical.containment(entry.value, adjacent);
+            if (aligned < 0.25) continue;
+            final repeated = lexical.containment(entry.value, h.passage);
+            support = max(support, aligned - repeated);
+          }
+          if (support > 0) continuity[h.passage] = min(1.0, support);
+        }
         if (s >= 0.16) {
           if (cue != null &&
               s >= 0.22 &&
               cue.hasMatch(fold(target.pack.passageText(h.passage), target.pack.info.language))) {
+            attributed.add(h.passage);
             s += 0.18;
           }
           lexScores[h.passage] = s;
@@ -633,9 +701,13 @@ class MeaningIndex {
         final semSupport = (h.score >= 0.14 || (nearby[p] ?? 0.0) >= 0.28 || lexVal >= 0.45)
             ? 1.0
             : 0.45;
+        // Strong matches already saturate containment. Preserve attribution
+        // evidence even when its lexical rank cannot increase further.
+        score += 0.09 * (continuity[p] ?? 0.0) * semSupport;
+        if (attributed.contains(p)) score += 0.025 * semSupport;
         score += (1.6 * strength * semSupport) / (10 + r);
       }
-      return score;
+      return score + (bridges[p] ?? 0);
     }
 
     final fused = {for (final h in pool) h.passage: rrf(h)};
@@ -658,10 +730,11 @@ class MeaningIndex {
 
   // The cue only modifies a passage with independent wording evidence.
   static final _attribution = {
-    'en': RegExp(r'\b(?:written|fulfilled|scripture|prophet)\b'),
-    'fr': RegExp(r'\b(?:ecrit|accompli|prophete)\b'),
-    'de': RegExp(r'\b(?:geschrieben|erfullt|propheten)\b'),
-    'la': RegExp(r'\b(?:scriptum|impleretur|prophetam)\b'),
+    'es': RegExp(r'\b(?:escrito|cumpliese|profeta|escritura|fue dicho|dice)\b'),
+    'en': RegExp(r'\b(?:written|fulfilled|scripture|prophet|it is said|he saith|saith the lord)\b'),
+    'fr': RegExp(r'\b(?:ecrit|accompli|prophete|ecriture|il est dit|a dit)\b'),
+    'de': RegExp(r'\b(?:geschrieben|erfullt|propheten|schrift|gesagt|spricht)\b'),
+    'la': RegExp(r'\b(?:scriptum|impleretur|prophetam|scriptura|dictum est|dicit)\b'),
   };
 
   static final _echoBreaks = RegExp(r'[^\p{L}]+', unicode: true);
@@ -1108,6 +1181,89 @@ class _LexicalIndex {
       for (final w in raw)
         if (w.length >= 3 && !_stops.contains(w)) w,
     ];
+  }
+
+  Map<int, double> bridges(int anchor, Map<int, double> hits, Set<int> excluded) {
+    Set<ReceptionConcept> concepts(int p) => ReceptionConcept.inText(pack.passageText(p), _lang);
+    final original = concepts(anchor);
+    if (original.isEmpty) return const {};
+    final result = <int, double>{};
+    for (final step in [-1, 1]) {
+      if (!sameSection(anchor, step)) continue;
+      final neighbour = profile(anchor + step);
+      final other = concepts(anchor + step);
+      final distinctive = original.difference(other);
+      if (other.length < 2 || distinctive.isEmpty || neighbour.terms.length < 2) continue;
+      // Merged passage: wording from the neighbour plus a concept unique
+      // to the current passage. Avoid promoting mere repeats of that neighbour.
+      for (final hit in topMatches(neighbour, limit: 300, exclude: excluded).entries) {
+        final evidence = concepts(hit.key);
+        if (evidence.intersection(distinctive).isEmpty || evidence.intersection(other).length < 2) {
+          continue;
+        }
+        result[hit.key] = max(result[hit.key] ?? 0, 0.18 + 0.08 * min(hit.value, 1.0));
+      }
+    }
+    if (original.length >= 2) {
+      // Split passage: two independent concepts in the continuation plus
+      // a well-matched first half. Neither cue alone introduces a result.
+      for (final hit in hits.entries.take(24)) {
+        if (hit.value < 0.38) continue;
+        for (final step in [-1, 1]) {
+          final p = hit.key + step;
+          if (excluded.contains(p) || !sameSection(hit.key, step)) continue;
+          final shared = concepts(p).intersection(original);
+          if (shared.length < 2 || shared.difference(concepts(hit.key)).isEmpty) continue;
+          result[p] = max(result[p] ?? 0, 0.11 + 0.035 * min(3, shared.length));
+        }
+      }
+    }
+    return result;
+  }
+
+  // Require two distinct stems in source order, allowing intervening words.
+  bool orderedPair(_PassageProfile anchor, int passage) {
+    var earliest = anchor.sequence.length;
+    for (final word in _seqPerPassage[passage]) {
+      final i = anchor.sequence.indexOf(word);
+      if (i < 0) continue;
+      if (i > earliest) return true;
+      earliest = i;
+    }
+    return false;
+  }
+
+  // An ordered phrase can straddle two target passages. At least two
+  // distinct content words must belong to the result itself, and the other
+  // side must add a word missing from it. Ignore repeated formula endings.
+  double boundarySupport(_PassageProfile anchor, int passage) {
+    final words = _seqPerPassage[passage];
+    if (words.length < 2 || anchor.sequence.length < 3) return 0;
+    for (final step in [-1, 1]) {
+      if (!sameSection(passage, step)) continue;
+      final neighbour = _seqPerPassage[passage + step];
+      if (neighbour.isEmpty) continue;
+      final extra = step < 0 ? neighbour.last : neighbour.first;
+      if (words.contains(extra)) continue;
+      final a = step < 0 ? extra : words[words.length - 2];
+      final b = step < 0 ? words.first : words.last;
+      final c = step < 0 ? words[1] : extra;
+      if (a == b || b == c) continue;
+      final seq = anchor.sequence;
+      for (var i = 2; i < seq.length; i++) {
+        if (seq[i - 2] == a && seq[i - 1] == b && seq[i] == c) return 0.65;
+      }
+    }
+    return 0;
+  }
+
+  bool sameSection(int passage, int step) {
+    final other = passage + step;
+    if (other < 0 || other >= pack.passageCount) return false;
+    final ref = pack.refs[passage];
+    final end = ref.lastIndexOf('.');
+    if (end < 0) return !pack.refs[other].contains('.');
+    return pack.refs[other].startsWith(ref.substring(0, end + 1));
   }
 
   _PassageProfile profile(int passage) {
