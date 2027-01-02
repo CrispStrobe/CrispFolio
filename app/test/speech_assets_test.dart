@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:crispfolio/data/asset_store.dart';
+import 'package:crispfolio/data/grc_voice.dart';
 import 'package:crispfolio/data/speech_assets.dart';
 import 'package:crispfolio/parts/model_language.dart';
 import 'package:crispfolio/words/words.dart';
@@ -14,6 +15,12 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final catalog = SpeechAssets.decode(File('assets/crispasr.json').readAsStringSync());
+  test('Greek voice matches exact backend, source and translated language', () {
+    for (final query in ['mms-grc', 'MMS-GRC-NANO', 'ampixa sanoTTS', 'Altgriechisch grc']) {
+      expect(matchesGreekVoice(query, 'Altgriechisch'), isTrue, reason: query);
+    }
+    expect(matchesGreekVoice('grc omniASR', 'Altgriechisch'), isFalse);
+  });
   test('recognition languages do not imply voices', () {
     for (final language in ['grc', 'el', 'la', 'he', 'ar', 'de', 'fa']) {
       expect(catalog.languageCodes, contains(language));

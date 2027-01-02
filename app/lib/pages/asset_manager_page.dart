@@ -390,17 +390,14 @@ class _AssetManagerPageState extends State<AssetManagerPage> {
     FolioWords.of(context);
     final all = catalog?.all ?? const <SpeechAsset>[];
     final greek = canPlayGreek || hasGreek;
-    final query = search.trim().toLowerCase();
     final showGreek =
         greek &&
         (language == null || language == 'grc') &&
         (!readerOnly || canPlayGreek) &&
         (!installedOnly || hasGreek) &&
         !gguf &&
-        (kind == null || kind == 'tts') &&
-        query
-            .split(RegExp(r'\s+'))
-            .every(('mms grc ancient greek cfvoice ${tr('Ancient Greek')}'.toLowerCase()).contains);
+        (kind == null || kind == 'tts' || kind == 'voice') &&
+        matchesGreekVoice(search, tr('Ancient Greek'));
     final languages = {
       ?language,
       if (greek && (!readerOnly || canPlayGreek)) 'grc',
