@@ -1,3 +1,4 @@
+import 'package:crispfolio/data/arabic_letters.dart';
 import 'package:crispfolio/data/mark.dart';
 import 'package:crispfolio/pages/import_page.dart';
 import 'package:crispfolio/pages/meaning_page.dart';
@@ -33,6 +34,17 @@ ImportResult quran({bool translation = false, bool analyzed = false}) {
 }
 
 void main() {
+  testWidgets('Arabic Quran keeps edition marks despite prose preferences', (tester) async {
+    final shelf = await shelfWith([quran()]);
+    shelf.arabicLetters = ArabicLetters.vowels;
+    shelf.showCaseEndings = false;
+    await show(tester, shelf, desktop, route: '/read/quran/2.255');
+    final passage = tester.widget<PassageText>(find.byType(PassageText).first);
+    expect(passage.style.fontFamily, ArabicLetters.plain.family);
+    expect(passage.caseEndings, isTrue);
+    expect(shelf.arabicLetters, ArabicLetters.vowels);
+  });
+
   test('recitation follows the exact ayah and stops at sura boundaries', () {
     final pack = Pack.open(quran().pack.build());
     expect(Reciter.husary.audio('2.255').path, '/data/Husary_128kbps/002255.mp3');

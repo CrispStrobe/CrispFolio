@@ -296,6 +296,7 @@ class _ViewBar extends StatelessWidget {
     final places = aristotle || allOpen.any((p) => p.places.isNotEmpty);
     final caseEndings = allOpen.any(
       (p) =>
+          !isQuran(p) &&
           (hasCaseEndings(p.info.language) ||
               (shelf.showJudaeoArabicScript && isJudaeoArabic(p.info.language))) &&
           (!lacksMarks(p) ||
@@ -304,7 +305,7 @@ class _ViewBar extends StatelessWidget {
     );
     final arabic = allOpen.any(
       (p) =>
-          isArabic(p.info.language) ||
+          (isArabic(p.info.language) && !isQuran(p)) ||
           (shelf.showJudaeoArabicScript && isJudaeoArabic(p.info.language)),
     );
     final hebrew = allOpen.any((p) => isHebrew(p.info.language));

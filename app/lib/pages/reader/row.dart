@@ -32,9 +32,19 @@ class _RowStyle {
     size = shelf.textSize * (narrow && columns ? 0.82 : 1);
     small = size * 0.92;
     showJudaeoArabicScript = shelf.showJudaeoArabicScript;
-    String scriptLanguage(String language) =>
-        showJudaeoArabicScript && isJudaeoArabic(language) ? 'ar' : language;
-    sourceStyle = readingStyle(context, scriptLanguage(pack.info.language), size);
+    TextStyle passageStyle(Pack book, double fontSize, {bool below = false}) {
+      final language = book.info.language;
+      // Preserve the edition's own vowel signs, including deliberately
+      // unvocalized editions. Prose and metre fonts can insert extra marks.
+      if (isArabic(language) && isQuran(book)) {
+        return readingStyle(context, language, fontSize, typed: true).copyWith(height: 1.95);
+      }
+      final script = showJudaeoArabicScript && isJudaeoArabic(language) ? 'ar' : language;
+      final style = readingStyle(context, script, fontSize);
+      return below ? style.copyWith(height: 1.35) : style;
+    }
+
+    sourceStyle = passageStyle(pack, size);
     // The number stands on the first line, however high the script makes it.
     line = textScaler.scale(sourceStyle.fontSize!) * sourceStyle.height!;
     rowConstraints = BoxConstraints(maxWidth: columns ? 1200 : 720);
@@ -88,14 +98,14 @@ class _RowStyle {
         height: 1.35,
       );
       if (beside != null && besideLinked) {
-        final b = readingStyle(context, beside.info.language, size * 0.84).copyWith(height: 1.35);
+        final b = passageStyle(beside, size * 0.84, below: true);
         interlinearBelowStyle = b;
         interlinearMutedBelowStyle = b.copyWith(color: variant);
       }
     }
     final below = view != ReadingView.columns;
     for (final p in [?beside, ...extraColumns]) {
-      final base = readingStyle(context, scriptLanguage(p.info.language), small);
+      final base = passageStyle(p, small);
       otherStyles[p] = below ? base.copyWith(color: variant) : base;
       otherTitleStyles[p] = readingStyle(
         context,
@@ -565,7 +575,7 @@ class _RowState extends State<_Row> {
           scoreLabels: rs.scoreLabels,
           glosses: rs.showGlosses,
           points: rs.showPoints,
-          caseEndings: rs.showCaseEndings,
+          caseEndings: rs.showCaseEndings || isQuran(pack),
           marked: widget.marked,
           reveal: widget.reveal,
           selected: _selected(pack),
@@ -641,6 +651,7 @@ class _RowState extends State<_Row> {
     final verse =
         rs.arabicMetre &&
         rs.isArabicOf(pack, isSource) &&
+        !isQuran(pack) &&
         _stretchHasVowelSigns(pack, part.from, part.to, marks: rs.showPoints);
     final style = rs.styleOf(context, pack, isSource, verse: verse);
     return PassageText(
@@ -669,7 +680,7 @@ class _RowState extends State<_Row> {
       scoreLabels: rs.scoreLabels,
       learningProfile: isSource && rs.shelf.learningOverlay ? rs.shelf.learningProfile : null,
       scoreSource: isSource ? widget.beside?.info.id : widget.pack.info.id,
-      caseEndings: verse || rs.showCaseEndings,
+      caseEndings: verse || rs.showCaseEndings || isQuran(pack),
       edition: rs.hasEditionOf(pack, isSource),
       diplomatic: rs.isDiplomaticOf(pack, isSource),
       judaeoArabicScript: rs.showJudaeoArabicScript,
