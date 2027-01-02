@@ -361,8 +361,10 @@ class McpServer {
                   'text':
                       'Conduct a 4-layer cross-tradition textual reception study for Q $ref.\n'
                       '1. Layer 1 (Cross-lingual motif & translation pivot): Call `intertext_discover` '
-                      '(and `meaning` when semantic indexes are installed) to find distinctive '
-                      'narrative motifs while filtering out ubiquitous monotheistic tropes.\n'
+                      'and `related_passages` (using multilingual meaning indexes such as '
+                      '`meaning-semitic`, `meaning-large`, or `meaning`) to find distinctive '
+                      'narrative motifs and cross-language parallels while filtering out ubiquitous '
+                      'monotheistic tropes.\n'
                       '2. Layer 2 (Semitic cognates): Call `semitic_cognates` across Arabic, Hebrew, '
                       'Aramaic/Syriac, and Geʿez; report phonological shifts and parallelomania risk.\n'
                       '3. Layer 3 (Intra-lingual transmission): Use `tafsir` and `reuse` to trace '
