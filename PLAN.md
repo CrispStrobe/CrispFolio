@@ -1,7 +1,17 @@
 # Roadmap
 
-- Expand the Quran catalogue with verified Arabic scripts and verse-aligned translations. Keep restricted imports separate from open downloads. Add prominent surah browsing, Arabic and Latin search, ayah selection and clear next/previous navigation. Check phone, desktop and web routes.
-- Coordinate Greek OCR, speech and alignment ports in the engine repositories. Pin reference tensors before GGML comparison, qualify mixed precision on decoded outputs and defer the 12B translation model.
+## Desktop read aloud
+
+- Test the direct macOS app on Apple Silicon and Intel. Install `mms-grc`, restart, play an Ancient Greek passage offline and stop mid-passage. Verify sandbox access and cancellation on each architecture.
+
+## Reader integration, 2 January 2027
+
+1. Reconcile open PRs and active branches by commit ancestry. Keep newer evidence and original source text. Check the combined study commands, archive navigation, Greek and Arabic guides, and translation keys in CI. Keep published assets and in-progress local edits separate.
+2. Add a Quran home with all 114 surahs, search, progress, translation preference, juz and hizb navigation, Arabic typography, bookmarks and reading plans. Offer recorded ayah audio with playback controls where the source permits it. Verify Arabic import, reload and parallel reading on desktop and phone.
+3. Extend verified translations and tafsir. Check Quranic Arabic Corpus, QuranMorph and treebank terms before distribution. Reuse shared morphology, root, dictionary and grammar data. Keep imported readings distinct from estimates.
+4. Qualify Greek OCR on scans, Dragoman on reviewed links and MMS on speech. Integrate tested runtime branches, record checksums and precision, publish only eligible artifacts. Benchmark non-biblical translation separately. Keep MiniCPM5 experimental and defer 12B.
+5. Share linguistic annotations through CrispNLP and the reader adapters. Support independent lemma, meaning, transliteration, morphology and syntax lines, with head navigation and contextual readings.
+6. Reconcile the complete published index against upstream inventories, expose missing editions, links and coverage by author, language and work, and test regression checks. Run expensive evaluations remotely.
 
 Active, scoped work ahead for CrispFolio.
 

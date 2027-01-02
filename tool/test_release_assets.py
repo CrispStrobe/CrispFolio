@@ -57,6 +57,27 @@ class ReleaseAssets(unittest.TestCase):
             self.assertIn("crisp-ar", PAYLOADS["linux-x64"][name])
             self.assertIn("crispnlp.LICENSE", PAYLOADS["linux-x64"][name])
 
+    def test_missing_greek_helper_blocks_direct_app(self):
+        name = "crispfolio-macos-universal.zip"
+        with zipfile.ZipFile(self.folder / name, "w") as archive:
+            for path in PAYLOADS["macos-x64"][name]:
+                if not path.endswith("/crispasr-grc"):
+                    archive.writestr(path, b"x")
+        with self.assertRaisesRegex(ValueError, "crispasr-grc"):
+            validate(self.folder, "macos-x64")
+
+    def test_no_direct_helpers_in_store_build(self):
+        name = "crispfolio-macos-universal-appstore.zip"
+        with zipfile.ZipFile(self.folder / name, "a") as archive:
+            archive.writestr("CrispFolio.app/Contents/Helpers/crispasr-grc", b"x")
+        with self.assertRaisesRegex(ValueError, "direct speech"):
+            validate(self.folder, "macos-x64")
+
+    def test_linux_desktop_requires_voice_and_credit(self):
+        names = PAYLOADS["linux-x64"]["crispfolio-linux-x64.tar.gz"]
+        self.assertIn("crispasr-tools/crispasr-grc", names)
+        self.assertIn("crispasr-tools/mms-grc.LICENSE", names)
+
     def test_stage_linux_helper_with_licence(self):
         data = BytesIO()
         with tarfile.open(fileobj=data, mode="w:gz") as archive:
