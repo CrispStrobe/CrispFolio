@@ -1,0 +1,79 @@
+[
+  {
+    "reference": "35.0",
+    "scan": 35,
+    "text": "eſt creata.",
+    "unclear": true,
+    "uncertainSpan": "Raised marks above and just after the terminal a of creata",
+    "visibleMarks": "A strong low point follows the last a. Above it are small broken strokes, including a dark hooked piece to the right. Their placement recurs in Munich, Bamberg and Regensburg.",
+    "notes": "The reading records the clear low point. The raised pieces may belong to a broken question mark or to another type or inking feature. Their recurrence establishes them as part of the shared printed evidence. The punctuation class remains unresolved.",
+    "evidence": [
+      {
+        "witness": "munich",
+        "scan": 35,
+        "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00035/full/,2400/0/default.jpg",
+        "localReviewCrop": "035.jpg",
+        "localReviewCropSha256": "38fdd26a65c9419fb2a94170d8db1ce1c012b75c83d4584c21c87785305ccc0a",
+        "detailCrop": "munich-035.png",
+        "detailCropSha256": "0859da14bb6004d3acbb34f7697a8cbbe6782ef7863d71874df7fdf4bd831e02"
+      },
+      {
+        "witness": "bamberg",
+        "scan": 33,
+        "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb11396763_00033/full/,2400/0/default.jpg",
+        "cropUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb11396763_00033/1630,360,268,104/max/0/default.jpg",
+        "cropSha256": "189dce2eeca8c30ba5978652848e19e35a9681b99da54f2676e1de000ca46727",
+        "cropBytes": 5130
+      },
+      {
+        "witness": "regensburg",
+        "scan": 37,
+        "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb11059947_00037/full/,2400/0/default.jpg",
+        "cropUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb11059947_00037/1746,272,259,98/max/0/default.jpg",
+        "cropSha256": "bb6b762b5b0a3a7e3789dc31dd8b61f1015d036b9328966ab7f87672621b0865",
+        "cropBytes": 4129
+      }
+    ],
+    "comparison": {
+      "description": "The interrogative punctuation after gutture on Munich 179 has a low point and a continuous upward-slanted upper stroke. The upper traces after creata remain broken in all three impressions.",
+      "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00179/full/,2400/0/default.jpg",
+      "detailCrop": "munich-question-control.png",
+      "detailCropSha256": "6c1d55bd5639db21940b0318b2df12f5888f44c84bad89db4964eb0f24404fea"
+    }
+  },
+  {
+    "reference": "81.0",
+    "scan": 81,
+    "text": "Poſtꝗ̄",
+    "unclear": false,
+    "visibleMarks": "The descender of q bears a cross-stroke and the letter has a short horizontal abbreviation stroke above it in all three impressions.",
+    "notes": "The crossed q and overbar are encoded as U+A757 followed by U+0304. The upper stroke shows no separate superscript letter a. The abbreviation remains unexpanded.",
+    "evidence": [
+      {
+        "witness": "munich",
+        "scan": 81,
+        "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00081/full/,2400/0/default.jpg",
+        "localReviewCrop": "081.jpg",
+        "localReviewCropSha256": "d1674b2908a7c63a150fa44aeca041798eacc469ec816055638ccb07f0f0d518",
+        "detailCrop": "munich-081.png",
+        "detailCropSha256": "e0a160a5df203d526a097801c8b0f38eded0a971e2017254adc0a6df83814034"
+      },
+      {
+        "witness": "bamberg",
+        "scan": 79,
+        "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb11396763_00079/full/,2400/0/default.jpg",
+        "cropUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb11396763_00079/141,431,459,105/max/0/default.jpg",
+        "cropSha256": "be433f35492cc11c27dbd4d9e5f58d30becf18f6c54a7c23f1a1468ff13b3cd4",
+        "cropBytes": 11161
+      },
+      {
+        "witness": "regensburg",
+        "scan": 83,
+        "sourceUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb11059947_00083/full/,2400/0/default.jpg",
+        "cropUrl": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb11059947_00083/252,339,442,95/max/0/default.jpg",
+        "cropSha256": "c28a2cfc5040dbca356c872559b5fc157f4d100202d4c8d1c4e78fe06e280d9b",
+        "cropBytes": 8705
+      }
+    ]
+  }
+]
