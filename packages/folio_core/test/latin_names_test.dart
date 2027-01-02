@@ -2,6 +2,8 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  setUpAll(ensureLatinMorphologyLoaded);
+
   test('generated names inflect beyond the Vulgate name inventory', () {
     for (final (form, lemma, features) in [
       ('Ciceronem', 'Cicero', 'Case=Acc|Number=Sing|Gender=Masc'),

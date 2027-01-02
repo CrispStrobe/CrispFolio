@@ -21,6 +21,8 @@ Pack _pair(String cue, String word, {String after = ' ', bool split = false}) {
 }
 
 void main() {
+  setUpAll(ensureLatinMorphologyLoaded);
+
   test('modifier agreement stays within the phrase and keeps alternatives', () {
     final pair = _pair('magna', 'voce');
     final prior = latinReadingsAt(pair, 0, contextModel: false);

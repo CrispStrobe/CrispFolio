@@ -4,6 +4,8 @@ import 'package:test/test.dart';
 String preview(String source) => latinQuantityConsensus(source, latinReadings(source));
 
 void main() {
+  setUpAll(ensureLatinMorphologyLoaded);
+
   test('joined modi compounds retain i and j and link to distinct articles', () {
     for (final (word, marked, article) in [
       ('Hujuscemodi', 'Hūjuscemodī', '023577'),

@@ -2,6 +2,8 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  setUpAll(ensureLatinMorphologyLoaded);
+
   test('syncopated perfect forms retain the grammar of their expanded forms', () {
     for (final (word, expanded, lemma) in [
       ('audierunt', 'audiverunt', 'audio'),

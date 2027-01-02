@@ -36,6 +36,8 @@ Pack pack(PackInfo info, Map<String, String> passages, {Map<int, Map<String, Str
 }
 
 void main() {
+  setUpAll(ensureLatinMorphologyLoaded);
+
   test('alignment forms group only supported Latin and German readings', () {
     final la = pack(info('la', 'la'), {'1': 'creavit creaverunt ignotissimumxyz'});
     final de = pack(info('de', 'de'), {'1': 'lieben liebt liebte geliebt fragen fragst frei'});

@@ -21,6 +21,8 @@ Pack _phrase(String phrase, {bool split = false, String gap = ' '}) {
 }
 
 void main() {
+  setUpAll(ensureLatinMorphologyLoaded);
+
   test('extra dictionary entries are independent of ranked and grouped readings', () {
     List<LatinReading> extra(String word) {
       final current = latinStudyReadings(word);
