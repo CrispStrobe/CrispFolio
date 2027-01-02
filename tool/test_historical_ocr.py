@@ -102,6 +102,8 @@ class HistoricalOcrTests(unittest.TestCase):
             inputs = [root / "pages.tiff"]
             if shutil.which("pdfinfo") and shutil.which("pdftoppm"):
                 inputs.append(root / "pages.PDF")
+            # Pillow loads its formats one by one, and a PDF needs that of JPEG.
+            Image.init()
             for path in inputs:
                 black.save(path, save_all=True, append_images=[white])
             if shutil.which("ddjvu") and shutil.which("djvused"):
