@@ -913,8 +913,8 @@ class _ParallelPaneState extends State<_ParallelPane> {
                   builder: (_) => choice == 'citations'
                       ? CitationsPage(pack: widget.pack, onJump: widget.onJump)
                       : DeferredPage(
-                          load: _collation_page.loadLibrary,
-                          builder: (_) => _collation_page.CollationPage(
+                          load: collation_page.loadLibrary,
+                          builder: (_) => collation_page.CollationPage(
                             pack: widget.pack,
                             initialWitnessId: widget.witness.info.id,
                             onJump: widget.onJump,

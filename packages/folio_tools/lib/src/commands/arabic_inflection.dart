@@ -105,7 +105,7 @@ bool _arabicParadigmsLoaded = false;
 /// Loads the deferred Arabic inflection reference table on first use.
 Future<void> loadArabicParadigms() async {
   if (_arabicParadigmsLoaded) return;
-  await (_arabicParadigmsLoad ??= _arabicParadigmsLib.loadLibrary());
+  await (_arabicParadigmsLoad ??= arabic_paradigms_lib.loadLibrary());
   _arabicParadigmsLoaded = true;
 }
 
@@ -128,7 +128,7 @@ Future<Map<String, Set<String>>> _indexPrincipalVerbs() async {
   await loadArabicParadigms();
   final result = <String, Set<String>>{};
   var count = 0;
-  for (final entry in _arabicParadigmsLib.arabicParadigms.entries) {
+  for (final entry in arabic_paradigms_lib.arabicParadigms.entries) {
     if (!entry.key.endsWith('|verb')) continue;
     for (final slot in const ['p3m', 'i3m', 'c2m']) {
       for (final form in _singularForms(entry.value, slot)) {
@@ -148,7 +148,7 @@ Future<List<ArabicVerbCandidate>> arabicVerbCandidates(String word, {bool exact 
   final matches = <ArabicVerbCandidate>[], partial = <ArabicVerbCandidate>[];
   for (final key in keys) {
     final parts = key.split('|');
-    final cells = _arabicParadigmsLib.arabicParadigms[key]!;
+    final cells = arabic_paradigms_lib.arabicParadigms[key]!;
     final past = _singularForms(cells, 'p3m');
     final present = _singularForms(cells, 'i3m');
     final imperative = _singularForms(cells, 'c2m');
@@ -206,7 +206,7 @@ ArabicReference? arabicReference(String root, String lemma, String? pos) {
     );
   }
   if (!_arabicParadigmsLoaded) return null;
-  final index = _arabicParadigmsLib.arabicParadigms['$root|$lemma|$pos'];
+  final index = arabic_paradigms_lib.arabicParadigms['$root|$lemma|$pos'];
   if (index == null) return null;
   final tables = <ArabicReferenceTable>[];
   void section(String prefix, String label, Map<String, String> labels) {
@@ -236,8 +236,8 @@ ArabicReference? arabicReference(String root, String lemma, String? pos) {
         'https://github.com/crispstrobe/CrispEmbed/tree/f0173394c52fe3aaac7a300f7ad9f0e0c7c03214\n'
         'lex=$lemma · root=$root · pos=$pos · prc*=0 · enc*=0\n'
         '${pos == 'noun' ? 'stt=i · cas=n,a,g' : 'vox=a · asp=p,i,c · i,c: mod=i'} · num=s,d,p\n'
-        'https://huggingface.co/cstr/camel-morph-msa-v1.0/tree/${_arabicParadigmsLib.arabicMorphRevision}/proofing-bin\n'
-        'SHA-256 ${_arabicParadigmsLib.arabicMorphDigest}',
+        'https://huggingface.co/cstr/camel-morph-msa-v1.0/tree/${arabic_paradigms_lib.arabicMorphRevision}/proofing-bin\n'
+        'SHA-256 ${arabic_paradigms_lib.arabicMorphDigest}',
     tables: tables,
   );
 }

@@ -17,9 +17,9 @@ import 'console_page.dart';
 import 'phrases_page.dart';
 import 'reader_page.dart';
 import 'research_page.dart';
-import 'reuse_page.dart' deferred as _reuse_page;
+import 'reuse_page.dart' deferred as reuse_page;
 import 'search_page.dart';
-import 'word_sketch_page.dart' deferred as _word_sketch_page;
+import 'word_sketch_page.dart' deferred as word_sketch_page;
 
 /// Counts the words of a text, or what stands near the matches of [hits].
 class StatisticsPage extends StatefulWidget {
@@ -839,9 +839,9 @@ class _StatisticsPageState extends State<StatisticsPage> {
               Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => DeferredPage(
-                    load: _word_sketch_page.loadLibrary,
+                    load: word_sketch_page.loadLibrary,
                     builder: (_) =>
-                        _word_sketch_page.WordSketchPage(pack: _pack, initialWord: widget.query),
+                        word_sketch_page.WordSketchPage(pack: _pack, initialWord: widget.query),
                   ),
                 ),
               ),
@@ -854,8 +854,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
               Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => DeferredPage(
-                    load: _reuse_page.loadLibrary,
-                    builder: (_) => _reuse_page.ReusePage(pack: _pack),
+                    load: reuse_page.loadLibrary,
+                    builder: (_) => reuse_page.ReusePage(pack: _pack),
                   ),
                 ),
               ),
@@ -1532,9 +1532,9 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     Navigator.of(context).push(
                       MaterialPageRoute<void>(
                         builder: (_) => DeferredPage(
-                          load: _word_sketch_page.loadLibrary,
+                          load: word_sketch_page.loadLibrary,
                           builder: (_) =>
-                              _word_sketch_page.WordSketchPage(pack: _pack, initialWord: term),
+                              word_sketch_page.WordSketchPage(pack: _pack, initialWord: term),
                         ),
                       ),
                     ),

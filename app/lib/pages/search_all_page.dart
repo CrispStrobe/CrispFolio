@@ -18,7 +18,7 @@ import 'bilingual_concordance_page.dart';
 import 'meaning_page.dart';
 import 'reader_page.dart';
 import 'search_page.dart';
-import 'terminology_page.dart' deferred as _terminology_page;
+import 'terminology_page.dart' deferred as terminology_page;
 import '../parts/typed.dart';
 
 /// What a search in all texts found.
@@ -518,8 +518,8 @@ class _SearchAllPageState extends State<SearchAllPage> {
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(
               builder: (_) => DeferredPage(
-                load: _terminology_page.loadLibrary,
-                builder: (_) => _terminology_page.TerminologyPage(),
+                load: terminology_page.loadLibrary,
+                builder: (_) => terminology_page.TerminologyPage(),
               ),
             ),
           ),

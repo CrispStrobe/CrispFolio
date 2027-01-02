@@ -11,7 +11,7 @@ import '../parts/status_bar.dart';
 import '../parts/typed.dart';
 import '../theme.dart';
 import '../words/words.dart';
-import 'reuse_page.dart' deferred as _reuse_page;
+import 'reuse_page.dart' deferred as reuse_page;
 import 'search_page.dart';
 
 /// Words that stand together again and again in a text, or more often than in
@@ -148,8 +148,8 @@ class _PhrasesPageState extends State<PhrasesPage> {
               Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => DeferredPage(
-                    load: _reuse_page.loadLibrary,
-                    builder: (_) => _reuse_page.ReusePage(pack: _pack),
+                    load: reuse_page.loadLibrary,
+                    builder: (_) => reuse_page.ReusePage(pack: _pack),
                   ),
                 ),
               ),

@@ -1691,8 +1691,8 @@ class _ReaderState extends State<_Reader> {
         context,
         MaterialPageRoute<void>(
           builder: (_) => DeferredPage(
-            load: _statistics_page.loadLibrary,
-            builder: (_) => _statistics_page.StatisticsPage(pack: _pack),
+            load: statistics_page.loadLibrary,
+            builder: (_) => statistics_page.StatisticsPage(pack: _pack),
           ),
         ),
       ),
@@ -1704,8 +1704,8 @@ class _ReaderState extends State<_Reader> {
         navigator.push(
           MaterialPageRoute<void>(
             builder: (_) => DeferredPage(
-              load: _corpus_graph_page.loadLibrary,
-              builder: (_) => _corpus_graph_page.CorpusGraphPage(
+              load: corpus_graph_page.loadLibrary,
+              builder: (_) => corpus_graph_page.CorpusGraphPage(
                 forStore: forStore,
                 pack: _pack,
                 library: shelf.has(_pack.info.id) ? shelf : null,
@@ -1738,8 +1738,8 @@ class _ReaderState extends State<_Reader> {
         context,
         MaterialPageRoute<void>(
           builder: (_) => DeferredPage(
-            load: _collation_page.loadLibrary,
-            builder: (_) => _collation_page.CollationPage(
+            load: collation_page.loadLibrary,
+            builder: (_) => collation_page.CollationPage(
               pack: _pack,
               initialWitnessId: beside?.info.id,
               onJump: _jump,
@@ -1764,8 +1764,8 @@ class _ReaderState extends State<_Reader> {
         context,
         MaterialPageRoute<void>(
           builder: (_) => DeferredPage(
-            load: _proofread_page.loadLibrary,
-            builder: (_) => _proofread_page.ProofreadPage(
+            load: proofread_page.loadLibrary,
+            builder: (_) => proofread_page.ProofreadPage(
               pack: _pack,
               initialPassage: controller.current.value,
               onJump: _jump,
@@ -2032,8 +2032,8 @@ class _ReaderState extends State<_Reader> {
               Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => DeferredPage(
-                    load: _terminology_page.loadLibrary,
-                    builder: (_) => _terminology_page.TerminologyPage(),
+                    load: terminology_page.loadLibrary,
+                    builder: (_) => terminology_page.TerminologyPage(),
                   ),
                 ),
               ),
@@ -2046,8 +2046,8 @@ class _ReaderState extends State<_Reader> {
               Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => DeferredPage(
-                    load: _terminology_page.loadLibrary,
-                    builder: (_) => _terminology_page.TerminologyPage(initialWorkId: _info.id),
+                    load: terminology_page.loadLibrary,
+                    builder: (_) => terminology_page.TerminologyPage(initialWorkId: _info.id),
                   ),
                 ),
               ),
@@ -2119,8 +2119,8 @@ class _ReaderState extends State<_Reader> {
                     context,
                     MaterialPageRoute<void>(
                       builder: (_) => DeferredPage(
-                        load: _reception_workbench_page.loadLibrary,
-                        builder: (_) => _reception_workbench_page.ReceptionWorkbenchPage(
+                        load: reception_workbench_page.loadLibrary,
+                        builder: (_) => reception_workbench_page.ReceptionWorkbenchPage(
                           initialQuranRef: keys.isEmpty ? '' : keys.first.replaceAll('.', ':'),
                         ),
                       ),

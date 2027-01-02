@@ -10,7 +10,7 @@ import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../parts/deferred_page.dart';
 import '../words/words.dart';
-import 'batch_ocr_page.dart' deferred as _batch_ocr_page;
+import 'batch_ocr_page.dart' deferred as batch_ocr_page;
 import 'reader_page.dart';
 
 Map<String, String> get _languages => {
@@ -102,8 +102,8 @@ class _ImportPageState extends State<ImportPage> {
       await Navigator.of(context).push(
         MaterialPageRoute<void>(
           builder: (_) => DeferredPage(
-            load: _batch_ocr_page.loadLibrary,
-            builder: (_) => _batch_ocr_page.BatchOcrPage(initialFiles: picked, language: _language),
+            load: batch_ocr_page.loadLibrary,
+            builder: (_) => batch_ocr_page.BatchOcrPage(initialFiles: picked, language: _language),
           ),
         ),
       );
@@ -370,8 +370,8 @@ class _ImportPageState extends State<ImportPage> {
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => DeferredPage(
-                    load: _batch_ocr_page.loadLibrary,
-                    builder: (_) => _batch_ocr_page.BatchOcrPage(),
+                    load: batch_ocr_page.loadLibrary,
+                    builder: (_) => batch_ocr_page.BatchOcrPage(),
                   ),
                 ),
               ),
@@ -392,9 +392,9 @@ class _ImportPageState extends State<ImportPage> {
               await Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => DeferredPage(
-                    load: _batch_ocr_page.loadLibrary,
+                    load: batch_ocr_page.loadLibrary,
                     builder: (_) =>
-                        _batch_ocr_page.BatchOcrPage(initialFiles: scans, language: _language),
+                        batch_ocr_page.BatchOcrPage(initialFiles: scans, language: _language),
                   ),
                 ),
               );

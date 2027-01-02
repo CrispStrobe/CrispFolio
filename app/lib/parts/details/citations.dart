@@ -519,8 +519,8 @@ class _PhilosophicalTerms extends StatelessWidget {
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => DeferredPage(
-                  load: _terminology_page.loadLibrary,
-                  builder: (_) => _terminology_page.TerminologyPage(initialQuery: hit.concept.id),
+                  load: terminology_page.loadLibrary,
+                  builder: (_) => terminology_page.TerminologyPage(initialQuery: hit.concept.id),
                 ),
               ),
             ),
@@ -604,8 +604,8 @@ class _WordPhilosophicalTerms extends StatelessWidget {
                   onPressed: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(
                       builder: (_) => DeferredPage(
-                        load: _terminology_page.loadLibrary,
-                        builder: (_) => _terminology_page.TerminologyPage(initialQuery: c.id),
+                        load: terminology_page.loadLibrary,
+                        builder: (_) => terminology_page.TerminologyPage(initialQuery: c.id),
                       ),
                     ),
                   ),

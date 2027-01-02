@@ -10,7 +10,7 @@ import '../parts/deferred_page.dart';
 import '../parts/status_bar.dart';
 import '../theme.dart';
 import '../words/words.dart';
-import 'proofread_page.dart' deferred as _proofread_page;
+import 'proofread_page.dart' deferred as proofread_page;
 import 'search_page.dart';
 
 enum _ScreenTab { issues, variants, doubts }
@@ -214,9 +214,9 @@ class _ScreenPageState extends State<ScreenPage> {
                 context,
                 MaterialPageRoute<void>(
                   builder: (_) => DeferredPage(
-                    load: _proofread_page.loadLibrary,
+                    load: proofread_page.loadLibrary,
                     builder: (_) =>
-                        _proofread_page.ProofreadPage(pack: _pack, onJump: widget.onJump),
+                        proofread_page.ProofreadPage(pack: _pack, onJump: widget.onJump),
                   ),
                 ),
               ),

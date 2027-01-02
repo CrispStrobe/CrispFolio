@@ -76,8 +76,8 @@ import 'research_semantic.dart';
 import 'services.dart';
 import 'translation.dart';
 import 'whole_texts.dart';
-import 'commands/arabic_paradigms.g.dart' deferred as _arabicParadigmsLib;
-import 'commands/wordnet_ili_data.dart' deferred as _wordnetIliLib;
+import 'commands/arabic_paradigms.g.dart' deferred as arabic_paradigms_lib;
+import 'commands/wordnet_ili_data.dart' deferred as wordnet_ili_lib;
 
 part 'commands/inspect.dart';
 part 'commands/reading.dart';

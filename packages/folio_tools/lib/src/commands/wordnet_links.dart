@@ -27,8 +27,8 @@ Uint32List _decodePwn30Offsets(int count, String delta) {
 
 Future<void> _ensureWordnetIli() async {
   if (_pwn30OffsetsCache != null) return;
-  await (_wordnetIliLoad ??= _wordnetIliLib.loadLibrary());
-  _pwn30OffsetsCache ??= _decodePwn30Offsets(_wordnetIliLib.ciliCount, _wordnetIliLib.ciliDelta);
+  await (_wordnetIliLoad ??= wordnet_ili_lib.loadLibrary());
+  _pwn30OffsetsCache ??= _decodePwn30Offsets(wordnet_ili_lib.ciliCount, wordnet_ili_lib.ciliDelta);
 }
 
 const _ciliCredit =

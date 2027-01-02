@@ -208,7 +208,9 @@ Future<void> _inflectionDialog(
   }
 
   final reference = loadArabicReference(root, lemma, pos);
-  final parts = reference.then((r) => r == null ? principal() : const <ArabicReading>[]);
+  final Future<List<ArabicReading>> parts = reference.then(
+    (r) async => r == null ? await principal() : const <ArabicReading>[],
+  );
   final matches = arabicFormMatches(pack, root: root, lemma: lemma, pos: pos);
   return showDialog<void>(
     context: context,

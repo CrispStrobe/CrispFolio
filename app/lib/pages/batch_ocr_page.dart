@@ -23,7 +23,7 @@ import '../parts/deferred_page.dart';
 import '../parts/save_file.dart';
 import '../words/words.dart';
 import 'import_page.dart';
-import 'proofread_page.dart' deferred as _proofread_page;
+import 'proofread_page.dart' deferred as proofread_page;
 import 'settings_page.dart';
 
 /// Also guard retries within a single OCR pass once Stop is pressed.
@@ -506,8 +506,8 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
           Navigator.of(context).pushReplacement<void, void>(
             MaterialPageRoute<void>(
               builder: (_) => DeferredPage(
-                load: _proofread_page.loadLibrary,
-                builder: (_) => _proofread_page.ProofreadPage(pack: pack),
+                load: proofread_page.loadLibrary,
+                builder: (_) => proofread_page.ProofreadPage(pack: pack),
               ),
             ),
           ),

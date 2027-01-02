@@ -17,7 +17,7 @@ import '../words/words.dart';
 import 'names_page.dart';
 import 'phrases_page.dart';
 import 'search_all_page.dart';
-import 'statistics_page.dart' deferred as _statistics_page;
+import 'statistics_page.dart' deferred as statistics_page;
 import '../parts/typed.dart';
 
 /// Searches one text.
@@ -141,9 +141,9 @@ class _SearchPageState extends State<SearchPage> {
   void _showStatistics(List<Hit> shown) => Navigator.of(context).push(
     MaterialPageRoute<void>(
       builder: (_) => DeferredPage(
-        load: _statistics_page.loadLibrary,
+        load: statistics_page.loadLibrary,
         builder: (_) =>
-            _statistics_page.StatisticsPage(pack: widget.pack, query: _field.text, hits: shown),
+            statistics_page.StatisticsPage(pack: widget.pack, query: _field.text, hits: shown),
       ),
     ),
   );
@@ -453,8 +453,8 @@ class _Help extends StatelessWidget {
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute<void>(
               builder: (_) => DeferredPage(
-                load: _statistics_page.loadLibrary,
-                builder: (_) => _statistics_page.StatisticsPage(pack: pack),
+                load: statistics_page.loadLibrary,
+                builder: (_) => statistics_page.StatisticsPage(pack: pack),
               ),
             ),
           ),

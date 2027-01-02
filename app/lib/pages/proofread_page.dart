@@ -24,7 +24,7 @@ import '../parts/offers.dart' show getEntry;
 import '../parts/status_bar.dart';
 import '../theme.dart';
 import '../words/words.dart';
-import 'batch_ocr_page.dart' deferred as _batch_ocr_page;
+import 'batch_ocr_page.dart' deferred as batch_ocr_page;
 import 'contribute_page.dart';
 
 part 'proofread_editions.dart';
@@ -1094,8 +1094,8 @@ class _ProofreadPageState extends State<ProofreadPage> {
                       : () => Navigator.of(context).push(
                           MaterialPageRoute<void>(
                             builder: (_) => DeferredPage(
-                              load: _batch_ocr_page.loadLibrary,
-                              builder: (_) => _batch_ocr_page.BatchOcrPage(
+                              load: batch_ocr_page.loadLibrary,
+                              builder: (_) => batch_ocr_page.BatchOcrPage(
                                 language: _pack.info.language,
                                 httpClient: widget.httpClient,
                               ),
