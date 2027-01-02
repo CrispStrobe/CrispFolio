@@ -15,6 +15,7 @@ void main() {
       'klein-hebrew',
       'steingass-dsal',
       'steingass-comprehensive',
+      'dehkhoda-fa',
       'du-cange',
       'du-cange-xml',
       'pape-chaerephon-pta',
@@ -187,6 +188,11 @@ void main() {
       'vullers-1855-ocr',
       'pape-1864-ocr',
       'bretschneider-1840-ocr',
+      'steingass-1892-fa-ocr',
+      'steingass-1882-en-ar-ocr',
+      'georges-1843',
+      'radak-shorashim',
+      'sefer-hearukh',
     ]) {
       final info = byId[tierAId];
       expect(info, isNotNull, reason: 'Expected Tier A lexicon "$tierAId" in catalogue.');
