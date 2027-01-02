@@ -2427,3 +2427,76 @@ LexiconSenseSearchPage searchLexiconSenses(
     hits: List<LexiconSenseHit>.unmodifiable(pageHits),
   );
 }
+
+/// Editorial search hints for historical renderings. These broad associations
+/// are neither dictionary attestations nor evidence of dependence on their own.
+/// Forms are drawn from KJV, Segond, Luther, Vulgata and Reina-Valera.
+enum ReceptionConcept {
+  expectation,
+  mercy,
+  wrongdoing,
+  memory,
+  offspring,
+  gift;
+
+  static const _forms = {
+    'en': [
+      'wait waited hope hoped trust trusted confidence rely look',
+      'mercy merciful forgive forgiven pardon compassion',
+      'sin sins iniquity iniquities unrighteousness transgression transgressions',
+      'remember remembered remembrance forget forgotten',
+      'child children sons offspring',
+      'give given gave gift',
+    ],
+    'de': [
+      'hoffe hoffen hoffnung harre harren vertrauen vertraue trauen',
+      'vergeben vergebe gnädig gnade erbarmen',
+      'sünde sünden missetat missetaten untugend ungerechtigkeit',
+      'gedenken gedenke vergessen',
+      'kind kinder söhne',
+      'gegeben geben gab gabe',
+    ],
+    'fr': [
+      'espère espérer espérance confiance confierai confie attends',
+      'pardonnerai pardonner pardon miséricorde compassion',
+      'péché péchés iniquité iniquités transgressions',
+      'souviendrai souvenir mémoire oublier',
+      'enfant enfants fils',
+      'don donné donnés donner',
+    ],
+    'la': [
+      'exspectabo expectabo praestolabor præstolabor sperabo spero fidens confido',
+      'propitiabor propitius misericors misericordia dimittam',
+      'iniquitati iniquitatibus peccata peccati peccatorum peccatum',
+      'memorabor memor obliviscar',
+      'pueri filii filios liberi',
+      'dedit dedi datum donum',
+    ],
+    'es': [
+      'esperaré espero esperanza aguardaré confiaré confío confianza',
+      'perdonaré perdón propicio misericordia',
+      'pecado pecados maldad injusticias iniquidades',
+      'acordaré recordaré memoria olvidaré',
+      'hijos niños',
+      'dio dado dar don',
+    ],
+  };
+
+  static final _lookup = {
+    for (final entry in _forms.entries)
+      entry.key: {
+        for (final concept in values)
+          for (final form in entry.value[concept.index].split(' ')) fold(form, entry.key): concept,
+      },
+  };
+  static final _separator = RegExp(r'[^\p{L}]+', unicode: true);
+
+  static Set<ReceptionConcept> inText(String text, String language) {
+    final words = _lookup[language.toLowerCase().split('-').first];
+    if (words == null) return const {};
+    return {
+      // Split before folding so elisions like j’espère retain the verb.
+      for (final w in text.split(_separator)) ?words[fold(w, language)],
+    };
+  }
+}

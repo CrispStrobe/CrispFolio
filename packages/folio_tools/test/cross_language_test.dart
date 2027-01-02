@@ -42,6 +42,7 @@ MeaningIndex quotationTarget(
   String first,
   String second, {
   String language = 'en',
+  String anchor = 'scarlet thread binds the gate',
   String continuation = 'orchards blossom under blue skies',
   bool sectionBreak = false,
 }) {
@@ -56,7 +57,7 @@ MeaningIndex quotationTarget(
     ),
   );
   for (final (i, text) in [
-    'scarlet thread binds the gate',
+    anchor,
     first,
     second,
     continuation,
@@ -83,6 +84,25 @@ MeaningIndex quotationTarget(
 }
 
 void main() {
+  test('merged quotations need both the neighbour and a distinct anchor concept', () {
+    final q = fixture('fr');
+    for (final (second, winner) in [
+      ('trust the children given shelter', 2),
+      ('watch the children given shelter', 1),
+      ('trust the children at shelter', 1),
+    ]) {
+      final target = quotationTarget(
+        'children given shelter today',
+        second,
+        anchor: 'wait beside the scarlet gate',
+      );
+      final hits = q.crossLanguageRankings(0, target);
+      expect(hits.counterpart, 0);
+      expect(hits.related.first.passage, winner, reason: second);
+      expect(hits.related.first.score, hits.related[1].score);
+    }
+  });
+
   test('a reporting cue breaks a tie only with independent quotation evidence', () {
     final q = fixture('fr');
     for (final (phrase, expected) in [('scarlet thread binds', 2), ('scarlet alone appears', 1)]) {

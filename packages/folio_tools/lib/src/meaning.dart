@@ -562,8 +562,12 @@ class MeaningIndex {
         ? <int, double>{}
         : lexical.topMatches(anchorProfile, limit: depth, exclude: excluded);
 
+    // A translated clause can share a passage with the next quotation, or
+    // spill into the passage after a strong lexical hit. Recover candidates
+    // before applying the normal vector and exclusion filters.
+    final bridges = lexical.bridges(anchor.passage, lexicalHits, excluded);
     final byPassage = {for (final h in candidates) h.passage: h};
-    final extraIds = <int>{...nearby.keys, ...lexicalHits.keys}
+    final extraIds = <int>{...nearby.keys, ...lexicalHits.keys, ...bridges.keys}
       ..removeAll(byPassage.keys)
       ..removeAll(excluded);
     if (extraIds.isNotEmpty) {
@@ -704,7 +708,7 @@ class MeaningIndex {
         if (attributed.contains(p)) score += 0.025 * semSupport;
         score += (1.6 * strength * semSupport) / (10 + r);
       }
-      return score;
+      return score + (bridges[p] ?? 0);
     }
 
     final fused = {for (final h in pool) h.passage: rrf(h)};
@@ -1178,6 +1182,44 @@ class _LexicalIndex {
       for (final w in raw)
         if (w.length >= 3 && !_stops.contains(w)) w,
     ];
+  }
+
+  Map<int, double> bridges(int anchor, Map<int, double> hits, Set<int> excluded) {
+    Set<ReceptionConcept> concepts(int p) => ReceptionConcept.inText(pack.passageText(p), _lang);
+    final original = concepts(anchor);
+    if (original.isEmpty) return const {};
+    final result = <int, double>{};
+    for (final step in [-1, 1]) {
+      if (!sameSection(anchor, step)) continue;
+      final neighbour = profile(anchor + step);
+      final other = concepts(anchor + step);
+      final distinctive = original.difference(other);
+      if (other.length < 2 || distinctive.isEmpty || neighbour.terms.length < 2) continue;
+      // Merged passage: wording from the neighbour plus a concept unique
+      // to the current passage. Avoid promoting mere repeats of that neighbour.
+      for (final hit in topMatches(neighbour, limit: 300, exclude: excluded).entries) {
+        final evidence = concepts(hit.key);
+        if (evidence.intersection(distinctive).isEmpty || evidence.intersection(other).length < 2) {
+          continue;
+        }
+        result[hit.key] = max(result[hit.key] ?? 0, 0.18 + 0.08 * min(hit.value, 1.0));
+      }
+    }
+    if (original.length >= 2) {
+      // Split passage: two independent concepts in the continuation plus
+      // a well-matched first half. Neither cue alone introduces a result.
+      for (final hit in hits.entries.take(24)) {
+        if (hit.value < 0.38) continue;
+        for (final step in [-1, 1]) {
+          final p = hit.key + step;
+          if (excluded.contains(p) || !sameSection(hit.key, step)) continue;
+          final shared = concepts(p).intersection(original);
+          if (shared.length < 2 || shared.difference(concepts(hit.key)).isEmpty) continue;
+          result[p] = max(result[p] ?? 0, 0.11 + 0.035 * min(3, shared.length));
+        }
+      }
+    }
+    return result;
   }
 
   // Require two distinct stems in source order, allowing intervening words.

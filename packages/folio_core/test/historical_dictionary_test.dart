@@ -46,6 +46,20 @@ Pack _sampleLexicon() {
 }
 
 void main() {
+  test('reception concepts fold accents and preserve language and word boundaries', () {
+    expect(ReceptionConcept.inText('J’espère, enfants donnés', 'fr-FR'), {
+      ReceptionConcept.expectation,
+      ReceptionConcept.offspring,
+      ReceptionConcept.gift,
+    });
+    expect(ReceptionConcept.inText('Sünden vergeben', 'de'), {
+      ReceptionConcept.wrongdoing,
+      ReceptionConcept.mercy,
+    });
+    expect(ReceptionConcept.inText('distrust sinuous gifts', 'en'), isEmpty);
+    expect(ReceptionConcept.inText('trust given', 'und'), isEmpty);
+  });
+
   test('SCH-08: historicalDictionaryRegister resolves core editions with licences', () {
     expect(historicalDictionaryRegister.length, greaterThanOrEqualTo(15));
     for (final d in historicalDictionaryRegister) {
