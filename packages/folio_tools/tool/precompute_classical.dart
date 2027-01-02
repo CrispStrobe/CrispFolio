@@ -5,12 +5,15 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
+import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 
 Future<void> main(List<String> args) async {
-  if (args.length != 3 || !File(args[0]).isAbsolute) {
-    throw ArgumentError('Provide an absolute crisp-ar path, input and new output .folio.gz files');
+  if ((args.length != 3 && args.length != 6) || !File(args[0]).isAbsolute) {
+    throw ArgumentError(
+      'Provide an absolute crisp-ar path, input and new output .folio.gz files, optionally followed by model, CAMeL manifest and Ichkil',
+    );
   }
   final file = File(args[2]);
   if (await file.exists()) throw ArgumentError('Output already exists');
@@ -21,6 +24,19 @@ Future<void> main(List<String> args) async {
   }
   final text = pack.layer('text')!, after = pack.layer('after')!;
   final values = List.filled(pack.tokenCount, '');
+  final native = args.length == 6;
+  if (native) {
+    for (final (j, digest) in const [
+      '3414ccf4096f33f4ea9bc0c35de0274734c7c9c2e1d7bc9341bb28493582babd',
+      _manifest,
+      '58512cdcb82777174786fee001cf03a6c81e527369ae2a4328e32a01070f19fd',
+    ].indexed) {
+      if ((await sha256.bind(File(args[3 + j]).openRead()).first).toString() != digest) {
+        throw FormatException('Unexpected digest for ${args[3 + j]}');
+      }
+    }
+  }
+  var contextual = 0;
   final helper = await Process.start(args[0], ['--rank-classical'], mode: ProcessStartMode.normal);
   helper.stdin.encoding = utf8;
   final errors = helper.stderr.forEach(stderr.add);
@@ -46,7 +62,7 @@ Future<void> main(List<String> args) async {
         });
         i++;
         if (gap.isEmpty || gap.trim().isNotEmpty) break;
-      } while (i < end);
+      } while (i < end && (!native || i - start < 45));
       prior = i < end && after.value(i - 1).trim() == '،'
           ? [for (var j = i - start > 5 ? i - 5 : start; j < i; j++) text.value(j)]
           : const <String>[];
@@ -82,6 +98,53 @@ Future<void> main(List<String> args) async {
         }
         throw const FormatException('Invalid ranking');
       }
+      if (native &&
+          span.length >= 3 &&
+          span.every((t) => RegExp(r'^[ء-غف-ي]+$').hasMatch(t['text'] as String))) {
+        final phrase = span.map((t) => t['text']).join(' ');
+        final job = await Process.start(
+          args.first,
+          [
+            '--classical',
+            '--language',
+            'ar',
+            '--threads',
+            '1',
+            '--model',
+            args[3],
+            '--manifest',
+            args[4],
+            '--sha256',
+            _manifest,
+            '--diacritizer',
+            args[5],
+            phrase,
+          ],
+          environment: const {
+            'CRISPEMBED_AR_MORPH': '1',
+            'CRISPEMBED_ARABIC_NLP': '1',
+            'CRISPEMBED_DIACRITIZER': '1',
+          },
+        );
+        final output = job.stdout.transform(utf8.decoder).join();
+        final diagnostics = job.stderr.forEach(stderr.add);
+        await job.stdin.close();
+        final code = await job.exitCode.timeout(
+          const Duration(seconds: 90),
+          onTimeout: () {
+            job.kill(ProcessSignal.sigkill);
+            return -1;
+          },
+        );
+        await diagnostics;
+        final json = await output;
+        if (code != 0) throw FormatException('Native prediction failed at token $start');
+        final picks = ichkilSuggestions(pack, start, i, jsonDecode(json) as Json);
+        picks.forEach((token, hint) {
+          values[token] = hint;
+        });
+        contextual += picks.length;
+      }
     }
     await helper.stdin.close();
     if (await lines.moveNext().timeout(const Duration(seconds: 60)) ||
@@ -89,6 +152,7 @@ Future<void> main(List<String> args) async {
       throw const FormatException('Ranking failed');
     }
     await errors;
+    if (native) stdout.writeln('Native + Ichkil matched $contextual exact edition candidates');
     final bytes = (PackBuilder.from(pack)..layer(classicalLayer, values)).build();
     await file.create(exclusive: true);
     await file.writeAsBytes(gzip.encode(bytes));
@@ -98,3 +162,5 @@ Future<void> main(List<String> args) async {
     await lines.cancel();
   }
 }
+
+const _manifest = '357540af897af5dd2a0f7fc84518cc875c4481e3e566c30ca0a5043a52290f71';
