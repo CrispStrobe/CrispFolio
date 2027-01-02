@@ -119,6 +119,7 @@ class MeaningIndex {
   Float32List? _mean;
   Float32List? _rowScale;
   Float32List? _rowBias;
+  _LexicalIndex? _lexical;
 
   int get done => _rows.length;
   bool get complete => done == pieces.length;
@@ -310,8 +311,9 @@ class MeaningIndex {
         .toList();
   }
 
-  /// Related passages omit the inferred counterpart. All three rankings
-  /// use the original similarity score for the cutoff.
+  /// Related passages omit the inferred counterpart when neighbourhood alignment
+  /// confirms that [target] contains a running translation of this work. All
+  /// three rankings use the original similarity score for the [minimum] cutoff.
   ({
     List<MeaningHit> semantic,
     List<MeaningHit> contextual,
@@ -324,23 +326,26 @@ class MeaningIndex {
     }
     final candidates = crossLanguageHits(passage, target, limit: max(150, limit), minimum: minimum);
     final semantic = candidates.take(limit).toList();
-    if (candidates.length < 2) {
-      return (
-        semantic: semantic,
-        contextual: semantic,
-        related: const [],
-        counterpart: semantic.firstOrNull?.passage,
-      );
+    if (candidates.isEmpty) {
+      return (semantic: const [], contextual: const [], related: const [], counterpart: null);
+    }
+    final queryDir = direction(pack.start(passage), pack.end(passage));
+    if (candidates.length < 2 || queryDir == null) {
+      return (semantic: semantic, contextual: semantic, related: semantic, counterpart: null);
     }
 
     // Find a likely counterpart without assuming aligned editions. Allow a
     // one-passage shift on either side for differing paragraph boundaries.
     final support = <int, double>{};
+    final sideHits = <int, int>{};
+    final maxSide = <int, double>{};
+    var availableSides = 0;
     for (final step in [-1, 1]) {
       final next = passage + step;
       if (next < 0 || next >= pack.passageCount) continue;
       final neighbour = direction(pack.start(next), pack.end(next));
       if (neighbour == null) continue;
+      availableSides++;
       final wanted = {
         for (final h in candidates)
           for (final d in [1, 2]) h.passage + d * step,
@@ -351,69 +356,171 @@ class MeaningIndex {
       };
       for (final h in candidates) {
         final p = h.passage;
-        support[p] = (support[p] ?? 0) + max(scores[p + step] ?? 0.0, scores[p + 2 * step] ?? 0.0);
+        final best = max(scores[p + step] ?? 0.0, scores[p + 2 * step] ?? 0.0);
+        if (best > 0) {
+          support[p] = (support[p] ?? 0) + best;
+          if (best > 0.22) sideHits[p] = (sideHits[p] ?? 0) + 1;
+          if (best > (maxSide[p] ?? 0)) maxSide[p] = best;
+        }
       }
     }
     double contextualScore(MeaningHit hit) => hit.score + 0.25 * (support[hit.passage] ?? 0);
     final anchor = candidates.reduce((a, b) => contextualScore(a) >= contextualScore(b) ? a : b);
 
-    // Compare wording within the target language only. Keep the original
-    // similarity as the public score and apply the minimum before reranking.
-    Set<String> terms(MeaningHit hit) => fold(
-      target.pack.text(hit.start, hit.end),
-      target.pack.info.language,
-    ).split(_echoBreaks).where((w) => w.length >= 4).toSet();
-    final base = terms(anchor);
-    if (base.isEmpty) {
-      return (
-        semantic: semantic,
-        contextual: semantic,
-        related: candidates.where((h) => h.passage != anchor.passage).take(limit).toList(),
-        counterpart: anchor.passage,
-      );
-    }
-    double rank(MeaningHit h) {
-      final words = terms(h);
-      final overlap = 2 * base.intersection(words).length / (1 + base.length + words.length);
-      return h.score + 0.6 * overlap;
+    // Gate counterpart suppression on neighbourhood alignment confidence so
+    // non-parallel corpora (e.g. OT -> NT-only, Quran <-> Bible) do not delete
+    // their best semantic parallel as a hallucinated direct translation.
+    // Two independent aligning neighbours (> 0.22 each) confirm an aligned
+    // edition even in compressed cross-lingual spaces such as Latin.
+    final anchorSupport = support[anchor.passage] ?? 0.0;
+    final anchorSides = sideHits[anchor.passage] ?? 0;
+    final anchorMaxSide = maxSide[anchor.passage] ?? 0.0;
+    final hasCounterpart = switch (availableSides) {
+      >= 2 => (anchorSides >= 2 && anchorSupport >= 0.44) || anchorMaxSide >= 0.65,
+      1 => anchorSupport >= 0.35,
+      _ => false,
+    };
+    if (!hasCounterpart) {
+      return (semantic: semantic, contextual: semantic, related: semantic, counterpart: null);
     }
 
-    final ranks = {for (final h in candidates) h.passage: rank(h)};
-    candidates.sort((a, b) {
-      final cmp = ranks[b.passage]!.compareTo(ranks[a.passage]!);
+    // Suppress the confirmed counterpart and any contiguous split-verse
+    // spillover in large aligned editions.
+    final excluded = <int>{anchor.passage};
+    if (target.pack.passageCount > 20) {
+      final candidateMap = {for (final h in candidates) h.passage: h};
+      for (final adj in [anchor.passage - 1, anchor.passage + 1]) {
+        final hit = candidateMap[adj];
+        if (hit != null &&
+            hit.score >= max(0.45, anchor.score * 0.85) &&
+            (support[adj] ?? 0.0) >= 0.35) {
+          excluded.add(adj);
+        }
+      }
+    }
+
+    // Compare wording within the target language using lazy per-pack IDF
+    // weights, stopword filtering, light stemming/lemmatization and asymmetric
+    // containment so short embedded quotations are not penalized by verse length.
+    final lexical = target._lexicalIndex();
+    final anchorProfile = lexical.profile(anchor.passage);
+
+    final contextualPool = List<MeaningHit>.of(candidates);
+    final contextualRanks = {
+      for (final h in contextualPool)
+        h.passage:
+            contextualScore(h) +
+            (anchorProfile.isEmpty ? 0.0 : 0.50 * lexical.containment(anchorProfile, h.passage)),
+    };
+    contextualPool.sort((a, b) {
+      final cmp = contextualRanks[b.passage]!.compareTo(contextualRanks[a.passage]!);
       return cmp == 0 ? a.passage.compareTo(b.passage) : cmp;
     });
-    final contextual = candidates.take(limit).toList();
-    // Expand the shortlist in the target language, then retain only hits
-    // that also clear the original query's similarity floor.
+    final contextual = contextualPool.take(limit).toList();
+
+    // Expand the shortlist in the target language via both monolingual vector
+    // neighbours of the confirmed counterpart and a rare-term lexical recall
+    // pass (rescuing short quotations embedded inside longer verses).
     final pivot = target.direction(anchor.start, anchor.end);
-    if (pivot == null) {
+    final nearby = pivot == null
+        ? <int, double>{}
+        : {for (final h in target.nearest(pivot, limit: max(150, limit))) h.passage: h.score};
+    final lexicalHits = anchorProfile.isEmpty
+        ? <int, double>{}
+        : lexical.topMatches(anchorProfile, limit: max(150, limit), exclude: excluded);
+
+    final byPassage = {for (final h in candidates) h.passage: h};
+    final extraIds = <int>{...nearby.keys, ...lexicalHits.keys}
+      ..removeAll(byPassage.keys)
+      ..removeAll(excluded);
+    if (extraIds.isNotEmpty) {
+      for (final h in target.nearest(queryDir, limit: extraIds.length, where: extraIds.contains)) {
+        if (!h.score.isFinite || h.score < minimum) continue;
+        byPassage[h.passage] = h;
+      }
+    }
+
+    // Score any lexical-only candidates against the monolingual pivot vector so
+    // all three modalities are comparable across the unified pool.
+    if (pivot != null && lexicalHits.isNotEmpty) {
+      final missingPivot = {
+        for (final p in lexicalHits.keys)
+          if (byPassage.containsKey(p) && !nearby.containsKey(p)) p,
+      };
+      if (missingPivot.isNotEmpty) {
+        for (final h in target.nearest(
+          pivot,
+          limit: missingPivot.length,
+          where: missingPivot.contains,
+        )) {
+          nearby[h.passage] = h.score;
+        }
+      }
+    }
+
+    final pool = [
+      for (final h in byPassage.values)
+        if (!excluded.contains(h.passage)) h,
+    ];
+    if (pool.isEmpty) {
       return (
         semantic: semantic,
         contextual: contextual,
-        related: candidates.where((h) => h.passage != anchor.passage).take(limit).toList(),
+        related: const [],
         counterpart: anchor.passage,
       );
     }
-    final nearby = {for (final h in target.nearest(pivot, limit: 150)) h.passage: h.score};
-    final extra = nearby.keys.toSet()..removeAll(candidates.map((h) => h.passage));
-    if (extra.isNotEmpty) {
-      for (final h in target.nearest(
-        direction(pack.start(passage), pack.end(passage))!,
-        limit: extra.length,
-        where: extra.contains,
-      )) {
-        if (!h.score.isFinite || h.score < minimum) continue;
-        ranks[h.passage] = rank(h);
-        candidates.add(h);
+
+    // Compute IDF-weighted asymmetric containment for all pooled candidates so
+    // semantic candidates also get exact lexical corroboration in rank fusion.
+    final lexScores = <int, double>{};
+    if (!anchorProfile.isEmpty) {
+      for (final h in pool) {
+        final s = lexicalHits[h.passage] ?? lexical.containment(anchorProfile, h.passage);
+        if (s > 0.12) lexScores[h.passage] = s;
       }
     }
-    double weight(MeaningHit h) => ranks[h.passage]! + 0.4 * (nearby[h.passage] ?? 0);
-    candidates.sort((a, b) {
-      final cmp = weight(b).compareTo(weight(a));
-      return cmp == 0 ? a.passage.compareTo(b.passage) : cmp;
+
+    // Model-agnostic Reciprocal Rank Fusion (RRF) across cross-lingual
+    // similarity, monolingual pivot similarity and target-language IDF lexical
+    // containment.
+    final byXling = List<MeaningHit>.of(pool)..sort((a, b) => b.score.compareTo(a.score));
+    final xlingRank = {for (final (i, h) in byXling.indexed) h.passage: i + 1};
+
+    final byPivot = [
+      for (final h in pool)
+        if ((nearby[h.passage] ?? 0.0) > 0.15) h,
+    ]..sort((a, b) => nearby[b.passage]!.compareTo(nearby[a.passage]!));
+    final pivotRank = {for (final (i, h) in byPivot.indexed) h.passage: i + 1};
+
+    final byLex = [
+      for (final h in pool)
+        if (lexScores.containsKey(h.passage)) h,
+    ]..sort((a, b) => lexScores[b.passage]!.compareTo(lexScores[a.passage]!));
+    final lexRank = {for (final (i, h) in byLex.indexed) h.passage: i + 1};
+
+    double rrf(MeaningHit h) {
+      final p = h.passage;
+      var score = 1.0 / (25 + xlingRank[p]!);
+      if (pivotRank[p] case final r?) score += 1.15 / (25 + r);
+      if (lexRank[p] case final r?) {
+        // Scale lexical RRF smoothly by asymmetric IDF containment so weak
+        // overlaps cannot displace strong semantic parallels, while high-IDF
+        // embedded quotations rise even when full-verse vectors are diluted.
+        final strength = min(1.0, (lexScores[p] ?? 0.0) / 0.35);
+        score += (1.6 * strength) / (10 + r);
+      }
+      return score;
+    }
+
+    final fused = {for (final h in pool) h.passage: rrf(h)};
+    pool.sort((a, b) {
+      final cmp = fused[b.passage]!.compareTo(fused[a.passage]!);
+      if (cmp != 0) return cmp;
+      final raw = b.score.compareTo(a.score);
+      return raw == 0 ? a.passage.compareTo(b.passage) : raw;
     });
-    final others = candidates.where((h) => h.passage != anchor.passage).take(limit).toList();
+    final others = pool.take(limit).toList();
     return (
       semantic: semantic,
       contextual: contextual,
@@ -421,6 +528,8 @@ class MeaningIndex {
       counterpart: anchor.passage,
     );
   }
+
+  _LexicalIndex _lexicalIndex() => _lexical ??= _LexicalIndex(pack);
 
   static final _echoBreaks = RegExp(r'[^\p{L}]+', unicode: true);
 
@@ -751,4 +860,343 @@ class Meaning {
           await (await library.encoder(kind)).encode([forModel(kind, _text)]).first,
         );
       }();
+}
+
+typedef _LexTerm = ({String exact, String? stem, double exactIdf, double stemIdf});
+
+class _PassageProfile {
+  const _PassageProfile(this.terms, this.sequence, this.totalIdf);
+  final List<_LexTerm> terms;
+  final List<String> sequence;
+  final double totalIdf;
+  bool get isEmpty => terms.isEmpty;
+}
+
+/// Lazy per-pack lexical index for IDF-weighted asymmetric containment and
+/// target-language rare-term candidate recall across inflected languages.
+class _LexicalIndex {
+  _LexicalIndex(this.pack) {
+    final lang = pack.info.language.split('-').first.toLowerCase();
+    _lang = lang;
+    _stops = _stopwords[lang] ?? const {};
+    final lemmaLayer = pack.layer('lemma');
+    final textLayer = pack.layer('text');
+    final n = pack.passageCount;
+
+    _exactPerPassage = List<Set<String>>.filled(n, const {});
+    _stemPerPassage = List<Set<String>>.filled(n, const {});
+    _seqPerPassage = List<List<String>>.filled(n, const []);
+    final exactDf = <String, int>{};
+    final stemDf = <String, int>{};
+
+    for (var p = 0; p < n; p++) {
+      final words = _wordsFor(p, lemmaLayer, textLayer);
+      if (words.isEmpty) continue;
+      final exacts = <String>{};
+      final stems = <String>{};
+      final seq = <String>[];
+      for (final w in words) {
+        if (exacts.add(w)) {
+          exactDf[w] = (exactDf[w] ?? 0) + 1;
+        }
+        String key = w;
+        if (lemmaLayer == null) {
+          final st = _stem(w, lang);
+          if (st != null && st != w) {
+            key = st;
+            if (stems.add(st)) {
+              stemDf[st] = (stemDf[st] ?? 0) + 1;
+            }
+          }
+        }
+        seq.add(key);
+      }
+      _exactPerPassage[p] = exacts;
+      _stemPerPassage[p] = stems;
+      _seqPerPassage[p] = seq;
+    }
+
+    _exactIdf = {
+      for (final e in exactDf.entries) e.key: log((n + 1.0) / (e.value + 1.0)),
+    };
+    _stemIdf = {
+      for (final e in stemDf.entries) e.key: log((n + 1.0) / (e.value + 1.0)),
+    };
+
+    // Build inverted postings only for distinctive terms (<= 4% of corpus) so
+    // ubiquitous vocabulary cannot flood candidate recall.
+    final maxDf = max(80, n ~/ 25);
+    _exactPostings = <String, List<int>>{};
+    _stemPostings = <String, List<int>>{};
+    _totalIdfPerPassage = Float64List(n);
+
+    for (var p = 0; p < n; p++) {
+      var total = 0.0;
+      for (final w in _exactPerPassage[p]) {
+        total += _exactIdf[w] ?? 0.0;
+        final df = exactDf[w] ?? 0;
+        if (df >= 2 && df <= maxDf) {
+          (_exactPostings[w] ??= <int>[]).add(p);
+        }
+      }
+      _totalIdfPerPassage[p] = total;
+      for (final st in _stemPerPassage[p]) {
+        final df = stemDf[st] ?? 0;
+        if (df >= 2 && df <= maxDf) {
+          (_stemPostings[st] ??= <int>[]).add(p);
+        }
+      }
+    }
+  }
+
+  final Pack pack;
+  late final String _lang;
+  late final Set<String> _stops;
+  late final List<Set<String>> _exactPerPassage;
+  late final List<Set<String>> _stemPerPassage;
+  late final List<List<String>> _seqPerPassage;
+  late final Map<String, double> _exactIdf;
+  late final Map<String, double> _stemIdf;
+  late final Map<String, List<int>> _exactPostings;
+  late final Map<String, List<int>> _stemPostings;
+  late final Float64List _totalIdfPerPassage;
+
+  List<String> _wordsFor(int p, Layer? lemmaLayer, Layer? textLayer) {
+    final raw = <String>[];
+    if (lemmaLayer != null && textLayer != null) {
+      final from = pack.start(p), to = pack.end(p);
+      for (var i = from; i < to; i++) {
+        final lem = lemmaLayer.value(i);
+        final piece = lem.isEmpty ? textLayer.value(i) : lem;
+        raw.addAll(fold(piece, pack.info.language).split(MeaningIndex._echoBreaks));
+      }
+    } else {
+      raw.addAll(fold(pack.passageText(p), pack.info.language).split(MeaningIndex._echoBreaks));
+    }
+    return [
+      for (final w in raw)
+        if (w.length >= 3 && !_stops.contains(w)) w,
+    ];
+  }
+
+  _PassageProfile profile(int passage) {
+    if (passage < 0 || passage >= pack.passageCount) {
+      return const _PassageProfile([], [], 0);
+    }
+    final exacts = _exactPerPassage[passage];
+    if (exacts.isEmpty) return const _PassageProfile([], [], 0);
+    final terms = <_LexTerm>[];
+    var total = 0.0;
+    for (final w in exacts) {
+      final eIdf = _exactIdf[w] ?? 0.0;
+      final st = _stemPerPassage[passage].isEmpty ? null : _stem(w, _lang);
+      final validStem = st != null && st != w ? st : null;
+      final sIdf = validStem == null ? 0.0 : (_stemIdf[validStem] ?? 0.0);
+      terms.add((exact: w, stem: validStem, exactIdf: eIdf, stemIdf: sIdf));
+      total += eIdf;
+    }
+    return _PassageProfile(terms, _seqPerPassage[passage], total);
+  }
+
+  /// IDF-weighted asymmetric containment blending recall against the anchor
+  /// with overlap against the shorter side plus an ordered-bigram phrase bonus
+  /// so contiguous embedded quotations outrank scattered word coincidences.
+  double containment(_PassageProfile anchor, int candidate) {
+    if (anchor.isEmpty || candidate < 0 || candidate >= pack.passageCount) return 0.0;
+    final candExact = _exactPerPassage[candidate];
+    if (candExact.isEmpty) return 0.0;
+    final candStems = _stemPerPassage[candidate];
+
+    var matchedIdf = 0.0;
+    var matchedCount = 0;
+    for (final t in anchor.terms) {
+      if (candExact.contains(t.exact)) {
+        matchedIdf += t.exactIdf;
+        matchedCount++;
+      } else if (t.stem != null && candStems.contains(t.stem)) {
+        matchedIdf += 0.75 * t.stemIdf;
+        matchedCount++;
+      }
+    }
+    if (matchedCount == 0) return 0.0;
+    if (anchor.terms.length >= 2 && matchedCount < 2) return 0.0;
+
+    final candTotal = _totalIdfPerPassage[candidate];
+    final byAnchor = matchedIdf / (anchor.totalIdf + 3.0);
+    final byShorter = matchedIdf / (min(anchor.totalIdf, candTotal) + 3.0);
+    var score = 0.5 * byAnchor + 0.5 * byShorter;
+
+    // Reward contiguous phrase order (adjacent content stems in anchor that
+    // appear in the same relative order within a 3-token window in candidate).
+    final aSeq = anchor.sequence;
+    final cSeq = _seqPerPassage[candidate];
+    if (aSeq.length >= 2 && cSeq.length >= 2) {
+      final positions = <String, List<int>>{};
+      for (var i = 0; i < cSeq.length; i++) {
+        (positions[cSeq[i]] ??= <int>[]).add(i);
+      }
+      var orderedPairs = 0;
+      for (var i = 0; i + 1 < aSeq.length; i++) {
+        final p1 = positions[aSeq[i]];
+        final p2 = positions[aSeq[i + 1]];
+        if (p1 == null || p2 == null) continue;
+        var found = false;
+        for (final x in p1) {
+          for (final y in p2) {
+            if (y > x && y - x <= 3) {
+              found = true;
+              break;
+            }
+          }
+          if (found) break;
+        }
+        if (found) orderedPairs++;
+      }
+      if (orderedPairs > 0) {
+        score += min(0.24, 0.08 * orderedPairs);
+      }
+    }
+    return score;
+  }
+
+  /// Fast inverted-index recall of target passages sharing at least two
+  /// distinctive terms/stems with [anchor].
+  Map<int, double> topMatches(
+    _PassageProfile anchor, {
+    int limit = 150,
+    Set<int> exclude = const {},
+  }) {
+    if (anchor.isEmpty || limit <= 0) return const {};
+    final seenCount = <int, int>{};
+    final roughScore = <int, double>{};
+
+    for (final t in anchor.terms) {
+      final matchedHere = <int>{};
+      final ePosts = _exactPostings[t.exact];
+      if (ePosts != null) {
+        for (final p in ePosts) {
+          if (exclude.contains(p)) continue;
+          if (matchedHere.add(p)) {
+            seenCount[p] = (seenCount[p] ?? 0) + 1;
+            roughScore[p] = (roughScore[p] ?? 0.0) + t.exactIdf;
+          }
+        }
+      }
+      if (t.stem case final st?) {
+        final sPosts = _stemPostings[st];
+        if (sPosts != null) {
+          for (final p in sPosts) {
+            if (exclude.contains(p)) continue;
+            if (matchedHere.add(p)) {
+              seenCount[p] = (seenCount[p] ?? 0) + 1;
+              roughScore[p] = (roughScore[p] ?? 0.0) + 0.75 * t.stemIdf;
+            }
+          }
+        }
+      }
+    }
+
+    final minMatches = anchor.terms.length >= 2 ? 2 : 1;
+    final shortlisted = [
+      for (final e in seenCount.entries)
+        if (e.value >= minMatches) e.key,
+    ]..sort((a, b) => roughScore[b]!.compareTo(roughScore[a]!));
+
+    final scored = <(int, double)>[];
+    for (final p in shortlisted.take(max(limit * 3, 400))) {
+      final s = containment(anchor, p);
+      if (s > 0.14) scored.add((p, s));
+    }
+    scored.sort((a, b) => b.$2.compareTo(a.$2));
+    return {for (final (p, s) in scored.take(limit)) p: s};
+  }
+
+  /// Lightweight inflection stemmer to recover German, Latin, French, Greek,
+  /// English, Spanish and Semitic morphological variants without external NLP.
+  static String? _stem(String w, String lang) {
+    if (w.length < 5) return null;
+    if (lang == 'ar') {
+      if (w.startsWith('ال') && w.length >= 5) return w.substring(2);
+      if (w.length >= 4 && 'وفبل'.contains(w[0])) return w.substring(1);
+      return null;
+    }
+    if (lang == 'he' || lang == 'hbo') {
+      if (w.length >= 4 && 'ובלכהמ'.contains(w[0])) return w.substring(1);
+      return null;
+    }
+    final suffixes = switch (lang) {
+      'de' => const ['ungen', 'lichen', 'ische', 'esten', 'sten', 'ern', 'est', 'ten', 'end', 'en', 'er', 'es', 'et', 'st', 'te', 'e', 'n', 's'],
+      'la' => const ['orum', 'arum', 'ibus', 'untur', 'antur', 'entur', 'tatem', 'tates', 'tatis', 'abit', 'ebit', 'avit', 'erit', 'em', 'am', 'um', 'is', 'os', 'as', 'us', 'es', 'ae', 'ei', 'it', 'at', 'et', 'nt', 'ns', 'ur', 'i', 'o', 'a', 'e'],
+      'fr' => const ['ement', 'aient', 'ions', 'erez', 'ent', 'ant', 'ais', 'ait', 'ees', 'es', 'ez', 'er', 'ir', 're', 's', 'e', 'x'],
+      'grc' => const ['οντες', 'ονται', 'ουσιν', 'εσθαι', 'ομεν', 'ειν', 'ων', 'ον', 'ος', 'ου', 'οι', 'αι', 'ας', 'ης', 'ην', 'ει', 'εν', 'ες', 'α', 'η', 'ω', 'ν', 'ς'],
+      'es' => const ['mente', 'ieron', 'ando', 'iendo', 'ados', 'adas', 'es', 'os', 'as', 'ar', 'er', 'ir', 's', 'o', 'a', 'e'],
+      _ => const ['ingly', 'ation', 'ness', 'ment', 'eth', 'est', 'ing', 'ied', 'ies', 'ed', 'es', 'ly', 'er', 's'],
+    };
+    for (final suf in suffixes) {
+      if (w.endsWith(suf) && w.length - suf.length >= 3) {
+        return w.substring(0, w.length - suf.length);
+      }
+    }
+    return null;
+  }
+
+  static final Map<String, Set<String>> _stopwords = {
+    'en': {
+      'the', 'and', 'for', 'not', 'but', 'his', 'her', 'him', 'was', 'are', 'you', 'all', 'thy',
+      'who', 'out', 'now', 'let', 'she', 'our', 'had', 'has', 'did', 'may', 'can', 'yet', 'nor',
+      'that', 'this', 'with', 'from', 'have', 'were', 'they', 'their', 'which', 'what', 'there',
+      'will', 'shall', 'your', 'them', 'into', 'when', 'then', 'also', 'unto', 'thee', 'thou',
+      'thine', 'hath', 'hast', 'shalt', 'wilt', 'upon', 'over', 'very', 'more', 'most', 'much',
+      'some', 'such', 'only', 'even', 'than', 'whom', 'whose', 'been', 'being', 'said', 'came',
+    },
+    'de': {
+      'der', 'die', 'das', 'und', 'den', 'dem', 'des', 'ein', 'von', 'mit', 'auf', 'fur', 'aus',
+      'bei', 'ist', 'war', 'hat', 'wir', 'ihr', 'sie', 'als', 'wie', 'ich', 'bis', 'vor', 'nur',
+      'aber', 'sprach', 'nicht', 'sich', 'euch', 'wird', 'ihnen', 'denn', 'auch', 'werden', 'wenn',
+      'sein', 'eine', 'dass', 'oder', 'seid', 'eure', 'soll', 'sollt', 'waren', 'haben', 'dieser',
+      'mich', 'dich', 'eurem', 'einem', 'einen', 'einer', 'eines', 'seinem', 'seinen', 'seiner',
+      'diesem', 'diesen', 'durch', 'nach', 'uber', 'unter', 'noch', 'schon', 'sehr', 'mehr',
+      'mein', 'dein', 'unser', 'euer', 'weil', 'damit', 'sondern', 'hatte', 'kann',
+    },
+    'fr': {
+      'les', 'des', 'une', 'que', 'qui', 'est', 'pas', 'par', 'sur', 'aux', 'ces', 'ses', 'mon',
+      'ton', 'son', 'nos', 'vos', 'ils', 'ont', 'ete', 'car', 'donc', 'mais', 'avec', 'pour',
+      'vous', 'dans', 'leur', 'point', 'etait', 'nous', 'comme', 'celui', 'cette', 'tous', 'sont',
+      'tout', 'dit', 'alors', 'aussi', 'votre', 'sera', 'ceux', 'fait', 'peut', 'etre', 'elle',
+      'elles', 'lui', 'eux', 'meme', 'memes', 'dont', 'sans', 'sous', 'vers', 'chez', 'apres',
+      'avant', 'entre', 'encore', 'plus', 'tres', 'bien', 'ainsi', 'afin', 'parce', 'leurs',
+    },
+    'la': {
+      'non', 'est', 'sed', 'cum', 'per', 'pro', 'sub', 'nec', 'aut', 'vel', 'tam', 'iam', 'hoc',
+      'his', 'qui', 'quae', 'quod', 'autem', 'dixit', 'quia', 'ejus', 'vobis', 'illi', 'illis',
+      'illum', 'sunt', 'erat', 'fuit', 'enim', 'quis', 'eius', 'ipse', 'mihi', 'vestri', 'ergo',
+      'dicit', 'dico', 'dicens', 'sicut', 'vero', 'igitur', 'itaque', 'tamen', 'etiam', 'super',
+      'contra', 'inter', 'apud', 'propter', 'sine', 'nisi', 'quasi', 'eum', 'eos', 'eis', 'nos',
+    },
+    'grc': {
+      'και', 'του', 'την', 'των', 'τοις', 'τας', 'της', 'τον', 'γαρ', 'ουν', 'δια', 'εις', 'απο',
+      'επι', 'υπο', 'οτι', 'αυτου', 'αυτω', 'προς', 'ειπε', 'αυτον', 'τους', 'αυτων', 'υμιν',
+      'ειπεν', 'αυτοις', 'αυτος', 'αυτοι', 'εγενετο', 'υμων', 'λεγω', 'λεγει', 'υμας', 'τουτο',
+      'αλλα', 'τοτε', 'εκεινος', 'καθως', 'αυτην', 'κατα', 'μετα', 'περι', 'παρα', 'ουκ', 'ουχ',
+    },
+    'es': {
+      'los', 'las', 'una', 'uno', 'que', 'por', 'con', 'sin', 'del', 'mas', 'sus', 'mis', 'tus',
+      'pero', 'dijo', 'porque', 'para', 'como', 'esta', 'este', 'estos', 'estas', 'ellos', 'ellas',
+      'nosotros', 'vosotros', 'tambien', 'sobre', 'entre', 'desde', 'hasta', 'donde', 'cuando',
+      'quien', 'cual', 'todo', 'toda', 'todos', 'todas', 'eran', 'fueron', 'sera', 'sido',
+    },
+    'ar': {
+      'من', 'في', 'علي', 'الي', 'عن', 'هذا', 'هذه', 'ذلك', 'تلك', 'الذي', 'التي', 'الذين',
+      'اللاتي', 'كان', 'كانت', 'كانوا', 'يكون', 'تكون', 'ليس', 'فيه', 'فيها', 'منهم', 'اليهم',
+      'عليهم', 'عند', 'حتي', 'كما', 'لكن', 'بين', 'قبل', 'بعد', 'فوق', 'تحت', 'غير', 'قال',
+    },
+    'he': {
+      'אשר', 'הזה', 'הזאת', 'אלה', 'היה', 'היתה', 'יהיו', 'לאמר', 'אליו', 'עליו', 'ממנו',
+      'אתם', 'אותם', 'להם', 'בהם', 'ויאמר', 'כי', 'אם', 'על', 'אל', 'מן', 'את', 'כל',
+    },
+    'hbo': {
+      'אשר', 'הזה', 'הזאת', 'אלה', 'היה', 'היתה', 'יהיו', 'לאמר', 'אליו', 'עליו', 'ממנו',
+      'אתם', 'אותם', 'להם', 'בהם', 'ויאמר', 'כי', 'אם', 'על', 'אל', 'מן', 'את', 'כל',
+    },
+  };
 }

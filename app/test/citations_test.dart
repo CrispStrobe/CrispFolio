@@ -115,6 +115,109 @@ void main() {
     expect(find.text('English witness'), findsAtLeastNWidgets(1));
   });
 
+  testWidgets('across languages switches between context, related and similarity modes', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      _packFromPassages(
+        id: 'aquinas-st',
+        title: 'Summa Theologiae',
+        language: 'la',
+        references: 'plain',
+        passages: const [
+          ('1', 'Lux vera in tenebris lucet.'),
+          ('2', 'Via longa per silvam ducit.'),
+          ('3', 'Aqua viva de fonte manat.'),
+          ('4', 'Mons altus supra vallem stat.'),
+          ('5', 'Ignis sacer in altari ardet.'),
+          ('6', 'Vesper placidus super mare venit.'),
+        ],
+      ),
+      _packFromPassages(
+        id: 'aligned-en',
+        title: 'Aligned witness',
+        language: 'en',
+        references: 'plain',
+        passages: const [
+          ('a1', 'Light shines brightly in darkness.'),
+          ('a2', 'Shadows gather over the sea.'),
+          ('a3', 'True light shines in darkness.'),
+          ('a4', 'A long path leads through the wood.'),
+          ('a5', 'Living water flows from the spring.'),
+          ('a6', 'A quiet evening comes over the sea.'),
+        ],
+      ),
+      _packFromPassages(
+        id: 'unaligned-de',
+        title: 'Unaligned witness',
+        language: 'de',
+        references: 'plain',
+        passages: const [
+          ('u1', 'Kaltes Wasser im tiefen Tal.'),
+          ('u2', 'Wahres Licht leuchtet in der Finsternis.'),
+          ('u3', 'Ein hoher Berg steht im Norden.'),
+          ('u4', 'Feuer brennt auf dem alten Altar.'),
+        ],
+      ),
+    ]);
+    Future<void> addVectors(String id, List<List<double>> vecs) async {
+      final index = MeaningIndex(await shelf.open(id), finishedModel);
+      for (final v in vecs) {
+        index.add(Float32List.fromList(v));
+      }
+      await shelf.writeDirections(id, finishedModel, index.bytes);
+    }
+
+    await addVectors('aquinas-st', const [
+      [1, 0],
+      [0, 1],
+      [-1, 0],
+      [0, -1],
+      [1, 1],
+      [-1, -1],
+    ]);
+    // Aligned witness: a3 mirrors passage 1 and a4 mirrors passage 2 -> confirmed counterpart a3.
+    await addVectors('aligned-en', const [
+      [1, 0],
+      [0, -1],
+      [1, 0.1],
+      [0, 1],
+      [-1, 0],
+      [-1, -0.1],
+    ]);
+    // Unaligned witness: u2 matches passage 1 semantically, but its neighbours do not align.
+    await addVectors('unaligned-de', const [
+      [-1, 0],
+      [1, 0],
+      [0, -1],
+      [-1, -1],
+    ]);
+
+    await show(tester, shelf, desktop);
+    await openAquinas(tester);
+    await tester.tap(find.byTooltip('Menu'));
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Across languages'));
+
+    // Default: Context and wording surfaces the confirmed counterpart a3 first.
+    expect(find.text('Aligned witness · a3'), findsOneWidget);
+    expect(find.text('Unaligned witness · u2'), findsOneWidget);
+
+    // Switch to Related passages: excludes confirmed counterpart a3 with "via a3",
+    // but retains Unaligned witness · u2 without an empty "via " badge.
+    await tapVisible(tester, find.text('Related passages'));
+    expect(find.text('Aligned witness · a3'), findsNothing);
+    expect(find.text('Aligned witness · a1'), findsOneWidget);
+    expect(find.textContaining('via a3'), findsAtLeastNWidgets(1));
+    expect(find.text('Unaligned witness · u2'), findsOneWidget);
+    expect(find.textContaining('via \n'), findsNothing);
+
+    // Switch to Similarity only: restores raw vector order including a3.
+    await tapVisible(tester, find.text('Similarity only'));
+    expect(find.text('Aligned witness · a1'), findsOneWidget);
+    expect(find.text('Aligned witness · a3'), findsOneWidget);
+  });
+
   testWidgets('a displayed citation leads to another citing work and a wording match', (
     tester,
   ) async {

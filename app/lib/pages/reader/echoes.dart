@@ -304,8 +304,8 @@ class _AcrossLanguagesState extends State<_AcrossLanguages> {
             itemCount: hits.length,
             itemBuilder: (_, i) {
               final h = hits[i];
-              final basis = ranking == _Ranking.related
-                  ? ' · ${tr('via {0}', [counterparts[h.id] ?? ''])}'
+              final basis = ranking == _Ranking.related && counterparts[h.id] != null
+                  ? ' · ${tr('via {0}', [counterparts[h.id]!])}'
                   : '';
               return ListTile(
                 title: Text('${h.title} · ${h.ref}'),
