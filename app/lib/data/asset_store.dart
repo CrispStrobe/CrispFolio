@@ -116,32 +116,49 @@ Future<void> installAsset(String url, int bytes, String sha256, bool Function(do
         }
       }
 
-      final client = http.Client();
-      final stop = Completer<void>();
-      var fraction = 0.0;
-      final poll = Timer.periodic(const Duration(milliseconds: 500), (_) {
-        if (!stop.isCompleted && !progress(fraction)) stop.complete();
-      });
-      try {
-        final request = http.AbortableRequest('GET', Uri.parse(url), abortTrigger: stop.future);
-        final response = await client.send(request).timeout(const Duration(seconds: 60));
-        if (response.statusCode != 200) {
-          throw const AssetException();
-        }
-        await store.save(
-          url,
-          bytes,
-          _checked(response.stream, bytes, sha256, (ratio) {
-            fraction = ratio;
-            if (ratio == 1) poll.cancel();
-            return !stop.isCompleted && progress(ratio);
-          }),
-        );
-      } on http.RequestAbortedException {
-        throw const CancelledException();
-      } finally {
-        poll.cancel();
-        if (!stop.isCompleted) stop.complete();
-        client.close();
-      }
+      await downloadCheckedAsset(
+        url,
+        bytes,
+        sha256,
+        progress,
+        (source) => store.save(url, bytes, source),
+      );
     });
+
+/// Stream a pinned file into a staging area. Only commit after successful EOF.
+Future<void> downloadCheckedAsset(
+  String url,
+  int bytes,
+  String sha256,
+  bool Function(double) progress,
+  Future<void> Function(Stream<List<int>>) receive,
+) async {
+  url = assetUrlKey(url);
+  if (!progress(0)) throw const CancelledException();
+  final client = http.Client();
+  final stop = Completer<void>();
+  var fraction = 0.0;
+  final poll = Timer.periodic(const Duration(milliseconds: 500), (_) {
+    if (!stop.isCompleted && !progress(fraction)) stop.complete();
+  });
+  try {
+    final request = http.AbortableRequest('GET', Uri.parse(url), abortTrigger: stop.future);
+    final response = await client.send(request).timeout(const Duration(seconds: 60));
+    if (response.statusCode != 200) {
+      throw const AssetException();
+    }
+    await receive(
+      _checked(response.stream, bytes, sha256, (ratio) {
+        fraction = ratio;
+        if (ratio == 1) poll.cancel();
+        return !stop.isCompleted && progress(ratio);
+      }),
+    );
+  } on http.RequestAbortedException {
+    throw const CancelledException();
+  } finally {
+    poll.cancel();
+    if (!stop.isCompleted) stop.complete();
+    client.close();
+  }
+}
