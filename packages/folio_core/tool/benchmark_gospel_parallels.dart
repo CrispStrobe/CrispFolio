@@ -53,8 +53,8 @@ const pairs = [
 void main(List<String> args) {
   final books = jsonDecode(File(args.first).readAsStringSync()) as List;
   final lang = args.where((a) => a.startsWith('--lang=')).firstOrNull?.substring(7) ?? 'en';
-  List chapters(Set<String> ids) =>
-      books.singleWhere((b) => ids.contains(b['abbrev']))['chapters'] as List;
+  List<dynamic> chapters(Set<String> ids) =>
+      books.singleWhere((b) => ids.contains(b['abbrev']))['chapters'] as List<dynamic>;
   final matt = chapters({'mt'});
   final luke = chapters({'lk', 'lc'});
   final queries = _pack('Matthew', lang, [

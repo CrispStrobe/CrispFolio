@@ -7,8 +7,9 @@ import 'package:folio_tools/folio_tools.dart';
 Future<MeaningIndex> read(String stem) async {
   final pack = Pack.open(await File('$stem.folio').readAsBytes());
   final index = MeaningIndex.read(pack, finishedModel, await File('$stem.meaning').readAsBytes());
-  if (!index.complete || index.stated != await index.digest())
+  if (!index.complete || index.stated != await index.digest()) {
     throw FormatException('Mismatched index: $stem');
+  }
   return index;
 }
 

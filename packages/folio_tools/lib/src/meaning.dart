@@ -299,8 +299,9 @@ class MeaningIndex {
         !complete ||
         !target.complete ||
         pack.info.language == target.pack.info.language ||
-        !meaningModels.any((m) => m.id == model && m.languages.isEmpty))
+        !meaningModels.any((m) => m.id == model && m.languages.isEmpty)) {
       return const [];
+    }
     final query = direction(pack.start(passage), pack.end(passage));
     if (query == null || !query.any((x) => x != 0)) return const [];
     return target
