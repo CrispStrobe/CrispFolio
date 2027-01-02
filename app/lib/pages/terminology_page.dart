@@ -521,7 +521,7 @@ class _TerminologyPageState extends State<TerminologyPage> {
                   selected: _compareMatchedFilter == false,
                   onSelected: (on) => setState(() => _compareMatchedFilter = on ? false : null),
                 ),
-                if (visible.isNotEmpty)
+                if (visible.isNotEmpty) ...[
                   ActionChip(
                     key: const ValueKey('compare-copy-tsv'),
                     visualDensity: VisualDensity.compact,
@@ -530,8 +530,25 @@ class _TerminologyPageState extends State<TerminologyPage> {
                     onPressed: () => unawaited(
                       Clipboard.setData(ClipboardData(text: exportComparisonTsv(visible))),
                     ),
-                  )
-                else if (_compareProfile != null && _compareProfile!.shared.isNotEmpty) ...[
+                  ),
+                  ActionChip(
+                    key: const ValueKey('compare-copy-markdown'),
+                    visualDensity: VisualDensity.compact,
+                    avatar: const Icon(Icons.article_outlined, size: 14),
+                    label: const Text('Markdown'),
+                    onPressed: () => unawaited(
+                      Clipboard.setData(
+                        ClipboardData(
+                          text: exportComparisonMarkdown(
+                            visible,
+                            sourceLabel: _compareSourceId ?? '',
+                            targetLabel: _compareTargetId ?? '',
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ] else if (_compareProfile != null && _compareProfile!.shared.isNotEmpty) ...[
                   ActionChip(
                     key: const ValueKey('compare-profile-copy-tsv'),
                     visualDensity: VisualDensity.compact,
@@ -1408,6 +1425,19 @@ class _TerminologyPageState extends State<TerminologyPage> {
                                       Clipboard.setData(
                                         ClipboardData(
                                           text: exportConceptProgressionTsv(_workProgression!),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  IconButton(
+                                    key: const ValueKey('index-progression-copy-markdown'),
+                                    visualDensity: VisualDensity.compact,
+                                    tooltip: tr('Copy Markdown'),
+                                    icon: const Icon(Icons.article_outlined, size: 15),
+                                    onPressed: () => unawaited(
+                                      Clipboard.setData(
+                                        ClipboardData(
+                                          text: exportConceptProgressionMarkdown(_workProgression!),
                                         ),
                                       ),
                                     ),
