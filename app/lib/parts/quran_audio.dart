@@ -113,11 +113,12 @@ class _QuranAudioState extends State<QuranAudio> {
       await device.play(UrlSource(reciter.audio(widget.pack.refs[at]).toString()));
       if (player == device && speed != 1) await device.setPlaybackRate(speed);
     } catch (_) {
-      if (mounted && player == device)
+      if (mounted && player == device) {
         setState(() {
           _stop();
           failed = true;
         });
+      }
     }
   }
 
@@ -170,11 +171,12 @@ class _QuranAudioState extends State<QuranAudio> {
                   try {
                     await device?.setPlaybackRate(rate);
                   } catch (_) {
-                    if (mounted && player == device)
+                    if (mounted && player == device) {
                       setState(() {
                         _stop();
                         failed = true;
                       });
+                    }
                   }
                 },
                 itemBuilder: (_) => [
