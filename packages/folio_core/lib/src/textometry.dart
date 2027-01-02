@@ -972,8 +972,12 @@ WordSketchResult _wordSketchCore(
 
     // Use the same positive, negated and intersected scope as textometry.
     final allowedSlots = scoped
-        ? Subcorpus.ofPacks('sketch', [pack], structure: structure, graphNode: graphNode)
-              .slices.single.tokens().toSet()
+        ? Subcorpus.ofPacks(
+            'sketch',
+            [pack],
+            structure: structure,
+            graphNode: graphNode,
+          ).slices.single.tokens().toSet()
         : null;
     bool retained(int token) => allowedSlots == null || allowedSlots.contains(token);
 

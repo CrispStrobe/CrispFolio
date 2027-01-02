@@ -228,7 +228,9 @@ Future<Json> _sketch(Library library, Json a) async {
       a,
       {'text': packs},
       normalization: 'sketch-layer-specific-v1',
-      selection: scoped ? 'scope-endpoints-and-bridges; contiguous-network-windows-v1' : 'unfiltered',
+      selection: scoped
+          ? 'scope-endpoints-and-bridges; contiguous-network-windows-v1'
+          : 'unfiltered',
       effectiveSelection: tokenScope == null
           ? null
           : {for (final e in tokenScope.entries) e.key.info.id: e.value.length},
@@ -2250,7 +2252,8 @@ Future<Json> _concordance(Library library, Json a) async {
       a,
       {'text': packs},
       normalization: 'query-layer-specific-v1',
-      selection: ((a['structure'] as String?)?.trim().isNotEmpty ?? false) ||
+      selection:
+          ((a['structure'] as String?)?.trim().isNotEmpty ?? false) ||
               ((a['graph_node'] as String?)?.trim().isNotEmpty ?? false)
           ? 'whole-node-and-dispersion-scoped; original-document-context-and-offsets-v1'
           : 'unfiltered',

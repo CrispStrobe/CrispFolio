@@ -23,8 +23,9 @@ Pack _pack() {
 
 void main() {
   final pack = _pack();
-  final allowed = Subcorpus.ofPacks('quote', [pack], structure: 'quote')
-      .slices.single.tokens().toSet();
+  final allowed = Subcorpus.ofPacks('quote', [
+    pack,
+  ], structure: 'quote').slices.single.tokens().toSet();
   final scope = {pack: allowed};
   final query = Query.parse('anchor');
 
@@ -83,8 +84,14 @@ void main() {
     builder
       ..token('root', layers: {'lemma': 'root', 'pos': 'VERB', 'relation': 'root'})
       ..token('anchor', layers: {'lemma': 'anchor', 'pos': 'NOUN', 'head': '0', 'relation': 'obj'})
-      ..token('partner', layers: {'lemma': 'partner', 'pos': 'ADJ', 'head': '1', 'relation': 'amod'})
-      ..token('hidden', layers: {'lemma': 'hidden', 'pos': 'NOUN', 'head': '1', 'relation': 'nmod'});
+      ..token(
+        'partner',
+        layers: {'lemma': 'partner', 'pos': 'ADJ', 'head': '1', 'relation': 'amod'},
+      )
+      ..token(
+        'hidden',
+        layers: {'lemma': 'hidden', 'pos': 'NOUN', 'head': '1', 'relation': 'nmod'},
+      );
     builder.annotations.add(Annotation(teiStructureType, 1, 3, {'tag': 'quote'}));
     final result = wordSketch([Pack.open(builder.build())], 'anchor', structure: 'quote');
     expect(result.hasSyntax, isTrue);
