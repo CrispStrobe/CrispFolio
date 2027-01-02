@@ -119,11 +119,28 @@ def inspect_lane(lane, evidence, commit, suite):
         observations = evidence.file("study12-quanteda-keyness", "study24-observations.json")[0]
         require(hashlib.sha256(observations.read_bytes()).hexdigest() == context["observations_sha256"],
                 "collocation observation digest mismatch")
+        ca = evidence.data("study12-quanteda-keyness", "study23-ca-receipt.json")
+        check_true(ca, "passed")
+        require(ca["protocol"] == "study23-correspondence-svd-v1" and
+                ca["cases_compared"] == 57 and ca["production_cases"] == 1 and
+                type(ca["axes_compared"]) is int and ca["axes_compared"] > 0 and
+                type(ca["reconstruction_cases"]) is int and 0 < ca["reconstruction_cases"] <= 57,
+                "incomplete correspondence analysis comparison")
+        tolerances = {"eigen": 1e-8, "percent": 1e-6, "geometry": 1e-7}
+        ca_errors = ca["max_absolute_errors"]
+        require(set(ca_errors) == set(tolerances) and all(
+            0 <= numeric(ca_errors[k]) <= threshold for k, threshold in tolerances.items()
+        ), "correspondence analysis comparison tolerance exceeded")
+        ca_input = evidence.file("study12-quanteda-keyness", "study23-ca-observations.json")[0]
+        require(hashlib.sha256(ca_input.read_bytes()).hexdigest() == ca["observations_sha256"],
+                "correspondence observations digest mismatch")
         return {"keyness_comparisons": len(rows),
                 "historical_and_multilingual_selection_passed": True,
                 "sklearn_cells_compared": cells, "sklearn_max_absolute_error": max(errors),
                 "scipy_collocation_tables": context["tables_compared"],
-                "scipy_collocation_max_absolute_error": context["max_absolute_error"]}
+                "scipy_collocation_max_absolute_error": context["max_absolute_error"],
+                "scipy_ca_cases": ca["cases_compared"], "scipy_ca_axes": ca["axes_compared"],
+                "scipy_ca_max_absolute_errors": ca_errors}
     if lane == "paired_scale":
         r = evidence.data("study14-paired-scale", "comparison.json")
         check_true(r, "passed")

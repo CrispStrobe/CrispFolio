@@ -136,6 +136,57 @@ void main() {
     expect(x1 * x3, lessThan(0));
   });
 
+  test('correspondence analysis excludes zero-mass rows after feature selection', () {
+    final ca = correspondenceAnalysis({
+      'a': {'alpha': 10, 'beta': 5},
+      'b': {'alpha': 5, 'beta': 10},
+      'rare': {'rare': 1},
+      'empty': {},
+    }, maxColumns: 2);
+    expect(ca.retainedRows, ['a', 'b']);
+    expect(ca.retainedColumns, ['alpha', 'beta']);
+    expect(ca.excludedRows, ['rare', 'empty']);
+    expect(ca.rowCoords.keys, ['a', 'b']);
+    expect(ca.inputTokens, 31);
+    expect(ca.retainedTokens, 30);
+    expect(ca.totalInertia, closeTo(1 / 9, 1e-12));
+    expect(ca.eigenvalues.single, closeTo(1 / 9, 1e-12));
+    expect(ca.explainedInertia.single, closeTo(100, 1e-10));
+  });
+
+  test('correspondence analysis rejects invalid counts and reports degenerate input', () {
+    final ca = correspondenceAnalysis({
+      'a': {'a': 1, 'b': 2},
+      'b': {'a': 2, 'b': 4},
+    });
+    expect(ca.eigenvalues, isEmpty);
+    expect(ca.rowCoords, isEmpty);
+    expect(ca.retainedRows, ['a', 'b']);
+    expect(ca.totalInertia, closeTo(0, 1e-12));
+    final narrow = correspondenceAnalysis({
+      'a': {'alpha': 10},
+      'b': {'rare': 1},
+    }, maxColumns: 1);
+    expect(narrow.retainedRows, ['a']);
+    expect(narrow.excludedRows, ['b']);
+    expect(narrow.rowCoords, isEmpty);
+    expect(narrow.retainedTokens, 10);
+    expect(() => correspondenceAnalysis({'a': {'bad': -1}}), throwsArgumentError);
+  });
+
+  test('correspondence input shares scoped original-token and row-cap semantics', () {
+    final input = correspondenceInput([pack], tokenScope: {pack: {0, 1, 8, 10}});
+    expect(input.sourceRows, 2);
+    expect(input.table, {
+      '1': {'deus': 1, 'bonus': 1},
+      '2': {'rex': 1, 'bellum': 1},
+    });
+    final limited = correspondenceInput([pack], tokenScope: {pack: {0, 1, 8, 10}}, maxRows: 1);
+    expect(limited.sourceRows, 2);
+    expect(limited.table, {'1': {'deus': 1, 'bonus': 1}});
+    expect(correspondenceInput([pack], tokenScope: {}).table, isEmpty);
+  });
+
   test('sketchDiff compares grammatical partners and computes deltaLogDice (DH-17)', () {
     final diff = sketchDiff([pack], 'deus', 'creo');
     expect(diff.wordA, 'deus');
