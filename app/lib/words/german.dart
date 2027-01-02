@@ -2,6 +2,31 @@
 const german = {
   'Context and wording': 'Kontext und Wortlaut',
   'Similarity only': 'Nur Ähnlichkeit',
+  "Landmark digitized codices (IIIF)": "Bedeutende digitalisierte Kodizes (IIIF)",
+  "Tier A store-safe providers (BnF Gallica, QDL/BL, Corpus Coranicum)":
+      "Anbieter der Stufe A für Store-Versionen (BnF Gallica, QDL/BL, Corpus Coranicum)",
+  "Tier A & B providers (BnF Gallica, QDL/BL, Corpus Coranicum, CUDL)":
+      "Anbieter der Stufen A und B (BnF Gallica, QDL/BL, Corpus Coranicum, CUDL)",
+  "Open record": "Katalogeintrag öffnen",
+  "Quranic local-import presets": "Vorlagen für den lokalen Koranimport",
+  "Copy audited research dossier (Markdown)": "Geprüftes Forschungsdossier kopieren (Markdown)",
+  "Copied audited research dossier": "Geprüftes Forschungsdossier kopiert",
+  "Show rasm": "Rasm anzeigen",
+  "All traditions": "Alle Traditionen",
+  "Comparative loci": "Vergleichsstellen",
+  "Thematic and narrative pointers only; no textual dependence is implied.":
+      "Die Hinweise betreffen Themen und Erzählmotive. Sie belegen keine textliche Abhängigkeit.",
+  "Cross-tradition reception graph": "Rezeption über Traditionsgrenzen hinweg",
+  "Typed intertexts, dating strata, multi-hop chains & methodological guardrails.":
+      "Arten von Textbezügen, zeitliche Schichten, Rezeptionsketten und methodische Grenzen.",
+  "Multi-hop reception chains": "Mehrstufige Rezeptionsketten",
+  "Semitic cognates & loanwords": "Semitische Wortverwandtschaften und Lehnwörter",
+  "Comparative Arabic / Hebrew / Syriac / Geʿez lexical echoes (rarity-weighted).":
+      "Wortparallelen im Arabischen, Hebräischen, Syrischen und Geʿez, nach Seltenheit gewichtet.",
+  "Taǧwīd rules": "Taǧwīd-Regeln",
+  "Internal parallels (Mutašābihāt)": "Parallelen im Koran (Mutašābihāt)",
+  "Canonical qirāʾāt readers (7 / 10 / 14)": "Koranleser der 7, 10 und 14 Lesarten (Qirāʾāt)",
+  "Šāhid (poetry)": "Šāhid (poetischer Beleg)",
   'Play ayah': 'Vers abspielen',
   'Repeat ayah': 'Vers wiederholen',
   'Playback speed': 'Wiedergabegeschwindigkeit',

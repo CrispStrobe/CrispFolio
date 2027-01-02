@@ -166,6 +166,7 @@ void main() {
           for (final text in [
             for (final k in AidKind.values) k.title,
             ...importFormats.values,
+            for (final preset in quranLocalPresets) preset.title,
             for (final (title, _) in exportFormats.values) title,
             for (final d in Doubt.values) d.reason,
             for (final m in allModels) m.title,

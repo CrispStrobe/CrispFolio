@@ -2,6 +2,101 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "Digest mismatch for {0}: {1} != {2}":
+      "Die Prüfsumme für {0} weicht ab. Ermittelt wurde {1}, erwartet wurde {2}.",
+  "No sentences found in EQTB CoNLL-X input":
+      "Keine Sätze in den EQTB-Daten im Format CoNLL-X gefunden.",
+  "Expected passim JSONL or TSV with id1, id2, s1/text1, s2/text2":
+      "Passim benötigt JSONL oder TSV mit id1, id2, s1/text1 und s2/text2.",
+  "Expected JSON list or {\"ayat\": [...]} for OpenSLR SLR132":
+      "OpenSLR SLR132 benötigt eine JSON-Liste oder {\"ayat\": [...]}.",
+  "No valid OpenSLR SLR132 ayah cues found":
+      "Keine gültigen Zeitmarken für Verse in OpenSLR SLR132 gefunden.",
+  "Expected QUL audio alignment JSON with \"verses\" list":
+      "Für die QUL-Audiozuordnung wird JSON mit einer Liste „verses“ benötigt.",
+  "No valid QUL audio alignment cues found":
+      "Keine gültigen Zeitmarken für die QUL-Audiozuordnung gefunden.",
+  "Expected <quran> root element in Tanzil XML":
+      "In Tanzil-XML muss <quran> das Wurzelelement sein.",
+  "Invalid sura index in Tanzil XML: {0}":
+      "Die Surennummer {0} in der Tanzil-XML-Datei ist ungültig.",
+  "Invalid aya in Tanzil XML at sura {0}": "Ungültiger Vers in Sure {0} der Tanzil-XML-Datei.",
+  "No ayahs found in Tanzil XML": "Keine Verse in der Tanzil-XML-Datei gefunden.",
+  "Invalid Tanzil text row {0}": "Die Zeile {0} im Tanzil-Text ist ungültig.",
+  "Invalid sura/ayah at Tanzil row {0}":
+      "Ungültige Sure oder Versnummer in Zeile {0} der Tanzil-Datei.",
+  "No ayahs found in Tanzil text": "Keine Verse im Tanzil-Text gefunden.",
+  "Expected a JSON object for QUL export": "Für den QUL-Export wird ein JSON-Objekt erwartet.",
+  "No valid Quran ayahs found in QUL JSON":
+      "Keine gültigen Koranverse in der QUL-JSON-Datei gefunden.",
+  "Expected JSON object for AlQuran Cloud export":
+      "Für den Export aus AlQuran Cloud wird ein JSON-Objekt erwartet.",
+  "Missing data.surahs array in AlQuran Cloud JSON":
+      "In der JSON-Datei von AlQuran Cloud fehlt die Liste data.surahs.",
+  "No ayahs found in AlQuran Cloud JSON":
+      "Keine Verse in der JSON-Datei von AlQuran Cloud gefunden.",
+  "Expected a non-empty JSON list of Quran ayahs":
+      "Die JSON-Liste muss mindestens einen Koranvers enthalten.",
+  "No valid ayahs found in Quran JSON list": "Keine gültigen Verse in der JSON-Liste gefunden.",
+  "Expected header + rows in Quran CSV":
+      "Die Koran-CSV-Datei benötigt eine Kopfzeile und Datenzeilen.",
+  "Quran CSV must contain sura, ayah, and text columns":
+      "Die Koran-CSV-Datei benötigt die Spalten sura, ayah und text.",
+  "No valid ayahs found in Quran CSV": "Keine gültigen Verse in der Koran-CSV-Datei gefunden.",
+  "Invalid BnF Gallica ARK \"{0}\" (expected e.g. btv1b8415207g)":
+      "Ungültige ARK-Kennung „{0}“ für BnF Gallica. Geben Sie eine Kennung wie btv1b8415207g ein.",
+  "Invalid BnF Gallica ARK \"{0}\"": "Ungültige ARK-Kennung „{0}“ für BnF Gallica.",
+  "Invalid QDL/BL object ID \"{0}\"": "Ungültige Objektkennung „{0}“ für QDL/BL.",
+  "Invalid CUDL identifier \"{0}\" (expected e.g. MS-ADD-01125)":
+      "Ungültige CUDL-Kennung „{0}“. Geben Sie eine Kennung wie MS-ADD-01125 ein.",
+  "Invalid CUDL identifier \"{0}\"": "Ungültige CUDL-Kennung „{0}“.",
+  "Invalid Corpus Coranicum manuscript ID \"{0}\"":
+      "Ungültige Handschriftenkennung „{0}“ für Corpus Coranicum.",
+  "Expected QUL word-by-word JSON object":
+      "Für die Wortansicht von QUL wird ein JSON-Objekt erwartet.",
+  "Expected Shamela JSON list or {\"pages\": [...]}":
+      "Für Shamela wird eine JSON-Liste oder {\"pages\": [...]} erwartet.",
+  "No pages with body text found in Shamela JSON":
+      "Keine Seiten mit Fließtext in der Shamela-JSON-Datei gefunden.",
+  "Unsupported Semitic language \"{0}\". Use ar, hbo, arc, syr, or gez.":
+      "Die semitische Sprache „{0}“ wird nicht unterstützt. Wählen Sie ar, hbo, arc, syr oder gez.",
+  "Edition \"{0}\" is not permitted in store/MCP scope.":
+      "Die Ausgabe „{0}“ ist für Store oder MCP nicht zugelassen.",
+  "Provide either \"query\" text or \"text\" + \"ref\" of an installed passage.":
+      "Geben Sie den Suchtext in „query“ oder eine installierte Passage mit „text“ und „ref“ an.",
+  "Invalid Quran reference \"{0}\" (expected e.g. \"1:4\" or \"2:255\")":
+      "Ungültige Koranstelle „{0}“. Gültige Angaben sind z. B. „1:4“ oder „2:255“.",
+  "Unsupported resource URI \"{0}\"": "Die Ressourcen-URI „{0}“ wird nicht unterstützt.",
+  "Enhanced Quranic Treebank (EQTB CoNLL-X)": "Erweiterte Koran-Baumbank (EQTB CoNLL-X)",
+  "Shamela classical library book (JSON export)":
+      "Buch aus der klassischen Bibliothek Shamela (JSON-Export)",
+  "Corpus Coranicum TUK intertext (TEI-XML)": "Vergleichstext aus Corpus Coranicum TUK (TEI-XML)",
+  "Syriaca.org / Digital Syriac Corpus (TEI-XML)":
+      "Syriaca.org / Digitales syrisches Korpus (TEI-XML)",
+  "Tanzil Quran XML": "Koran von Tanzil (XML)",
+  "Tanzil Quran text (sura|ayah|text)": "Korantext von Tanzil (Sure|Vers|Text)",
+  "QUL Quran JSON (verse or word-by-word)":
+      "Koran von QUL im JSON-Format (Vers oder Wort für Wort)",
+  "AlQuran Cloud JSON": "AlQuran Cloud (JSON)",
+  "Quran dataset (CSV/TSV)": "Korandatensatz (CSV/TSV)",
+  "Tanzil Quran Text (Uthmani XML / TXT)": "Korantext von Tanzil (Uthmani XML / TXT)",
+  "Tanzil Quran Text (Simple / Simple Clean)": "Korantext von Tanzil (Simple / Simple Clean)",
+  "QUL Word-by-Word & Mushaf Layout (JSON)": "QUL Wort für Wort und Muṣḥaf-Seitenlayout (JSON)",
+  "Quranic Arabic Corpus (Morphology 0.4 & Treebank)":
+      "Quranic Arabic Corpus (Morphologie 0.4 und Baumbank)",
+  "AlQuran Cloud Edition Export (JSON)": "Export einer Ausgabe aus AlQuran Cloud (JSON)",
+  "Community Quran Dataset (malekverse / quRan / gaitco CSV)":
+      "Korandaten aus der Community (malekverse / quRan / gaitco CSV)",
+  "Enhanced Quranic Treebank (EQTB CoNLL-X · Iʿrāb + Taqdīr)":
+      "Erweiterte Koran-Baumbank (EQTB CoNLL-X · Iʿrāb und Taqdīr)",
+  "Shamela Classical Library Export (shamela.ws / Al-Miftah JSON)":
+      "Export aus der klassischen Bibliothek Shamela (shamela.ws / Al-Miftah JSON)",
+  "Corpus Coranicum — Texte aus der Umwelt des Korans (TUK TEI-XML)":
+      "Corpus Coranicum — Texte aus der Umwelt des Korans (TUK TEI-XML)",
+  "Oxford–BYU Digital Syriac Corpus (Syriaca.org TEI-XML)":
+      "Digitales syrisches Korpus Oxford–BYU (Syriaca.org TEI-XML)",
+  "Meccan": "Mekkanisch",
+  "Medinan": "Medinensisch",
   'Expected Tesserae anchor profile JSON': 'Tesserae-Ankerprofil im JSON-Format erwartet',
   'Expected topic vocabulary profile JSON': 'Wortschatzprofil im JSON-Format erwartet',
   'Expected profile JSON object': 'Profil als JSON-Objekt erwartet',

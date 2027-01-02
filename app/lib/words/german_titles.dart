@@ -17,6 +17,13 @@ const germanTitles = {
   'Dehkhoda Dictionary · لغت‌نامهٔ دهخدا (full Persian–Persian)':
       'Wörterbuch von Dehkhoda · لغت‌نامهٔ دهخدا (Persisch–Persisch, vollständig)',
   'University of Tehran website dump · DehkhodaProject CC0 release 1.0 · 343,308 entries': 'Datenabzug der Website der Universität Teheran · DehkhodaProject CC0, Version 1.0 · 343.308 Einträge',
+  "1930 · Public Domain · Kufan numbering": "1930 · Gemeinfrei · Kufische Verszählung",
+  "1861/1876 · Public Domain · Kufan-aligned (Flügel original)":
+      "1861/1876 · Gemeinfrei · Kufische Zählung (im Original nach Flügel)",
+  if (!storeBuild) ...{
+    "القرآن الكريم · Arabic Wikisource": "القرآن الكريم · Arabische Wikisource",
+    "Vocalized Arabic · Tier B (CC BY-SA 4.0)": "Vokalisiertes Arabisch · Stufe B (CC BY-SA 4.0)",
+  },
   "Hebrew WordNet": "Hebräisches WordNet",
   "Modern Hebrew definitions and synonyms from Open Multilingual WordNet":
       "Neuhebräische Definitionen und Synonyme aus Open Multilingual WordNet",
