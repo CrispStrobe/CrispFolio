@@ -19,6 +19,29 @@ PackInfo _info(
 );
 
 void main() {
+  test('reviewed work aliases connect scripts without matching unrelated authors', () {
+    final a = _info('a', 'Metaphysik', author: 'Aristoteles', language: 'de');
+    final b = _info('b', 'ما بعد الطبيعة', author: 'أرسطو', language: 'ar');
+    final c = _info('c', 'Metaphysik', author: 'Kant', language: 'de');
+    expect(reviewedEditions.identify(b.author, b.title)?.id, 'work:aristotle/metaphysics');
+    expect(isSameWork(a, b), isTrue);
+    expect(isSameWork(a, c), isFalse);
+    final corpus = Corpus.of([a, b, c], factsOf);
+    expect(corpus.workOf(factsOf(a))!.variants, unorderedEquals([a, b]));
+    expect(corpus.workOf(factsOf(b)), same(corpus.workOf(factsOf(a))));
+  });
+
+  test('a dataset bridge cannot collapse distinct CTS works', () {
+    final a = _info('tlg0059.tlg001.test', 'A', author: 'Plato');
+    final b = _info('tlg0059.tlg002.test', 'B', author: 'Plato');
+    final c = _info('c', 'C', author: 'Plato');
+    final joined = Corpus.of([a, c], factsOf, datasetWork: (_) => 'author/work');
+    expect(joined.workOf(factsOf(a))!.variants, unorderedEquals([a, c]));
+    final conflict = Corpus.of([a, b, c], factsOf, datasetWork: (_) => 'author/work');
+    expect(conflict.workOf(factsOf(a))!.variants, [a]);
+    expect(conflict.workOf(factsOf(b))!.variants, [b]);
+  });
+
   test('language precedes source and variants survive canonical author matching', () {
     PackInfo entry(String id, String author, String title, String lang, String source) =>
         PackInfo.fromJson({

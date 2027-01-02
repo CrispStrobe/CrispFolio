@@ -4,6 +4,7 @@
 library;
 
 import 'authors.dart';
+import 'edition_graph.dart';
 import 'authors_within.dart';
 import 'speakers_within.dart';
 import 'cited_places.dart';
@@ -223,6 +224,7 @@ class Corpus<T> {
     Iterable<T> items,
     WorkFacts Function(T item) factsOf, {
     bool once = false,
+    String? Function(T item)? datasetWork,
     String? Function(T item)? translatorOf,
     Map<String, List<WorkWithin>> within = const {},
   }) {
@@ -249,6 +251,64 @@ class Corpus<T> {
       }
       ((found[author] ??= {})[_keyOf(a.facts, author, titles)] ??= []).add(a);
     }
+
+    // Bridge the existing title groups only when independent evidence
+    // agrees. This changes discovery, never the numbering of either text.
+    final edges = <String, Set<(String, String)>>{};
+    final identities = <(String, String), Set<String>>{};
+    for (final MapEntry(key: author, value: groups) in found.entries) {
+      if (author == bibleAuthor || author == quranAuthor) continue;
+      for (final MapEntry(key: key, value: texts) in groups.entries) {
+        final node = (author, key);
+        for (final t in texts) {
+          final f = t.facts;
+          if (f.references != 'plain' || titles.partOf(author, f) != null) continue;
+          final authority = reviewedEditions.identify(f.author, _titleOf(f));
+          if (authority != null) {
+            (edges[authority.id] ??= {}).add(node);
+            (identities[node] ??= {}).add(authority.id);
+          }
+          if (datasetWork?.call(t.item) case final path?) {
+            (edges['dataset:$path'] ??= {}).add(node);
+          }
+        }
+      }
+    }
+    final adjacent = <(String, String), Set<(String, String)>>{};
+    for (final nodes in edges.values) {
+      if (nodes.length < 2) continue;
+      for (final node in nodes.skip(1)) {
+        (adjacent[nodes.first] ??= {}).add(node);
+        (adjacent[node] ??= {}).add(nodes.first);
+      }
+    }
+    final aliases = <String, String>{};
+    final visited = <(String, String)>{};
+    for (final node in adjacent.keys) {
+      if (!visited.add(node)) continue;
+      final component = [node];
+      for (var i = 0; i < component.length; i++) {
+        for (final other in adjacent[component[i]]!) {
+          if (visited.add(other)) component.add(other);
+        }
+      }
+      final numbered = component.where((n) => n.$2.startsWith('cts:')).toList();
+      final known = {for (final n in component) ...?identities[n]};
+      if (numbered.length > 1 || known.length > 1) continue;
+      component.sort((a, b) => a.$2.compareTo(b.$2));
+      final anchor = numbered.firstOrNull ?? component.first;
+      final group = found[anchor.$1]![anchor.$2]!;
+      for (final other in component) {
+        if (other == anchor) continue;
+        final moved = found[other.$1]!.remove(other.$2)!;
+        aliases[other.$2] = anchor.$2;
+        group.addAll(moved);
+        if (other.$1 != anchor.$1) {
+          (spellings[anchor.$1] ??= {}).add(plainName(other.$1));
+        }
+      }
+    }
+    found.removeWhere((_, groups) => groups.isEmpty);
 
     // Before a volume comes to the works that it holds, since it is no name for them.
     final titled = {
@@ -332,6 +392,9 @@ class Corpus<T> {
           ]..sort(_byTitle),
         ),
     ]..sort((a, b) => _compareAuthors(a.author, b.author));
+    for (final entry in aliases.entries) {
+      if (works[entry.value] case final group?) works.putIfAbsent(entry.key, () => group);
+    }
     return Corpus._(authors, byId, works, names, titles);
   }
 
@@ -984,6 +1047,10 @@ bool isSameWork(PackInfo a, PackInfo b) {
   if (b.id.endsWith('-as-${a.id}') || a.id.endsWith('-as-${b.id}')) return true;
   if (basePackId(a.id) == basePackId(b.id)) return true;
   if (workKeyOf(a) == workKeyOf(b)) return true;
+  if (a.references == 'plain' && (_numberedKey(a.id) == null || _numberedKey(b.id) == null)) {
+    final work = reviewedEditions.identify(a.author, a.title);
+    if (work != null && reviewedEditions.identify(b.author, b.title)?.id == work.id) return true;
+  }
   // Only one of them has a number: then the title decides.
   if ((_numberedKey(a.id) == null) == (_numberedKey(b.id) == null)) return false;
   final author = authorGroupOf(a);

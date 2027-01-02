@@ -28,6 +28,7 @@ export 'src/cross_language_study.dart';
 export 'src/cross_references.dart';
 export 'src/edition.dart';
 export 'src/edition_gap.dart';
+export 'src/edition_graph.dart';
 export 'src/edition_search.dart';
 export 'src/editorial_alignment.dart';
 export 'src/facing_columns.dart';

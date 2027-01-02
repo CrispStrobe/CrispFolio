@@ -81,11 +81,25 @@ Future<List<CorpusText>> corpusTexts(
   ];
 }
 
+// The HF registry groups editions under the same author/work path.
+// Only use full, revision- and digest-pinned reading tickets.
+final _pinnedEdition = RegExp(
+  r'^authors/([a-z0-9-]+)/works/([a-z0-9-]+)/[^|]+\|[a-f0-9]{40}\|[a-f0-9]{64}$',
+);
+
+String? _datasetWork(CorpusText text) {
+  final place = text.work?.place;
+  if (place == null || !place.startsWith('authors/')) return null;
+  final match = _pinnedEdition.firstMatch(place);
+  return match == null ? null : '${match[1]}/${match[2]}';
+}
+
 /// [texts] by author, work and language, see [Corpus].
 Corpus<CorpusText> corpusOf(Iterable<CorpusText> texts) => Corpus.of(
   texts,
   (t) => t.facts,
   translatorOf: (t) => t.translator,
+  datasetWork: _datasetWork,
   within: volumeContents(texts),
 );
 
