@@ -91,7 +91,8 @@ class HistoricalOcrTests(unittest.TestCase):
 
     def test_actual_multipage_rasterizers(self):
         try:
-            from PIL import Image
+            # Pillow writes PDF pages as JPEG, but does not load that plugin itself.
+            from PIL import Image, JpegImagePlugin  # noqa: F401
         except ImportError:
             self.skipTest("requires Pillow")
         Image.init()  # The PDF writer needs the JPEG writer, which Pillow loads late.
