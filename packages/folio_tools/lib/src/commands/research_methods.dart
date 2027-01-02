@@ -88,11 +88,16 @@ String researchMethods(Json result) {
         'Lexical candidate profile v${profile['version']} · ${profile['language']} · ${profile['selection']}',
       );
     }
+    if (step['anchor_profile'] case final Json profile) {
+      lines.add('Tesserae anchor profile v${profile['version']} · ${profile['language']}');
+      lines.add('Anchor selection preserves source token positions and rarity denominators.');
+    }
     if (step['exclude_terms'] case final List<Object?> exclusions when exclusions.isNotEmpty) {
       lines.add('Lexical candidate exclusions: ${exclusions.join(', ')}.');
       lines.add('Original counts, denominators and token positions are unchanged.');
-      if (step['op'] == 'ngrams')
+      if (step['op'] == 'ngrams') {
         lines.add('Only bundles made entirely of excluded words are hidden.');
+      }
     }
     switch (step['op']) {
       case 'coverage':

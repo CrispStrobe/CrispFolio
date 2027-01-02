@@ -82,6 +82,17 @@ class _ResearchOptions {
     return terms;
   }
 
+  TesseraeAnchorProfile? anchorProfile(ReuseMode mode, Iterable<Pack> packs) {
+    if (!_fields.containsKey('anchor_profile')) return null;
+    if (mode != ReuseMode.tesserae) {
+      throw const FormatException('anchor_profile requires mode=tesserae');
+    }
+    final profile = TesseraeAnchorProfile.fromJson(map('anchor_profile'));
+    profile.check(packs.map((p) => p.info.language));
+    resolved['anchor_profile'] = profile.toJson();
+    return profile;
+  }
+
   String? optional(String key) => _fields.containsKey(key) ? string(key) : null;
 
   List<String> anchors(List<Pack> sources) {
@@ -499,8 +510,10 @@ Future<List<Json>> _runAnalysis(
       return rows;
     case 'reuse':
       requireSources();
+      final mode = args.named('mode', ReuseMode.values, ReuseMode.hybrid);
       final recipe = ReuseRecipe(
-        mode: args.named('mode', ReuseMode.values, ReuseMode.hybrid),
+        mode: mode,
+        tesseraeAnchorProfile: args.anchorProfile(mode, [...targets, ...sources]),
         feature: args.named('feature', ReuseFeature.values, ReuseFeature.auto),
         shingleSize: args.number('shingle_size', 3, 1, 12),
         charShingleSize: args.number('char_shingle_size', 5, 2, 32),

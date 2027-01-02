@@ -1,0 +1,57 @@
+name: STUDY-20 preprocessing profile replay
+
+on:
+  pull_request:
+    paths:
+      - 'packages/folio_core/lib/src/lexical_profile.dart'
+      - 'packages/folio_core/lib/src/topic_model.dart'
+      - 'packages/folio_core/lib/src/text_reuse.dart'
+      - 'packages/folio_core/test/research_preprocessing_profile_test.dart'
+      - 'packages/folio_tools/lib/src/commands/research*.dart'
+      - 'packages/folio_tools/lib/src/commands/dh_commands.dart'
+      - 'packages/folio_tools/test/research_preprocessing_profile_command_test.dart'
+      - 'app/lib/pages/statistics_page.dart'
+      - 'app/lib/pages/reuse_page.dart'
+      - '.github/workflows/study20-profile-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: study20-profile-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - run: dart pub get
+      - name: Resolve Reader
+        working-directory: app
+        run: flutter pub get
+      - name: Format touched Dart sources
+        run: |
+          dart format packages/folio_core/lib/src/lexical_profile.dart packages/folio_core/lib/src/topic_model.dart packages/folio_core/lib/src/text_reuse.dart packages/folio_core/test/research_preprocessing_profile_test.dart packages/folio_tools/lib/src/commands/research.dart packages/folio_tools/lib/src/commands/research_methods.dart packages/folio_tools/lib/src/commands/dh_commands.dart packages/folio_tools/test/research_preprocessing_profile_command_test.dart
+          (cd app && dart format lib/pages/statistics_page.dart lib/pages/reuse_page.dart)
+          git diff --binary > "$RUNNER_TEMP/profile-format.patch"
+      - name: Upload formatter patch
+        uses: actions/upload-artifact@v4
+        with:
+          name: profile-format
+          path: ${{ runner.temp }}/profile-format.patch
+      - name: Check profile replays
+        run: |
+          dart test packages/folio_core/test/research_preprocessing_profile_test.dart packages/folio_core/test/lexical_candidate_profile_test.dart packages/folio_core/test/tesserae_anchor_selection_test.dart packages/folio_tools/test/research_preprocessing_profile_command_test.dart packages/folio_tools/test/lexical_candidate_profile_command_test.dart
+      - name: Analyse packages
+        run: dart analyze packages/folio_core packages/folio_tools
+      - name: Analyse Reader
+        working-directory: app
+        run: flutter analyze --no-pub
