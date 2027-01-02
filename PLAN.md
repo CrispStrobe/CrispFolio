@@ -98,6 +98,8 @@ Compared [Codex Archives 1.0.6][ca-overview] with [CrispFolio at review time](ht
 
 ### Unmarked parallels and validation
 
+- [ ] **CA-08 merged and divided quotations.** Reserve eight new reception pairs and close controls (`--reserve-only`) before tuning. Evaluate Pickthall → Luther and Segond separately with eight narrative parallels and eight competing loci (`--quran-only`). Keep these sets out of rule selection.
+
 - [x] **CA-08 split quotations (2027-01-02).** [1,072 paired comparisons](docs/split_reception_ranks.csv) against 7c865365 using the five eBible editions and checked E5-small indexes below. The baseline reproduced all 784 previous rows. Use the reader-depth commands with `--split` added, then repeat with `--confirmation-only` instead of all other flags. Ranks of zero indicate absence from the top five or the first 300 for pool columns. Counterpart flags reflect confidence, not verified identity.
   - Implemented ordered phrase matching across passage breaks, complementary wording across two passages, and a check for aligned passages three positions away. Outer context can change the inferred translation but cannot confirm it alone. A prior reporting cue no longer boosts commentary if the prior passage already contains the quotation. These signals rerank existing candidates only. Raw cosine scores and the five-result UI are unchanged.
   - Ten [reserved pairs](https://github.com/CrispStrobe/CrispFolio/commit/9cba96ea89ce1f0357d3a453517b601e9b803eb6) across seven quotation spans became development data when nearby controls exposed cue leakage. Exact-verse hits improved from 63 to 70 first and 71 to 75 top five out of 80. Isa 42:2 → Matt 12:19 rose from 5 to 8. Jer 31:34 → Heb 8:12 remains 3/8.

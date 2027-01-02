@@ -4,9 +4,9 @@ import 'package:folio_tools/folio_tools.dart';
 
 /// Supply local .folio and .meaning pairs as path stems, source first.
 /// Reference numbers select queries and evaluate rankings, never score them.
-Future<MeaningIndex> read(String stem) async {
+Future<MeaningIndex> read(String stem, String model) async {
   final pack = Pack.open(await File('$stem.folio').readAsBytes());
-  final index = MeaningIndex.read(pack, finishedModel, await File('$stem.meaning').readAsBytes());
+  final index = MeaningIndex.read(pack, model, await File('$stem.$model').readAsBytes());
   if (!index.complete || index.stated != await index.digest()) {
     throw FormatException('Mismatched index: $stem');
   }
@@ -75,6 +75,30 @@ const confirmation = [
   ('ISA.28.16', '1PE.2.6', '1PE.2.7'),
   ('ISA.8.17', 'HEB.2.13', 'HEB.2.14'),
   ('ISA.40.6', '1PE.1.24', '1PE.1.23'),
+];
+
+// Positive locus and a competing nearby passage outside that quotation.
+const reserve = [
+  ('GEN.18.14', 'ROM.9.9', 'ROM.9.10'),
+  ('GEN.5.24', 'HEB.11.5', 'HEB.11.6'),
+  ('EXO.2.14', 'ACT.7.27', 'ACT.7.29'),
+  ('EXO.3.5', 'ACT.7.33', 'ACT.7.35'),
+  ('EXO.24.8', 'HEB.9.20', 'HEB.9.21'),
+  ('DEU.18.19', 'ACT.3.23', 'ACT.3.24'),
+  ('ISA.49.6', 'ACT.13.47', 'ACT.13.48'),
+  ('ISA.56.7', 'MRK.11.17', 'MRK.11.18'),
+];
+
+// Shared narrative details, not claims about textual dependence.
+const quranNarratives = [
+  ('12.4', 'GEN.37.9', 'GEN.37.7'),
+  ('12.18', 'GEN.37.31', 'GEN.37.23'),
+  ('12.36', 'GEN.40.17', 'GEN.40.20'),
+  ('12.43', 'GEN.41.2', 'GEN.41.14'),
+  ('20.20', 'EXO.4.3', 'EXO.4.6'),
+  ('26.63', 'EXO.14.21', 'EXO.14.25'),
+  ('11.44', 'GEN.8.4', 'GEN.8.7'),
+  ('2.60', 'EXO.17.6', 'EXO.17.9'),
 ];
 
 const reception = [
@@ -201,12 +225,14 @@ Future<void> main(List<String> args) async {
   final includeNegatives = flags.contains('--negatives');
   final nonParallelOnly = flags.contains('--non-parallel');
 
-  final source = await read(stems.first);
+  final quran = flags.contains('--quran-only');
+  final model = quran ? finishedSemiticModel : finishedModel;
+  final source = await read(stems.first, model);
   print(
     'source,target,group,query,expected,similarity_rank,context_rank,without_counterpart_rank,related_rank,related_pool_rank,counterpart_confirmed',
   );
   for (final path in stems.skip(1)) {
-    final target = await read(path);
+    final target = await read(path, model);
     final groups = <(String, List<(String, String)>)>[
       if (!nonParallelOnly) ...[
         ('translation', [for (final (mt, _) in pairs) ('MAT.$mt', 'MAT.$mt')]),
@@ -227,6 +253,13 @@ Future<void> main(List<String> args) async {
         ..clear()
         ..add(('confirmation', [for (final p in confirmation) (p.$1, p.$2)]))
         ..add(('contrast', [for (final p in confirmation) (p.$1, p.$3)]));
+    }
+    if (quran || flags.contains('--reserve-only')) {
+      final rows = quran ? quranNarratives : reserve;
+      groups
+        ..clear()
+        ..add((quran ? 'narrative' : 'reserve', [for (final p in rows) (p.$1, p.$2)]))
+        ..add((quran ? 'alternative' : 'adjacent', [for (final p in rows) (p.$1, p.$3)]));
     }
     for (final (name, probes) in groups) {
       final counts = List.filled(10, 0);
