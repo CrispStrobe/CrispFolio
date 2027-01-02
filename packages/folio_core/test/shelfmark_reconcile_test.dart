@@ -305,6 +305,27 @@ Steinschneider-Rev\tMünchen, BSB, Cod. hebr. 95\tmaimonides-guide\tMoses Maimon
         normalizeShelfmark('Köln, Historisches Archiv der Stadt Köln, Best. 7004').repository,
         'HAStK',
       );
+      expect(
+        normalizeShelfmark('Firenze, Biblioteca Medicea Laurenziana, Plut. 85.9').key,
+        normalizeShelfmark('Plut. 85.9').key,
+      );
+      expect(normalizeShelfmark('Plut. 85.9').key, 'ms:bml:plut:85.9');
+      expect(normalizeShelfmark('Florence, BNCF, Conv. Soppr. J.IV.29').repository, 'BNCF');
+      expect(
+        normalizeShelfmark('Milano, Biblioteca Ambrosiana, Ambr. A 122 sup.').key,
+        normalizeShelfmark('Ambros. A 122 sup.').key,
+      );
+      expect(normalizeShelfmark('Praha, Národní knihovna, IV.H.6').repository, 'Prague');
+      expect(normalizeShelfmark('Kraków, Biblioteka Jagiellońska, Ms. 748').repository, 'BJ');
+      expect(
+        normalizeShelfmark('Madrid, Biblioteca Nacional de España, Ms. 4291').repository,
+        'BNE',
+      );
+      expect(
+        normalizeShelfmark('Utrecht, Universiteitsbibliotheek Utrecht, Ms. 32').repository,
+        'UB Utrecht',
+      );
+      expect(normalizeShelfmark('BPL 144').key, 'ms:leiden:bpl:144');
     },
   );
 }

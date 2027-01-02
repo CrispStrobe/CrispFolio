@@ -738,6 +738,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.textContaining('κινήσεσι → Bewegung'), findsOneWidget);
       expect(find.textContaining('Truth: ἀληθείας'), findsOneWidget);
+      expect(find.byKey(const ValueKey('compare-copy-tsv')), findsOneWidget);
+      expect(find.byKey(const ValueKey('compare-copy-markdown')), findsOneWidget);
 
       // Filter to Unmatched only -> hides matched Bewegung row.
       await tapVisible(tester, find.byKey(const ValueKey('compare-filter-unmatched')));

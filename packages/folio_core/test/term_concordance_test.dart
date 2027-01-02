@@ -924,6 +924,45 @@ void main() {
       concordance.lookup('virtue epistemology').map((c) => c.id),
       contains('virtue-epistemology'),
     );
+    expect(concordance.concepts.length, greaterThanOrEqualTo(520));
+    expect(concordance.lookup('ἁμαρτία').map((c) => c.id), contains('hamartia-tragic-error'));
+    expect(concordance.lookup('περιπέτεια').map((c) => c.id), contains('peripeteia-reversal'));
+    expect(concordance.lookup('ἀναγνώρισις').map((c) => c.id), contains('anagnorisis-recognition'));
+    expect(concordance.lookup('παιδεία').map((c) => c.id), contains('paideia-cultivation'));
+    expect(concordance.lookup('παρρησία').map((c) => c.id), contains('parrhesia-frank-speech'));
+    expect(concordance.lookup('εἰρωνεία').map((c) => c.id), contains('irony-eironeia'));
+    expect(concordance.lookup('τὸ πρέπον').map((c) => c.id), contains('decorum-prepon'));
+    expect(concordance.lookup('πρόληψις').map((c) => c.id), contains('prolepsis-preconception'));
+    expect(
+      concordance.lookup('κατάληψις').map((c) => c.id),
+      contains('katalepsis-cognitive-grasp'),
+    );
+    expect(concordance.lookup('ἰσοσθένεια').map((c) => c.id), contains('isostheneia-equipollence'));
+    expect(concordance.lookup('ἀδιάφορα').map((c) => c.id), contains('adiaphora-indifferents'));
+    expect(concordance.lookup('καθῆκον').map((c) => c.id), contains('kathekon-appropriate-action'));
+    expect(
+      concordance.lookup('Erbsünde').map((c) => c.id),
+      contains('original-sin-peccatum-originale'),
+    );
+    expect(
+      concordance.lookup('Theodizee').map((c) => c.id),
+      contains('theodicy-justification-of-god'),
+    );
+    expect(concordance.lookup('Fideismus').map((c) => c.id), contains('fideism-faith-over-reason'));
+    expect(concordance.lookup('ἡδονισμός').map((c) => c.id), contains('hedonism-pleasure-ethics'));
+    expect(
+      concordance.lookup('الاقتران الدائم').map((c) => c.id),
+      contains('constant-conjunction-hume'),
+    );
+    expect(concordance.lookup('bundle theory').map((c) => c.id), contains('bundle-theory-self'));
+    expect(
+      concordance.lookup('scientific realism').map((c) => c.id),
+      contains('scientific-realism'),
+    );
+    expect(
+      concordance.lookup('Instrumentalismus').map((c) => c.id),
+      contains('instrumentalism-science'),
+    );
 
     // TSV round-trip preserves concept IDs, scripts, variants, and loci.
     final sample = concordance.concepts.take(5).toList();
@@ -940,6 +979,35 @@ void main() {
     final multiMd = exportTermsMarkdown(sample);
     expect(multiMd, contains('# Philosophical Terminology Registry (5)'));
 
+    // Comparison, progression, and similarity Markdown exporters produce clean tables.
+    final compHits = concordance.compareTerminology(
+      _pack('cmp-grc', 'Ethica', 'grc', '1', 'ἀρετὴ καὶ εὐδαιμονία'),
+      _pack('cmp-de', 'Ethik', 'de', '1', 'Die Tugend allein'),
+    );
+    final compMd = exportComparisonMarkdown(compHits, sourceLabel: 'Ethica', targetLabel: 'Ethik');
+    expect(compMd, contains('# Terminology Translation Audit: Ethica → Ethik'));
+    expect(compMd, contains('| matched |'));
+    expect(compMd, contains('| unmatched |'));
+
+    final progSample = concordance.conceptProgression(
+      _pack('prog-de', 'Kritik', 'de', '1', 'Die Tugend und die Wahrheit'),
+      bins: 2,
+    );
+    final progMd = exportConceptProgressionMarkdown(progSample);
+    expect(progMd, contains('# Conceptual Progression: Kritik (`prog-de`)'));
+    expect(progMd, contains('| Concept | Domain | Total |'));
+
+    final mat = concordance.conceptMatrix([
+      _pack('sim-grc', 'Ethica', 'grc', '1', 'ἀρετὴ καὶ ἀλήθεια'),
+      _pack('sim-de', 'Ethik', 'de', '1', 'Tugend und Wahrheit'),
+    ]);
+    final simMd = exportConceptSimilarityMarkdown(
+      compareConceptMatrixRows(mat),
+      title: 'Ethics Pair',
+    );
+    expect(simMd, contains('# Cross-Edition Conceptual Similarity: Ethics Pair'));
+    expect(simMd, contains('| `sim-grc` (`grc`) | `sim-de` (`de`) |'));
+
     // JSON round-trip preserves full fidelity including transliterations & loci.
     final jsonText = exportTermsJson(concordance.concepts.skip(80).toList());
     final fromJson = parseTermsAuto(jsonText);
@@ -948,7 +1016,7 @@ void main() {
       fromJson.firstWhere((c) => c.id == 'consciousness-cit').loci,
       contains('Plotinus, Enn. V.3'),
     );
-    expect(fromJson.last.id, 'virtue-epistemology');
+    expect(fromJson.last.id, 'instrumentalism-science');
 
     // Cross-language flashcards & Anki TSV export (e.g. Greek → Arabic, Judaeo-Arabic → Sanskrit).
     final grcAr = concordance.buildFlashcards(

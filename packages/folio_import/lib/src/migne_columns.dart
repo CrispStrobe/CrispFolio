@@ -3,7 +3,7 @@
 /// In many works the files of clement315 count the columns wrongly, some by one page, which has two, some by dozens. The Latin
 /// beside them shows it: the numbers below are those of the Latin columns whose words render the Greek ones. The heads of the
 /// scanned pages have been compared, too: about 70 in 100 can be read and show the number that is given here, 1 in 100 that of
-/// the files. Works that are off by one column only are left as they are.
+/// the files. Where a whole work is off by one column only, both the Latin and the scanned pages have shown it.
 int printedColumn(String id, int column) {
   for (final (from, to, off) in _corrections[id] ?? const <(int, int, int)>[]) {
     if (column >= from && column <= to) return column + off;
@@ -64,8 +64,37 @@ pg25.de-decretis -439:+8
 pg47.adversus-oppugnatores-iii 387-:-2
 pg49.de-diabolo-tentatore -272:+2
 pg49.de-poenitentia 345-:+2
+pg50.de-proditione-judae +1
+pg50.de-s-basso +1
+pg50.de-s-droside +1
+pg50.de-s-phoca +1
+pg50.de-ss-bernice-et-prosdoce +1
+pg50.de-terrae-motu +1
 pg50.in-maccabaeos-iii +2
 pg50.in-martyres -663:+2
+pg50.in-martyres-aegyptios +1
+pg50.in-omnes-sanctos +1
+pg50.in-petrum-et-eliam +1
+pg50.in-quatriduanum-lazarum +1
+pg50.in-s-barlaam +1
+pg50.in-s-julianum +1
+pg50.non-esse-ad-gratiam-concionandum +1
+pg50.spuria-de-fato-i +1
+pg50.spuria-de-fato-ii +1
+pg50.spuria-de-fato-iii +1
+pg50.spuria-de-fato-iv +1
+pg50.spuria-de-fato-v-vi +1
+pg50.spuria-de-precatione-i +1
+pg50.spuria-de-precatione-ii +1
+pg50.spuria-homilia-mellontos +1
+pg50.spuria-in-abraham +1
+pg50.spuria-in-annuntiationem +1
+pg50.spuria-in-conceptionem-joannis +1
+pg50.spuria-in-joannem-prodromum +1
+pg50.spuria-in-theclam +1
+pg50.spuria-in-theophania +1
+pg50.spuria-in-triduanam-resurrectionem +1
+pg50.spuria-in-venerabilem-crucem -818:+2 819-:+1
 pg51.de-angusta-porta-et-oratione-dominica -2
 pg51.de-decem-millium-talentorum-debitore -2
 pg51.in-illud-pater-si-possibile-est -2
@@ -138,6 +167,14 @@ pg60.hom-in-romanos-32 -2
 pg60.spuria-sermo-dominica-tyrophagi -2
 pg62.hom-in-ephesios-19 133-:+2
 pg62.hom-in-ephesios-20 -136:+2
+pg63.hom-in-hebraeos-02 -1
+pg63.hom-in-hebraeos-03 -1
+pg63.hom-in-hebraeos-04 -1
+pg63.hom-in-hebraeos-05 -1
+pg63.hom-in-hebraeos-06 -1
+pg63.hom-in-hebraeos-07 -1
+pg63.hom-in-hebraeos-08 -1
+pg63.hom-in-hebraeos-09-18 -1
 pg63.hom-in-hebraeos-19 -3
 pg63.hom-in-hebraeos-20 -3
 pg63.hom-in-hebraeos-21-24 -3
@@ -320,6 +357,13 @@ pg95.in-romanos 468-540:+2
 pg97.theodorus-abucara-opuscula 1500-1519:+4 1520-1538:+8 1539-1593:+6 1594-:+4
 pg102.epistolae 613-627:+4 628-636:+2 725-756:+2
 pg103.bibliotheca-cod-60-119 219-261:-2 262-284:+2 336-343:+4
+pg111.anonymus-de-papis +1
+pg111.basilius-neopatrensis-prologus-in-prophetas +1
+pg111.gregorius-presbyter-oratio-in-patres-nicaenos +1
+pg111.nicephorus-vita-andreae-sali +1
+pg111.nicolaus-mysticus-epistolae +1
+pg111.opus-ad-praepositum-sacri-montis +1
+pg111.vita-lucae-junioris +1
 pg112.de-cerimoniis-i 728-791:+4
 pg113.de-thematibus -99:-3
 pg114.vita-jan-13 559-:+2
@@ -331,6 +375,8 @@ pg116.miracula-demetrii -1212:+4
 pg116.passiones-demetrii 1195-:+2
 pg116.vita-dec-13 -480:+4
 pg117.leo-diaconus-historiae 773-:+4
+pg117.menologium-basilii-i +1
+pg117.menologium-basilii-ii -231:+1
 pg118.oecumenius-in-i-corinthios -719:+2
 pg118.oecumenius-in-philippenses 1289-1304:+10 1305-:+14
 pg118.oecumenius-in-romanos 602-:+2
