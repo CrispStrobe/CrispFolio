@@ -15,6 +15,27 @@ For each of the 299 BKV files in the prior gap ledger, Colab checked the UTF-8 p
 
 A receipt alone cannot release a held edition. Four translations remain held. The [Dresden catalogue](https://katalog.slub-dresden.de/en/id/0-107330440X) identifies the translator of John of Damascus as Dionys Stiefenhofer. The cited [GND record](https://d-nb.info/gnd/13579658X) supplied a birth year but no death date in its RDF during review. Resolve this discrepancy for all four editions before changing their status.
 
-## Remaining work
+## Before the second review
 
-The 464 remaining works include 287 with unadmitted terms, 143 needing attribution or title review, 15 awaiting readable text, ten with missing or held evidence, seven awaiting OpenITI review and two with more than one hold. Check the [live work ledger](https://crispstrobe.github.io/CrispFolio/dataset-index/work-gaps.json) for changes since this audit. Its entries group all unresolved variants by work and exclude works with an accessible sibling edition.
+The 464 works still held at that point included 287 with unadmitted terms, 143 needing attribution or title review, 15 awaiting readable text, ten with missing or held evidence, seven awaiting OpenITI review and two with more than one hold. Check the [live work ledger](https://crispstrobe.github.io/CrispFolio/dataset-index/work-gaps.json) for changes since this audit. Its entries group all unresolved variants by work and exclude works with an accessible sibling edition.
+
+## Second review
+
+The [edition registry](../tool/scholarly_reader_pins.json) records 261 decisions on revision `80d8149533eed21cb5df6b82c841f7e6463dfb17`. The 134 Lasciva Roma texts include 73 biblical books. The GAMS correspondence adds 57 letters. The other 70 decisions link dataset paths to existing OpenITI catalogue editions without creating duplicate downloads. These sources belong to the non-store catalogue. The number of decisions can exceed the number of newly readable works because several editions can represent one work.
+
+Each build runs [reader_quality.py](../tool/reader_quality.py) to reconcile the public summary, held works and compressed reader tickets. A mismatched revision, invalid ticket or orphaned dataset edition stops the build. When a previous catalogue exists, disappeared work and language combinations appear in the build log for review. A legitimate withdrawal does not restore an older source automatically.
+
+Review unedited OGL metadata against the title page before linking translations. For example, the Italian 1913 Nicomachean Ethics lists “A CURA DI ARMANDO CARLINI” as the author. A title alone cannot settle author, editor and translator roles. Retain the original metadata for comparison. Scans without text still need transcription and verification.
+
+The [verified deployment](https://github.com/CrispStrobe/CrispFolio/actions/runs/53291830154) built from dataset revision `2471cc7736d8b344288e6a6c1abf326a580ccca5`. It exposed 25,237 of 25,491 works (99.004%). The dataset grew by 93 works between checks, including 50 with no variant files. The [live ledger](https://crispstrobe.github.io/CrispFolio/dataset-index/work-gaps.json) changes with each build.
+
+| Reason held at deployment | Works |
+| --- | ---: |
+| Unedited metadata | 143 |
+| No variant files | 50 |
+| Terms outside the accepted set | 27 |
+| Facsimile needing text | 15 |
+| Missing or held evidence | 10 |
+| OpenITI review | 7 |
+| Multiple holds | 2 |
+| Total | 254 |

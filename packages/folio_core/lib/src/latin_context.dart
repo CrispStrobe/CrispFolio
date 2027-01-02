@@ -103,6 +103,23 @@ List<LatinReading> latinReadingsAt(
     }
   }
   target ??= latinGovernedCase(before);
+  if (target == null &&
+      first.pos == 'noun' &&
+      first.features.contains('Gender=Neut') &&
+      token + 2 < pack.end(p) &&
+      after.value(token).trim().isEmpty &&
+      after.value(token + 1).trim().isEmpty &&
+      !pack.hasLayer('relation') &&
+      !pack.hasLayer('morph')) {
+    final match = latin_tables.sharedCoordinatedObject(
+      prior,
+      fold(words.value(token + 1), 'la'),
+      latinStudyReadings(words.value(token + 2)),
+    );
+    if (match != null) {
+      return [prior[match], ...prior.take(match), ...prior.skip(match + 1)];
+    }
+  }
   if (target == null && (first.pos == 'adj' || first.features.contains('VerbForm=Part'))) {
     final match = latin_tables.sharedLatinModifierAgreement(prior, [
       for (final n in [token - 1, token + 1])

@@ -61,3 +61,21 @@ List<LatinLink?> latinDependencies(List<SharedLatinReading?> readings, List<Stri
         shared.Reading(lemma: r.lemma, form: r.form, features: r.features, pos: r.pos),
   ], after);
 }
+
+int? sharedCoordinatedObject(
+  List<SharedLatinReading> readings,
+  String conjunction,
+  List<SharedLatinReading> partner,
+) {
+  return shared.latinCoordinatedObject(
+    [
+      for (final r in readings)
+        shared.Reading(lemma: r.lemma, form: r.form, features: r.features, pos: r.pos),
+    ],
+    conjunction,
+    [
+      for (final r in partner)
+        shared.Reading(lemma: r.lemma, form: r.form, features: r.features, pos: r.pos),
+    ],
+  );
+}

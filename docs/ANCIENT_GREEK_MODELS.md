@@ -11,6 +11,12 @@ These experiments ran on a Colab CPU, with reference dumps before GGML replay. N
 - [MiniCPM5](https://github.com/CrispStrobe/CrispEmbed/blob/240634760/docs/greco-roman.md) passed the first-token probe at F16. Two smaller variants missed the intermediate tolerance. Keep experimental translations out of the catalogue.
 - [Both MMS voices](https://github.com/CrispStrobe/CrispASR/blob/ab3bd30f2/docs/mms-grc.md) matched durations on two prompts. Preserve the measured precision floors and noncommercial restrictions. The [CFVOICE1 desktop reader](https://github.com/CrispStrobe/CrispASR/blob/ab3bd30f2/examples/grc-voice/README.md) uses a separate file. Its ASR readback exceeded the error limit. Listening tests and browser measurements remain open.
 
+### Listening and numerical agreement
+
+The [private listening protocol and measurements](https://github.com/CrispStrobe/CrispASR/blob/c222ad677/examples/grc-voice/listening.md) cover 15 paired prompts and seven controls. The desktop graph matched every reference duration sequence on Colab CPU. The largest absolute mel error was 0.00000668 and the lowest waveform correlation after clipping was 0.999988. These measurements establish implementation agreement only.
+
+The isolated articles ἡ and τὰ were unusually quiet. The reader also clipped some phrase samples. Keep both gain settings in the blinded study and keep distribution restricted pending human evaluations of intelligibility, pronunciation convention and clipping. No listener scores have been collected.
+
 ### Local verification
 
 For scanned Greek, follow the [compact x1 conversion and replay](https://github.com/CrispStrobe/CrispEmbed/blob/240634760/models/greek_compact.md). Select the local GGUF in recognition settings with automatic detection or **Greek Compact x1 (grc)**. The CLI accepts `--engine=greek_compact`. This requires a segmenter and a native library exporting `greek_compact_ocr_*`. The recognizer works on individual lines. It reports no calibrated confidence.

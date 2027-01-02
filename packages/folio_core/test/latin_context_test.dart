@@ -27,6 +27,33 @@ void main() {
     expect(pack.hasLayer('relation'), isFalse);
   });
 
+  test('coordination distinguishes an object from a competing subject within one passage', () {
+    final b = PackBuilder(
+      PackInfo(
+        id: 'test',
+        title: 'test',
+        language: 'la',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'test',
+        source: 'test',
+      ),
+    )..passage('1');
+    for (final word in ['Deus', 'creavit', 'caelum', 'et', 'terram']) {
+      b.token(word, after: ' ');
+    }
+    b
+      ..passage('2')
+      ..token('caelum', after: '. ')
+      ..token('et', after: ' ')
+      ..token('terram', after: '.');
+    final pack = Pack.open(b.build());
+    expect(inlineForm(pack, 2), contains('acc.n.sg'));
+    expect(inlineSyntax(pack, 0), '~nsubj → creavit');
+    expect(inlineSyntax(pack, 2), '~obj → creavit');
+    expect(inlineSyntax(pack, 4), '~conj → caelum');
+    expect(inlineForm(pack, 5), contains('nom.n.sg'));
+  });
+
   test('address, prepositions and place cues preserve other name readings', () {
     for (final (text, word, expected) in [
       ('Vade, Satana', 'Satana', 'Voc'),
