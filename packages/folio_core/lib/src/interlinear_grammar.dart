@@ -1,3 +1,5 @@
+import 'package:crisp_language/classical.dart' as nlp;
+
 import 'fold.dart';
 import 'latin_context.dart';
 import 'latin_hints.dart';
@@ -75,11 +77,53 @@ String inlineForm(Pack pack, int token, {bool estimated = false}) {
   return guess && label.isNotEmpty ? '~$label' : label;
 }
 
+bool hasInlineSyntax(Pack pack) =>
+    pack.hasLayer('relation') || familyOf(pack.info.language) == 'latin';
+
+final _syntaxCache = Expando<Map<int, List<nlp.LatinLink?>>>();
+
+nlp.LatinLink? _syntaxHint(Pack pack, int token) {
+  // Don't mix trees or fill intentional gaps in annotated editions.
+  if (pack.hasLayer('relation') ||
+      familyOf(pack.info.language) != 'latin' ||
+      token < 0 ||
+      token >= pack.tokenCount)
+    return null;
+  final p = pack.passageOf(token);
+  final start = pack.start(p), end = pack.end(p);
+  final cache = _syntaxCache[pack] ??= {};
+  if (!cache.containsKey(p) && cache.length >= 32) cache.remove(cache.keys.first);
+  final hints = cache.putIfAbsent(p, () {
+    final words = pack.layer('text')!, after = pack.layer('after')!;
+    nlp.Reading? reading(int i) {
+      final pos = wordClassOf(pack.layer('pos')?.value(i) ?? '');
+      final morph = pack.layer('morph')?.value(i) ?? '';
+      final lemma = pack.layer('lemma')?.value(i) ?? '';
+      if (pos.isNotEmpty && morph.contains('=')) {
+        return nlp.Reading(lemma: lemma, form: words.value(i), pos: pos, features: morph);
+      }
+      for (final r in latinStudyReadingsAt(pack, i)) {
+        if (pos.isNotEmpty && pos != r.pos) continue;
+        if (lemma.isNotEmpty && lemma != '_' && fold(lemma, 'la') != fold(r.lemma, 'la')) continue;
+        return nlp.Reading(lemma: r.lemma, form: r.form, pos: r.pos, features: r.features);
+      }
+      return null;
+    }
+
+    return nlp.latinDependencies(
+      [for (var i = start; i < end; i++) reading(i)],
+      [for (var i = start; i < end; i++) after.value(i)],
+    );
+  });
+  return hints[token - start];
+}
+
 String inlineSyntax(Pack pack, int token, {bool estimated = false}) {
-  final relation = pack.layer('relation')?.value(token) ?? '';
+  final hint = _syntaxHint(pack, token);
+  final relation = hint?.relation ?? pack.layer('relation')?.value(token) ?? '';
   if (relation.isEmpty || relation == '_') return '';
   final head = inlineHead(pack, token);
-  final label = estimated || (pack.layer('guess')?.value(token) ?? '').isNotEmpty
+  final label = hint != null || estimated || (pack.layer('guess')?.value(token) ?? '').isNotEmpty
       ? '~$relation'
       : relation;
   if (head == null) return label;
@@ -90,6 +134,9 @@ String inlineSyntax(Pack pack, int token, {bool estimated = false}) {
 /// Head indices are absolute pack offsets, including a valid token zero.
 int? inlineHead(Pack pack, int token) {
   if (token < 0 || token >= pack.tokenCount) return null;
+  if (_syntaxHint(pack, token)?.head case final head?) {
+    return pack.start(pack.passageOf(token)) + head;
+  }
   final relation = pack.layer('relation')?.value(token) ?? '';
   if (relation.isEmpty || relation == '_' || relation.toLowerCase() == 'root') return null;
   final head = int.tryParse(pack.layer('head')?.value(token) ?? '');

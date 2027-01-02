@@ -77,7 +77,7 @@ class _RowStyle {
     showLemmas =
         shelf.showLemmas && (pack.hasLayer('lemma') || familyOf(pack.info.language) == 'latin');
     showMorphology = shelf.showMorphology && _hasForms(pack);
-    showSyntax = shelf.showSyntax && pack.hasLayer('relation');
+    showSyntax = shelf.showSyntax && hasInlineSyntax(pack);
     estimated = (showLemmas || showMorphology || showSyntax) && isGuessed(pack.info);
     showGlosses = shelf.glossEditions.contains(pack.info.id);
     scoreLimits = shelf.scoreLimits;

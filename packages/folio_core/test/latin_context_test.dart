@@ -2,6 +2,31 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('unannotated Latin syntax uses passage-local estimates and absolute heads', () {
+    final b =
+        PackBuilder(
+            PackInfo(
+              id: 'sample',
+              title: 'Sample',
+              language: 'la',
+              licence: Licence.parse('CC0-1.0'),
+              attribution: 'test',
+              source: 'test',
+            ),
+          )
+          ..passage('1')
+          ..token('Deus', after: '. ')
+          ..passage('2')
+          ..token('Deus', after: ' ')
+          ..token('creavit', after: '.');
+    final pack = Pack.open(b.build());
+    expect(inlineSyntax(pack, 0), '');
+    expect(inlineSyntax(pack, 2), '~root');
+    expect(inlineSyntax(pack, 1), '~nsubj → creavit');
+    expect(inlineHead(pack, 1), 2);
+    expect(pack.hasLayer('relation'), isFalse);
+  });
+
   test('address, prepositions and place cues preserve other name readings', () {
     for (final (text, word, expected) in [
       ('Vade, Satana', 'Satana', 'Voc'),

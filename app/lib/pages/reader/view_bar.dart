@@ -674,7 +674,7 @@ class _ViewBar extends StatelessWidget {
                           _checkItem('inlineLemmas', tr('Lemma'), shelf.showLemmas),
                         if (_hasForms(pack))
                           _checkItem('inlineMorphology', tr('Morphology'), shelf.showMorphology),
-                        if (pack.hasLayer('relation'))
+                        if (hasInlineSyntax(pack))
                           _checkItem('inlineSyntax', tr('Syntax'), shelf.showSyntax),
                         _actionItem('analysisOptions', Icons.manage_search, tr('Word analysis')),
                       ],
