@@ -303,9 +303,10 @@ const frenchTitles = {
     'Paris, Josse Bade, 1520. Staatsbibliothek Bamberg, .5 C 11#2.':
         'Paris, Josse Bade, 1520. Staatsbibliothek Bamberg, .5 C 11#2.',
   if (!storeBuild)
-    'Paris, Josse Bade, 1520. Bayerische Staatsbibliothek, 2 A.hebr. 180. Layout repair review.': 'Paris, Josse Bade, 1520. Bayerische Staatsbibliothek, 2 A.hebr. 180. Vérification des corrections de mise en page.',
-  'Paris, Josse Bade, 1520. Bayerische Staatsbibliothek, 2 A.hebr. 180.':
-      'Paris, Josse Bade, 1520. Bayerische Staatsbibliothek, 2 A.hebr. 180.',
+    'Paris, Josse Bade, 1520. Bayerische Staatsbibliothek, 2 A.hebr. 180.':
+        'Paris, Josse Bade, 1520. Bayerische Staatsbibliothek, 2 A.hebr. 180.',
+  if (!storeBuild)
+    'Paris, Josse Bade, 1520. Bayerische Staatsbibliothek, 2 A.hebr. 180. Layout repair review.': 'Paris, Josse Bade, 1520. Bayerische Staatsbibliothek, 2 A.hebr. 180. Mise en page corrigée, à relire.',
   if (!storeBuild)
     'Paris, Josse Bade, 1520. Staatliche Bibliothek Regensburg, 999/2Theol.syst.277.':
         'Paris, Josse Bade, 1520. Staatliche Bibliothek Regensburg, 999/2Theol.syst.277.',
