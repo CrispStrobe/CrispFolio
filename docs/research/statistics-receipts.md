@@ -63,5 +63,24 @@ retains its legacy convention (labeled as such); grammatical word-sketch
 relations are separate. Reader collocation tables use the new context
 ranking, but full Reader scope/export provenance remains a follow-up.
 
+### Correspondence analysis
+
+Direct textometry and Reader use the same scoped original-token table: per
+part for one pack, per pack for multiple packs, normalized lemma or word
+(form fallback). The JSON result includes population metadata (source row
+count before row cap, selected/excluded row labels, selected features, and
+input/retained lexical-token counts after row/column selection). A row with
+no mass in the selected columns is removed, not placed at the origin.
+Rank-zero/one-margin tables have no plotted axes. Percent inertia is already
+a percentage, not a fraction. The CLI exports unrounded coordinates for all
+selected features and exact total inertia; human display rounds its values.
+
+The Reader intentionally uses first 24 nonempty part rows and top 60 terms.
+Replay this with `ca=yes ca_max_rows=24 ca_max_columns=60` and the same
+part or TEI selection. The CLI default remains all nonempty rows and the
+top 100 features; the feature limit is explicit. Changing the feature
+population changes CA itself, unlike candidate-only term exclusion in
+collocations. No automatic stopword exclusions are applied.
+
 No global lexical filtering is added to stylometry, trends or concordance,
 and no existing raw export columns are changed.

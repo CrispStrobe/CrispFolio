@@ -449,6 +449,8 @@ const _textometryCommand = Command(
       fallback: 'token-context',
     ),
     Param('ca', 'yes: compute 2D Correspondence Analysis across texts/parts', fallback: 'no'),
+    Param('ca_max_rows', 'First nonempty CA rows (0 = all)', type: 'integer', fallback: 0),
+    Param('ca_max_columns', 'Most frequent CA features (1..200)', type: 'integer', fallback: 100),
     Param('limit', 'Most collocates to return, up to 100', type: 'integer', fallback: 25),
   ],
   _textometry,
@@ -478,6 +480,11 @@ Future<Json> _textometry(Library library, Json a) async {
   final limit = a['limit'] as int;
   if (limit < 0 || limit > 100) throw UserError('Expected 0 to 100 collocates');
   final runCa = (a['ca'] as String).trim().toLowerCase() == 'yes';
+  final caMaxRows = a['ca_max_rows'] as int;
+  final caMaxColumns = a['ca_max_columns'] as int;
+  if (caMaxRows < 0 || caMaxColumns < 1 || caMaxColumns > 200) {
+    throw UserError('CA row cap must be nonnegative and column cap between 1 and 200');
+  }
 
   final subName = [
     if (part != null && part.isNotEmpty) part,
@@ -603,44 +610,25 @@ Future<Json> _textometry(Library library, Json a) async {
   }
 
   if (runCa) {
-    final table = <String, Map<String, int>>{};
-    if (packs.length > 1) {
-      for (final p in packs) {
-        final layer = p.layer('lemma~') ?? p.layer('form')!;
-        final counts = <String, int>{};
-        for (var t = 0; t < p.tokenCount; t++) {
-          if (tokenScope != null && !tokenScope[p]!.contains(t)) continue;
-          final k = layer.value(t);
-          if (k.isNotEmpty) counts.update(k, (n) => n + 1, ifAbsent: () => 1);
-        }
-        table[p.info.id] = counts;
-      }
-    } else if (packs.length == 1) {
-      final p = packs.single;
-      final layer = p.layer('lemma~') ?? p.layer('form')!;
-      for (var i = 0; i < p.passageCount; i++) {
-        final part = p.partOf(i);
-        final counts = table.putIfAbsent(part, () => {});
-        for (var t = p.start(i); t < p.end(i); t++) {
-          if (tokenScope != null && !tokenScope[p]!.contains(t)) continue;
-          final k = layer.value(t);
-          if (k.isNotEmpty) counts.update(k, (n) => n + 1, ifAbsent: () => 1);
-        }
-      }
-    }
-    final ca = correspondenceAnalysis(table);
+    final input = correspondenceInput(packs, tokenScope: tokenScope, maxRows: caMaxRows);
+    final ca = correspondenceAnalysis(input.table, maxColumns: caMaxColumns);
     out['correspondence_analysis'] = {
-      'eigenvalues': [for (final v in ca.eigenvalues) double.parse(v.toStringAsFixed(4))],
-      'explained_inertia_pct': [
-        for (final v in ca.explainedInertia) double.parse(v.toStringAsFixed(2)),
-      ],
-      'rows': {
-        for (final e in ca.rowCoords.entries)
-          e.key: [for (final v in e.value) double.parse(v.toStringAsFixed(4))],
-      },
-      'columns': {
-        for (final e in ca.colCoords.entries.take(30))
-          e.key: [for (final v in e.value) double.parse(v.toStringAsFixed(4))],
+      'eigenvalues': ca.eigenvalues,
+      'explained_inertia_pct': ca.explainedInertia,
+      'total_inertia': ca.totalInertia,
+      'rows': ca.rowCoords,
+      'columns': ca.colCoords,
+      'population': {
+        'source_rows': input.sourceRows,
+        'row_cap': caMaxRows,
+        'column_cap': caMaxColumns,
+        'retained_rows': ca.retainedRows,
+        'retained_columns': ca.retainedColumns,
+        'excluded_zero_mass_rows': ca.excludedRows,
+        'input_tokens': ca.inputTokens,
+        'retained_tokens': ca.retainedTokens,
+        'feature_unit': 'lemma-else-word-else-form',
+        'grouping': packs.length > 1 ? 'pack' : 'part',
       },
     };
   }
@@ -679,11 +667,24 @@ String _showTextometry(Json r) {
     }
   }
   if (r['correspondence_analysis'] case final Json ca) {
-    final inertia = (ca['explained_inertia_pct'] as List).join('%, ');
+    final inertia = (ca['explained_inertia_pct'] as List)
+        .map((v) => (v as num).toStringAsFixed(2))
+        .join('%, ');
     final rows = (ca['rows'] as Map).cast<String, Object?>();
-    lines.add('Correspondence Analysis (inertia: $inertia%):');
+    lines.add(
+      inertia.isEmpty
+          ? 'Correspondence Analysis: no nonzero axes.'
+          : 'Correspondence Analysis (inertia: $inertia%):',
+    );
+    if (ca['population'] case final Json population) {
+      lines.add(
+        '  Retained ${(population['retained_rows'] as List).length}/${population['source_rows']} rows; ${population['retained_tokens']}/${population['input_tokens']} input tokens.',
+      );
+    }
     for (final e in rows.entries) {
-      lines.add('  ${e.key}: ${(e.value as List).join(', ')}');
+      lines.add(
+        '  ${e.key}: ${(e.value as List).map((v) => (v as num).toStringAsFixed(4)).join(', ')}',
+      );
     }
   }
   return lines.join('\n');

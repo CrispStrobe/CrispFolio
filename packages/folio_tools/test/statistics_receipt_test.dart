@@ -134,6 +134,24 @@ void main() {
 
       final ca = result['correspondence_analysis'] as Json;
       expect((ca['columns'] as Json).keys, unorderedEquals(['anchor', 'left', 'right']));
+      final population = ca['population'] as Json;
+      expect(population['source_rows'], 2);
+      expect(population['retained_rows'], ['1', '2']);
+      expect(population['input_tokens'], 8);
+      expect(population['retained_tokens'], 8);
+      final limited = await run('textometry', {
+        'text': 'parts',
+        'structure': 'quote',
+        'ca': 'yes',
+        'ca_max_rows': 1,
+        'ca_max_columns': 2,
+      }, lib);
+      final limitedCa = limited['correspondence_analysis'] as Json;
+      final limitedPopulation = limitedCa['population'] as Json;
+      expect(limitedPopulation['source_rows'], 2);
+      expect(limitedPopulation['retained_rows'], ['1']);
+      expect(limitedCa['rows'], isEmpty);
+
       final receipt = result['methods_receipt'] as Json;
       expect(receipt['effective_selection'], {'parts': 8});
 

@@ -13,7 +13,7 @@ reports separately if permanent retention is required.
 |---|---|
 | Every ordinary PR (existing CI) | Package/Reader tests, numeric correctness, seeded property tests, receipt and review-interface unit tests |
 | PR modifying the validation pipeline | Weekly suite against the actual merged PR checkout |
-| Weekly (Monday 03:25 UTC) | CQP exact spans and windows, quanteda keyness and historical/multilingual feature selection, four-language scikit-learn matrix comparison, SciPy collocation opportunity tables, paired 100k and 1M scale |
+| Weekly (Monday 03:25 UTC) | CQP exact spans and windows, quanteda keyness and historical/multilingual feature selection, four-language scikit-learn matrix comparison, SciPy collocation opportunity tables and direct-SVD correspondence analysis, paired 100k and 1M scale |
 | Monthly (2nd day, 03:35 UTC) | Weekly suite, Latin/Greek/Sanskrit grammar scorer parity, Latin reuse with Passim, Greek patristic retrieval with BM25, historical 100k and 1M scale; paired synthetic scale also at 2M tokens |
 | Manual release suite / published release | Monthly suite associated with the selected revision |
 
@@ -56,6 +56,18 @@ matrices. Missing evidence is a failed lane, even when a sibling check passes.
 The context-model default fixes inconsistent margins rather than selecting a
 ranking hyperparameter from a held-out sample. The comparison validates the
 specified arithmetic and fixture geometry, not relevance or significance.
+
+The correspondence-analysis differential uses direct SciPy singular value
+decomposition rather than CrispFolio's Gram/Jacobi decomposition. It checks
+57 cases (48 deterministic generated matrices, eight edge cases, and a
+production scoped part-frequency fixture). Nonnegative population and selected
+labels must agree; eigenvalues and total inertia use absolute tolerance 1e-8,
+explained percentages 1e-6, and weighted singular equations and truncated
+residual reconstruction 1e-7. Reconstruction is compared only when the
+truncation does not split a repeated eigenspace; sign changes and rotations
+within tied eigenspaces are legitimate. The report requires the receipt and
+observations digest. This establishes arithmetic and the stipulated fixture
+geometry, not the interpretive validity of a particular linguistic CA plot.
 
 ## Local human review interface
 

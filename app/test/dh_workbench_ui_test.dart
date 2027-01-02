@@ -156,6 +156,30 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Correspondence Analysis (2D)'), findsOneWidget);
       expect(find.textContaining('Dim 1:'), findsOneWidget);
+      final fullInput = correspondenceInput([pack], maxRows: 24);
+      final fullCa = correspondenceAnalysis(fullInput.table, maxColumns: 60);
+      final fullD1 = fullCa.explainedInertia.isEmpty ? 0.0 : fullCa.explainedInertia.first;
+      expect(find.textContaining('Dim 1: ${fullD1.toStringAsFixed(1)}%'), findsOneWidget);
+      expect(find.textContaining('First 24 nonempty parts'), findsOneWidget);
+
+      // Changing the active TEI scope must recompute the plotted table.
+      final selector = tester.widget<DropdownMenu<String?>>(find.byKey(const ValueKey('tei null')));
+      selector.onSelected!('quote');
+      await tester.pumpAndSettle();
+      final scopedInput = correspondenceInput(
+        [pack],
+        tokenScope: {pack: SubcorpusSlice(pack, structureSelector: 'quote').tokens().toSet()},
+        maxRows: 24,
+      );
+      final scopedCa = correspondenceAnalysis(scopedInput.table, maxColumns: 60);
+      final scopedD1 = scopedCa.explainedInertia.isEmpty ? 0.0 : scopedCa.explainedInertia.first;
+      expect(find.textContaining('Dim 1: ${scopedD1.toStringAsFixed(1)}%'), findsOneWidget);
+      expect(
+        find.textContaining(
+          '${scopedCa.retainedTokens}/${scopedCa.inputTokens} input tokens retained',
+        ),
+        findsOneWidget,
+      );
 
       // Hit dispersion + collocation metric switcher.
       final hits = Query.parse('verbum').run(pack);
