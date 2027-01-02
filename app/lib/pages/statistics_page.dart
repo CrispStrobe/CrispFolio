@@ -73,6 +73,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
   bool _showMetricCollocs = false;
   bool _showCa = false;
   CorrespondenceAnalysisResult? _ca;
+  (String?, String?)? _caScope;
+  int _caSourceRows = 0;
   bool _showTrends = false;
   bool _trendsByPart = false;
   final TextEditingController _trendsController = TextEditingController();
@@ -187,6 +189,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
     _richness = lexicalRichness(
       Subcorpus('view', [SubcorpusSlice(_pack, part: _part, structureSelector: _structureTag)]),
     );
+    if (_showCa) _computeCa();
     if (_structureTag != null) {
       _teiAggregate = aggregateStructure(
         _pack,
@@ -235,24 +238,15 @@ class _StatisticsPageState extends State<StatisticsPage> {
   }
 
   void _computeCa() {
-    if (_ca != null || _parts.length < 2) return;
-    final useLemmas = _pack.layerNames.contains('lemma~');
-    final layer = useLemmas
-        ? (_pack.layer('lemma~') ?? _pack.layer('form')!)
-        : (_pack.layer('word') ?? _pack.layer('form')!);
-    final table = <String, Map<String, int>>{};
-    for (final part in _parts.take(24)) {
-      final counts = <String, int>{};
-      for (final p in _passagesOf(part)) {
-        for (var t = _pack.start(p); t < _pack.end(p); t++) {
-          final w = layer.value(t);
-          if (w.isEmpty) continue;
-          counts.update(w, (n) => n + 1, ifAbsent: () => 1);
-        }
-      }
-      if (counts.isNotEmpty) table[_name(part)] = counts;
-    }
-    _ca = correspondenceAnalysis(table, dims: 2, maxColumns: 60);
+    final scope = (_part, _structureTag);
+    if (_ca != null && _caScope == scope) return;
+    final tokenScope = _part == null && _structureTag == null
+        ? null
+        : { _pack: SubcorpusSlice(_pack, part: _part, structureSelector: _structureTag).tokens().toSet() };
+    final input = correspondenceInput([_pack], tokenScope: tokenScope, maxRows: 24);
+    _ca = correspondenceAnalysis(input.table, dims: 2, maxColumns: 60);
+    _caSourceRows = input.sourceRows;
+    _caScope = scope;
   }
 
   void _computeTrends() {
@@ -1179,9 +1173,9 @@ class _StatisticsPageState extends State<StatisticsPage> {
                         ),
                     ],
                   ),
-                  if (_showCa && _ca != null && _ca!.rowCoords.length >= 2) ...[
+                  if (_showCa && _ca != null) ...[
                     const SizedBox(height: 16),
-                    _CaScatterCard(ca: _ca!, selectedTerm: _brushedTerm, onSelectTerm: _brushTerm),
+                    _CaScatterCard(ca: _ca!, sourceRows: _caSourceRows, selectedTerm: _brushedTerm, onSelectTerm: _brushTerm),
                   ],
                 ],
                 if (others.isNotEmpty) ...[
@@ -3150,9 +3144,10 @@ class _StatisticsPageState extends State<StatisticsPage> {
 }
 
 class _CaScatterCard extends StatelessWidget {
-  const _CaScatterCard({required this.ca, this.selectedTerm, this.onSelectTerm});
+  const _CaScatterCard({required this.ca, required this.sourceRows, this.selectedTerm, this.onSelectTerm});
 
   final CorrespondenceAnalysisResult ca;
+  final int sourceRows;
   final String? selectedTerm;
   final ValueChanged<String>? onSelectTerm;
 
@@ -3160,8 +3155,8 @@ class _CaScatterCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final d1 = ca.explainedInertia.isNotEmpty ? (ca.explainedInertia[0] * 100) : 0.0;
-    final d2 = ca.explainedInertia.length > 1 ? (ca.explainedInertia[1] * 100) : 0.0;
+    final d1 = ca.explainedInertia.isNotEmpty ? ca.explainedInertia[0] : 0.0;
+    final d2 = ca.explainedInertia.length > 1 ? ca.explainedInertia[1] : 0.0;
 
     return Card(
       child: Padding(
@@ -3172,9 +3167,15 @@ class _CaScatterCard extends StatelessWidget {
             _Heading(
               'Correspondence Analysis (2D)',
               'Dim 1: ${d1.toStringAsFixed(1)}% · Dim 2: ${d2.toStringAsFixed(1)}% inertia · '
-                  '${ca.rowCoords.length} parts, ${ca.colCoords.length} words',
+                  '${ca.retainedRows.length}/$sourceRows parts, ${ca.retainedColumns.length} words',
             ),
-            SizedBox(
+            Text(
+              'First 24 nonempty parts · top 60 terms · ${ca.retainedTokens}/${ca.inputTokens} input tokens retained',
+              style: theme.textTheme.bodySmall,
+            ),
+            if (ca.eigenvalues.isEmpty)
+              const Text('No nonzero correspondence axes for the selected table.')
+            else SizedBox(
               height: 260,
               child: CustomPaint(
                 painter: _CaScatterPainter(
