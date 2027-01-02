@@ -234,10 +234,39 @@ class _QuranStudyState extends State<_QuranStudy> {
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
+    final passage = widget.source.find(widget.ref).firstOrNull;
     return Scaffold(
       appBar: AppBar(
         title: Text('Q ${widget.ref} · ${widget.source.info.shownTitle}'),
         actions: [
+          if (passage != null)
+            IconButton(
+              tooltip: tr('Across languages'),
+              icon: const Icon(Icons.translate),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => _AcrossLanguages(
+                    shelf,
+                    widget.source,
+                    passage,
+                    initialRanking: _Ranking.related,
+                  ),
+                ),
+              ),
+            ),
+          IconButton(
+            tooltip: tr('Reception workbench'),
+            icon: const Icon(Icons.hub_outlined),
+            onPressed: () => unawaited(
+              pushDeferredPage<void>(
+                context,
+                load: reception_workbench_page.loadLibrary,
+                builder: (_) => reception_workbench_page.ReceptionWorkbenchPage(
+                  initialQuranRef: widget.ref.replaceAll('.', ':'),
+                ),
+              ),
+            ),
+          ),
           IconButton(
             tooltip: tr('Compare tafsīr'),
             icon: const Icon(Icons.menu_book_outlined),
