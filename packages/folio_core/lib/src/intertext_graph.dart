@@ -45,9 +45,11 @@ enum IntertextTradition {
     for (final v in values) {
       if (v.id == s || v.name.toLowerCase() == s) return v;
     }
-    if (s.contains('hebrew') || s.contains('tanakh') || s.contains('ot')) return hebrewBible;
-    if (s.contains('new-testament') || s.contains('gospel') || s.contains('nt'))
+    if (s.contains('hebrew') || s.contains('tanakh') || s == 'ot' || s == 'old testament')
+      return hebrewBible;
+    if (s.contains('new-testament') || s.contains('gospel') || s == 'nt' || s == 'new testament') {
       return newTestament;
+    }
     if (s.contains('apocryph') || s.contains('pseudep')) return apocrypha;
     if (s.contains('rabbin') ||
         s.contains('talmud') ||
@@ -58,8 +60,9 @@ enum IntertextTradition {
     if (s.contains('syriac') || s.contains('syr')) return syriac;
     if (s.contains('greek') || s.contains('patrist')) return patristicGreek;
     if (s.contains('ethiop') || s.contains('geez')) return ethiopian;
-    if (s.contains('tafsir') || s.contains('islamic') || s.contains('openiti'))
+    if (s.contains('tafsir') || s.contains('islamic') || s.contains('openiti')) {
       return classicalTafsir;
+    }
     if (s.contains('quran')) return quran;
     return epigraphic;
   }

@@ -23,6 +23,12 @@ Pack _pack(String id, String lang, Map<String, String> passages) {
 }
 
 void main() {
+  test('short Bible aliases do not match substrings of other labels', () {
+    expect(IntertextTradition.parse('OT'), IntertextTradition.hebrewBible);
+    expect(IntertextTradition.parse('New Testament'), IntertextTradition.newTestament);
+    expect(IntertextTradition.parse('ancient rabbinic notes'), IntertextTradition.rabbinic);
+  });
+
   group('IntertextGraph canonical schemes, dating strata & 3 guardrails', () {
     test(
       'canonical seed graph resolves schemes, multi-hop chains, and has 0 critical anachronisms',

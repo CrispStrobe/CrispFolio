@@ -23,12 +23,7 @@ void main() {
         Map<String, Object?>? params,
       ]) async {
         final raw = await srv.handle(
-          jsonEncode({
-            'jsonrpc': '2.0',
-            'id': id,
-            'method': method,
-            if (params != null) 'params': params,
-          }),
+          jsonEncode({'jsonrpc': '2.0', 'id': id, 'method': method, 'params': ?params}),
         );
         return jsonDecode(raw!) as Map<String, Object?>;
       }

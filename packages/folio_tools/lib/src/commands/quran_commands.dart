@@ -853,8 +853,9 @@ String _showQuranResearch(Json r) {
     '- **Sura:** ${s1['sura']}. ${s1['name']} (${s1['arabic']}) · '
     '${s1['meccan'] == true ? 'Meccan' : 'Medinan'} · rev. #${s1['revealed']}',
   );
-  if (s1['muqattaat'] != null)
+  if (s1['muqattaat'] != null) {
     out.writeln('- **Muqaṭṭaʿāt:** ${(s1['muqattaat'] as Json)['arabic']}');
+  }
   if (s1['sajdah'] != null) out.writeln('- **Sajdah:** #${(s1['sajdah'] as Json)['index']}');
   out.writeln('\n## Editions & Rasm');
   for (final p in (st['2_editions_and_rasm'] as List).cast<Json>()) {

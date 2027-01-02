@@ -99,14 +99,16 @@ Future<Json> _runSemiticCognates(Library library, Json a) async {
   final textB = (a['text_b'] as String).trim();
   final langA = SemiticLanguage.parse(a['lang_a'] as String? ?? 'ar');
   final langB = SemiticLanguage.parse(a['lang_b'] as String? ?? 'hbo');
-  if (langA == null)
+  if (langA == null) {
     throw UserError(
       'Unsupported Semitic language "${a['lang_a']}". Use ar, hbo, arc, syr, or gez.',
     );
-  if (langB == null)
+  }
+  if (langB == null) {
     throw UserError(
       'Unsupported Semitic language "${a['lang_b']}". Use ar, hbo, arc, syr, or gez.',
     );
+  }
 
   final analysis = alignSemiticCognates(textA, langA, textB, langB);
   final showLex = _qYes(a['lexicon']);
