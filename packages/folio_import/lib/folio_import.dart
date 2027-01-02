@@ -75,6 +75,7 @@ export 'src/scanned_columns.dart'
 export 'src/migne_greek.dart';
 export 'src/elyot.dart';
 export 'src/ocr.dart' hide brokenWords;
+export 'src/ocr_quality.dart';
 export 'src/perseus_lexicon.dart' show PerseusLexicon, importElementaryLewis;
 export 'src/persian.dart';
 export 'src/plato.dart';

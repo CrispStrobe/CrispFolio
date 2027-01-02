@@ -50,6 +50,7 @@ export 'src/lexical_structure.dart';
 export 'src/lexicon.dart';
 export 'src/learning.dart';
 export 'src/licence.dart';
+export 'src/ocr_quality_score.dart';
 export 'src/links.dart';
 export 'src/line_layout.dart';
 export 'src/line_projection.dart';

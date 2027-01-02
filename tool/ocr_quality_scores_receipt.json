@@ -1,0 +1,31 @@
+{
+  "method": "text-only-char4gram-v1",
+  "generated": "2027-01-02",
+  "kaggle_cpu_kernel": "chr1s4/folio-ocr-quality-corpus",
+  "followup_kernels": [
+    "chr1s4/folio-ocr-quality-retry",
+    "chr1s4/folio-ocr-quality-fix"
+  ],
+  "manifest_rows": 16666,
+  "scored_ok": 16666,
+  "failed": 0,
+  "collections": 81,
+  "files": {
+    "tool/ocr_quality_scores.jsonl.gz": {
+      "bytes": 874483,
+      "sha256": "4d67b567b4a7e78820c31f699b4c5771d473af03b4f4973d70175f825d63cdf5"
+    },
+    "tool/ocr_quality_scores.tsv.gz": {
+      "bytes": 796436,
+      "sha256": "c0571e3bf43bed7a158cc8d257ecf96758f1e4bc1eff1f25c8743c78a8f89a47"
+    },
+    "packages/folio_core/lib/src/ocr_scores.g.dart": {
+      "bytes": 1286439,
+      "sha256": "109b03dff23fe5a1d5c4e91c7e3c4a78b7981bcc61c0941dfb8363948d3ed06f"
+    },
+    "docs/OCR_QUALITY_SCORES.md": {
+      "bytes": 11049,
+      "sha256": "d3d1becef12ea0a4b943b47495a93a944e9f3d191f4e4716abc755f98e78b486"
+    }
+  }
+}

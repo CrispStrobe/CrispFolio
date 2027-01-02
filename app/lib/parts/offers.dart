@@ -188,6 +188,40 @@ Future<void> _tell(
 
 String describe(PackInfo i) => [?i.author, ?i.shownEdition].join(' · ');
 
+/// Compact measured text/OCR quality summary, used in browsers and metadata dialogs.
+String qualityScoreText(OcrQualityScore q) => [
+  if (q.bpc != null) '${q.bpc!.toStringAsFixed(2)} ${tr('bits/char')}',
+  if (q.junkPercent != null) '${q.junkPercent!.toStringAsFixed(2)}% ${tr('junk tokens')}',
+  if (q.vowellessPercent != null)
+    '${q.vowellessPercent!.toStringAsFixed(2)}% ${tr('vowelless tokens')}',
+  if (q.weirdPermille != null) '${q.weirdPermille!.toStringAsFixed(2)}‰ ${tr('odd characters')}',
+  if (q.chars != null) tr('sample {0} chars', [grouped(q.chars!)]),
+].join(' · ');
+
+class _MeasuredQualityLine extends StatelessWidget {
+  const _MeasuredQualityLine({required this.id, required this.initial, required this.builder});
+
+  final String id;
+  final OcrQualityScore? initial;
+  final Widget Function(OcrQualityScore score) builder;
+
+  @override
+  Widget build(BuildContext context) {
+    if (initial case final score?) {
+      return score.hasMetrics ? builder(score) : const SizedBox.shrink();
+    }
+    return FutureBuilder<OcrQualityScore?>(
+      future: loadOcrQualityScoreFor(id),
+      builder: (context, snapshot) {
+        if (snapshot.data case final score? when score.hasMetrics) {
+          return builder(score);
+        }
+        return const SizedBox.shrink();
+      },
+    );
+  }
+}
+
 /// The credit for something quoted from the text or dictionary [info].
 class SourceCredit extends StatelessWidget {
   const SourceCredit(this.info, {super.key, this.name});
@@ -273,6 +307,7 @@ class OfferTile extends StatelessWidget {
                   ?from,
                   info.licence.name,
                   if (local == null) decimal(entry.size) else tr('Open local file'),
+                  if (isPoorOcrInfo(info)) tr('Poor OCR'),
                 ].join(' · '),
               ),
               if (entry.verifiedArchive case final url?
@@ -474,6 +509,19 @@ Future<void> showAbout(
                 if (layers.isNotEmpty) line(tr('Layers'), layers.join(', ')),
                 if (annSummary.isNotEmpty) line(tr('Annotations'), annSummary),
                 line(tr('Licence'), '${info.licence.name} (${info.licence.id})'),
+                if (isPoorOcrInfo(info))
+                  line(
+                    tr('Text quality'),
+                    tr(
+                      'Poor OCR — raw machine transcription, not proofread. '
+                      'Garbled words and headers may remain.',
+                    ),
+                  ),
+                _MeasuredQualityLine(
+                  id: info.id,
+                  initial: info.ocrQuality,
+                  builder: (quality) => line(tr('Measured text score'), qualityScoreText(quality)),
+                ),
                 line(tr('Credit'), info.attribution),
                 for (final e in UsageReport(info).decisions.entries)
                   line(

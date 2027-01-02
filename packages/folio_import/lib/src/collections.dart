@@ -32,6 +32,7 @@ import 'mishneh_torah_gaps.g.dart';
 import 'neoplatonic.dart';
 import 'mtp.dart';
 import 'ocr.dart';
+import 'ocr_quality.dart';
 import 'persian.dart';
 import 'plato.dart';
 import 'quotations.dart';
@@ -63,10 +64,14 @@ import 'works/works.dart' as index;
 /// A text of a collection, as a line of the index describes it.
 /// `tool/generate_works.py` makes the index.
 class Work {
-  Work(this.row) : _cells = row.split('\t');
+  Work(this.row, {this.collection}) : _cells = row.split('\t');
 
   final String row;
   final List<String> _cells;
+
+  /// The collection the row came from, when known. Used for collection-wide
+  /// OCR-quality rules that are recorded on the collection record itself.
+  final String? collection;
 
   String? _cell(int i) => switch (_cells.elementAtOrNull(i)) {
     null || '' => null,
@@ -107,6 +112,20 @@ class Work {
   String? get description => _cell(13);
   String? get sourceUrl => _cell(14);
   String? get datasetParser => _cell(15);
+
+  /// Whether this edition's machine transcription is of poor, unproofread
+  /// quality. Uses the explicit release flag when present, then provenance,
+  /// quality label and scan path.
+  bool get poorOcr =>
+      _cell(16) == 'poor-ocr' ||
+      isPoorOcrWork(
+        collection: collection,
+        id: id,
+        place: place,
+        description: description,
+        edition: edition,
+        credit: credit,
+      );
 
   // The searchable metadata is normalized once, not once per keystroke.
   late final String searchText = _workSearchText(this);
@@ -181,6 +200,10 @@ class Collection {
                   _bothScriptsNote
                 else
                   note,
+              if (work.poorOcr &&
+                  !packs!.notes.any(isPoorOcrNote) &&
+                  !isPoorOcrText(packs!.notes.join(' ')))
+                poorOcrNote,
             ],
           ),
           madeAt: packs!.at,
@@ -257,8 +280,8 @@ class Collection {
             'speculative-philosophy-a',
             'speculative-philosophy-b',
           }.contains(id)
-          ? [...notes, ?work.description]
-          : [...notes, if (_isMended(work)) _mendedNote],
+          ? [...notes, if (work.poorOcr) poorOcrNote, ?work.description]
+          : [...notes, if (work.poorOcr) poorOcrNote, if (_isMended(work)) _mendedNote],
     ),
     (info, fetch) async {
       final result = await _build(info, work, fetch);
@@ -303,7 +326,7 @@ Map<String, List<Work>> decodeReaderIndex(
     if (tab < 1) throw const FormatException('Incomplete reader index');
     final id = line.substring(0, tab);
     if (collection == null || collection == id) {
-      (result[id] ??= []).add(Work(line.substring(tab + 1)));
+      (result[id] ??= []).add(Work(line.substring(tab + 1), collection: id));
     }
   }
   return {for (final entry in result.entries) entry.key: List<Work>.unmodifiable(entry.value)};
@@ -332,7 +355,7 @@ Future<List<Work>> worksOf(Collection collection) async {
     final rows = await index.rowsOf(id);
     return _loadedWorks[id] = List<Work>.unmodifiable([
       for (final row in const LineSplitter().convert(rows))
-        if (row.isNotEmpty) Work(row),
+        if (row.isNotEmpty) Work(row, collection: id),
     ]);
   }();
   try {
@@ -371,7 +394,7 @@ Iterable<CatalogueEntry> _sourceEntries(
   final collection = collections.firstWhere((c) => c.id == id);
   for (final row in const LineSplitter().convert(rows)) {
     if (row.isEmpty) continue;
-    final work = Work(row);
+    final work = Work(row, collection: id);
     if (include == null || include(work.id)) yield collection.entry(work);
   }
 }
@@ -548,10 +571,10 @@ CatalogueEntry entryOf(String ticket) {
     return _catalogueById[ticket] ??
         (throw StateError('This edition is missing from the catalogue.'));
   }
+  final colId = ticket.substring(0, tab);
   final collection =
-      _collectionsById[ticket.substring(0, tab)] ??
-      (throw StateError('This edition is missing from the catalogue.'));
-  return collection.entry(Work(ticket.substring(tab + 1)));
+      _collectionsById[colId] ?? (throw StateError('This edition is missing from the catalogue.'));
+  return collection.entry(Work(ticket.substring(tab + 1), collection: colId));
 }
 
 /// The entry of the catalogue or of a collection that gives the pack [id].
