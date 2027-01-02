@@ -106,7 +106,7 @@ def _candidates(line, next_line):
     return changes
 
 
-def build_review(pages, *, edition_id=REVIEW_ID, source_witness='bamberg'):
+def build_review(pages, *, edition_id=REVIEW_ID, source_witness='bamberg', title=None):
     """Use each sourceRef as the editable passage reference of the derived pack."""
     if source_witness not in SOURCE_WITNESSES:
         raise ValueError(f'Unsupported pilot source witness: {source_witness!r}')
@@ -122,8 +122,8 @@ def build_review(pages, *, edition_id=REVIEW_ID, source_witness='bamberg'):
     file_desc = _element(header, 'fileDesc')
     title_stmt = _element(file_desc, 'titleStmt')
     restored = any(line.get('restoredFrom') for page in pages for line in page['lines'])
-    title = 'Dux neutrorum (1520) · pilot review'
-    _element(title_stmt, 'title', title + (' · restored layout' if restored else ''))
+    default_title = 'Dux neutrorum (1520) · pilot review' + (' · restored layout' if restored else '')
+    _element(title_stmt, 'title', title or default_title)
     _element(title_stmt, 'author', 'Moses Maimonides')
     resp_stmt = _element(title_stmt, 'respStmt', **{f'{{{XML_NS}}}id': 'pilot'})
     _element(resp_stmt, 'resp', 'Unreviewed machine proposals')
@@ -189,6 +189,12 @@ def build_review(pages, *, edition_id=REVIEW_ID, source_witness='bamberg'):
                 note = _element(node, 'note', f"Image-reviewed body line restored from {restoration['sourceLine']}. ",
                                 type='pilot-layout-restoration')
                 _element(note, 'ref', 'Source facsimile', target=source_url)
+                if review := restoration.get('transcriptionReview'):
+                    confidence = 'low' if review['unclear'] else 'medium'
+                    message = ('Unresolved glyphs. ' if review['unclear'] else '')
+                    message += 'Provisional agent transcription from the image. '
+                    _element(node, 'note', (message + review['notes']).strip(),
+                             type='transcription-review', cert=confidence)
             if line['diplomatic'] != line['reading'] or candidates:
                 _element(node, 'note', f"{witness_name} {reference} diplomatic reading: {line['diplomatic']}",
                          type='pilot-source')
