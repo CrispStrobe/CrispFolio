@@ -5,6 +5,8 @@ import 'package:folio_core/folio_core.dart';
 import 'report.dart';
 import 'tokenise.dart';
 
+part 'quran_english_collation.dart';
+
 /// Reads the translation tables of the Berean Standard Bible: one row for each
 /// Hebrew, Aramaic and Greek word, with the English phrase that renders it.
 ///
@@ -198,12 +200,23 @@ ImportResult importQuran(String json, PackInfo info, {bool requireComplete = fal
       }
       final ref = '${chapter['id']}.${verse['id']}';
       // Preserve source gap notices without indexing them as translated words.
-      if (info.language == 'en' &&
-          const {'missing', 'not identifiable'}.contains(text.trim().toLowerCase())) {
+      final gap =
+          info.language == 'en' &&
+          const {'missing', 'not identifiable'}.contains(text.trim().toLowerCase());
+      final collation = requireComplete && info.language == 'en' && (gap || j < 2)
+          ? _collateOpening(info, ref, text, gap)
+          : null;
+      final start = result.pack.tokenCount;
+      if (gap) {
         result.pack.passage(ref, lead: '[${text.trim()}]');
         result.warn('Missing ayah text');
       } else {
-        addPassage(result.pack, ref, text.trim());
+        addPassage(result.pack, ref, collation?.replacement ?? text.trim());
+      }
+      if (collation != null) {
+        result.pack.annotations.add(
+          Annotation('note', start, result.pack.tokenCount, collation.note),
+        );
       }
       if (verse['footnotes'] case final String n when n.trim().isNotEmpty) {
         final pack = result.pack;

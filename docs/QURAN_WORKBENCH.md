@@ -6,7 +6,7 @@ CrispFolio provides an offline-first scholarly workbench for Quranic texts, *taf
 
 ### Reading and source quality
 
-The historical registry uses `readerId` for available digital editions. Readers can use that ID with `#/read/`. A historical record alone makes no claim of an available text. The English Palmer, Sale and Yusuf Ali reader routes retain their original IDs. Both feeds truncate some chapter initials. Palmer also has seven editorial gap labels. New imports keep these notices visible in brackets and exclude them from word counts. Reimport older copies to apply the change.
+The historical registry uses `readerId` for available digital editions. Readers can use that ID with `#/read/`. A historical record alone makes no claim of an available text. The English Palmer, Sale and Yusuf Ali reader routes retain their original IDs. New catalogue imports [restore independently verified opening letters](QURAN_COLLATION.md) with the provider readings in verse notes. Palmer has seven documented gaps. New imports keep these notices visible in brackets and exclude them from word counts. Reimport older copies to apply the change.
 
 Choose Quran recitation to stream one ayah at a time from EveryAyah.com. Playback stops at the end of the sura. Offline-only mode prevents streaming. To check playback and automatic advance, set `FOLIO_AUDIO_LIVE=1` when running `tool/reader_quran_smoke.mjs`. Set `FOLIO_LIVE=1` for external Quran source tests.
 

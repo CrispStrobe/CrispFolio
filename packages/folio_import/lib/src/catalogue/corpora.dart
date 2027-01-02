@@ -433,9 +433,11 @@ CatalogueEntry _koran(String id, String file, String title, String author) => Ca
     attribution: 'Public domain, from risan/quran-json',
     notes: [
       if (file == 'en-palmer')
-        'The source marks seven ayahs as missing or unidentified (16:85, 23:95, 24:42, 30:1, 54:16, 54:17, 54:21).',
+        'The 1880 Palmer edition has no separate wording for seven ayahs (16:85, 23:95, 24:42, 30:1, 54:16, 54:17, 54:21).',
       if (const {'en-palmer', 'en-sale', 'en-yusuf-ali'}.contains(file))
-        'Some opening letters are truncated in this transcription. Check another edition.',
+        'Opening letters restored only where independently attested. Verse notes preserve original readings and sources.',
+      if (file == 'en-yusuf-ali')
+        'The checked Yusuf Ali transcription also lacks the initials of 27:1. No letters were supplied.',
     ],
     source: 'https://quran.datatins.com/translations/$file/',
   ),

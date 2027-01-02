@@ -37,7 +37,7 @@ The [Latin Dux neutrorum witness release](DUX_WITNESS_PIPELINE.md#read-and-edit-
 | `quran`, `quran-uthmani`, `quran-simple-clean`, `quran-uthmani-min` (local files) | Tanzil, from risan/quran-json | CC BY 3.0 | Unchanged, with a link to tanzil.net |
 | `quran-wikisource` | Arabic Wikisource via `fawazahmed0/quran-api` (`cstr/crispfolio-sources` @ `65d952e7`) | CC BY-SA 4.0 | Tier B opt-in vocalized Arabic (6,236 ayahs); excluded from store builds |
 | `pickthall`, `rodwell` | `cstr/crispfolio-sources` @ `65d952e7` | Public domain | Verified against the pinned file digests |
-| `quran-en-palmer`, `quran-en-sale`, `quran-en-yusuf-ali` | risan/quran-json | Public domain | Some chapter initials are incomplete. Palmer contains seven gap notices. |
+| `quran-en-palmer`, `quran-en-sale`, `quran-en-yusuf-ali` | risan/quran-json | Public domain | [Collated opening initials and seven documented Palmer gaps](QURAN_COLLATION.md). |
 | `qac-standoff` | Quranic Arabic Corpus v0.4 (Kais Dukes) via `mustafa0x/quran-morphology`, mirrored in `cstr/crispfolio-sources` @ `65d952e7` | GPL-3.0-or-later | Tier B decoupled stand-off morphology (130,030 segments, surface Arabic stripped) + 1,651-root lexicon; excluded from store builds |
 | Sablukov, Krachkovsky, Kanzul Iman, Mahmud ul Hasan, Keyzer | [risan/quran-json](https://quran.datatins.com/translations/index.json) | Public domain | |
 | 18 QuranEnc translations in DE, ES, FA, FR, HI, ID, PT, TR, UR and ZH (local files) | [QuranEnc](https://quranenc.com/en/home/about/publishing) | Publisher terms | Unchanged, with credit and version. See [Quran imports](#quran-imports) |
