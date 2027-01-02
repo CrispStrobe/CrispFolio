@@ -18,6 +18,14 @@ enum BenchmarkEncoder {
     xlwa.modelSha,
     'BSD-3-Clause',
   ),
+  dragoman(
+    'dragoman',
+    'open-greek/dragoman',
+    'd99cc149eb0ca45ab5f6fd7ab715acaa4efe816f',
+    270501184,
+    '71a2699b4e617430e9c535f31526fc86d68fdef9ef1f7b021b40f22389b1af6b',
+    'CC-BY-4.0',
+  ),
   e5Small(
     'e5-small',
     'cstr/multilingual-e5-small-GGUF',

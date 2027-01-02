@@ -21,7 +21,7 @@ void main(List<String> arguments) {
       args.length > 2 ||
       (encoder != BenchmarkEncoder.awesomeAlign && args.length != 2)) {
     stderr.writeln(
-      'Usage: dart run tool/benchmark_alpheios_alignment.dart <converted scratch JSON> [verified GGUF] [--encoder=awesome-align|e5-small]',
+      'Usage: dart run tool/benchmark_alpheios_alignment.dart <converted scratch JSON> [verified GGUF] [--encoder=awesome-align|e5-small|dragoman]',
     );
     exitCode = 64;
     return;
@@ -88,6 +88,8 @@ void main(List<String> arguments) {
       'bytes': encoder.bytes,
       'sha256': encoder.sha,
       'licence': encoder.licence,
+      if (encoder == BenchmarkEncoder.dragoman)
+        'encoderNote': 'CrispEmbed layer 8 export with Q8_0 encoder and embedding table',
       if (encoder == BenchmarkEncoder.e5Small)
         'encoderNote': 'final-layer contextual token vectors, not pooled E5 sentence embeddings',
       ...evaluateModelMethods(model, pair, dev, test),

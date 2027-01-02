@@ -13,7 +13,7 @@ void main(List<String> arguments) {
   final (encoder: encoder, positional: args) = BenchmarkEncoder.parse(arguments);
   if (args.length != 2 && args.length != 4 && args.length != 5) {
     stderr.writeln(
-      'Usage: dart run tool/benchmark_ugarit_models.dart <local Ugarit checkout> <GGUF> [devRows testRows [en|la|pt]] [--encoder=awesome-align|e5-small]',
+      'Usage: dart run tool/benchmark_ugarit_models.dart <local Ugarit checkout> <GGUF> [devRows testRows [en|la|pt]] [--encoder=awesome-align|e5-small|dragoman]',
     );
     exitCode = 64;
     return;
@@ -82,6 +82,8 @@ void main(List<String> arguments) {
       'modelBytes': encoder.bytes,
       'modelSha256': encoder.sha,
       'modelLicence': encoder.licence,
+      if (encoder == BenchmarkEncoder.dragoman)
+        'encoderNote': 'CrispEmbed layer 8 export with Q8_0 encoder and embedding table',
       if (encoder == BenchmarkEncoder.e5Small)
         'encoderNote': 'final-layer contextual token vectors, not pooled E5 sentence embeddings',
       'mode':

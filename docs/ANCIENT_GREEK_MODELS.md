@@ -6,10 +6,26 @@ Review of the [Hugging Face Ancient Greek catalogue](https://huggingface.co/mode
 
 These experiments ran on a Colab CPU, with reference dumps before GGML replay. No model weights ship with these branches. The 12B translation trial is deferred.
 
-- [Historical OCR and compact x1](https://github.com/CrispStrobe/CrispEmbed/blob/57f7565f7/HISTORY.md) matched the reference outputs on synthetic line images. PP-OCRv6 needs an F32 backbone. PG and x1 have standalone CPU runners. Confirm line segmentation and accuracy on real scans before adding reader downloads.
-- [Dragoman](https://github.com/CrispStrobe/CrispEmbed/blob/57f7565f7/docs/word-alignment.md) preserved 18 links with Q8 encoder matrices and a Q4_K token table. This measures implementation agreement. It does not establish accuracy on unseen dialogues.
-- [MiniCPM5](https://github.com/CrispStrobe/CrispEmbed/blob/57f7565f7/docs/greco-roman.md) passed the first-token probe at F16. Two smaller variants missed the intermediate tolerance. Keep experimental translations out of the catalogue.
-- [Both MMS voices](https://github.com/CrispStrobe/CrispASR/blob/9c67b48fe/docs/mms-grc.md) matched durations on two prompts. Preserve the measured precision floors and noncommercial restrictions. Listening tests and browser measurements remain open.
+- [Historical OCR and compact x1](https://github.com/CrispStrobe/CrispEmbed/blob/240634760/HISTORY.md) matched the reference outputs on synthetic line images. PP-OCRv6 needs an F32 backbone. PG has a standalone CPU runner. Greek Compact x1 also has a native line-recognition API. Confirm line segmentation and accuracy on real scans before adding reader downloads.
+- [Dragoman](https://github.com/CrispStrobe/CrispEmbed/blob/240634760/docs/word-alignment.md) preserved 18 links with Q8 encoder matrices and a Q4_K token table. This measures implementation agreement. It does not establish accuracy on unseen dialogues.
+- [MiniCPM5](https://github.com/CrispStrobe/CrispEmbed/blob/240634760/docs/greco-roman.md) passed the first-token probe at F16. Two smaller variants missed the intermediate tolerance. Keep experimental translations out of the catalogue.
+- [Both MMS voices](https://github.com/CrispStrobe/CrispASR/blob/ab3bd30f2/docs/mms-grc.md) matched durations on two prompts. Preserve the measured precision floors and noncommercial restrictions. The [CFVOICE1 desktop reader](https://github.com/CrispStrobe/CrispASR/blob/ab3bd30f2/examples/grc-voice/README.md) uses a separate file. Its ASR readback exceeded the error limit. Listening tests and browser measurements remain open.
+
+### Local verification
+
+For scanned Greek, follow the [compact x1 conversion and replay](https://github.com/CrispStrobe/CrispEmbed/blob/240634760/models/greek_compact.md). Select the local GGUF in recognition settings with automatic detection or **Greek Compact x1 (grc)**. The CLI accepts `--engine=greek_compact`. This requires a segmenter and a native library exporting `greek_compact_ocr_*`. The recognizer works on individual lines. It reports no calibrated confidence.
+
+For Dragoman, follow the [pinned conversion and reference dump](https://github.com/CrispStrobe/CrispEmbed/blob/240634760/docs/word-alignment.md#dragoman) on a CPU worker. Start with the F32 comparison. Use a separate all-Q8_0 export for Dart. The native engine can also read the mixed Q4_K token table. The scripts below use local files only.
+
+```sh
+crispembed-quantize dr-f32.gguf dr-q8.gguf q8_0
+crispembed-diff-dragoman dr-q8.gguf refs.gguf --quantized
+dart run tool/check_dragoman.dart dr-q8.gguf refs.gguf
+dart run tool/check_dragoman.dart dr-table.gguf refs.gguf /path/to/libcrispembed.so
+dart run tool/benchmark_ugarit_models.dart /path/to/Alignment-Gold-Standards dr-q8.gguf 12 24 en --encoder=dragoman
+```
+
+The [benchmark](../tool/benchmark_ugarit_models.dart) checks the GGUF against the [registered digest](../tool/alignment_model_eval.dart) and uses the [pinned Ugarit revision](https://github.com/UgaritAlignment/Alignment-Gold-Standards/tree/71ecd92479ae7025a6d3a3b340edf14ffe148281). Four synthetic pairs check agreement with the upstream extraction algorithm. Independently annotated pairs are needed to judge alignment quality. No new reader downloads are enabled by this test.
 
 ## First trials
 

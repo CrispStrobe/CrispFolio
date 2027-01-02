@@ -73,7 +73,7 @@ void main(List<String> args) {
       'developmentRows': dev.length,
       'testRows': test.length,
       'encoders': [
-        for (final encoder in BenchmarkEncoder.values)
+        for (final encoder in [BenchmarkEncoder.awesomeAlign, BenchmarkEncoder.e5Small])
           {
             'id': encoder.id,
             'repository': encoder.repository,
