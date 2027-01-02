@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 REPO = "cstr/crispfolio-sources"
-DATE = "2027-01-01"
+DATE = "2027-01-02"
 PLAN = "https://github.com/CrispStrobe/CrispFolio/blob/main/PLAN.md"
 PAIRS_FILE = Path(__file__).with_name("standoff_alignment_pairs.json")
 
@@ -27,12 +27,32 @@ def run(cmd: list[str]) -> str:
     return proc.stdout.strip()
 
 
+def _build_dataset_index_tsv(out_tsv: Path) -> Path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import build_dataset_index as bdi
+    from huggingface_hub import HfApi
+
+    api = HfApi(token=os.environ.get("HF_TOKEN"))
+    rev = api.repo_info(REPO, repo_type="dataset").sha
+    authors, works, variants, sources = (
+        bdi.dataset_rows(rev, t) for t in ("authors", "works", "variants", "sources")
+    )
+    reader = bdi.reader_rows(bdi.ROOT / "packages/folio_import/lib/src/works")
+    extra = bdi.additional_reader_rows(authors, works, sources, variants, reader, rev)
+    lines = [f"{col}\t{row}" for col, row in extra if col == "dataset-etext"]
+    out_tsv.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"Built dataset-etext index ({len(lines)} rows at HF {rev[:8]}) -> {out_tsv}", flush=True)
+    return out_tsv
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--pairs", type=Path, default=PAIRS_FILE)
     ap.add_argument("--work-dir", type=Path, default=Path("/tmp/crispfolio-standoff"))
     ap.add_argument("--encoder", default="e5", choices=("auto", "none", "labse", "e5", "bge-m3"))
     ap.add_argument("--only", help="Comma-separated subset of pair IDs to run")
+    ap.add_argument("--dataset-index", type=Path, help="Optional dataset-etext TSV index")
+    ap.add_argument("--lane", default="PAIR-07", help="Roadmap lane label for HF commit & audit receipt")
     ap.add_argument("--publish", action="store_true")
     args = ap.parse_args()
 
@@ -47,6 +67,15 @@ def main() -> None:
     out_dir = work_dir / "alignments"
     for d in (cache_dir, exports_dir, out_dir):
         d.mkdir(parents=True, exist_ok=True)
+
+    needs_dataset_index = any(
+        p["sourceId"].startswith("dataset-etext.") or p["targetId"].startswith("dataset-etext.")
+        for p in pairs
+    )
+    dataset_index_path: Path | None = args.dataset_index
+    if needs_dataset_index and dataset_index_path is None:
+        dataset_index_path = _build_dataset_index_tsv(work_dir / "dataset_etext_index.tsv")
+    ds_args = ["--dataset-index", str(dataset_index_path)] if dataset_index_path else []
 
     # 0. Compile Dart pack exporter/verifier AOT once (eliminates 30x JIT startup overhead)
     exporter_bin = work_dir / "export_pack_tokens"
@@ -67,11 +96,13 @@ def main() -> None:
                 str(exporter_bin),
                 "export", wid, str(out_json),
                 "--cache-dir", str(cache_dir),
+                *ds_args,
             ])
             exported[wid] = out_json
 
     # 3. Load terminology & dense encoder ONCE, align each pair, and verify all 4 reader views in Dart
     sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import align_eckhart_cusa
     import align_pair
     import gzip
 
@@ -88,7 +119,20 @@ def main() -> None:
         print(f"Aligning {pid} ({p['sourceId']} <-> {p['targetId']})...", flush=True)
         src_data = json.loads(exported[p["sourceId"]].read_text(encoding="utf-8"))
         tgt_data = json.loads(exported[p["targetId"]].read_text(encoding="utf-8"))
-        doc, receipt = align_pair.align_packs(src_data, tgt_data, terms, encoder)
+        anchors = None
+        if p.get("anchorMode"):
+            anchors = align_eckhart_cusa.build_concordance_anchors(
+                src_data, tgt_data, p["anchorMode"]
+            )
+            print(f"  anchorMode={p['anchorMode']}: {len(anchors)} concordance sections", flush=True)
+            if not anchors:
+                raise RuntimeError(f"Zero concordance anchors found for {pid} ({p['anchorMode']})")
+        doc, receipt = align_pair.align_packs(
+            src_data, tgt_data, terms, encoder, anchored_sections=anchors
+        )
+        if anchors is not None:
+            receipt["anchorMode"] = p["anchorMode"]
+            receipt["anchoredSections"] = len(anchors)
         payload = json.dumps(doc, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
         raw_bytes = gzip.compress(payload, compresslevel=6, mtime=0)
         align_path.write_bytes(raw_bytes)
@@ -101,6 +145,7 @@ def main() -> None:
             str(exporter_bin),
             "verify", p["sourceId"], p["targetId"], str(align_path),
             "--cache-dir", str(cache_dir),
+            *ds_args,
         ])
         verify_json = json.loads(verify_out.splitlines()[-1])
         repo_path = f"alignments/{pid}.align.json.gz"
@@ -179,7 +224,7 @@ def main() -> None:
 
         audit = {
             "plan": PLAN,
-            "lane": "PAIR-07",
+            "lane": args.lane,
             "date": DATE,
             "parent": parent,
             "encoder": args.encoder,
@@ -204,7 +249,7 @@ def main() -> None:
                 revision="main",
                 parent_commit=parent,
                 operations=ops,
-                commit_message=f"PAIR-07: publish {len(results)} verified 4-level stand-off alignments ({args.encoder})",
+                commit_message=f"{args.lane}: publish {len(results)} verified 4-level stand-off alignments ({args.encoder})",
             )
             break
         except HfHubHTTPError as exc:
