@@ -2118,11 +2118,11 @@ const french = {
   'Choose an OpenAI-compatible service such as OpenRouter above to use two-pass LLM OCR.': 'Choisissez ci-dessus un service compatible OpenAI tel qu’OpenRouter pour utiliser l’OCR LLM en deux passes.',
   'On-device OCR (CrispEmbed GGUF)': 'OCR sur l’appareil (CrispEmbed GGUF)',
   'Protected terms (comma-separated)': 'Termes protégés (séparés par des virgules)',
-  'Recognizer GGUF (ppocrv6, TrOCR, Qwen3.5 / Medusa)':
-      'GGUF de reconnaissance (ppocrv6, TrOCR, Qwen3.5 / Medusa)',
+  'Recognizer GGUF': 'GGUF de reconnaissance',
   'Replace with': 'Remplacer par',
-  'Segmenter GGUF (Kraken BLLA or Eynollah, optional for line boxes)':
-      'GGUF de segmentation (Kraken BLLA ou Eynollah, facultatif avec boîtes de lignes)',
+  'Line segmenter GGUF': 'GGUF de segmentation en lignes',
+  'For page scans, choose Kraken BLLA or Eynollah. Skip this if you supply line boxes.': 'Pour les pages numérisées, choisir Kraken BLLA ou Eynollah. Ce réglage est facultatif si les lignes sont déjà délimitées.',
+  'Greek Compact x1 reads polytonic Greek one line at a time. It does not report confidence scores.': 'Greek Compact x1 lit le grec polytonique ligne par ligne et ne fournit pas de score de confiance.',
   'Whole words only': 'Mots entiers uniquement',
   '{0} passages to update · {1} proofread skipped · {2} protected skipped':
       '{0} passages à modifier · {1} relus ignorés · {2} protégés ignorés',

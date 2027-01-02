@@ -19,7 +19,9 @@ The isolated articles ἡ and τὰ were unusually quiet. The reader also clippe
 
 ### Local verification
 
-For scanned Greek, follow the [compact x1 conversion and replay](https://github.com/CrispStrobe/CrispEmbed/blob/240634760/models/greek_compact.md). Select the local GGUF in recognition settings with automatic detection or **Greek Compact x1 (grc)**. The CLI accepts `--engine=greek_compact`. This requires a segmenter and a native library exporting `greek_compact_ocr_*`. The recognizer works on individual lines. It reports no calibrated confidence.
+For scanned Greek, follow the [compact x1 conversion and replay](https://github.com/CrispStrobe/CrispEmbed/blob/85e878109/models/greek_compact.md). Select the local GGUF in recognition settings with automatic detection or **Greek Compact x1 (grc)**. The CLI accepts `--engine=greek_compact`. This requires a segmenter and a native library exporting `greek_compact_ocr_*`. The recognizer works on individual lines. It reports no calibrated confidence.
+
+To check the library used by the app on a Linux CPU worker, run [check_greek_compact.sh](../native/check_greek_compact.sh) from the pinned recursive CrispEmbed checkout. Use the absolute path to the script in the CrispFolio checkout. The test builds the Folio target, checks the Eynollah and Greek exports, generates reference tensors, then compares full and mixed precision on the same four synthetic lines. For offline workers, set `GREEK_COMPACT_INPUTS` to an absolute directory containing the pinned `greekocr/train` sources and `assets` from the replay instructions. An exported source tree must include the commit ID in `SOURCE_REVISION`. No model weights are bundled with the reader.
 
 For Dragoman, follow the [pinned conversion and reference dump](https://github.com/CrispStrobe/CrispEmbed/blob/240634760/docs/word-alignment.md#dragoman) on a CPU worker. Start with the F32 comparison. Use a separate all-Q8_0 export for Dart. The native engine can also read the mixed Q4_K token table. The scripts below use local files only.
 

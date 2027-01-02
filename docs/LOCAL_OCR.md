@@ -40,6 +40,7 @@ A line recognizer and a whole-page model can differ because of layout as well as
 | Independent experimental print | **MiniCPM-OCR 1.0 Q8** | ~1.53 GB; requires `CRISPEMBED_MINICPM_OCR=1` |
 | Layout region detection | **Heron F32** | ~169 MB, optional alongside full-page recognizers |
 | Historical print & Fraktur | **Eynollah** text-line + OCR GGUF | ~128 MB; finds columns, preserves `ſ`, outputs baselines |
+| Polytonic Greek print | [Greek Compact x1](ANCIENT_GREEK_MODELS.md#local-verification) | Local GGUF and a separate line segmenter. Confidence is unavailable. |
 | Compact line OCR / HTR | **Tesseract LSTM** / **Kraken** / **TrOCR** GGUF | Pair with a **Kraken BLLA** or **Eynollah** line segmenter |
 
 Leave extra RAM beyond weight size for page decoding and OS overhead. Managed downloads verify exact byte length and SHA-256 checksums before installation.
@@ -59,7 +60,7 @@ Leave extra RAM beyond weight size for page decoding and OS overhead. Managed do
 | `--recognizer` | `$FOLIO_HTR_RECOGNIZER` | Path to a recognizer `.gguf` file or cached Lector alias (`lector-4b-v2-q8_0`) |
 | `--segmenter` | `$FOLIO_HTR_SEGMENTER` | Line segmenter `.gguf` (Kraken BLLA or Eynollah text-line); omit for full-page VLMs |
 | `--layout-model` | *(none)* | Optional Heron `.gguf` for full-page layout region annotations |
-| `--engine` | `auto` | `auto`, `ppocrv6`, `trocr`, `qwen35`, `qwen2vl`, `tesseract`, `eynollah`, `lector2b`, `lector4b`, `paddleocr-vl`, `minicpm`, or `llm` |
+| `--engine` | `auto` | `auto`, `ppocrv6`, `greek_compact`, `trocr`, `qwen35`, `qwen2vl`, `tesseract`, `eynollah`, `lector2b`, `lector4b`, `paddleocr-vl`, `minicpm`, or `llm` |
 | `--crop` | `band` | Line cropping mode: `band`, `polygon-mask`, or `baseline` (Kraken-style dewarping) |
 | `--folios` | *(all)* | Select a folio subset, e.g. `1r-10v,12r` |
 | `--doubt` | `0.75` | Confidence threshold below which lines are flagged for review |
@@ -88,7 +89,11 @@ folio transcribe scans/ --id=fraktur-1819 \
   --recognizer=/models/eynollah-ocr.gguf \
   --crop=baseline
 
-# 4. Opt-in remote two-pass LLM OCR (requires a service configured via `folio services`)
+# 4. Polytonic Greek lines with an independently selected segmenter
+folio transcribe page.png --id=greek-print --language=grc --engine=greek_compact \
+  --segmenter=/models/eynollah-textline.gguf --recognizer=/models/q8.gguf
+
+# 5. Opt-in remote two-pass LLM OCR (requires a service configured via `folio services`)
 folio transcribe scans/ --id=ms-draft --engine=llm --service=openrouter
 ```
 

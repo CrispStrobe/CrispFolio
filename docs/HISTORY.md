@@ -4,9 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-02 · Archived Roadmap Milestones & Receipts
 
-### Eynollah in the native library (2027-01-02)
+### Eynollah and Greek Compact x1 in the native library (2027-01-02)
 
-- [x] `native/build.sh` now builds a CrispEmbed that has the [Eynollah engines](LOCAL_OCR.md#2-choosing-a-local-recognizer-model). The source it used before did not, so the app could not run them. On one 1782 page the library reads all 29 lines as the CrispEmbed command does. The Linux x86-64 library has 5.5 MB. Greek Compact x1 is exported as soon as the pinned source contains it. It does not yet.
+Windows and POSIX builds now pin the [same CrispEmbed source](https://github.com/CrispStrobe/CrispEmbed/commit/85e8781090f471f21cc1245b279557ceacdaa587). The previous Eynollah integration matched CrispEmbed on 29 lines of a 1782 print. The new build also exposes the Greek Compact x1 line recognizer. See the [local OCR setup](LOCAL_OCR.md#2-choosing-a-local-recognizer-model) and [CPU replay](ANCIENT_GREEK_MODELS.md#local-verification).
 
 ### Codex Archives completed pilots & benchmarks (CA-01–03, CA-08)
 

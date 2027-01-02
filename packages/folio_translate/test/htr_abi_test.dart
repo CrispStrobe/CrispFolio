@@ -91,6 +91,23 @@ void main() {
     expect(lines.single.baseline.map((p) => p.y), [2, 2]);
   }, skip: _noCompiler);
 
+  test('Greek Compact auto detection preserves UTF-8 lines and unavailable confidence', () async {
+    final folder = await Directory.systemTemp.createTemp('folio-htr-test-');
+    addTearDown(() => folder.delete(recursive: true));
+    final lib = await _library(folder);
+    final seg = '${folder.path}/seg.gguf', rec = '${folder.path}/greek.gguf';
+    File(seg).writeAsBytesSync(_gguf({'general.architecture': 'eynollah_seg'}));
+    File(rec).writeAsBytesSync(_gguf({'general.architecture': 'greek_compact'}));
+    final kind = NativeHtrEngine.resolveKind(HtrRecognizerKind.auto, rec);
+    expect(kind, HtrRecognizerKind.greekCompact);
+    expect(NativeHtrEngine.supports(lib, recognizer: kind, segmenterModel: seg), isTrue);
+    final engine = NativeHtrEngine(lib, segmenterModel: seg, recognizerModel: rec);
+    addTearDown(engine.close);
+    final page = await engine.transcribeImage(Uint8List.fromList([42]));
+    expect(page.lines.single.text, 'λόγος');
+    expect(page.lines.single.confidence, -1);
+  }, skip: _noCompiler);
+
   test('Kraken models read a corrected line along its baseline', () async {
     final folder = await Directory.systemTemp.createTemp('folio-htr-test-');
     addTearDown(() => folder.delete(recursive: true));
@@ -245,6 +262,16 @@ int eynollah_ocr_baseline_path(void *p, const float **xy) {
   static const float path[] = {0,3,2,3.5f,4,3};
   *xy = path;
   return 3;
+}
+void *greek_compact_ocr_init(const char *s, int n) { return malloc(1); }
+void greek_compact_ocr_free(void *p) { free(p); }
+const char *greek_compact_ocr_recognize_raw_with_confidence(void *p, void *b, int w, int h, int c,
+                                                            int *n, float *confidence) {
+  static const char text[] = "λόγος";
+  if (c != 3 || !b || w < 1 || h < 1) return NULL;
+  *n = sizeof(text) - 1;
+  *confidence = -1;
+  return text;
 }
 void *ppocrv6_ocr_init(const char *s, int n) { return malloc(1); }
 void ppocrv6_ocr_free(void *p) { free(p); }

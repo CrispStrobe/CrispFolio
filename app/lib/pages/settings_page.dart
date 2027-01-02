@@ -575,7 +575,13 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
         TextField(
           controller: _rec,
           decoration: InputDecoration(
-            labelText: tr('Recognizer GGUF (ppocrv6, TrOCR, Qwen3.5 / Medusa)'),
+            labelText: tr('Recognizer GGUF'),
+            helperMaxLines: 5,
+            helperText: _htrKind == HtrRecognizerKind.greekCompact
+                ? tr(
+                    'Greek Compact x1 reads polytonic Greek one line at a time. It does not report confidence scores.',
+                  )
+                : null,
             suffixIcon: IconButton(
               tooltip: tr('Choose file'),
               icon: const Icon(Icons.folder_open_outlined),
@@ -589,7 +595,13 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
         TextField(
           controller: _seg,
           decoration: InputDecoration(
-            labelText: tr('Segmenter GGUF (Kraken BLLA or Eynollah, optional for line boxes)'),
+            labelText: tr('Line segmenter GGUF'),
+            helperMaxLines: 5,
+            helperText: _htrKind.isFullPageVlm
+                ? null
+                : tr(
+                    'For page scans, choose Kraken BLLA or Eynollah. Skip this if you supply line boxes.',
+                  ),
             suffixIcon: IconButton(
               tooltip: tr('Choose file'),
               icon: const Icon(Icons.folder_open_outlined),
