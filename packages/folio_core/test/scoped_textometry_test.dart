@@ -41,7 +41,13 @@ void main() {
   });
 
   test('unique context counts and scope are disjoint', () {
-    final result = collocationContextAnalysis([pack], query, window: 4, minFreq: 1, tokenScope: scope);
+    final result = collocationContextAnalysis(
+      [pack],
+      query,
+      window: 4,
+      minFreq: 1,
+      tokenScope: scope,
+    );
     expect(result.queryMatches, 2);
     expect(result.excludedNodeTokens, 2);
     expect(result.eligibleTokens, 3);
@@ -51,7 +57,13 @@ void main() {
       expect(row.table.toJson(), {'near_term': 1, 'near_other': 2, 'far_term': 0, 'far_other': 0});
       expect(row.score.logLikelihood, 0);
     }
-    final filtered = collocationContextAnalysis([pack], query, minFreq: 1, tokenScope: scope, excludeTerms: ['left']);
+    final filtered = collocationContextAnalysis(
+      [pack],
+      query,
+      minFreq: 1,
+      tokenScope: scope,
+      excludeTerms: ['left'],
+    );
     expect(filtered.eligibleTokens, result.eligibleTokens);
     expect(filtered.contextTokens, result.contextTokens);
     expect(filtered.rows.map((r) => r.score.word), unorderedEquals(['bridge', 'right']));
@@ -66,22 +78,52 @@ void main() {
     builder.passage('2');
     builder.token('adjacent');
     final p = Pack.open(builder.build());
-    final result = collocationContextAnalysis([p], query, window: 2, minFreq: 1, sortBy: AssociationMetric.logLikelihood);
+    final result = collocationContextAnalysis(
+      [p],
+      query,
+      window: 2,
+      minFreq: 1,
+      sortBy: AssociationMetric.logLikelihood,
+    );
     expect(result.queryMatches, 2);
     expect(result.excludedNodeTokens, 2);
     expect(result.eligibleTokens, 10);
     expect(result.contextTokens, 3);
     final rows = {for (final row in result.rows) row.score.word: row};
-    expect(rows['x']!.table.toJson(), {'near_term': 2, 'near_other': 1, 'far_term': 3, 'far_other': 4});
-    expect(rows['the']!.table.toJson(), {'near_term': 1, 'near_other': 2, 'far_term': 0, 'far_other': 7});
+    expect(rows['x']!.table.toJson(), {
+      'near_term': 2,
+      'near_other': 1,
+      'far_term': 3,
+      'far_other': 4,
+    });
+    expect(rows['the']!.table.toJson(), {
+      'near_term': 1,
+      'near_other': 2,
+      'far_term': 0,
+      'far_other': 7,
+    });
     expect(rows.keys, unorderedEquals(['x', 'the']));
-    final filtered = collocationContextAnalysis([p], query, window: 2, minFreq: 1, excludeTerms: ['the']);
+    final filtered = collocationContextAnalysis(
+      [p],
+      query,
+      window: 2,
+      minFreq: 1,
+      excludeTerms: ['the'],
+    );
     expect(filtered.eligibleTokens, 10);
     expect(filtered.contextTokens, 3);
     expect(filtered.rows.single.table.toJson(), rows['x']!.table.toJson());
     expect(filtered.rows.single.score, rows['x']!.score);
-    expect(collocationsFor([p], query, window: 2, minFreq: 1, opportunity: CollocationOpportunity.uniqueTokenContext),
-      unorderedEquals(result.rows.map((row) => row.score)));
+    expect(
+      collocationsFor(
+        [p],
+        query,
+        window: 2,
+        minFreq: 1,
+        opportunity: CollocationOpportunity.uniqueTokenContext,
+      ),
+      unorderedEquals(result.rows.map((row) => row.score)),
+    );
   });
 
   test('unique contexts never bridge excluded positions or passage boundaries', () {
@@ -92,11 +134,24 @@ void main() {
     builder.passage('2');
     builder.token('adjacent');
     final p = Pack.open(builder.build());
-    final result = collocationContextAnalysis([p], query, window: 4, minFreq: 1, tokenScope: {p: {0, 2, 3, 4}});
+    final result = collocationContextAnalysis(
+      [p],
+      query,
+      window: 4,
+      minFreq: 1,
+      tokenScope: {
+        p: {0, 2, 3, 4},
+      },
+    );
     expect(result.eligibleTokens, 3);
     expect(result.contextTokens, 1);
     expect(result.rows.single.score.word, 'near');
-    expect(result.rows.single.table.toJson(), {'near_term': 1, 'near_other': 0, 'far_term': 0, 'far_other': 2});
+    expect(result.rows.single.table.toJson(), {
+      'near_term': 1,
+      'near_other': 0,
+      'far_term': 0,
+      'far_other': 2,
+    });
   });
 
   test('signed G² distinguishes attraction and repulsion, handles zero cells', () {

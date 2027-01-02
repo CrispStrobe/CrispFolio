@@ -443,7 +443,11 @@ const _textometryCommand = Command(
       fallback: 'logdice',
     ),
     Param('window', 'Collocation window radius in tokens (1-20)', type: 'integer', fallback: 5),
-    Param('opportunity', 'Collocation population: token-context or legacy-window', fallback: 'token-context'),
+    Param(
+      'opportunity',
+      'Collocation population: token-context or legacy-window',
+      fallback: 'token-context',
+    ),
     Param('ca', 'yes: compute 2D Correspondence Analysis across texts/parts', fallback: 'no'),
     Param('limit', 'Most collocates to return, up to 100', type: 'integer', fallback: 25),
   ],
@@ -543,15 +547,17 @@ Future<Json> _textometry(Library library, Json a) async {
             tokenScope: tokenScope,
           )
         : null;
-    final colls = context?.rows.map((row) => row.score).toList() ?? collocationsFor(
-      packs,
-      q,
-      window: window,
-      sortBy: metric,
-      limit: limit,
-      excludeTerms: excludeTerms,
-      tokenScope: tokenScope,
-    );
+    final colls =
+        context?.rows.map((row) => row.score).toList() ??
+        collocationsFor(
+          packs,
+          q,
+          window: window,
+          sortBy: metric,
+          limit: limit,
+          excludeTerms: excludeTerms,
+          tokenScope: tokenScope,
+        );
     if (excludeTerms.isNotEmpty) out['exclude_terms'] = excludeTerms;
     out['query'] = rawQuery;
     out['metric'] = metricName;
@@ -657,9 +663,11 @@ String _showTextometry(Json r) {
   }
   final colls = _list(r, 'collocations');
   if (r['collocation_opportunity'] case final String opportunity) {
-    lines.add(opportunity == 'token-context'
-        ? 'Unique-token contexts; signed G² and context LogDice are descriptive.'
-        : 'Legacy window presence; corpus-token margins may be incompatible (heuristic only).');
+    lines.add(
+      opportunity == 'token-context'
+          ? 'Unique-token contexts; signed G² and context LogDice are descriptive.'
+          : 'Legacy window presence; corpus-token margins may be incompatible (heuristic only).',
+    );
   }
   if (colls.isNotEmpty) {
     lines.add('Collocations (sorted by ${r['metric']}):');

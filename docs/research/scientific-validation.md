@@ -13,7 +13,7 @@ reports separately if permanent retention is required.
 |---|---|
 | Every ordinary PR (existing CI) | Package/Reader tests, numeric correctness, seeded property tests, receipt and review-interface unit tests |
 | PR modifying the validation pipeline | Weekly suite against the actual merged PR checkout |
-| Weekly (Monday 03:25 UTC) | CQP exact spans and windows, quanteda keyness and historical/multilingual feature selection, paired 100k and 1M scale |
+| Weekly (Monday 03:25 UTC) | CQP exact spans and windows, quanteda keyness and historical/multilingual feature selection, four-language scikit-learn matrix comparison, SciPy collocation opportunity tables, paired 100k and 1M scale |
 | Monthly (2nd day, 03:35 UTC) | Weekly suite, Latin/Greek/Sanskrit grammar scorer parity, Latin reuse with Passim, Greek patristic retrieval with BM25, historical 100k and 1M scale; paired synthetic scale also at 2M tokens |
 | Manual release suite / published release | Monthly suite associated with the selected revision |
 
@@ -47,6 +47,16 @@ G² and log ratio, and exclusion of one candidate without changing denominators
 or another candidate's statistic. The seed is fixed; a failing case includes
 its input counts. These are synthetic mathematical checks, not research data.
 
+The context-collocation differential additionally exports 518 generated/edge
+contingency tables and two rows from a production overlap fixture and checks
+signed G² against SciPy's likelihood-ratio statistic (absolute tolerance 1e-9).
+The recurring report requires the observation digest and the complete receipt,
+as well as the four-language scikit-learn receipt for raw, per-10k and TF-IDF
+matrices. Missing evidence is a failed lane, even when a sibling check passes.
+The context-model default fixes inconsistent margins rather than selecting a
+ranking hyperparameter from a held-out sample. The comparison validates the
+specified arithmetic and fixture geometry, not relevance or significance.
+
 ## Local human review interface
 
 The existing Latin and Greek scripts generate hash-bound, shuffled ID panels and
@@ -79,9 +89,9 @@ The report separates exact numerical parity, candidate counts, known-positive
 recall and speed. It reports human precision as unavailable; it never equates
 retrieval selectivity with accuracy. It does not show missing/untested lanes as
 passed. The existing morphology comparison is scorer parity using pinned Stanza
-predictions, not a head-to-head independent quality claim. UDPipe, scikit-learn,
-citation detection, authored-relevance adjudication, broader language sampling,
-specialist Reader export receipts, genuine scoped textometry and real mobile/web
+predictions, not a head-to-head independent quality claim. UDPipe, citation detection, authored-relevance adjudication, broader language sampling,
+specialist Reader export receipts, directed context networks, historical context
+window validation and real mobile/web
 performance need their own preregistered checks. No new defaults are chosen
 from synthetic tests or a single held-out panel. Add lanes to the explicit
 report contract only once their expected artifacts and failure semantics are

@@ -440,21 +440,24 @@ class CollocationContingency {
     if (near == 0 || far == 0 || term == 0 || other == 0) return 0;
     double contribution(int observed, double expected) =>
         observed == 0 ? 0 : observed * math.log(observed / expected);
-    final g2 = math.max(0.0, 2 * (
-      contribution(nearTerm, near * term / n) +
-      contribution(nearOther, near * other / n) +
-      contribution(farTerm, far * term / n) +
-      contribution(farOther, far * other / n)
-    ));
+    final g2 = math.max(
+      0.0,
+      2 *
+          (contribution(nearTerm, near * term / n) +
+              contribution(nearOther, near * other / n) +
+              contribution(farTerm, far * term / n) +
+              contribution(farOther, far * other / n)),
+    );
     final determinant = nearTerm * farOther - nearOther * farTerm;
-    return determinant < 0 ? -g2 : determinant == 0 ? 0 : g2;
+    return determinant < 0
+        ? -g2
+        : determinant == 0
+        ? 0
+        : g2;
   }
 }
 
-typedef ContextCollocationRow = ({
-  CollocationScore score,
-  CollocationContingency table,
-});
+typedef ContextCollocationRow = ({CollocationScore score, CollocationContingency table});
 
 typedef CollocationContextResult = ({
   int queryMatches,

@@ -641,7 +641,9 @@ class _WordSketchPageState extends State<WordSketchPage> {
                   ),
                 const SizedBox(height: 24),
                 Text('Collocations (±$_window words)', style: theme.textTheme.titleMedium),
-                const Text('Unique context tokens; scores describe enrichment, not statistical significance.'),
+                const Text(
+                  'Unique context tokens; scores describe enrichment, not statistical significance.',
+                ),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
