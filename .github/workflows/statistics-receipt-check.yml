@@ -32,6 +32,9 @@ jobs:
       - run: dart pub get
       - run: flutter pub get
         working-directory: app
+      - name: Verify the collocation metrics and network labels
+        working-directory: app
+        run: flutter test --no-pub test/dh_workbench_ui_test.dart --plain-name WordSketchPage
       - name: Format touched sources
         run: |
           dart format packages/folio_core/lib/src/textometry.dart packages/folio_core/test/scoped_textometry_test.dart packages/folio_tools/lib/src/commands/dh_commands.dart packages/folio_tools/test/statistics_receipt_test.dart tool/study24_collocation_opportunity.dart
@@ -43,9 +46,6 @@ jobs:
           path: ${{ runner.temp }}/statistics-format.patch
       - run: dart test packages/folio_core/test/scoped_textometry_test.dart packages/folio_core/test/textometry_test.dart packages/folio_tools/test/statistics_receipt_test.dart packages/folio_tools/test/lexical_selection_commands_test.dart
       - run: dart analyze packages/folio_core packages/folio_tools
-      - name: Word Sketch opportunity UI regression
-        working-directory: app
-        run: flutter test test/dh_workbench_ui_test.dart --name 'DH-(14|17): WordSketchPage'
       - name: Independent SciPy differential
         run: |
           python3 -m venv "$RUNNER_TEMP/study24"
