@@ -66,6 +66,21 @@ const transfer = [
   ('MAL.3.1', 'MAT.11.10'),
 ];
 
+const fresh = [
+  ('GEN.22.17', 'HEB.6.14'),
+  ('GEN.25.23', 'ROM.9.12'),
+  ('EXO.9.16', 'ROM.9.17'),
+  ('EXO.33.19', 'ROM.9.15'),
+  ('LEV.11.44', '1PE.1.16'),
+  ('DEU.18.15', 'ACT.3.22'),
+  ('2SA.7.14', 'HEB.1.5'),
+  ('1KI.19.18', 'ROM.11.4'),
+  ('ISA.7.14', 'MAT.1.23'),
+  ('ISA.29.13', 'MRK.7.6'),
+  ('ISA.61.1', 'LUK.4.18'),
+  ('MIC.5.2', 'MAT.2.6'),
+];
+
 Future<void> main(List<String> args) async {
   final source = await read(args.first);
   print(
@@ -78,9 +93,16 @@ Future<void> main(List<String> args) async {
       ('parallel', [for (final (mt, lk) in pairs) ('MAT.$mt', 'LUK.$lk')]),
       ('reception', reception),
       ('transfer', transfer),
+      ('fresh', fresh),
     ]) {
       final counts = List.filled(8, 0);
-      for (final (ref, expected) in probes) {
+      for (final (locus, expected) in probes) {
+        // Segond numbers the Bethlehem oracle one verse earlier than KJV.
+        final ref = source.pack.info.id == 'segond' && locus == 'MIC.5.2' ? 'MIC.5.1' : locus;
+        if (locus == 'MIC.5.2' &&
+            !source.pack.passageText(source.pack.find(ref).single).toLowerCase().contains('beth')) {
+          throw StateError('Check Micah numbering for $path');
+        }
         final from = source.pack.find(ref).single;
         if (target.pack.find(expected).isEmpty) throw StateError('Missing $expected in $path');
         final rankings = source.crossLanguageRankings(from, target, limit: 6);

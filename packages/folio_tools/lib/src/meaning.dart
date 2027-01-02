@@ -310,8 +310,9 @@ class MeaningIndex {
         .toList();
   }
 
-  /// Related passages omit the inferred counterpart. All three rankings
-  /// use the original similarity score for the cutoff.
+  /// Three views of one retrieval. Related passages omit the inferred counterpart.
+  /// Raw scores are preserved so that
+  /// evidence from neighbouring passages never changes the similarity cutoff.
   ({
     List<MeaningHit> semantic,
     List<MeaningHit> contextual,
@@ -396,7 +397,8 @@ class MeaningIndex {
       );
     }
     final nearby = {for (final h in target.nearest(pivot, limit: 150)) h.passage: h.score};
-    final extra = nearby.keys.toSet()..removeAll(candidates.map((h) => h.passage));
+    final echoes = target._repeatedWording(anchor);
+    final extra = {...nearby.keys, ...echoes.keys}..removeAll(candidates.map((h) => h.passage));
     if (extra.isNotEmpty) {
       for (final h in target.nearest(
         direction(pack.start(passage), pack.end(passage))!,
@@ -408,7 +410,8 @@ class MeaningIndex {
         candidates.add(h);
       }
     }
-    double weight(MeaningHit h) => ranks[h.passage]! + 0.4 * (nearby[h.passage] ?? 0);
+    double weight(MeaningHit h) =>
+        ranks[h.passage]! + 0.4 * (nearby[h.passage] ?? 0) + (echoes[h.passage] ?? 0);
     candidates.sort((a, b) {
       final cmp = weight(b).compareTo(weight(a));
       return cmp == 0 ? a.passage.compareTo(b.passage) : cmp;
@@ -421,6 +424,78 @@ class MeaningIndex {
       counterpart: anchor.passage,
     );
   }
+
+  // Recover embedded fragments even when surrounding prose dominates
+  // the passage vector. Postings supply the shortlist without a text scan.
+  Map<int, double> _repeatedWording(MeaningHit anchor) {
+    final layer = pack.layer('form');
+    if (layer == null || !layer.indexed) return const {};
+    final votes = <int, double>{};
+    final distinct = <int, int>{};
+    final ids = {for (var t = anchor.start; t < anchor.end; t++) layer.id(t)};
+    final terms =
+        ids
+            .where(
+              (id) =>
+                  layer.count(id) > 1 &&
+                  layer.count(id) <= min(3000, max(8, pack.tokenCount ~/ 150)) &&
+                  layer.terms[id].length >= 3,
+            )
+            .toList()
+          ..sort((a, b) => layer.count(a).compareTo(layer.count(b)));
+    for (final id in terms.take(24)) {
+      final seen = <int>{};
+      final rarity = log(pack.tokenCount / layer.count(id));
+      for (final token in layer.firstPositions(id, 3000)) {
+        final p = pack.passageOf(token);
+        if (p != anchor.passage && seen.add(p)) {
+          votes[p] = (votes[p] ?? 0) + rarity;
+          distinct[p] = (distinct[p] ?? 0) + 1;
+        }
+      }
+    }
+    final best = votes.keys.toList()
+      ..sort((a, b) {
+        final cmp = votes[b]!.compareTo(votes[a]!);
+        return cmp == 0 ? a.compareTo(b) : cmp;
+      });
+    final pairs = {
+      for (var i = anchor.start + 1; i < anchor.end; i++) (layer.id(i - 1), layer.id(i)),
+    };
+    final result = <int, double>{};
+    for (final p in best.take(100)) {
+      final start = pack.start(p), end = pack.end(p);
+      var run = 0, longest = 0;
+      final shared = <(int, int)>{};
+      for (var i = start + 1; i < end; i++) {
+        final pair = (layer.id(i - 1), layer.id(i));
+        if (pairs.contains(pair)) {
+          shared.add(pair);
+          longest = max(longest, ++run);
+        } else {
+          run = 0;
+        }
+      }
+      final rare = votes[p]!;
+      // A lone rare name plus a reporting verb is not evidence of reuse.
+      if ((rare < 10 || distinct[p]! < 2) && shared.length < 2) continue;
+      final cue = _attribution[pack.info.language.split('-').first];
+      final reuse = cue != null && cue.hasMatch(fold(pack.passageText(p), pack.info.language));
+      result[p] =
+          min(0.35, rare * 0.008) +
+          min(0.32, shared.length * 0.035 + longest * 0.03) +
+          (reuse ? 0.36 : 0);
+    }
+    return result;
+  }
+
+  // The cue only modifies a passage with independent wording evidence.
+  static final _attribution = {
+    'en': RegExp(r'\b(?:written|fulfilled|scripture|prophet)\b'),
+    'fr': RegExp(r'\b(?:ecrit|accompli|prophete)\b'),
+    'de': RegExp(r'\b(?:geschrieben|erfullt|propheten)\b'),
+    'la': RegExp(r'\b(?:scriptum|impleretur|prophetam)\b'),
+  };
 
   static final _echoBreaks = RegExp(r'[^\p{L}]+', unicode: true);
 
