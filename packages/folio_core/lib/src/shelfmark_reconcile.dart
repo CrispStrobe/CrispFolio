@@ -626,7 +626,7 @@ final List<(RegExp, String)> _repoAliases = [
   (RegExp(r'(?:Cambridge[,\s]+)?(?:University\s+Library|\bCUL\b)', caseSensitive: false), 'CUL'),
   (
     RegExp(
-      r'(?:Leiden[,\s]+)?(?:Universiteitsbibliotheek|UB\s+Leiden|Leiden)\b',
+      r'(?:Leiden[,\s]+(?:Universiteitsbibliotheek|UB)|Universiteitsbibliotheek\s+Leiden|\bUB\s+Leiden\b|\bLeiden\b)',
       caseSensitive: false,
     ),
     'Leiden',
@@ -1036,6 +1036,13 @@ final List<(RegExp, String)> _repoAliases = [
   (RegExp(r'\bZwettl\b', caseSensitive: false), 'Zwettl'),
   (RegExp(r'\bVorau\b', caseSensitive: false), 'Vorau'),
   (RegExp(r'\bEinsiedeln\b', caseSensitive: false), 'Einsiedeln'),
+  (
+    RegExp(
+      r'(?:Utrecht[,\s]+)?(?:Universiteitsbibliotheek\s+Utrecht|\bUB\s+Utrecht\b)',
+      caseSensitive: false,
+    ),
+    'UB Utrecht',
+  ),
 ];
 
 final List<(RegExp, String, String)> _collectionAliases = [
@@ -1061,6 +1068,9 @@ final List<(RegExp, String, String)> _collectionAliases = [
     'Amplon.',
     'Erfurt',
   ),
+  (RegExp(r'^(?:Laur\.?\s*)?Plut\.?\s*', caseSensitive: false), 'Plut.', 'BML'),
+  (RegExp(r'^Conv\.?\s*Soppr\.?\s*', caseSensitive: false), 'Conv. Soppr.', ''),
+  (RegExp(r'^BPL\.?\s*', caseSensitive: false), 'BPL', 'Leiden'),
   (RegExp(r'^De\s+Rossi\.?\s*', caseSensitive: false), 'De Rossi', 'Parma'),
   (RegExp(r'^Ayasofya\.?\s*', caseSensitive: false), 'Ayasofya', 'Süleymaniye'),
   (RegExp(r'^Carullah\.?\s*', caseSensitive: false), 'Carullah', 'Süleymaniye'),
@@ -1073,7 +1083,7 @@ final List<(RegExp, String, String)> _collectionAliases = [
   (RegExp(r'^(?:EVR|Evr|Firk(?:ovich)?)\.?\s*', caseSensitive: false), 'Evr.', 'NLR'),
   (RegExp(r'^Marc\.?\s*gr\.?\s*', caseSensitive: false), 'Marc. gr.', 'Marciana'),
   (RegExp(r'^Marc\.?\s*lat\.?\s*', caseSensitive: false), 'Marc. lat.', 'Marciana'),
-  (RegExp(r'^Ambros\.?\s*', caseSensitive: false), 'Ambros.', 'Ambrosiana'),
+  (RegExp(r'^(?:Ambros\.?|Ambr\.?)\s*', caseSensitive: false), 'Ambros.', 'Ambrosiana'),
   (RegExp(r'^suppl\.?\s*gr\.?\s*', caseSensitive: false), 'suppl. gr.', 'BnF'),
   (RegExp(r'^(?:h[ée]b(?:r(?:eu)?)?\.?|hebr\.?|Heb\.?)\s+', caseSensitive: false), 'héb.', ''),
   (RegExp(r'^(?:Ms\.?\s*)?germ\.?\s+', caseSensitive: false), 'germ.', ''),

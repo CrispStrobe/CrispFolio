@@ -2579,3 +2579,101 @@ String exportTermsMarkdown(List<TermConcept> concepts, {String title = ''}) {
   }
   return out.toString();
 }
+
+/// Formats cross-edition terminology audit hits (`SCH-03`) as a Markdown report
+/// with matched/unmatched counts and per-passage source/target renderings.
+String exportComparisonMarkdown(
+  List<TerminologyComparisonHit> hits, {
+  String sourceLabel = '',
+  String targetLabel = '',
+}) {
+  final matched = hits.where((h) => h.matched).length;
+  final unmatched = hits.length - matched;
+  final heading = sourceLabel.isNotEmpty && targetLabel.isNotEmpty
+      ? '# Terminology Translation Audit: ${_termMdEsc(sourceLabel)} → ${_termMdEsc(targetLabel)}'
+      : '# Terminology Translation Audit';
+  final out = StringBuffer()
+    ..writeln(heading)
+    ..writeln()
+    ..writeln('- **Total checks:** ${hits.length} ($matched matched, $unmatched unmatched)');
+  if (hits.isEmpty) {
+    out
+      ..writeln()
+      ..writeln('_No terminology comparison entries._');
+    return out.toString();
+  }
+  out
+    ..writeln()
+    ..writeln('| Ref | Concept | Domain | Status | Source | Target |')
+    ..writeln('|---|---|---|---|---|---|');
+  for (final h in hits) {
+    final src = h.sourceForm.isNotEmpty ? '${h.sourceForm} (`${h.sourceLanguage}`)' : '—';
+    final tgt = h.targetForm.isNotEmpty ? '${h.targetForm} (`${h.targetLanguage}`)' : '—';
+    out.writeln(
+      '| ${_termMdEsc(h.ref)} | ${_termMdEsc(h.conceptLabel)} (`${h.conceptId}`) | '
+      '${_termMdEsc(h.domain)} | ${h.matched ? 'matched' : 'unmatched'} | '
+      '${_termMdEsc(src)} | ${_termMdEsc(tgt)} |',
+    );
+  }
+  return out.toString();
+}
+
+/// Formats a binned [ConceptProgression] across a work (`SCH-03 × DH`) as a
+/// publication-ready Markdown table showing concept frequency across bins.
+String exportConceptProgressionMarkdown(ConceptProgression progression) {
+  final title = progression.editionTitle.isNotEmpty
+      ? progression.editionTitle
+      : progression.editionId;
+  final out = StringBuffer()
+    ..writeln('# Conceptual Progression: ${_termMdEsc(title)} (`${progression.editionId}`)')
+    ..writeln()
+    ..writeln(
+      '- **Language:** `${progression.language}` · **Passages:** ${progression.totalPassages} '
+      '· **Bins:** ${progression.binLabels.length}',
+    );
+  if (progression.series.isEmpty) {
+    out
+      ..writeln()
+      ..writeln('_No philosophical concepts detected across bins._');
+    return out.toString();
+  }
+  out
+    ..writeln()
+    ..writeln('| Concept | Domain | Total | ${progression.binLabels.map(_termMdEsc).join(' | ')} |')
+    ..writeln('|---|---|---:|${List.filled(progression.binLabels.length, '---:').join('|')}|');
+  for (final s in progression.series) {
+    out.writeln(
+      '| ${_termMdEsc(s.label)} (`${s.conceptId}`) | ${_termMdEsc(s.domain)} | '
+      '${s.totalPassages} | ${s.binCounts.join(' | ')} |',
+    );
+  }
+  return out.toString();
+}
+
+/// Formats pairwise cross-edition [ConceptMatrixSimilarity] scores (`SCH-03 × DH`)
+/// as a Markdown ranking table.
+String exportConceptSimilarityMarkdown(List<ConceptMatrixSimilarity> pairs, {String title = ''}) {
+  final heading = title.trim().isNotEmpty
+      ? '# Cross-Edition Conceptual Similarity: ${_termMdEsc(title)}'
+      : '# Cross-Edition Conceptual Similarity';
+  final out = StringBuffer()..writeln(heading);
+  if (pairs.isEmpty) {
+    out
+      ..writeln()
+      ..writeln('_No comparable edition pairs found._');
+    return out.toString();
+  }
+  out
+    ..writeln()
+    ..writeln('| Edition A | Edition B | Cosine | Shared Concepts | Top Shared |')
+    ..writeln('|---|---|---:|---:|---|');
+  for (final p in pairs) {
+    out.writeln(
+      '| `${_termMdEsc(p.firstEditionId)}` (`${p.firstLanguage}`) | '
+      '`${_termMdEsc(p.secondEditionId)}` (`${p.secondLanguage}`) | '
+      '${p.cosineSimilarity.toStringAsFixed(4)} | ${p.sharedConceptCount} | '
+      '${_termMdEsc(p.topSharedLabels.join(', '))} |',
+    );
+  }
+  return out.toString();
+}

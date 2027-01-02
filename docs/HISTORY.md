@@ -2,7 +2,21 @@
 
 Completed plan items and lanes, newest first.
 
+## 2027-01-02 · Column numbers of the Patrologia Graeca
+
+- **Works of the Patrologia Graeca that were off by one column (2027-01-02).** The Latin beside them shows it: where the numbers are right, the words that a Greek column
+  is linked with stand in the Latin column next to it, else one further on or back, without exceptions over whole works. Measured for 1,878 works in 98 volumes; about 1,800 need nothing.
+  46 works have new numbers, each group compared with the scanned pages: those of volume 50 from column 628 on (so that *In Julianum* is 665–676, as it is cited), homilies 2–18 on
+  Hebrews in volume 63, all of volume 111 and the first half of the Menologium of Basil II in volume 117. In the last two, half of the columns had no Latin at all; of their words, 44 and
+  50 in 100 are now linked, before 29 and 33. In volumes 37 and 38 the Latin of both columns is printed in one, so they only seemed to be wrong.
+
 ## 2027-01-02 · Archived Roadmap Milestones & Receipts
+
+- **Scholarly Infrastructure Wave 26 (`SCH-03` 520-concept registry + complete Markdown export parity across CLI/MCP & `TerminologyPage`, `SCH-06` Italian/Central European/Iberian/Dutch archives, `SCH-08` 51-dictionary sync).**
+  - Expanded [`term_concordance_terms_part3.dart`](../packages/folio_core/lib/src/term_concordance_terms_part3.dart) from 500 → **520 canonical philosophical concepts across all 11 languages/scripts** — adding classical poetics, rhetoric & paideia (`hamartia-tragic-error`, `peripeteia-reversal`, `anagnorisis-recognition`, `paideia-cultivation`, `parrhesia-frank-speech`, `irony-eironeia`, `decorum-prepon`), Stoic/Epicurean/Pyrrhonian epistemology & ethics (`prolepsis-preconception`, `katalepsis-cognitive-grasp`, `isostheneia-equipollence`, `adiaphora-indifferents`, `kathekon-appropriate-action`), philosophy of religion & value theory (`original-sin-peccatum-originale`, `theodicy-justification-of-god`, `fideism-faith-over-reason`, `hedonism-pleasure-ethics`), and Humean/philosophy-of-science concepts (`constant-conjunction-hume`, `bundle-theory-self`, `scientific-realism`, `instrumentalism-science`), with 520/520 carrying primary-source loci and 505+ resolving directly to `SCH-04` works.
+  - Completed **100% Markdown report parity** across every `SCH-03` mode: added `exportComparisonMarkdown`, `exportConceptProgressionMarkdown`, and `exportConceptSimilarityMarkdown` in [`term_concordance.dart`](../packages/folio_core/lib/src/term_concordance.dart), wired `--format=markdown` into `folio terms --with`, `--progression=yes`, and `--similar=yes` in [`study_commands.dart`](../packages/folio_tools/lib/src/commands/study_commands.dart), and added one-tap `compare-copy-markdown` and `index-progression-copy-markdown` controls in [`terminology_page.dart`](../app/lib/pages/terminology_page.dart).
+  - Extended [`shelfmark_reconcile.dart`](../packages/folio_core/lib/src/shelfmark_reconcile.dart) (`SCH-06`) with major Italian, Central European, Iberian, and Dutch archives & fonds — Florence `BML` (`Plut.`, `Conv. Soppr.`) & `BNCF`, Milan `Ambrosiana` (`Ambr.`), Prague `NK CR`, Kraków `BJ`, Madrid `BNE`, Utrecht `UB Utrecht`, and Leiden `BPL`.
+  - Synchronized [`SCHOLARLY_TOOLS.md`](SCHOLARLY_TOOLS.md), [`CLI_REFERENCE.md`](CLI_REFERENCE.md), [`README.md`](../README.md), and [`PLAN.md`](../PLAN.md) to the live **51-dictionary** `historicalDictionaryRegister` (including Alexandre 1861 `grc→fr`, Quicherat 1892 `la→fr`, Radak *Sefer ha-Shorashim*, *Sefer he-Arukh*, and Steingass 1882 `en→ar`).
 
 ### Eynollah in the native library (2027-01-02)
 

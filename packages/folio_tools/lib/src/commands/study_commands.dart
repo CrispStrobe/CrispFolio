@@ -2157,6 +2157,8 @@ Future<Json> _terms(Library library, Json a) async {
       return {
         ...payload,
         if (format == 'tsv') 'tsv': exportConceptSimilarityTsv(pairs),
+        if (format == 'markdown')
+          'markdown': exportConceptSimilarityMarkdown(pairs, title: matScope?.scope.name ?? ''),
         if (format == 'json') 'json': const JsonEncoder.withIndent('  ').convert(payload),
       };
     }
@@ -2182,6 +2184,7 @@ Future<Json> _terms(Library library, Json a) async {
     return {
       'progression': prog.toJson(),
       if (format == 'tsv') 'tsv': exportConceptProgressionTsv(prog),
+      if (format == 'markdown') 'markdown': exportConceptProgressionMarkdown(prog),
       if (format == 'json') 'json': const JsonEncoder.withIndent('  ').convert(prog.toJson()),
     };
   }
@@ -2240,6 +2243,12 @@ Future<Json> _terms(Library library, Json a) async {
       'unmatchedCount': hits.length - matchedCount,
       'comparison': [for (final h in hits) h.toJson()],
       if (format == 'tsv') 'tsv': exportComparisonTsv(hits),
+      if (format == 'markdown')
+        'markdown': exportComparisonMarkdown(
+          hits,
+          sourceLabel: sourcePack.info.title.isNotEmpty ? sourcePack.info.title : textId,
+          targetLabel: targetPack.info.title.isNotEmpty ? targetPack.info.title : withId,
+        ),
       if (format == 'json')
         'json': const JsonEncoder.withIndent('  ').convert([for (final h in hits) h.toJson()]),
     };

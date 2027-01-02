@@ -46,6 +46,20 @@ Pack _sampleLexicon() {
 }
 
 void main() {
+  test('reception concepts fold accents and preserve language and word boundaries', () {
+    expect(ReceptionConcept.inText('J’espère, enfants donnés', 'fr-FR'), {
+      ReceptionConcept.expectation,
+      ReceptionConcept.offspring,
+      ReceptionConcept.gift,
+    });
+    expect(ReceptionConcept.inText('Sünden vergeben', 'de'), {
+      ReceptionConcept.wrongdoing,
+      ReceptionConcept.mercy,
+    });
+    expect(ReceptionConcept.inText('distrust sinuous gifts', 'en'), isEmpty);
+    expect(ReceptionConcept.inText('trust given', 'und'), isEmpty);
+  });
+
   test('SCH-08: historicalDictionaryRegister resolves core editions with licences', () {
     expect(historicalDictionaryRegister.length, greaterThanOrEqualTo(15));
     for (final d in historicalDictionaryRegister) {
@@ -265,7 +279,7 @@ void main() {
   });
 
   test('SCH-08 resolves expanded abbreviations and exports register and citations as Markdown', () {
-    expect(historicalDictionaryRegister.length, greaterThanOrEqualTo(46));
+    expect(historicalDictionaryRegister.length, greaterThanOrEqualTo(51));
     expect(lookupHistoricalDictionaries(query: 'freytag'), isNotEmpty);
     expect(lookupHistoricalDictionaries(query: 'sen 1841'), isNotEmpty);
     expect(lookupHistoricalDictionaries(query: 'barb 1886'), isNotEmpty);
@@ -273,6 +287,11 @@ void main() {
     expect(lookupHistoricalDictionaries(query: 'vullers'), hasLength(greaterThanOrEqualTo(2)));
     expect(lookupHistoricalDictionary('pape-1864-ocr')?.targetLanguage, 'de');
     expect(lookupHistoricalDictionary('bretschneider-1840-ocr')?.targetLanguage, 'la');
+    expect(lookupHistoricalDictionary('alexandre-1861-ocr')?.targetLanguage, 'fr');
+    expect(lookupHistoricalDictionary('quicherat-1892-ocr')?.targetLanguage, 'fr');
+    expect(lookupHistoricalDictionary('radak-shorashim')?.sourceLanguage, 'he');
+    expect(lookupHistoricalDictionary('sefer-hearukh')?.sourceLanguage, 'he');
+    expect(lookupHistoricalDictionary('steingass-1882-en-ar-ocr')?.targetLanguage, 'ar');
     final prose =
         'Cf. Alex. DA 82; Eriug. Periph. I.441; Lucr. DRN II.216; Dign. PS V; Bhartr. VP II; '
         'Ghaz. Mustasfa I; TIE 12; Sen. Ep. 95; Alcin. Did. 10; Grosset. Luce 1; '

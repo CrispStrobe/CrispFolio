@@ -39,26 +39,33 @@ MeaningIndex fixture(
   return index;
 }
 
-MeaningIndex quotationTarget(String first, String second) {
+MeaningIndex quotationTarget(
+  String first,
+  String second, {
+  String language = 'en',
+  String anchor = 'scarlet thread binds the gate',
+  String continuation = 'orchards blossom under blue skies',
+  bool sectionBreak = false,
+}) {
   final b = PackBuilder(
     PackInfo(
       id: 'target',
       title: 'Target',
-      language: 'en',
+      language: language,
       licence: Licence.parse('CC0-1.0'),
       attribution: 'test',
       source: 'test',
     ),
   );
   for (final (i, text) in [
-    'scarlet thread binds the gate',
+    anchor,
     first,
     second,
-    'orchards blossom under blue skies',
+    continuation,
     'winter winds and summer rain',
     'build a shelter from stones',
   ].indexed) {
-    b.passage('p$i');
+    b.passage(sectionBreak && i >= 3 ? 'other.$i' : 'p$i');
     for (final word in text.split(' ')) {
       b.token(word);
     }
@@ -78,12 +85,100 @@ MeaningIndex quotationTarget(String first, String second) {
 }
 
 void main() {
+  test('merged quotations need both the neighbour and a distinct anchor concept', () {
+    final q = fixture('fr');
+    for (final (second, winner) in [
+      ('trust the children given shelter', 2),
+      ('watch the children given shelter', 1),
+      ('trust the children at shelter', 1),
+    ]) {
+      final target = quotationTarget(
+        'children given shelter today',
+        second,
+        anchor: 'wait beside the scarlet gate',
+      );
+      final hits = q.crossLanguageRankings(0, target);
+      expect(hits.counterpart, 0);
+      expect(hits.related.first.passage, winner, reason: second);
+      expect(hits.related.first.score, hits.related[1].score);
+    }
+  });
+
   test('a reporting cue breaks a tie only with independent quotation evidence', () {
     final q = fixture('fr');
     for (final (phrase, expected) in [('scarlet thread binds', 2), ('scarlet alone appears', 1)]) {
       final target = quotationTarget('today they repeat $phrase', 'written they repeat $phrase');
       final hits = q.crossLanguageRankings(0, target);
       expect(hits.counterpart, 0);
+      expect(hits.related.first.passage, expected, reason: phrase);
+      expect(hits.related.first.score, hits.related[1].score);
+    }
+  });
+
+  test('a phrase across a break needs ordered words in the same section', () {
+    final q = fixture('fr');
+    for (final (continuation, sectionBreak, expected) in [
+      ('binds the gate', false, 2),
+      ('gate before binds', false, 1),
+      ('binds the gate', true, 1),
+    ]) {
+      final target = quotationTarget(
+        'today scarlet thread',
+        'today scarlet thread',
+        continuation: continuation,
+        sectionBreak: sectionBreak,
+      );
+      final ranks = q.crossLanguageRankings(0, target);
+      expect(ranks.counterpart, 0);
+      expect(ranks.related.first.passage, expected, reason: '$continuation / $sectionBreak');
+      expect(ranks.related.first.score, ranks.related[1].score);
+    }
+  });
+
+  test('outer context keeps a sustained quotation available as a related hit', () {
+    MeaningIndex make(String lang, List<int> axes) {
+      final b = PackBuilder(
+        PackInfo(
+          id: lang,
+          title: lang,
+          language: lang,
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'test',
+          source: 'test',
+        ),
+      );
+      for (final (i, axis) in axes.indexed) {
+        b.passage('p$i');
+        for (final word in ['long', 'shared', 'phrase', 'number$axis']) {
+          b.token(word);
+        }
+      }
+      final index = MeaningIndex(Pack.open(b.build()), finishedModel);
+      for (final axis in axes) {
+        index.add(Float32List(7)..[axis] = 1);
+      }
+      return index;
+    }
+
+    // Both centres and immediate neighbours are identical. Only the second
+    // occurrence preserves the wider surroundings of the source.
+    final src = make('en', [0, 1, 2, 3, 4, 5, 6]);
+    final tgt = make('fr', [6, 1, 2, 3, 4, 5, 0, 0, 1, 2, 3, 4, 5, 6]);
+    final ranks = src.crossLanguageRankings(3, tgt);
+    expect(ranks.counterpart, 10);
+    expect(ranks.related.map((h) => h.passage), contains(3));
+    expect(ranks.related.map((h) => h.passage), isNot(contains(10)));
+  });
+
+  test('Spanish reporting language needs corroborating wording', () {
+    final q = fixture('fr');
+    for (final (phrase, expected) in [('scarlet thread binds', 2), ('scarlet alone appears', 1)]) {
+      final target = quotationTarget(
+        'hoy repiten $phrase',
+        'escrito repiten $phrase',
+        language: 'es',
+      );
+      final hits = q.crossLanguageRankings(0, target);
       expect(hits.related.first.passage, expected, reason: phrase);
       expect(hits.related.first.score, hits.related[1].score);
     }
@@ -241,7 +336,7 @@ void main() {
       return Pack.open(b.build());
     }
 
-    // 180 filler passages so the embedded quote falls outside top-150 semantic
+    // 620 filler passages so the embedded quote falls outside top-300 semantic
     // candidates and must be rescued by target-language lexical recall + stemming.
     final enPassages = <String>[
       'Context before the law of the ox.',
@@ -255,9 +350,9 @@ void main() {
       'Kontext nach dem Gesetz vom Ochsen.',
       // Boilerplate decoy sharing many stopwords / common words with high semantic similarity
       'Aber der Herr sprach nicht euch wird ihnen denn auch werden wenn sein soll.',
-      for (var i = 0; i < 310; i++)
+      for (var i = 0; i < 620; i++)
         'Allgemeines Wort ueber Himmel Erde Koenig Volk und Gesetz Vers $i.',
-      // Passage 314: long NT-style verse with inflected German forms (Ochse, Maul, verbindet, drischt)
+      // Passage 624: long NT-style verse with inflected German forms (Ochse, Maul, verbindet, drischt)
       'Denn im Gesetz Moses steht geschrieben und wir fragen ernstlich ob Gott sich um den Ochse kuemmert oder das Maul verbindet waehrend er drischt fuer unsere Belehrung.',
     ];
 
@@ -276,18 +371,21 @@ void main() {
     tgt.add(Float32List.fromList([1, 0, 0, 0])); // 1: confirmed counterpart
     tgt.add(Float32List.fromList([0, 0, 1, 0])); // 2: next context
     tgt.add(Float32List.fromList([0.85, 0, 0, 0.52])); // 3: boilerplate decoy
-    for (var i = 0; i < 310; i++) {
-      // 155 fillers above 314 + 155 opposite fillers keep corpus mean near zero!
-      final x = i < 155 ? 0.55 - i * 0.001 : -(0.55 - (i - 155) * 0.001);
+    for (var i = 0; i < 620; i++) {
+      // 310 fillers above 624 + 310 opposite fillers keep corpus mean near zero!
+      final x = i < 310 ? 0.55 - i * 0.0005 : -(0.55 - (i - 310) * 0.0005);
       final w = i.isEven ? 0.83 : -0.83;
       tgt.add(Float32List.fromList([x, 0, 0, w]));
     }
-    // Passage 314: diluted vector (rank ~157 semantically, still positive cosine)
+    // Passage 624: diluted vector (rank ~312 semantically, still positive cosine)
     tgt.add(Float32List.fromList([0.32, 0, 0, 0.94]));
 
     final ranks = src.crossLanguageRankings(1, tgt, limit: 5);
+    expect(src.crossLanguageHits(1, tgt, limit: 300).map((h) => h.passage), isNot(contains(624)));
+    final deep = src.crossLanguageRankings(1, tgt, limit: 300);
+    expect(ranks.related.map((h) => h.passage), deep.related.take(5).map((h) => h.passage));
     expect(ranks.counterpart, 1);
-    expect(ranks.related.map((h) => h.passage), contains(314));
+    expect(ranks.related.map((h) => h.passage), contains(624));
     expect(ranks.related.map((h) => h.passage), isNot(contains(1)));
   });
 

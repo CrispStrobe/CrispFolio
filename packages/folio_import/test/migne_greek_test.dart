@@ -81,6 +81,9 @@ $about### [beginning]  (PDF p. 104)
     expect(columns('pg60.hom-in-acta-38'), ['522.1', '524.1', '814.1']);
     expect(columns('pg53.hom-in-genesim-12'), ['524.1', '526.1', '816.1']);
     expect(columns('pg82.in-romanos'), ['495.1', '497.1', '787.1']);
+    // Or a single column.
+    expect(columns('pg50.de-s-phoca'), ['525.1', '527.1', '817.1']);
+    expect(columns('pg50.spuria-in-venerabilem-crucem'), ['526.1', '528.1', '818.1']);
   });
 
   test('lines and columns can break words', () {
