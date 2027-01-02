@@ -190,8 +190,10 @@ jobs:
           test -x "$PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH"
           npm install --prefix "$RUNNER_TEMP/reader" --ignore-scripts --no-audit --no-fund --no-save playwright-core@1.66.1
           export NODE_PATH="$RUNNER_TEMP/reader/node_modules"
-          node tool/catalogue_smoke.mjs
-          node tool/reader_plato_smoke.mjs "$READER_URL"
-          node tool/reader_latin_smoke.mjs "$READER_URL"
-          FOLIO_MOBILE=1 node tool/reader_quran_smoke.mjs "$READER_URL"
-          node tool/reader_quran_smoke.mjs "$READER_URL"
+          failed=0
+          node tool/catalogue_smoke.mjs || failed=1
+          node tool/reader_plato_smoke.mjs "$READER_URL" || failed=1
+          node tool/reader_latin_smoke.mjs "$READER_URL" || failed=1
+          FOLIO_MOBILE=1 node tool/reader_quran_smoke.mjs "$READER_URL" || failed=1
+          node tool/reader_quran_smoke.mjs "$READER_URL" || failed=1
+          exit "$failed"
