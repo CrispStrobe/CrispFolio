@@ -619,7 +619,20 @@ class Shelf extends ChangeNotifier
   // The detail pane is replaced when moving between passage and word study.
   // Remember one explicit prediction, without retaining its book or saving
   // any text to settings. Pasted input never enters this cache.
-  ({WeakReference<Pack> book, int passage, Json result, Map<int, String> hints})? _arabicPrediction;
+  ({
+    WeakReference<Pack> book,
+    int passage,
+    Json result,
+    Map<int, String> hints,
+    List<Json>? display,
+  })?
+  _arabicPrediction;
+
+  // Keep the original JSON and its neural POS separate from edition evidence.
+  List<Json>? arabicDisplayTokens(Json? result) {
+    final last = _arabicPrediction;
+    return last != null && identical(last.result, result) ? last.display : null;
+  }
 
   String? liveArabicReading(Pack book, int passage, int token) {
     final last = _arabicPrediction;
@@ -652,10 +665,23 @@ class Shelf extends ChangeNotifier
     ArabicNlpSentence? sentence,
   }) {
     if (result != null) {
+      List<Json>? display;
       final hints = arabicEditionSuggestions(
         book,
         passage,
         sentence?.forEdition(book, passage, result) ?? result,
+        onReading: (i, reading, rule) {
+          final tokens = (result['tokens'] as List).cast<Json>();
+          if (tokens[i]['selected'] case final int selected when selected >= 0) return;
+          final view = {
+            ...tokens[i],
+            'analyses': [reading],
+            'selected': 0,
+            'classical_rule': rule,
+          };
+          if (arabicNlpMorphology(view)?.stemHint == null) return;
+          (display ??= tokens.toList())[i] = view;
+        },
       );
       final refresh = hints.isNotEmpty || (_arabicPrediction?.hints.isNotEmpty ?? false);
       _arabicPrediction = (
@@ -663,6 +689,7 @@ class Shelf extends ChangeNotifier
         passage: passage,
         result: result,
         hints: hints,
+        display: display,
       );
       if (refresh) notifyListeners();
     } else if (identical(_arabicPrediction?.book.target, book) &&

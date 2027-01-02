@@ -272,3 +272,29 @@ missed the exact lemma (الكاغد and باعتبار). The prefix examples و
 فرأى gained a verb label. Unsegmented unknowns supplied the other five
 joint gains across the two panels. These samples focus on lexical words
 and cannot establish a false-positive rate for particles or proper names.
+
+## Runtime integration
+
+The [classical frames release](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-v3-classical-frames)
+provides the pinned WebAssembly module and Linux x86-64 helper. The Linux
+build requires glibc 2.38 and GLIBCXX_3.4.32 or newer. No model or edition
+is bundled. The reader keeps the document tag for JSON and edition comparisons.
+The display can use a separate tentative stem class when the classical
+ranker selects the passive, opposed participle or possessive reading.
+
+A hosted Node test used CrispFolio's actual worker, the continued Arabic Q8
+model and full CAMeL candidate lists from the corresponding native run.
+It recovered أُوْحِيَ and مُنَعَّمَةٌ. The native run with Ichkil also picked
+مَسْكَنُهُ. The browser has no Ichkil hints and did not resolve that case.
+The test uses neither the live Munqidh pack nor an independent sample.
+
+For a replay, stage the worker with its adjacent runtime and generate one
+native JSON file per sentence using the continued Q8 model, proofing-bin,
+`--classical` and `--diacritizer`. Use clauses 0 and 4 of the Ibn Sīnā
+panel as identified by the passive and participle phrases in the TSV.
+
+```sh
+python3 tool/web_crispnlp.py build/worker/crispnlp
+cp app/web/crisp_nlp_worker.mjs build/worker/
+node tool/check_crispnlp_worker.mjs build/worker model.gguf passive.json participle.json
+```

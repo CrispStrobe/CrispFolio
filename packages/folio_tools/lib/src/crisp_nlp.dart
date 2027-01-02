@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:crisp_language/classical.dart' show classicalStemPos;
 import 'package:folio_core/folio_core.dart';
 
 import 'commands.dart' show Json;
@@ -11,6 +12,15 @@ final _radicals = RegExp(r'^[ء-غف-ي](?:\.[ء-غف-ي]){2,3}$');
 /// tree, including a conjunction or preposition belonging to the first segment.
 String? _stemHint(Json token, Json selected) {
   final pos = selected['pos'];
+  if (token['classical_rule'] case final String rule) {
+    final hint = classicalStemPos(
+      token['text'] as String,
+      rule,
+      pos as String,
+      selected['diac'] as String,
+    );
+    if (hint != null) return hint;
+  }
   if (selected['source'] != 'lex' || !const {'noun', 'adj', 'verb'}.contains(pos)) {
     return null;
   }

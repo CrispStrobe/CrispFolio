@@ -87,6 +87,45 @@ class _RankedArabic extends _ArabicBrowserModels implements ArabicEditionPredict
 }
 
 void main() {
+  test('edition POS is a display hint for the matched word only', () async {
+    const word = 'أوحي';
+    final layer = {
+      'camelCandidates': jsonEncode([
+        {'diac': 'أُوْحِيَ', 'pos': 'verb', 'lex': 'أَوْحَى'},
+      ]),
+    };
+    final book = Pack.open(
+      (PackBuilder(info('context', 'ar', 'plain'))
+            ..passage('1.8')
+            ..token(word, after: ' ', layers: layer)
+            ..token(word, after: '', layers: layer))
+          .build(),
+    );
+    final shelf = await shelfWith([], models: _RankedArabic());
+    final doc = <String, Object?>{
+      'text': '$word $word',
+      'tokens': [
+        for (final offset in [0, 9])
+          <String, Object?>{
+            'start': offset,
+            'end': offset + 8,
+            'text': word,
+            'pos': 'ADJ',
+            if (offset > 0) 'editionRank': [0, 'passive-revelation'],
+          },
+      ],
+    };
+    final raw = jsonEncode(doc);
+    shelf.rememberArabicPrediction(book, 0, doc);
+    final display = shelf.arabicDisplayTokens(doc)!;
+    expect(arabicNlpMorphology(display.first), isNull);
+    expect(arabicNlpMorphology(display.last)!.stemHint, 'VERB');
+    expect(jsonEncode(doc), raw);
+    expect(shelf.arabicDisplayTokens({...doc}), isNull);
+    shelf.rememberArabicPrediction(book, 0, null);
+    expect(shelf.arabicDisplayTokens(doc), isNull);
+  });
+
   testWidgets('sentence and word panels share only the matched live reading until hidden', (
     tester,
   ) async {

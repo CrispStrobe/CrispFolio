@@ -53,20 +53,27 @@ int _cachedClassical(Pack pack, int token, List<Json> forms, String? raw) {
 
 /// Resolve live choices against the actual edition after restoring offsets.
 /// Persist neither model tokens nor indices in the edition.
-Map<int, String> arabicEditionSuggestions(Pack pack, int passage, Json document) {
+Map<int, String> arabicEditionSuggestions(
+  Pack pack,
+  int passage,
+  Json document, {
+  void Function(int index, Json reading, String rule)? onReading,
+}) {
   final layer = pack.layer('camelCandidates');
   if (layer == null || document['text'] != pack.passageText(passage)) return const {};
   final matched = {
-    for (final t in (document['tokens'] as List).cast<Json>())
-      if (t['editionRank'] != null) (t['start'], t['end']): t,
+    for (final (i, t) in (document['tokens'] as List).cast<Json>().indexed)
+      if (t['editionRank'] != null) (t['start'], t['end']): (i, t),
   };
   if (matched.isEmpty) return const {};
   final hints = <int, String>{};
   for (final span in editionWordSpans(pack, passage)) {
     if (span.to != span.from + 1) continue;
-    final t = matched[(span.start, span.end)];
+    final match = matched[(span.start, span.end)];
+    if (match == null) continue;
+    final (i, t) = match;
     final word = pack.layer('text')!.value(span.from);
-    if (t == null || t['text'] != word || !RegExp(r'^[ء-غف-ي]+$').hasMatch(word)) continue;
+    if (t['text'] != word || !RegExp(r'^[ء-غف-ي]+$').hasMatch(word)) continue;
     if (t['editionRank'] case [
       final int n,
       final String rule,
@@ -78,7 +85,10 @@ Map<int, String> arabicEditionSuggestions(Pack pack, int passage, Json document)
         continue;
       }
       final hint = classicalSuggestion(pack, span.from, n, forms[n], rule);
-      if (hint.isNotEmpty) hints[span.from] = hint;
+      if (hint.isNotEmpty) {
+        hints[span.from] = hint;
+        onReading?.call(i, forms[n], rule);
+      }
     }
   }
   return hints;

@@ -7,15 +7,15 @@ import sys
 import tarfile
 
 BASE = "https://github.com/CrispStrobe/CrispEmbed/releases/download/"
-WEB_RELEASE = "crispnlp-wasm-v3-classical-arabic"
-LINUX_RELEASE = "crispnlp-wasm-v3-hebrew-pointed"
+WEB_RELEASE = "crispnlp-v3-classical-frames"
+LINUX_RELEASE = WEB_RELEASE
 FILES = {
-    "crispnlp.mjs": "70f3256d88b7ebbbe2d0c4bbd211008a836d5ba432223dc9b16b89ac61c35f7e",
-    "crispnlp.wasm": "a1fd78bee583b58d8d015535bee14e3a7736785431ab6e2edbec637aed292124",
+    "crispnlp.mjs": "0266a6f5bd043fe2211c1340829746d3adf0c6947e45a3730efe223e34991d8c",
+    "crispnlp.wasm": "d83649ad2a764ebe1ebe1124ae378e4472d98f59da6dbaa878a8cc6d7cb6ea1f",
 }
 
 
-LINUX = "5b7a617f5322801736728589670d2058797c6a7f646e7c297f522ebb04377080"
+LINUX = "3c32b75a9f732f4854afa72341306674b7dd659a7eb334108a8ea422e125d925"
 LICENSE = Path("native/crispnlp-web.LICENSE")
 
 

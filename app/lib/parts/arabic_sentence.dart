@@ -196,8 +196,9 @@ class _ArabicWordsState extends State<_ArabicWords> {
   String _relation(List<Json> tokens, int i) {
     final t = tokens[i], head = t['head']! as int;
     final dep = t['dep']! as String;
+    final stem = arabicNlpMorphology(t)?.stemHint;
     return [
-      t['pos'],
+      if (stem != null) "${tr('Possible stem class')} · $stem" else t['pos'],
       dep == 'other' ? tr('Role unspecified') : trGrammar(explainRelation(dep)),
       if (head != i) '→ ${tokens[head]['text']}',
     ].join(' · ');
