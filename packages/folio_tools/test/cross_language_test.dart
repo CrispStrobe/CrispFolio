@@ -164,4 +164,187 @@ void main() {
       expect(source.crossLanguageHits(0, target), isEmpty);
     }
   });
+
+  test('gates counterpart removal when neighbours do not align (non-parallel corpora)', () {
+    MeaningIndex build(String lang, List<(String, List<double>)> items) {
+      final b = PackBuilder(
+        PackInfo(
+          id: lang,
+          title: lang,
+          language: lang,
+          licence: Licence.parse('CC0-1.0'),
+          source: 'test',
+          attribution: 'test',
+        ),
+      );
+      for (final (i, (text, _)) in items.indexed) {
+        b.passage('p$i');
+        for (final w in text.split(' ')) {
+          b.token(w);
+        }
+      }
+      final idx = MeaningIndex(Pack.open(b.build()), finishedModel);
+      for (final (_, v) in items) {
+        idx.add(Float32List.fromList(v));
+      }
+      return idx;
+    }
+
+    // Balanced 4D vectors (zero mean on both sides) so ot[0], ot[2] are truly
+    // orthogonal to nt's neighbours around nt[2].
+    final ot = build('he', [
+      ('shabbat qodesh yom shevii', [0, 1, 0, 0]),
+      ('kabed avicha veet imecha', [1, 0, 0, 0]),
+      ('lo tirtzach lo tinaf', [0, 0, 1, 0]),
+      ('lo tignov lo taaneh', [0, -1, 0, 0]),
+      ('lo tachmod beit reecha', [-1, 0, 0, 0]),
+      ('shema yisrael adonai', [0, 0, -1, 0]),
+    ]);
+    // Target NT-only corpus: passage 2 matches passage 1 ([1,0,0,0]),
+    // while its neighbours point along orthogonal / opposite axes so alignment
+    // support is zero.
+    final nt = build('grc', [
+      ('logos theou kai zoe', [0, -1, 0, 0]),
+      ('pistis elpis agape meizon', [0, 0, 0, 1]),
+      ('tima ton patera sou kai ten metera', [1, 0, 0, 0]),
+      ('eirene kai charis umin', [0, 0, 0, -1]),
+      ('doxa en upsistois theo', [0, 0, -1, 0]),
+      ('charis kai aletheia', [-1, 1, 1, 0]),
+    ]);
+
+    final ranks = ot.crossLanguageRankings(1, nt, limit: 3);
+    expect(ranks.counterpart, isNull);
+    expect(ranks.related.first.passage, 2);
+  });
+
+  test('IDF asymmetric containment and light stemming rescue embedded inflected quotes', () {
+    Pack makePack(String lang, List<String> passages) {
+      final b = PackBuilder(
+        PackInfo(
+          id: lang,
+          title: lang,
+          language: lang,
+          licence: Licence.parse('CC0-1.0'),
+          source: 'test',
+          attribution: 'test',
+        ),
+      );
+      for (final (i, text) in passages.indexed) {
+        b.passage('p$i');
+        for (final w in text.split(' ')) {
+          b.token(w);
+        }
+      }
+      return Pack.open(b.build());
+    }
+
+    // 180 filler passages so the embedded quote falls outside top-150 semantic
+    // candidates and must be rescued by target-language lexical recall + stemming.
+    final enPassages = <String>[
+      'Context before the law of the ox.',
+      'Thou shalt not muzzle the ox that treadeth the corn.',
+      'Context after the law of the ox.',
+      for (var i = 0; i < 6; i++) 'General praise and judgment verse number $i.',
+    ];
+    final dePassages = <String>[
+      'Kontext vor dem Gesetz vom Ochsen.',
+      'Du sollst dem Ochsen nicht das Maul verbinden wenn er drischt.',
+      'Kontext nach dem Gesetz vom Ochsen.',
+      // Boilerplate decoy sharing many stopwords / common words with high semantic similarity
+      'Aber der Herr sprach nicht euch wird ihnen denn auch werden wenn sein soll.',
+      for (var i = 0; i < 310; i++)
+        'Allgemeines Wort ueber Himmel Erde Koenig Volk und Gesetz Vers $i.',
+      // Passage 314: long NT-style verse with inflected German forms (Ochse, Maul, verbindet, drischt)
+      'Denn im Gesetz Moses steht geschrieben und wir fragen ernstlich ob Gott sich um den Ochse kuemmert oder das Maul verbindet waehrend er drischt fuer unsere Belehrung.',
+    ];
+
+    final src = MeaningIndex(makePack('en', enPassages), finishedModel);
+    final tgt = MeaningIndex(makePack('de', dePassages), finishedModel);
+
+    // 4-dim vectors: dim 0 = query/anchor axis, dim 1 = prev context, dim 2 = next context, dim 3 = filler
+    src.add(Float32List.fromList([0, 1, 0, 0]));
+    src.add(Float32List.fromList([1, 0, 0, 0]));
+    src.add(Float32List.fromList([0, 0, 1, 0]));
+    for (var i = 0; i < 6; i++) {
+      src.add(Float32List.fromList([i.isEven ? -0.5 : 0.0, 0, 0, i.isEven ? 0.86 : -1.0]));
+    }
+
+    tgt.add(Float32List.fromList([0, 1, 0, 0])); // 0: prev context
+    tgt.add(Float32List.fromList([1, 0, 0, 0])); // 1: confirmed counterpart
+    tgt.add(Float32List.fromList([0, 0, 1, 0])); // 2: next context
+    tgt.add(Float32List.fromList([0.85, 0, 0, 0.52])); // 3: boilerplate decoy
+    for (var i = 0; i < 310; i++) {
+      // 155 fillers above 314 + 155 opposite fillers keep corpus mean near zero!
+      final x = i < 155 ? 0.55 - i * 0.001 : -(0.55 - (i - 155) * 0.001);
+      final w = i.isEven ? 0.83 : -0.83;
+      tgt.add(Float32List.fromList([x, 0, 0, w]));
+    }
+    // Passage 314: diluted vector (rank ~157 semantically, still positive cosine)
+    tgt.add(Float32List.fromList([0.32, 0, 0, 0.94]));
+
+    final ranks = src.crossLanguageRankings(1, tgt, limit: 5);
+    expect(ranks.counterpart, 1);
+    expect(ranks.related.map((h) => h.passage), contains(314));
+    expect(ranks.related.map((h) => h.passage), isNot(contains(1)));
+  });
+
+  test('suppresses contiguous split-verse spillover in aligned editions', () {
+    final bSrc = PackBuilder(
+      PackInfo(
+        id: 'en-split',
+        title: 'en-split',
+        language: 'en',
+        licence: Licence.parse('CC0-1.0'),
+        source: 'test',
+        attribution: 'test',
+      ),
+    );
+    final bTgt = PackBuilder(
+      PackInfo(
+        id: 'de-split',
+        title: 'de-split',
+        language: 'de',
+        licence: Licence.parse('CC0-1.0'),
+        source: 'test',
+        attribution: 'test',
+      ),
+    );
+    for (var i = 0; i < 25; i++) {
+      bSrc.passage('s$i');
+      bTgt.passage('t$i');
+      for (final w in ['alpha', 'beta', 'gamma', 'delta', 'item$i']) {
+        bSrc.token(w);
+        bTgt.token(w);
+      }
+    }
+    final src = MeaningIndex(Pack.open(bSrc.build()), finishedModel);
+    final tgt = MeaningIndex(Pack.open(bTgt.build()), finishedModel);
+
+    for (var i = 0; i < 25; i++) {
+      final v = switch (i) {
+        9 => [0.0, 1.0, 0.0, 0.0],
+        10 => [1.0, 0.0, 0.0, 0.0],
+        11 => [0.0, 0.0, 1.0, 0.0],
+        _ => [0.0, 0.0, 0.0, 1.0],
+      };
+      src.add(Float32List.fromList(v));
+    }
+    for (var i = 0; i < 25; i++) {
+      final v = switch (i) {
+        9 => [0.0, 1.0, 0.0, 0.0],
+        10 => [1.0, 0.0, 0.0, 0.0], // anchor
+        11 => [0.96, 0.0, 0.1, 0.0], // contiguous split-verse spillover
+        12 => [0.0, 0.0, 1.0, 0.0], // next context shifted by +1
+        20 => [0.90, 0.0, 0.0, 0.43], // true distant parallel
+        _ => [0.0, 0.0, 0.0, 1.0],
+      };
+      tgt.add(Float32List.fromList(v));
+    }
+
+    final ranks = src.crossLanguageRankings(10, tgt, limit: 3);
+    expect(ranks.counterpart, 10);
+    expect(ranks.related.map((h) => h.passage), isNot(contains(10)));
+    expect(ranks.related.map((h) => h.passage), isNot(contains(11)));
+    expect(ranks.related.first.passage, 20);
+  });
 }

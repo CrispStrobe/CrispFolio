@@ -66,6 +66,7 @@ const transfer = [
   ('MAL.3.1', 'MAT.11.10'),
 ];
 
+// Twelve harder reception pairs reserved in PLAN.md before tuning.
 const fresh = [
   ('GEN.22.17', 'HEB.6.14'),
   ('GEN.25.23', 'ROM.9.12'),
@@ -81,31 +82,113 @@ const fresh = [
   ('MIC.5.2', 'MAT.2.6'),
 ];
 
+// Non-parallel negative controls (generic monotheistic praise/blessing/creation
+// verses paired with unrelated distant loci present in all editions to measure
+// parallelomania false positives).
+const negativeControls = [
+  ('PSA.100.5', '1CO.16.14'),
+  ('PSA.117.1', 'JUD.1.24'),
+  ('PSA.136.1', '2CO.13.11'),
+  ('PSA.145.9', 'PHM.1.3'),
+  ('NEH.9.6', '3JN.1.12'),
+  ('1CH.16.34', 'TIT.3.15'),
+  ('ISA.45.18', '2JN.1.12'),
+  ('JER.10.12', '1TH.5.25'),
+  ('JOB.38.4', 'COL.4.18'),
+  ('PRO.3.19', '2TH.3.18'),
+  ('DAN.2.20', 'PHP.4.21'),
+  ('EXO.15.11', 'GAL.6.18'),
+];
+
+/// Whether [numbering] uses original (Masoretic/LXX-shifted) versification for [book].
+bool _usesOriginalNumbering(String? numbering, String book) {
+  if (numbering == null || numbering.isEmpty) return false;
+  final parts = numbering.split(';');
+  if (parts.first == 'original') return true;
+  for (final clause in parts.skip(1)) {
+    final kv = clause.split('=');
+    if (kv.length == 2 && kv[1] == 'original' && kv[0].split(',').contains(book)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/// Resolve a canonical English reference in [pack], checking standard original
+/// versification shifts (notably Micah 5:2 -> MIC.5.1 in Segond/WLC/LXX,
+/// Joel 2:28 -> JOL.3.1 in original versification, Psalm headings, etc.).
+int? _resolveRef(Pack pack, String ref) {
+  final book = ref.split('.').first;
+  if (_usesOriginalNumbering(pack.info.numbering, book)) {
+    const origShifts = {
+      'MIC.5.2': 'MIC.5.1',
+      'JOL.2.28': 'JOL.3.1',
+    };
+    if (origShifts[ref] case final shifted?) {
+      final hit = pack.find(shifted);
+      if (hit.isNotEmpty) return hit.single;
+    }
+  }
+  final exact = pack.find(ref);
+  if (exact.isNotEmpty) return exact.single;
+  const fallbacks = {
+    'MIC.5.2': ['MIC.5.1'],
+    'JOL.2.28': ['JOL.3.1'],
+    'PSA.100.5': ['PSA.99.5'],
+    'PSA.117.1': ['PSA.116.1'],
+    'PSA.136.1': ['PSA.135.1'],
+    'PSA.145.9': ['PSA.144.9'],
+  };
+  for (final alt in fallbacks[ref] ?? const <String>[]) {
+    final hit = pack.find(alt);
+    if (hit.isNotEmpty) return hit.single;
+  }
+  return null;
+}
+
 Future<void> main(List<String> args) async {
-  final source = await read(args.first);
+  final flags = {for (final a in args) if (a.startsWith('--')) a};
+  final stems = [for (final a in args) if (!a.startsWith('--')) a];
+  final includeNegatives = flags.contains('--negatives');
+  final nonParallelOnly = flags.contains('--non-parallel');
+
+  final source = await read(stems.first);
   print(
-    'source,target,group,query,expected,similarity_rank,context_rank,without_counterpart_rank,related_rank',
+    'source,target,group,query,expected,similarity_rank,context_rank,without_counterpart_rank,related_rank,related_pool_rank,counterpart_confirmed',
   );
-  for (final path in args.skip(1)) {
+  for (final path in stems.skip(1)) {
     final target = await read(path);
-    for (final (name, probes) in [
-      ('translation', [for (final (mt, _) in pairs) ('MAT.$mt', 'MAT.$mt')]),
-      ('parallel', [for (final (mt, lk) in pairs) ('MAT.$mt', 'LUK.$lk')]),
+    final groups = <(String, List<(String, String)>)>[
+      if (!nonParallelOnly) ...[
+        ('translation', [for (final (mt, _) in pairs) ('MAT.$mt', 'MAT.$mt')]),
+        ('parallel', [for (final (mt, lk) in pairs) ('MAT.$mt', 'LUK.$lk')]),
+      ],
       ('reception', reception),
       ('transfer', transfer),
       ('fresh', fresh),
-    ]) {
-      final counts = List.filled(8, 0);
+      if (includeNegatives) ('negative', negativeControls),
+    ];
+    for (final (name, probes) in groups) {
+      final counts = List.filled(10, 0);
+      var cpConfirmed = 0;
+      var evaluated = 0;
       for (final (locus, expected) in probes) {
-        // Segond numbers the Bethlehem oracle one verse earlier than KJV.
-        final ref = source.pack.info.id == 'segond' && locus == 'MIC.5.2' ? 'MIC.5.1' : locus;
-        if (locus == 'MIC.5.2' &&
-            !source.pack.passageText(source.pack.find(ref).single).toLowerCase().contains('beth')) {
-          throw StateError('Check Micah numbering for $path');
+        final from = _resolveRef(source.pack, locus);
+        final expIdx = _resolveRef(target.pack, expected);
+        if (from == null || expIdx == null) {
+          if (!nonParallelOnly) {
+            throw StateError('Missing $locus ($from) or $expected ($expIdx) in $path');
+          }
+          continue;
         }
-        final from = source.pack.find(ref).single;
-        if (target.pack.find(expected).isEmpty) throw StateError('Missing $expected in $path');
-        final rankings = source.crossLanguageRankings(from, target, limit: 6);
+        if (locus == 'MIC.5.2' &&
+            !source.pack.passageText(from).toLowerCase().contains('beth')) {
+          throw StateError('Check Micah numbering for ${source.pack.info.id}');
+        }
+        final ref = source.pack.refs[from];
+        evaluated++;
+        final rankings = source.crossLanguageRankings(from, target, limit: 300);
+        if (rankings.counterpart != null) cpConfirmed++;
         final ranks = <int>[];
         for (final (i, results) in [
           rankings.semantic,
@@ -113,18 +196,19 @@ Future<void> main(List<String> args) async {
           rankings.contextual.where((h) => h.passage != rankings.counterpart).toList(),
           rankings.related,
         ].indexed) {
-          final rank =
-              results.take(5).toList().indexWhere((h) => target.pack.refs[h.passage] == expected) +
-              1;
+          final rank = results.take(5).toList().indexWhere((h) => h.passage == expIdx) + 1;
           if (rank == 1) counts[i * 2]++;
           if (rank > 0) counts[i * 2 + 1]++;
           ranks.add(rank);
         }
+        final poolRank = rankings.related.indexWhere((h) => h.passage == expIdx) + 1;
+        if (poolRank > 0) counts[8]++;
+        counts[9] = evaluated;
         print(
-          '${source.pack.info.id},${target.pack.info.id},$name,$ref,$expected,${ranks.join(",")}',
+          '${source.pack.info.id},${target.pack.info.id},$name,$ref,$expected,${ranks.join(",")},$poolRank,${rankings.counterpart != null ? 1 : 0}',
         );
       }
-      stderr.writeln('$path $name $counts');
+      stderr.writeln('$path $name counts=$counts cpConfirmed=$cpConfirmed/$evaluated');
     }
   }
 }
