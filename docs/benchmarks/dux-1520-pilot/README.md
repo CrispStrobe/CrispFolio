@@ -42,6 +42,7 @@ The hosted replay processed 642 source body lines, 630 same-page
 boundaries and 108 expansion windows in 754.9 seconds on two Kaggle CPU
 threads. The ByT5 model stayed resident. Its 12-window comparison with
 the existing standalone invocation matched byte for byte. The
+ByT5 expansion accounted for about 703 of the 755 seconds. The
 editorial ledger queues 183 lines with one or more machine proposals,
 including 111 boundary disagreements, 175 centre-line expansion edits,
 and 8 centre-line unmarked edits. Another 153 edits fell outside the
@@ -58,6 +59,8 @@ folios before using it as a default layout rule.
 [Reviewer A](reviewer-a.json) · [Reviewer B](reviewer-b.json) · [Scoring summaries](summary.json) · [Native receipt](native-receipt.json) · [Kaggle replay](https://www.kaggle.com/code/chr1s4/dux-heldout-editioning)
 
 ## Reproduction and reader workflow
+
+[Download the pilot e-texts and review ledger](https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/a87fa78a97d1f1028b15cef70af1bec10000cff7/audit/dux-1520-heldout-v1/dux-1520-pilot-etexts.tar.gz). The dataset audit path contains the review and continuous TEI files, source credits, and benchmark receipts. All 12 uploaded files passed anonymous SHA-256 readback. The normal reader catalogue continues to use the registered witness editions.
 
 1. Run `pilot.py prepare` on the frozen split, compressed Munich pack,
    matching v2 boundary map and archived witness OCR. The pack digest
@@ -78,6 +81,15 @@ folios before using it as a default layout rule.
    twelve page markers, low-certainty inline apparatus, and notes for
    joins or uncertain word anchors. Use the JSON ledger when applying
    cross-line changes. Keep the diplomatic witness intact.
+
+On deployed GitHub Pages a fresh browser imported the real review TEI,
+opened Munich `33.1`, saved `tū → tum` in the proofread editor, advanced to
+`33.2`, and verified the edited `33.1` after reload. The CLI imported the
+review and continuous files, retained 12 page markers in each export,
+and found 144 low-certainty apparatus entries on 84 passages. See the
+[editor receipt](editor-receipt.json) and [browser smoke](browser_smoke.mjs).
+The test edit belonged to the temporary browser library. The published
+review copy carries the unreviewed proposal.
 
 The vision retry in `pilot_vision.py` sent image-only requests to the
 existing provider. The configured account rejected the two models for
