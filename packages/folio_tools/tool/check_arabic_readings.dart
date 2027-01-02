@@ -100,7 +100,24 @@ void main(List<String> args) {
         throw FormatException('Unexpected reading for 1.8 token $token: $selected');
       }
     }
-    stdout.writeln('Published Munqidh 1.8 nominal clause and repeated nouns verified');
+    for (final (token, diac) in const [
+      (1060, 'يُمْكِنْ'),
+      (2077, 'عَالَمِ'),
+      (2312, 'يُوَفَّقْ'),
+      (6553, 'أُدَرِّسَ'),
+      (7149, 'يُعَبِّرَ'),
+      (7561, 'عَالَمِ'),
+      (10540, 'يَكْذِبَ'),
+    ]) {
+      final forms = decodeArabicCandidates(edition.layer('camelCandidates')!.value(token));
+      final selected = arabicReadingPreview(edition, token, forms).reading;
+      if (selected?['diac'] != diac) {
+        throw FormatException('Unexpected reading for token $token: $selected');
+      }
+    }
+    stdout.writeln(
+      'Published Munqidh nominal clause, repeated nouns and reviewed contrasts verified',
+    );
     return;
   }
   if (digest != _digest) {
