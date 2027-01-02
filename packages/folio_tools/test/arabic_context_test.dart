@@ -104,6 +104,49 @@ void main() {
     expect(first(cached(p, '{'), 1)['diac'], 'بَلْدَةٌ');
   });
 
+  test('Ichkil maps native indices to the edition and rejects stale or ambiguous candidates', () {
+    const home = (
+      'مسكنه',
+      [
+        {'diac': 'مَسْكَنِهِ', 'lex': 'مَسْكَن', 'pos': 'noun', 'cas': 'g'},
+        {'diac': 'مَسْكَنُهُ', 'lex': 'مَسْكَن', 'pos': 'noun', 'cas': 'n'},
+      ],
+    );
+    final phrase = [_literal('الذي'), home, _literal('القلب')];
+    final pack = _phrase(phrase);
+    final Json doc = {
+      'text': 'الذي مسكنه القلب',
+      'tokens': <Json>[
+        {'text': 'الذي'},
+        {
+          'text': 'مسكنه',
+          'selected': 0,
+          'classical_rule': 'relative-residence',
+          'analyses': [home.$2.last],
+        },
+        {'text': 'القلب'},
+      ],
+    };
+    final values = ichkilSuggestions(pack, 0, 3, doc);
+    expect(values.keys, [1]);
+    Pack cached(Pack p) =>
+        Pack.open((PackBuilder.from(p)..layer(classicalLayer, ['', values[1]!, ''])).build());
+    expect(first(cached(pack), 1)['diac'], 'مَسْكَنُهُ');
+    expect(first(cached(pack), 1, modern: true)['diac'], 'مَسْكَنِهِ');
+    expect(
+      first(cached(_phrase([_literal('ثم'), home, _literal('القلب')])), 1)['diac'],
+      'مَسْكَنِهِ',
+    );
+    final duplicate = _phrase([
+      phrase.first,
+      (home.$1, [...home.$2, home.$2.last]),
+      phrase.last,
+    ]);
+    expect(ichkilSuggestions(duplicate, 0, 3, doc), isEmpty);
+    expect(first(cached(duplicate), 1)['diac'], 'مَسْكَنِهِ');
+    expect(ichkilSuggestions(pack, 0, 3, {...doc, 'text': 'غيره'}), isEmpty);
+  });
+
   test('live ranks respect exact edition occurrences and preserve the original order', () {
     final pack = _phrase([inside, town, town]);
     final span = editionWordSpans(pack, 0).last;

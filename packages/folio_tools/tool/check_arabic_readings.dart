@@ -81,7 +81,29 @@ void main(List<String> args) {
     throw ArgumentError('Supply the original Munqidh .folio.gz and optionally its ranked copy');
   }
   final bytes = Uint8List.fromList(gzip.decode(File(args.first).readAsBytesSync()));
-  if (sha256.convert(bytes).toString() != _digest) {
+  final digest = sha256.convert(bytes).toString();
+  if (digest == '83ce8b01cdd83ebb660324219c25e204e98ca6bec9d0b0f912eaa49999452192' &&
+      args.length == 1) {
+    final edition = Pack.open(bytes);
+    for (final (token, diac, cas) in const [
+      (458, 'مَطْلُوبِي', 'n'),
+      (459, 'العِلْمُ', 'n'),
+      (467, 'العِلْمِ', 'g'),
+      (473, 'العِلْمَ', 'a'),
+    ]) {
+      final forms = decodeArabicCandidates(edition.layer('camelCandidates')!.value(token));
+      final selected = arabicReadingPreview(edition, token, forms).reading;
+      if (selected?['diac'] != diac ||
+          selected?['cas'] != cas ||
+          selected?['pos'] != 'noun' ||
+          selected?['num'] != 's') {
+        throw FormatException('Unexpected reading for 1.8 token $token: $selected');
+      }
+    }
+    stdout.writeln('Published Munqidh 1.8 nominal clause and repeated nouns verified');
+    return;
+  }
+  if (digest != _digest) {
     throw const FormatException('Different edition or candidates. Review token offsets first.');
   }
   var book = Pack.open(bytes);

@@ -1,5 +1,10 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  'Related headwords and passages · {0}': 'Lemmes apparentés et passages · {0}',
+  'Headword totals can overlap. Grammar counts only features shared by all matching readings of each word in the filtered passages.':
+      'Un mot peut relever de plusieurs lemmes. Seuls les traits communs à toutes les lectures compatibles de chaque mot des passages filtrés sont comptés.',
+  'Aligned words · {0}': 'Mots alignés · {0}',
+  'Possible headwords': 'Lemmes possibles',
   'Open TUK / Sefaria / BIBLINDEX files…': 'Ouvrir des fichiers TUK, Sefaria ou BIBLINDEX…',
   'Imported files {0} · Added nodes {1} · Added edges {2}':
       'Fichiers importés {0} · Nœuds ajoutés {1} · Arêtes ajoutées {2}',

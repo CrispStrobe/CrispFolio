@@ -90,6 +90,42 @@ void main() {
     expect(await arabicVerbCandidates('أكل زيد'), isEmpty);
   });
 
+  test('family branches count words once and grammar excludes unresolved alternatives', () {
+    final readings = <int, List<Json>>{
+      7: [
+        for (final c in ['a', 'g', 'g']) {'lex': 'كِتَاب', 'pos': 'noun', 'num': 's', 'cas': c},
+      ],
+      9: [
+        {'lex': 'كِتَاب', 'pos': 'noun', 'num': 'p', 'cas': 'n'},
+        {'lex': 'كَتَب', 'pos': 'verb', 'asp': 'p', 'mod': 'i', 'vox': 'a'},
+      ],
+      11: [
+        {'lex': 'كَتَب', 'pos': 'verb', 'asp': 'i', 'mod': 'i', 'vox': 'a'},
+        {'lex': 'كَتَب', 'pos': 'verb', 'asp': 'i', 'mod': 'i'},
+      ],
+    };
+    final branches = arabicFamilyBranches(readings);
+    const book = (lemma: 'كِتَاب', pos: 'noun');
+    const write = (lemma: 'كَتَب', pos: 'verb');
+    expect(branches[book], {7, 9});
+    expect(branches[write], {9, 11});
+    expect(arabicFamilyGrammar(readings.values), {
+      'singular': 1,
+      'imperfective': 1,
+      'indicative': 1,
+    });
+    expect(arabicFamilyGrammar(readings.values, headword: book), {
+      'singular': 1,
+      'plural': 1,
+      'nominative': 1,
+    });
+    expect(arabicFamilyGrammar(readings.values, headword: write), {
+      'active': 1,
+      'perfective': 1,
+      'imperfective': 1,
+      'indicative': 1,
+    });
+  });
   test('syncretic cases share a hit, different headwords share only the root', () async {
     final rows = [
       for (final c in ['n', 'a', 'g'])

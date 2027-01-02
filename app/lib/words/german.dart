@@ -1,5 +1,10 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'Related headwords and passages · {0}': 'Verwandte Lemmata und Textstellen · {0}',
+  'Headword totals can overlap. Grammar counts only features shared by all matching readings of each word in the filtered passages.':
+      'Die Lemmazahlen können sich überschneiden. Für die Grammatik zählen nur Merkmale, die alle passenden Lesarten eines Wortes in den gefilterten Stellen teilen.',
+  'Aligned words · {0}': 'Verknüpfte Wörter · {0}',
+  'Possible headwords': 'Mögliche Lemmata',
   'Open TUK / Sefaria / BIBLINDEX files…': 'TUK-, Sefaria- oder BIBLINDEX-Dateien öffnen…',
   'Imported files {0} · Added nodes {1} · Added edges {2}':
       'Importierte Dateien {0} · Neue Knoten {1} · Neue Kanten {2}',
