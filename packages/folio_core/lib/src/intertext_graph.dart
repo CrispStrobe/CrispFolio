@@ -1508,6 +1508,25 @@ class CrossTraditionCandidate {
   };
 }
 
+/// Reciprocal rank fusion for two retrieval methods on the same passages.
+/// Repeated rows in one method get a single vote. Keys must include the edition.
+List<({T key, double score})> fuseIntertextRanks<T extends Object>(
+  Iterable<T> symbolic,
+  Iterable<T> semantic,
+) {
+  final scores = <T, double>{};
+  for (final ranking in [symbolic, semantic]) {
+    for (final (i, key) in ranking.toSet().indexed) {
+      scores[key] = (scores[key] ?? 0) + 1 / (20 + i + 1);
+    }
+  }
+  final order = {for (final (i, key) in scores.keys.indexed) key: i};
+  return [for (final entry in scores.entries) (key: entry.key, score: entry.value)]..sort((a, b) {
+    final score = b.score.compareTo(a.score);
+    return score != 0 ? score : order[a.key]!.compareTo(order[b.key]!);
+  });
+}
+
 /// Discovers candidate non-verbatim cross-tradition parallels between [queryText]
 /// (in [queryLanguage]) and every passage in [targetPacks] using:
 /// - **Layer 1**: distinctive translation-pivot IDF weighting (suppressing

@@ -227,29 +227,44 @@ Future<Json> _runIntertextDiscover(Library library, Json a) async {
     } else {
       final what = Meaning.words(query);
       var indexedPacks = 0;
-      for (final pack in targetPacks) {
-        final idx = await openMeaning(library, pack, model: modelId.isEmpty ? null : modelId);
-        if (idx == null || idx.done == 0) continue;
-        indexedPacks++;
-        final dir = await what.directionIn(library, idx);
-        final hits = idx.nearest(dir, limit: limit);
-        for (final h in hits) {
-          denseHits.add({
-            'targetPackId': pack.info.id,
-            'targetRef': pack.refs[h.passage],
-            'denseCosine': double.parse(h.score.toStringAsFixed(3)),
-            'text': pack.text(h.start, h.end).trim(),
-            'model': idx.model,
-          });
+      // Use one query vector and a common encoder so cosine ranks are comparable.
+      final models = modelId.isEmpty
+          ? meaningModels.where((m) => m.languages.isEmpty)
+          : [meaningModel(modelId)];
+      for (final model in models) {
+        if (!library.installedModels.contains(model.id) || !model.fits(lang)) continue;
+        for (final pack in targetPacks) {
+          if (!model.fits(pack.info.language)) continue;
+          final idx = await openMeaning(library, pack, model: model.id);
+          if (idx == null || !idx.complete) continue;
+          final dir = await what.direction(library, idx.model);
+          if (dir.any((x) => !x.isFinite) || !dir.any((x) => x != 0)) continue;
+          indexedPacks++;
+          final hits = idx.nearest(dir, limit: limit);
+          for (final h in hits) {
+            if (!h.score.isFinite) continue;
+            denseHits.add({
+              'targetPackId': pack.info.id,
+              'targetRef': pack.refs[h.passage],
+              'denseCosine': h.score,
+              'text': pack.text(h.start, h.end).trim(),
+              'model': idx.model,
+            });
+          }
         }
+        if (indexedPacks > 0) break;
       }
       denseHits.sort((x, y) => (y['denseCosine']! as num).compareTo(x['denseCosine']! as num));
       semanticStatus = indexedPacks > 0
           ? 'fused $indexedPacks MeaningIndex pack(s) (${denseHits.length} dense candidates)'
-          : 'no prepared MeaningIndex packs found; run `folio prepare <pack>` first';
+          : 'no complete compatible indexes with an installed encoder';
     }
   }
 
+  final fused = fuseIntertextRanks(
+    candidates.map((c) => (c.targetPackId, c.targetRef)),
+    denseHits.take(limit).map((h) => (h['targetPackId'] as String, h['targetRef'] as String)),
+  );
   return {
     'format': format,
     'queryLanguage': lang,
@@ -260,6 +275,11 @@ Future<Json> _runIntertextDiscover(Library library, Json a) async {
     'candidateCount': candidates.length,
     'candidates': [for (final c in candidates) c.toJson()],
     'semanticStatus': semanticStatus,
+    if (denseHits.isNotEmpty)
+      'fusedCandidates': [
+        for (final h in fused.take(limit))
+          {'targetPackId': h.key.$1, 'targetRef': h.key.$2, 'reciprocalRankScore': h.score},
+      ],
     if (denseHits.isNotEmpty) 'denseCandidates': denseHits.take(limit).toList(),
     'denseEmbeddingNote':
         'Layer 1 symbolic motif + distinctive translation-pivot IDF + Layer 2 Semitic cognates. '
@@ -282,6 +302,14 @@ String _showIntertextDiscover(Json j) {
     'Searched packs: ${(j['searchedPacks'] as List).length} · Extracted motifs: ${motifs.length} · Candidates: ${cands.length}',
     'Guardrail: ${j['methodologicalDisclaimer']}',
   ];
+  if (j['fusedCandidates'] != null) {
+    lines.add('Combined ranking (reciprocal rank fusion, k=20)');
+    for (final h in _list(j, 'fusedCandidates')) {
+      lines.add("  ${h['targetPackId']} ${h['targetRef']} (${h['reciprocalRankScore']})");
+    }
+  } else if (!(j['semanticStatus'] as String).startsWith('disabled')) {
+    lines.add('${j['semanticStatus']}');
+  }
   if (motifs.isNotEmpty) {
     lines.add('');
     lines.add(

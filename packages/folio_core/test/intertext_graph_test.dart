@@ -23,6 +23,13 @@ Pack _pack(String id, String lang, Map<String, String> passages) {
 }
 
 void main() {
+  test('reciprocal ranks preserve edition identity and ignore repeated hits', () {
+    const a = ('a', '1.1'), b = ('b', '1.1'), c = ('a', '2.1');
+    final hits = fuseIntertextRanks([a, a, b], [c, b]);
+    expect(hits.map((h) => h.key), [b, a, c]);
+    expect(hits.first.score, closeTo(2 / 22, 1e-10));
+  });
+
   test('short Bible aliases do not match substrings of other labels', () {
     expect(IntertextTradition.parse('OT'), IntertextTradition.hebrewBible);
     expect(IntertextTradition.parse('New Testament'), IntertextTradition.newTestament);

@@ -57,7 +57,7 @@ The registry contains 151 shared commands. An asterisk marks a required argument
 | `folio index` | `manage_corpus_indexes` | `action=status`, `kind=all`, `text=all`, `query`, `feature=auto`, `limit=50` |
 | `folio inspect` | `inspect_words` | `language*`, `words*`, `mixed=no` |
 | `folio interlinear` | `read_interlinear` | `text*`, `ref*`, `with`, `marks=no`, `case_endings=yes`, `limit=10` |
-| `folio intertext-discover` | `intertext_discover` | `query=`, `text=`, `ref=`, `language=en`, `targets=`, `limit=10`, `format=text` |
+| `folio intertext-discover` | `intertext_discover` | `query=`, `text=`, `ref=`, `language=en`, `targets=`, `semantic=no`, `model=`, `limit=10`, `format=text` |
 | `folio intertext-graph` | `intertext_graph` | `ref=`, `tuk`, `sefaria`, `biblindex`, `chains=yes`, `corpora=no`, `format=text` |
 | `folio intertext-network` | `corpus_intertext_network` | `text*`, `evidence=all`, `mode=hybrid`, `common_source`, `reviews`, `min_weight=0.0`, `uncertain_only=no`, `include_unmatched=yes`, `format=text` |
 | `folio isnad` | `quran_isnad` | `ref=`, `arabic=`, `from=`, `to=`, `format=text` |
