@@ -16,7 +16,7 @@ Uint8List packGreekVoice(Map<String, Uint8List> files) {
   for (final entry in greekVoiceDigests.entries) {
     final bytes = files[entry.key];
     if (bytes == null) {
-      throw FormatException('Missing ${entry.key}');
+      throw FormatException('Voice pack file missing: ${entry.key}');
     }
     if (sha256.convert(bytes).toString() != entry.value) {
       throw FormatException('SHA-256 mismatch for ${entry.key}');
