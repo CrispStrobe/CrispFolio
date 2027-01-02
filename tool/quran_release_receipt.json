@@ -1,0 +1,111 @@
+{
+  "schema": "crispfolio-quran-release-receipt-v1",
+  "repo": "cstr/crispfolio-sources",
+  "auditFile": "audit/quran-b2c434cb624e8438.json",
+  "auditSha256": "b2c434cb624e8438f4e308d13132fc4d8aaf36544f784a084e710c5bc7c3eaa8",
+  "recordCount": 10,
+  "records": [
+    {
+      "itemId": "quran-en-pickthall-1930",
+      "id": "pickthall/quran-pickthall-1930/public-domain-quran-api/en",
+      "path": "quran/tier-a/pickthall/quran-pickthall-1930/public-domain-quran-api/en.json",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "storeEligible": true,
+      "bytes": 943308,
+      "sha256": "eca25973d4f35d39dfc9fa525bde90168e462b572a6fae42fc70078b9a43726f"
+    },
+    {
+      "itemId": "quran-en-rodwell-1861",
+      "id": "rodwell/quran-rodwell-1861/public-domain-quran-api/en",
+      "path": "quran/tier-a/rodwell/quran-rodwell-1861/public-domain-quran-api/en.json",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "storeEligible": true,
+      "bytes": 942544,
+      "sha256": "fc1281897eedf557e7f9f46b8ef0e2f5afc345e8f53dc41e8329c9b059119f11"
+    },
+    {
+      "itemId": "quran-en-yusuf-ali-1934",
+      "id": "yusuf-ali/quran-yusuf-ali-1934/public-domain-quran-api/en",
+      "path": "quran/tier-a/yusuf-ali/quran-yusuf-ali-1934/public-domain-quran-api/en.json",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "storeEligible": true,
+      "bytes": 1011767,
+      "sha256": "e76698a76e221cc1fdef51bdeba67ae48054a4c10538a1bebee73e3bc50f6f9b"
+    },
+    {
+      "itemId": "quran-en-palmer-1880",
+      "id": "palmer/quran-palmer-1880/public-domain-quran-api/en",
+      "path": "quran/tier-a/palmer/quran-palmer-1880/public-domain-quran-api/en.json",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "storeEligible": true,
+      "bytes": 894001,
+      "sha256": "70d2b5605e26787a7f5f77f8ff5399b98d882c89760247517eddfe141279fa70"
+    },
+    {
+      "itemId": "quran-en-sale-1734",
+      "id": "sale/quran-sale-1734/public-domain-quran-api/en",
+      "path": "quran/tier-a/sale/quran-sale-1734/public-domain-quran-api/en.json",
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "storeEligible": true,
+      "bytes": 1048279,
+      "sha256": "d0a9334776d6bf78746b2beb739261b30221b253d0a4d315f5ab0baff8631ff7"
+    },
+    {
+      "itemId": "quran-manuscripts-tier-a-iiif",
+      "id": "crispfolio/quran-manuscripts-tier-a/iiif-tier-a/index",
+      "path": "quran/tier-a/crispfolio/quran-manuscripts-tier-a/iiif-tier-a/index.json",
+      "licence": "CC0-1.0",
+      "tier": "A",
+      "storeEligible": true,
+      "bytes": 1593,
+      "sha256": "71c291759918b329fdc81331cc9d072fc9428bfb70732b328fdd5fa89a94d67e"
+    },
+    {
+      "itemId": "quran-ar-wikisource-cc-by-sa",
+      "id": "quran/quran-arabic-wikisource/arabic-wikisource/ar",
+      "path": "quran/tier-b/quran/quran-arabic-wikisource/arabic-wikisource/ar.json",
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "storeEligible": false,
+      "bytes": 1413388,
+      "sha256": "0e84ee65323d3c7fda65ed0c6ea8917bbff9b5ea367c5392755b2b25139db2a8"
+    },
+    {
+      "itemId": "qac-standoff-morphology-gpl",
+      "id": "qac/quran-morphology-standoff/qac-0.4-standoff/segments",
+      "path": "quran/tier-b/qac/quran-morphology-standoff/qac-0.4-standoff/segments.tsv.gz",
+      "licence": "GPL-3.0-or-later",
+      "tier": "B",
+      "storeEligible": false,
+      "bytes": 873466,
+      "sha256": "848fd612d933d217b3d66827c849023f8756feacd7626bf0783f62c06f1adb44"
+    },
+    {
+      "itemId": "qac-root-lexicon-gpl",
+      "id": "qac/quran-root-lexicon/qac-0.4-standoff/root-lexicon",
+      "path": "quran/tier-b/qac/quran-root-lexicon/qac-0.4-standoff/root-lexicon.json",
+      "licence": "GPL-3.0-or-later",
+      "tier": "B",
+      "storeEligible": false,
+      "bytes": 241386,
+      "sha256": "741489a61c7c49004c63243420e4a61576c8b210a70343c024d66d5c7d4d90e1"
+    },
+    {
+      "itemId": "cudl-ms-add-01125-iiif-summary",
+      "id": "cudl/ms-add-01125/cudl-iiif/summary",
+      "path": "quran/tier-b/cudl/ms-add-01125/cudl-iiif/summary.json",
+      "licence": "CC-BY-NC-4.0",
+      "tier": "B",
+      "storeEligible": false,
+      "bytes": 2136,
+      "sha256": "fa5eef46fcb9ca2898c1c39b57e0c4179a1698f0bfff135d5b8c571673f6c3ff"
+    }
+  ],
+  "revision": "65d952e7b152198e5d6c92500a4ae48bc09086ef",
+  "readbackVerified": true
+}

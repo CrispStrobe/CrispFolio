@@ -192,6 +192,7 @@ final List<CatalogueEntry> catalogue = [
   if (!storeBuild) ..._teachingReaders,
   if (!storeBuild) ..._learningGltp,
   _quranEntry,
+  if (!storeBuild) _quranWikisourceEntry,
   ..._formsAndInflections,
   ..._quranTranslations,
 ];

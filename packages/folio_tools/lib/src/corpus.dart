@@ -259,7 +259,21 @@ String formatOf(UserFile f) {
   }
   if (f.name.toLowerCase().endsWith('.tafsir.json')) return 'tafsir';
   final guess = guessFormat(readText(f.name, f.bytes));
-  if (guess == 'qac' || guess == 'collation') return guess;
+  if (const {
+    'qac',
+    'eqtb',
+    'shamela',
+    'tuk-tei',
+    'syriaca-tei',
+    'tanzil-xml',
+    'tanzil-txt',
+    'qul-json',
+    'alquran-cloud',
+    'quran-csv',
+    'collation',
+  }.contains(guess)) {
+    return guess;
+  }
   final ending = f.name.split('.').last.toLowerCase();
   return switch (ending) {
     'md' || 'markdown' when guess == 'text' => 'markdown',

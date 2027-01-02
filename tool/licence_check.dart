@@ -753,7 +753,7 @@ void main(List<String> arguments) {
     if (path.endsWith('.folio') && !fixture) {
       problems.add('$path: packs are not kept in the repository');
     }
-    if (path == 'tool/hf_clearance.json') {
+    if (path == 'tool/hf_clearance.json' || path == 'tool/quran_clearance.json') {
       if (!_clearanceLedger(file)) problems.add('$path: invalid clearance metadata');
     } else if (const {
       'tool/torahcloud_editions.json',

@@ -288,6 +288,40 @@ CatalogueEntry _tanzil(String id, String file, String style) => CatalogueEntry(
   (info, fetch) async => importLocalQuran(info.id, await fetch.bytes(localQuranSource(info.id)!)),
 );
 
+const _quranHfRevision = '65d952e7b152198e5d6c92500a4ae48bc09086ef';
+
+Uri _quranHf(String path) => Uri.parse(
+  'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$_quranHfRevision/$path',
+);
+
+final CatalogueEntry _quranWikisourceEntry = CatalogueEntry(
+  1.4,
+  () => PackInfo(
+    id: 'quran-wikisource',
+    title: 'القرآن الكريم · Arabic Wikisource',
+    edition: 'Vocalized Arabic · Tier B (CC BY-SA 4.0)',
+    language: 'ar',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Arabic Wikisource (https://ar.wikisource.org/wiki/القرآن_الكريم), CC BY-SA 4.0; '
+        'mirrored in cstr/crispfolio-sources @ $_quranHfRevision.',
+    source:
+        'https://ar.wikisource.org/wiki/%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86_%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85',
+    references: 'plain',
+    revision: _quranHfRevision,
+    notes: const [
+      'Optional Tier B (CC BY-SA 4.0) download; excluded from store builds.',
+      '6,236 vocalized verses aligned to Kufan numbering.',
+    ],
+  ),
+  (info, fetch) async => _importVerifiedQuranHf(
+    fetch,
+    'quran/tier-b/quran/quran-arabic-wikisource/arabic-wikisource/ar.json',
+    '0e84ee65323d3c7fda65ed0c6ea8917bbff9b5ea367c5392755b2b25139db2a8',
+    info,
+  ),
+);
+
 final List<CatalogueEntry> _quranTranslations = [
   _tanzil('quran-uthmani', 'uthmani', 'Uthmani'),
   _tanzil('quran-simple-clean', 'simple-clean', 'Simple clean'),
@@ -319,14 +353,74 @@ final List<CatalogueEntry> _quranTranslations = [
   _koran('quran-ur-kanzuliman', 'ur-kanzuliman', 'کنز الایمان', 'Ahmed Raza Khan'),
   _koran('quran-ur-mahmudulhasan', 'ur-mahmudulhasan', 'قرآن مجید', 'Mahmud ul Hasan'),
   _koran('quran-nl-keyzer', 'nl-keyzer', 'De Koran', 'Salomo Keyzer'),
-  _koran('pickthall', 'en-pickthall', 'The Meaning of the Glorious Koran', 'Marmaduke Pickthall'),
-  _koran('rodwell', 'en-rodwell', 'The Koran', 'J. M. Rodwell'),
+  _koranHf(
+    id: 'pickthall',
+    title: 'The Meaning of the Glorious Koran',
+    author: 'Marmaduke Pickthall',
+    edition: '1930 · Public Domain · Kufan numbering',
+    path: 'quran/tier-a/pickthall/quran-pickthall-1930/public-domain-quran-api/en.json',
+    digest: 'eca25973d4f35d39dfc9fa525bde90168e462b572a6fae42fc70078b9a43726f',
+  ),
+  _koranHf(
+    id: 'rodwell',
+    title: 'The Koran',
+    author: 'J. M. Rodwell',
+    edition: '1861/1876 · Public Domain · Kufan-aligned (Flügel original)',
+    path: 'quran/tier-a/rodwell/quran-rodwell-1861/public-domain-quran-api/en.json',
+    digest: 'fc1281897eedf557e7f9f46b8ef0e2f5afc345e8f53dc41e8329c9b059119f11',
+    notes: const ['Original 1861 print used chronological sura order and Flügel verse numbering.'],
+  ),
 ];
 
 /// Complete verse-numbered editions. Some require an unchanged local file.
-final quranEditions = List<CatalogueEntry>.unmodifiable([_quranEntry, ..._quranTranslations]);
+final quranEditions = List<CatalogueEntry>.unmodifiable([
+  _quranEntry,
+  if (!storeBuild) _quranWikisourceEntry,
+  ..._quranTranslations,
+]);
 
 Uri _quran(String path) => Uri.parse('https://quran.datatins.com/$path/quran.json');
+
+Future<ImportResult> _importVerifiedQuranHf(
+  Loader fetch,
+  String path,
+  String expectedSha256,
+  PackInfo info,
+) async {
+  final text = await fetch(_quranHf(path));
+  final actual = sha256.convert(utf8.encode(text)).toString();
+  if (actual != expectedSha256) {
+    throw FormatException('Digest mismatch for ${info.id}: $actual != $expectedSha256');
+  }
+  return _completeQuran(text, info);
+}
+
+CatalogueEntry _koranHf({
+  required String id,
+  required String title,
+  required String author,
+  required String edition,
+  required String path,
+  required String digest,
+  List<String> notes = const [],
+}) => CatalogueEntry(
+  1,
+  () => PackInfo(
+    id: id,
+    title: title,
+    author: author,
+    edition: edition,
+    language: 'en',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        '$author, worldwide Public Domain; mirrored in cstr/crispfolio-sources @ $_quranHfRevision.',
+    source: _quranHf(path).toString(),
+    references: 'plain',
+    revision: _quranHfRevision,
+    notes: notes,
+  ),
+  (info, fetch) => _importVerifiedQuranHf(fetch, path, digest, info),
+);
 
 CatalogueEntry _koran(String id, String file, String title, String author) => CatalogueEntry(
   1,

@@ -163,4 +163,45 @@ void main() {
     expect(refs('Hiob'), isEmpty);
     expect(suraOf(pack, pack.passageCount - 1).name, 'An-Naas');
   });
+
+  test('divisions, sajdah, muqattaat, basmala, crosswalk and rasm normalization', () {
+    expect(manzilStarts, hasLength(7));
+    expect(sajdahLoci, hasLength(15));
+    expect(sajdahAt('32:15')?.obligatoryInShia, isTrue);
+    expect(sajdahAt('22:77')?.schools, 'shafii-hanbali');
+    expect(sajdahAt('38:24')?.schools, 'hanafi-maliki');
+    expect(sajdahAt('1:1'), isNull);
+    expect(muqattaatSuras, hasLength(29));
+    expect(muqattaatSuras[2]?.arabic, 'الم');
+    expect(hasOpeningBasmala(1), isTrue);
+    expect(hasOpeningBasmala(9), isFalse);
+    expect(isNumberedBasmala(1, system: VerseNumberingSystem.kufan), isTrue);
+    expect(isNumberedBasmala(1, system: VerseNumberingSystem.fluegel), isFalse);
+
+    // Flügel crosswalk
+    expect(fluegelCoreCrosswalk.fromKufan('1.7').single.alternate, '1.6-7');
+    expect(fluegelCoreCrosswalk.toKufan('1.6-7').single.kufan, '1.7');
+    final parsed = AyahCrosswalk.parseTsv(
+      VerseNumberingSystem.madinan2,
+      '# comment\n1:1\t1:0\tBasmala unnumbered\n',
+    );
+    expect(parsed.fromKufan('1.1').single.alternate, '1.0');
+
+    // Rasm & reading diff classification
+    expect(classifyQuranicDiff('مَلِكِ', 'مَلِكِ'), ReadingDiffKind.identical);
+    expect(classifyQuranicDiff('مَلِكِ', 'مَلِكُ'), ReadingDiffKind.vocalization);
+    expect(classifyQuranicDiff('يَعْلَمُونَ', 'تَعْلَمُونَ'), ReadingDiffKind.dotting);
+    expect(sameRasm('يَعْلَمُونَ', 'تَعْلَمُونَ'), isTrue);
+    expect(classifyQuranicDiff('مَلِكِ', 'مَالِكِ'), ReadingDiffKind.rasm);
+    expect(sameRasm('مَلِكِ', 'مَالِكِ'), isFalse);
+
+    // Extended division navigation
+    final pack = quran();
+    List<String> refs(String ref) => [for (final p in pack.resolve(ref)) pack.refs[p]];
+    expect((refs('Manzil 1').first, refs('Manzil 1').last), ('1.1', '4.176'));
+    expect((refs('Manzil 7').first, refs('Manzil 7').last), ('50.1', '114.6'));
+    expect(refs('Sajdah'), hasLength(15));
+    expect(refs('Sajdah 10'), ['32.15']);
+    expect(refs('Flügel 1:6-7'), ['1.7']);
+  });
 }

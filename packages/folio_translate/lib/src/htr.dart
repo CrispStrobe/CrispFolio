@@ -383,6 +383,32 @@ const List<OcrModelSpec> knownOcrModels = [
     maxSide: 2048,
     notes: 'Lightweight CPU Arabic line OCR GGUF.',
   ),
+  OcrModelSpec(
+    id: 'openiti-aocp-arabic-print',
+    name: 'OpenITI AOCP Classical Arabic Print (Kraken)',
+    repository: 'OpenITI/arabic_ocr_data',
+    revision: 'main',
+    licence: 'CC-BY-4.0',
+    scripts: ['ar', 'fa'],
+    kind: HtrRecognizerKind.ppocrv6,
+    maxSide: 2048,
+    notes:
+        'OpenITI AOCP / MAKHZAN classical Arabic & Persian print/lithograph HTR; '
+        'use baseline line crops and verify CER against held-out tafsir/print pages.',
+  ),
+  OcrModelSpec(
+    id: 'openiti-makhzan-arabic-ms',
+    name: 'OpenITI MAKHZAN Arabic Manuscript HTR (Kraken, Naskh/Maghribi/Early)',
+    repository: 'OpenITI/MAKHZAN',
+    revision: 'main',
+    licence: 'CC-BY-4.0',
+    scripts: ['ar'],
+    kind: HtrRecognizerKind.ppocrv6,
+    maxSide: 2048,
+    notes:
+        'OpenITI MAKHZAN manuscript HTR benchmark & Kraken baseline pipeline '
+        '(Naskh/Maghribi; early Hijazi/Kufic rasm transcription remains experimental/needs_review).',
+  ),
 ];
 
 /// Reads a single string metadata entry [targetKey] from the prefix of a GGUF

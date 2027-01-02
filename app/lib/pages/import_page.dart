@@ -1,7 +1,7 @@
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/foundation.dart' show compute;
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_import/folio_import.dart' show quranMorphologyEdition;
+import 'package:folio_import/folio_import.dart' show quranLocalPresets, quranMorphologyEdition;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_tools/scan_inputs.dart';
 import 'package:material_ui/material_ui.dart';
@@ -110,7 +110,6 @@ class _ImportPageState extends State<ImportPage> {
     if (!mounted) return;
     setState(() {
       _files = files;
-      _format = widget.format;
       _findSigns();
       if (files.isEmpty) _error = tr('There are no files in it');
     });
@@ -326,6 +325,25 @@ class _ImportPageState extends State<ImportPage> {
                   'translations; collations of manuscripts as tables or from CollateX. One file, several, or a ZIP. They stay on this device.',
                 ),
               ),
+              const SizedBox(height: 8),
+              Text(
+                tr('Quranic local-import presets'),
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              for (final preset in quranLocalPresets)
+                ListTile(
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(trMessage(preset.title)),
+                  subtitle: Text('${preset.licenceId} · ${preset.sourceUrl}'),
+                  trailing: TextButton(
+                    onPressed: () => setState(() {
+                      _format = preset.format;
+                      _findSigns();
+                    }),
+                    child: Text(preset.format),
+                  ),
+                ),
             ],
           ),
         gap,

@@ -4,6 +4,8 @@ CrispFolio is an open-source reader and research environment for historical text
 
 [Open the reader](https://crispstrobe.github.io/CrispFolio/) · [Browser exercises](docs/TRY_IT.md) · [Documentation](docs/README.md) · [Releases](https://github.com/CrispStrobe/CrispFolio/releases)
 
+[Quran research tools](docs/QURAN_WORKBENCH.md) · [Cross-tradition reception](docs/INTERTEXT_RECEPTION.md)
+
 ## Quick Start
 
 **Which vowel signs belong to the edition?** Open *Al-Siyāsa (attributed)* in **Texts**. In **Display**, toggle **Classical prose vowels by the font**. Compare the second passage before and after the change. To examine a different kind of evidence, select الرحمن in the first passage and inspect [CrispNLP's proposed syntax](docs/TRY_IT.md#2-arabic-syntax).

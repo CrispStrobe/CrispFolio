@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'fold.dart';
+import 'licence.dart';
 import 'pack.dart';
 
 part 'quran_divisions.dart';
@@ -258,6 +261,8 @@ List<int> resolveQuran(Pack pack, String ref) {
     return [for (var p = from; p < to; p++) p];
   }
   if (_sura.hasMatch(word)) return numbers == null ? const [] : pack.resolve(numbers);
+  final extended = _resolveExtendedQuranDivision(pack, word, numbers);
+  if (extended.isNotEmpty) return extended;
   final sura = suraNamed(word);
   if (sura == null) return const [];
   return pack.resolve(numbers == null ? '${sura.number}' : '${sura.number}.$numbers');
@@ -266,7 +271,7 @@ List<int> resolveQuran(Pack pack, String ref) {
 final _named = RegExp(r'^(\D+?)\s*(\d[\d.:,\-–\s]*)?$');
 final _juz = RegExp(r"^(juz['ʾʼ’]?|dschuz['ʾʼ’]?|جزء|الجزء)$", caseSensitive: false);
 final _hizb = RegExp(r'^(hizb|ḥizb|حزب|الحزب)$', caseSensitive: false);
-final _page = RegExp(r'^(page|seite|صفحة|الصفحة)$', caseSensitive: false);
+final _page = RegExp(r'^(page|seite|mushaf|p\.|صفحة|الصفحة)$', caseSensitive: false);
 final _sura = RegExp(r'^(s[uū]rah?|sure|sourate|سورة)$', caseSensitive: false);
 
 /// Accept Arabic and Persian numerals in references and the chapter browser.

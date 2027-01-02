@@ -2,6 +2,8 @@
 
 [Open the reader](https://crispstrobe.github.io/CrispFolio/) · [Try four browser exercises](TRY_IT.md) · [Getting started](GETTING_STARTED.md) · [Report an observation](TESTING.md)
 
+[Quran research tools](QURAN_WORKBENCH.md) · [Cross-tradition reception](INTERTEXT_RECEPTION.md)
+
 ## Read and interpret a text
 
 | I want to… | Guide |

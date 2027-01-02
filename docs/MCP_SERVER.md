@@ -218,6 +218,7 @@ MCP clients that support **Resources** can read corpus schemas, documentation, a
 | `folio://corpus/{id}/schema` | `application/json` | Measured `CorpusProfile` JSON (node types, overlap matrix, `textFormats`, feature/edge inventories, verified recipes, and overlay provenance) |
 | `folio://corpus/{id}/docs` | `text/markdown` | Offline structured Markdown guide and verified `GraphQuery` recipes |
 | `folio://corpus/{id}/features/{feature}` | `application/json` | Exact frequency distribution and tagset glosses for one node, token, or edge feature (including overlay features) |
+| `folio://quran/reference-system` | `application/json` | Quranic divisions (114 suras, 30 juz, 7 manzil, 15 sajdah, 29 muqaṭṭaʿāt, 7 numbering systems), 16 canonical *qirāʾāt* readers, and tier-filtered IIIF landmark codices |
 
 **Example `resources/read` request:**
 
@@ -240,6 +241,8 @@ The server exposes reusable workflow templates via `prompts/list` and `prompts/g
 | --- | --- | --- |
 | `explore_corpus` | `text` *(required)*, `question` *(optional)* | Guides the assistant through schema discovery, exact counting/aggregation, and verified quoting with provenance for a specific installed edition |
 | `graph_query_guide` | *(none)* | Injects a compact `GraphQuery` template syntax cheat sheet (indentation, predicates, topological operators, edges, quantifiers) |
+| `quran_verse_study` | `ref` *(required)* | Guides a complete scholarly Quranic dossier combining `quran` (bare *rasm* & weak roots), `tafsir` (authorities/*isnād*/*šawāhid*), `qiraat`, `quran_witnesses`, and `quran_parallels` |
+| `cross_tradition_reception` | `ref` *(required)* | Guided 4-layer cross-lingual reception workflow (`intertext_discover`, `semitic_cognates`, `tafsir`/`reuse`, `intertext_graph`) enforcing anti-parallelomania, orality, and dating-strata anachronism guardrails (see [INTERTEXT_RECEPTION.md](INTERTEXT_RECEPTION.md)) |
 
 ---
 
@@ -247,10 +250,11 @@ The server exposes reusable workflow templates via `prompts/list` and `prompts/g
 
 Beyond Corpus Graph tools, `folio mcp` exposes the installed CrispFolio command registry via `tools/list` with JSON Schema input definitions and tool annotations (`readOnlyHint`, `openWorldHint`), including:
 
-- **Library & Reading:** `list_texts`, `read_passage`, `compare_editions`, `read_interlinear`, `manage_standoff_alignments`, `read_commentary`, `find_works`, `browse_corpus`, `find_editions`, `author_edition_dossier`, `format_citation`
+- **Library & Reading:** `list_texts`, `text_quality`, `read_passage`, `compare_editions`, `read_interlinear`, `manage_standoff_alignments`, `read_commentary`, `find_works`, `browse_corpus`, `find_editions`, `author_edition_dossier`, `format_citation`
 - **Search, Concordances & Corpus Linguistics:** `search_text` (exact, lemma, morphology, `NEAR/n`, TEI scoping, CQP), `extract_tei_elements`, `tei_cooccurrence_network`, `corpus_concordance`, `corpus_kwic_concordance`, `word_sketch`, `word_sketch_diff`, `word_thesaurus`, `corpus_keyness`, `corpus_dfm`, `corpus_textometry`, `corpus_ngrams`, `corpus_stylometry`, `corpus_cluster`, `corpus_rolling_stylometry`, `corpus_topic_model`, `corpus_authorship`, `corpus_grammar_profile`, `word_trends`, `corpus_diachronic`, `corpus_text_reuse`, `evaluate_text_reuse`, `adjudicate_annotations`, `corpus_intertext_network`, `suggest_research_hypotheses`, `corpus_citation_graph`, `search_by_meaning`
 - **Reproducible Studies, Benchmarks, Background Jobs, Notebooks, Sidecar Indexes & Prosody:** `corpus_research` (versioned JSON study recipes & verification checks), `run_study_benchmark` (reproducible benchmark suite with expected-vs-observed parity, Wilson 95% CIs, split hygiene & timings), `reuse_budget_eval` (fixed-review-budget multi-stratum lexical/semantic/HNSW/hybrid/external reuse evaluation with side-by-side misses & competing sources), `study_scale` (multi-scale 100k/1M distinct-work indexing, peak RSS, separate first-hit vs. full-query p50/p95 latencies, and cancellation/restart table & review-key parity), `study_diff` (privacy- and rights-safe run-to-run diff omitting private notes & restricted passage text), `manage_study_jobs` (checkpointed background study jobs with shared IDs, cancellation, retry, resume & staleness invalidation), `research_notebook` (ordered narrative/command/passage notebooks with headless replay & sanitized public bundles), `manage_corpus_indexes` (persistent `.folio-cidx` / `.folio-ridx` / `.folio-ann` sidecars), `methods_appendix` (Zenodo-ready methods bundles), `prosody_overlay` (hexameter & Arabic *arūḍ* overlays)
 - **Lexicons & Philosophical Terminology:** `look_up_lexicon`, `search_lexicon_lemmas`, `search_lexicon_senses`, `look_up_compact_lexicon`, `historical_dictionary`, `terminology_concordance`, `commentary_map`, `trace_reception`, `scholarly_identity`, `search_arabic_names`
+- **Quranic Scholarship (`QUR-01`–`16`) & Cross-Tradition Reception (`REC-01`–`06`):** `quran`, `tafsir`, `qiraat`, `quran_witnesses`, `quran_parallels`, `quran_mutashabihat`, `quran_tajwid`, `quran_isnad`, `quran_research`, `semitic_cognates`, `intertext_discover`, `intertext_graph` plus resources `folio://quran/reference-system` and `folio://intertext/semitic-lexicon` (see [QURAN_WORKBENCH.md](QURAN_WORKBENCH.md) and [INTERTEXT_RECEPTION.md](INTERTEXT_RECEPTION.md))
 - **Textual Criticism & Publishing:** `critical_apparatus`, `edit_critical_apparatus`, `collate_witnesses`, `collate_multiple_witnesses`, `witness_stemma`, `stemma_diagnostics`, `witness_family`, `reconcile_shelfmarks`, `diplomatic_sync`, `publish_critical_edition`
 
 See the [CLI & MCP Command Reference](CLI_REFERENCE.md) for every tool’s exact parameters and defaults, or call `tools/list` from your MCP client for live JSON schemas.

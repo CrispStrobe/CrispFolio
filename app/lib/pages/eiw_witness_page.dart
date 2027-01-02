@@ -3,9 +3,11 @@ import 'dart:convert';
 import 'package:archive/archive.dart' show GZipDecoder;
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart' show landmarkQuranCodicesFor;
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../data/shelf.dart';
 import '../words/words.dart' show tr, grouped;
 
 class EiwWitnessPage extends StatefulWidget {
@@ -129,6 +131,52 @@ class _EiwWitnessPageState extends State<EiwWitnessPage> {
                 mode: LaunchMode.externalApplication,
               ),
               child: const Text('Early Islamic Works · CC BY 4.0 · snapshot 2026-12-29'),
+            ),
+            Builder(
+              builder: (context) {
+                final shelf = ShelfScope.maybeOf(context);
+                final forStore = storeBuild || (shelf?.forStore ?? false);
+                final codices = landmarkQuranCodicesFor(forStore: forStore);
+                return ExpansionTile(
+                  tilePadding: EdgeInsets.zero,
+                  title: Text('${tr('Landmark digitized codices (IIIF)')} (${codices.length})'),
+                  subtitle: Text(
+                    forStore
+                        ? tr('Tier A store-safe providers (BnF Gallica, QDL/BL, Corpus Coranicum)')
+                        : tr('Tier A & B providers (BnF Gallica, QDL/BL, Corpus Coranicum, CUDL)'),
+                  ),
+                  children: [
+                    for (final c in codices)
+                      ListTile(
+                        dense: true,
+                        title: Text(c.title),
+                        subtitle: Text(
+                          '${c.shelfmark} · ${c.script} · ${c.dating} · '
+                          '${c.ref.licenceId} (Tier ${c.ref.tier.name.toUpperCase()})',
+                        ),
+                        trailing: Wrap(
+                          spacing: 4,
+                          children: [
+                            if (c.ref.manifestUrl != null)
+                              TextButton(
+                                onPressed: () => launchUrl(
+                                  c.ref.manifestUrl!,
+                                  mode: LaunchMode.externalApplication,
+                                ),
+                                child: const Text('IIIF'),
+                              ),
+                            IconButton(
+                              tooltip: tr('Open record'),
+                              icon: const Icon(Icons.open_in_new),
+                              onPressed: () =>
+                                  launchUrl(c.ref.recordUrl, mode: LaunchMode.externalApplication),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                );
+              },
             ),
             TextField(
               controller: reference,
