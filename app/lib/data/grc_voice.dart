@@ -31,3 +31,14 @@ String greekVoiceUrl(String name) =>
 final greekDownloadBytes = greekVoiceParts.values.reduce((a, b) => a + b);
 
 Future<void> downloadGreekVoice(bool Function(double) progress) => storage.download(progress);
+
+bool matchesGreekVoice(String query, String languageName) {
+  final index = [
+    greekVoiceName,
+    'mms-grc-nano ampixa sanotts meta facebook/mms-tts-grc',
+    'universal-mms-s128 ancient greek grc.cfvoice cfvoice1 crispasr',
+    greekVoiceLicense,
+    languageName,
+  ].join(' ').toLowerCase();
+  return query.toLowerCase().split(RegExp(r'\s+')).every(index.contains);
+}
