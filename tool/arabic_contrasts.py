@@ -25,6 +25,8 @@ def panel():
 
 
 PROSE = PANEL.with_name("arabic_prose.tsv")
+TRANSFER = PANEL.with_name("arabic_transfer.tsv")
+TRANSFER_DIGEST = "794d38f2c595ca801c04512289b4d681a9e4bd50420e1af42ce287cc54710534"
 PROSE_DIGEST = "2da6e6c719a85a51ad655936c4a48b9c1370734cc297bb93d6be5352e33d2042"
 
 
@@ -50,9 +52,10 @@ def verify_sources(rows, directory):
             raise ValueError(f"Different prose selection for {work}")
 
 
-def prose_panel():
-    data = PROSE.read_bytes()
-    if sha256(data).hexdigest() != PROSE_DIGEST:
+def prose_panel(*, transfer=False):
+    path, digest = (TRANSFER, TRANSFER_DIGEST) if transfer else (PROSE, PROSE_DIGEST)
+    data = path.read_bytes()
+    if sha256(data).hexdigest() != digest:
         raise ValueError("Unexpected prose panel")
     return expand_prose(csv.DictReader(data.decode().splitlines(), delimiter="\t"))
 
@@ -125,6 +128,47 @@ def aligned_tokens(doc, text):
 
 def nfc(text):
     return normalize("NFC", text)
+
+
+# Introduction and notes in the Hindawi edition of al-Jahiz. Keep these
+# frozen targets in the volume total but separate them from the main text.
+EDITORIAL = {("73505194", n) for n in ("0", "3", "4")}
+
+
+def transfer_layers(audit, modes):
+    def layer(row):
+        return "editorial" if (row["work"], row["clause"]) in EDITORIAL else "main_text"
+
+    return {name: summarize([r for r in audit if layer(r) == name], modes)
+            for name in ("main_text", "editorial")}
+
+
+def wasla_variant(left, right):
+    """Diagnose only initial wasla vs bare alif with identical remaining marks."""
+    left, right = nfc(left), nfc(right)
+    return {left[:1], right[:1]} == {"ٱ", "ا"} and left[1:] == right[1:]
+
+
+def prose_diagnostics(audit, modes):
+    """Partition strict joint misses without changing any score."""
+    diagnostics = {}
+    for mode in modes:
+        counts = dict(pos_only=0, wasla_only=0, lemma_only=0, both=0)
+        for row in audit:
+            result = row[mode]
+            if result["joint"]:
+                continue
+            if result["lemma"]:
+                key = "pos_only"
+            elif not result["pos"]:
+                key = "both"
+            elif wasla_variant(result["output"][0], row["target"][0]):
+                key = "wasla_only"
+            else:
+                key = "lemma_only"
+            counts[key] += 1
+        diagnostics[mode] = counts
+    return diagnostics
 
 
 def score(rows, predictions, modes=MODES):
@@ -211,16 +255,23 @@ if __name__ == "__main__":
         parser.add_argument(name, type=Path)
     parser.add_argument("--diacritizer", type=Path)
     parser.add_argument("--audit", type=Path)
-    parser.add_argument("--prose", action="store_true", help="Score the fixed three-work panel")
+    panels = parser.add_mutually_exclusive_group()
+    panels.add_argument("--transfer", action="store_true", help="Score three additional volumes")
+    panels.add_argument("--prose", action="store_true", help="Score the fixed three-work panel")
     parser.add_argument("--source-dir", type=Path, help="Verify prose clauses against WORK.txt files")
     args = parser.parse_args()
-    rows = prose_panel() if args.prose else panel()
+    prose = args.prose or args.transfer
+    rows = prose_panel(transfer=args.transfer) if prose else panel()
     if args.source_dir:
-        if not args.prose:
-            parser.error("--source-dir requires --prose")
+        if not prose:
+            parser.error("--source-dir requires --prose or --transfer")
         verify_sources(rows, args.source_dir)
     report, audit = score(rows, predict(rows, args.helper, args.model, args.manifest, args.diacritizer),
                           modes_for(args.diacritizer))
+    if prose:
+        report["strict_misses"] = prose_diagnostics(audit, modes_for(args.diacritizer))
+    if args.transfer:
+        report["layers"] = transfer_layers(audit, modes_for(args.diacritizer))
     if args.audit:
         args.audit.write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))

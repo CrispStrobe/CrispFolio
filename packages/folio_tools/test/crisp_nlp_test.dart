@@ -9,6 +9,92 @@ import 'package:http/testing.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('a prefix tag can hide a corroborated stem class without changing the raw POS', () {
+    const verb = <String, Object?>{
+      'lex': 'رَأَى',
+      'diac': 'فَرَأَى',
+      'pos': 'verb',
+      'source': 'lex',
+      'prc2': 'fa_conj',
+    };
+    const token = <String, Object?>{
+      'text': 'فرأى',
+      'selected': 0,
+      'analyses': [verb],
+      'segments': ['ف', 'رأى'],
+      'segment_pos': ['CCONJ', 'VERB'],
+      'pos': 'CCONJ',
+    };
+    expect(arabicNlpMorphology(token)!.stemHint, 'VERB');
+    expect(token['pos'], 'CCONJ');
+    for (final change in <Map<String, Object?>>[
+      {'pos': 'NOUN'},
+      {
+        'segment_pos': ['CCONJ', 'NOUN'],
+      },
+      {
+        'segments': ['ف', 'رأي'],
+      },
+      {
+        'analyses': [
+          {...verb, 'prc2': '0'},
+        ],
+      },
+    ]) {
+      expect(arabicNlpMorphology({...token, ...change})!.stemHint, isNull);
+    }
+    final unknown = {...token, 'pos': 'X', 'segments': <String>[], 'segment_pos': null};
+    expect(arabicNlpMorphology(unknown)!.stemHint, 'VERB');
+    expect(
+      arabicNlpMorphology({
+        ...unknown,
+        'analyses': [
+          {...verb, 'source': 'backoff'},
+        ],
+      })!.stemHint,
+      isNull,
+    );
+  });
+
+  test('noun and adjective alternatives stay attached to the selected lemma', () {
+    const noun = <String, Object?>{
+      'lex': 'بَاقِي',
+      'diac': 'بَاقِيَةٌ',
+      'pos': 'noun',
+      'root': 'ب.ق.ي',
+      'cas': 'n',
+      'enc0': '0',
+      'rat': 'i',
+    };
+    final adj = {...noun, 'pos': 'adj', 'rat': 'n'};
+    final token = <String, Object?>{
+      'text': 'باقية',
+      'selected': 0,
+      'analyses': [noun, adj],
+    };
+    expect(arabicNlpMorphology(token)!.alternatePos, 'adj');
+    expect(arabicNlpMorphology({...token, 'selected': 1})!.alternatePos, 'noun');
+    expect(arabicNlpMorphology(token)!.lemmas, ['بَاقِي']);
+    for (final change in [
+      {'root': 'ب.ك.ي'},
+      {'cas': 'g'},
+      {'lex': 'بَاقِيَة'},
+      {'enc0': '3ms_poss'},
+      {'diac': 'بَاقِيَةً'},
+      {'pos': 'noun_prop'},
+      {'rat': ''},
+    ]) {
+      final result = arabicNlpMorphology({
+        ...token,
+        'analyses': [
+          noun,
+          {...adj, ...change},
+        ],
+      });
+      expect(result!.alternatePos, isNull, reason: change.toString());
+    }
+  });
+
   test('a shared form can support two lemmas with the same grammatical evidence', () {
     const chosen = <String, Object?>{
       'lex': 'حَقِيق',
