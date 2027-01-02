@@ -17,19 +17,28 @@ CrispFolio ships a `CC0-1.0` factual cross-reference table (`tool/eckhart_concor
 - **4 authentic `DW V` treatises** (*Buch der göttlichen Tröstung*, *Von dem edeln Menschen*, *Die rede der underscheidunge*, *Von abegescheidenheit*)
 - **5 text-verified Claud Field (1909) English translations** (`I` = `Pf. 68`, `II` = `DW 68 / Pf. 69`, `III` = `DW 22 / Pf. 88`, `IV` = `DW 12 / Pf. 96`, `VI` = *Von abegescheidenheit* / `Pf. Tr. IX`)
 
-### Dart API Example
+### Universal Edition Concordance API & CLI
+
+CrispFolio's universal declarative [`EditionConcordanceDocument`](../packages/folio_core/lib/src/edition_concordance.dart) engine handles multi-edition numbering crosswalks for **any** author or corpus (Meister Eckhart `DW`/Pfeiffer/*Paradisus*, Plato Stephanus, Aristotle Bekker, Avicenna Cairo/Latin, Averroes Bouyges/Crawford, Proclus Dodds/Cousin, etc.) from external JSON or TSV datasets — no author-specific Dart class is needed for new corpora. Legacy `eckhartConcordance` and `tool/eckhart_concordance.json` interoperate directly via `eckhartConcordance.toUniversal()` and `parseEditionConcordanceJson(...)`:
 
 ```dart
 import 'package:folio_core/folio_core.dart';
 
-// Bidirectional lookup by any supported edition key:
-final dw2 = EckhartConcordance.byDw('2');          // Intravit Iesus in quoddam castellum
-final fromPf = EckhartConcordance.byPfeiffer(86);  // Resolves to DW 2 (Martha & Mary)
-final fromPar = EckhartConcordance.byParadisus(33); // Resolves to DW 9 (Quasi stella matutina)
-final fromField = EckhartConcordance.byField('VI'); // Resolves to Von abegescheidenheit
+// Universal multi-edition concordance (works identically for Eckhart, Avicenna, Plato, Proclus, ...):
+final univ = eckhartConcordance.toUniversal();
+final pf87 = univ.crosswalk('dw', 'pfeiffer', 'DW 52');    // DW 52 -> Pfeiffer 87 (pp. 280,1-284,12)
+final dw87 = univ.crosswalk('paradisus', 'dw', 'Par. 1');  // Paradisus 1 -> DW 87
+final vab = univ.resolveAny('Field VI');                   // Von abegescheidenheit
 
-// Full-text search by Latin Vulgate theme, biblical locus, or MHG incipit:
-final matches = EckhartConcordance.search('stella matutina');
+// Diacritic-folded search across titles, incipits, biblical loci, and edition refs:
+final matches = univ.search('stella matutina');
+```
+
+```bash
+# CLI / MCP (edition_concordance):
+folio edition-concordance --concordance=eckhart --from=dw --to=pfeiffer --ref="DW 52"
+folio edition-concordance --action=import --concordance=@my-author.tsv --id=avicenna-shifa
+folio edition-concordance --concordance=avicenna-shifa --from=cairo --to=van_riet --ref="I.5"
 ```
 
 ---

@@ -4053,7 +4053,21 @@ const _intertextNetworkCommand = Command(
       fallback: 'no',
     ),
     Param('include_unmatched', 'yes: include unmatched external citation bridges', fallback: 'yes'),
-    Param('format', 'Output format: text, json, csv, graphml, or dot', fallback: 'text'),
+    Param(
+      'guardrails',
+      'yes: run shared Layer-4 methodological guardrails (parallelomania, cross-lingual mediation, anachronism)',
+      fallback: 'no',
+    ),
+    Param(
+      'chains',
+      'yes: trace directed multi-hop reception chains across the network',
+      fallback: 'no',
+    ),
+    Param(
+      'format',
+      'Output format: text, json, csv, graphml, dot, turtle, or tei',
+      fallback: 'text',
+    ),
   ],
   _intertextNetwork,
   _showIntertextNetwork,
@@ -4062,8 +4076,8 @@ const _intertextNetworkCommand = Command(
 Future<Json> _intertextNetwork(Library library, Json a) async {
   final packs = await _resolveTextPacks(library, a['text'] as String);
   final format = (a['format'] as String).trim().toLowerCase();
-  if (!const {'text', 'json', 'csv', 'graphml', 'dot'}.contains(format)) {
-    throw UserError('Unknown format "$format": use text, json, csv, graphml, or dot');
+  if (!const {'text', 'json', 'csv', 'graphml', 'dot', 'turtle', 'tei'}.contains(format)) {
+    throw UserError('Unknown format "$format": use text, json, csv, graphml, dot, turtle, or tei');
   }
   final mode = ReuseMode.values
       .where((m) => m.name == (a['mode'] as String).trim().toLowerCase())
@@ -4150,15 +4164,24 @@ Future<Json> _intertextNetwork(Library library, Json a) async {
     filter: filter,
   );
 
+  final wantGuardrails = (a['guardrails'] as String).trim().toLowerCase() == 'yes';
+  final wantChains = (a['chains'] as String).trim().toLowerCase() == 'yes';
+  final guardrails = wantGuardrails ? net.auditGuardrails() : const <GuardrailFinding>[];
+  final chains = wantChains ? net.traceReceptionChains() : const <ReceptionChain>[];
+
   final output = switch (format) {
     'csv' => net.toCsv(),
     'graphml' => net.toGraphMl(),
     'dot' => net.toDot(),
+    'turtle' => net.toTurtleRdf(),
+    'tei' => net.toTeiLinkGrp(),
     _ => null,
   };
   return {
     'format': format,
     ...net.toJson(),
+    if (wantGuardrails) 'guardrail_findings': [for (final g in guardrails) g.toJson()],
+    if (wantChains) 'reception_chains': [for (final c in chains) c.toJson()],
     'output': ?output,
     'sources': [for (final p in packs) _source(p.info)],
   };
@@ -4185,6 +4208,21 @@ String _showIntertextNetwork(Json r) {
     lines.add(
       '  [unmatched] ${u['source_id']} ${u['source_ref']} -> ${u['cited_target']} (${u['reason']})',
     );
+  }
+  final findings = _list(r, 'guardrail_findings');
+  if (findings.isNotEmpty) {
+    lines.add('  Guardrail findings (${findings.length}):');
+    for (final g in findings.take(8)) {
+      lines.add('    [${g['severity']}/${g['kind']}] ${g['message']}');
+    }
+  }
+  final chains = _list(r, 'reception_chains');
+  if (chains.isNotEmpty) {
+    lines.add('  Reception chains (${chains.length}):');
+    for (final c in chains.take(5)) {
+      final path = ((c['nodeIds'] as List?) ?? const []).join(' -> ');
+      lines.add('    [$path] (${c['hops']} hop(s))');
+    }
   }
   return lines.join('\n');
 }

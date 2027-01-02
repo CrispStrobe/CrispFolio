@@ -12,5 +12,6 @@ export 'src/folder.dart';
 export 'src/sidecar_manager_io.dart';
 export 'src/standoff_alignment_store_io.dart';
 export 'src/commentary_map_store_io.dart';
+export 'src/edition_concordance_store_io.dart';
 export 'src/study_job_store_io.dart';
 export 'src/transcribe.dart';

@@ -60,4 +60,5 @@ export 'src/sidecar_manager.dart';
 export 'src/standoff_alignment_remote.dart';
 export 'src/standoff_alignment_store.dart';
 export 'src/commentary_map_store.dart';
+export 'src/edition_concordance_store.dart';
 export 'src/study_job_store.dart';

@@ -42,6 +42,7 @@ import 'aids.dart';
 import 'analysis.dart';
 import 'cancel.dart';
 import 'commentary_map_store.dart';
+import 'edition_concordance_store.dart';
 import 'script_runner.dart' show FolioScriptSession;
 import 'sidecar_manager.dart';
 import 'standoff_alignment_remote.dart';
@@ -109,6 +110,7 @@ part 'commands/philology_commands.dart';
 part 'commands/benchmark_commands.dart';
 part 'commands/reuse_budget_commands.dart';
 part 'commands/commentary_map_commands.dart';
+part 'commands/edition_concordance_commands.dart';
 part 'commands/quran_commands.dart';
 part 'commands/intertext_commands.dart';
 
@@ -262,6 +264,7 @@ final List<Command> commands = [
   ..._benchmarkCommands,
   ..._reuseBudgetCommands,
   ..._commentaryMapCommands,
+  ..._editionConcordanceCommands,
   ..._quranCommands,
   ..._intertextCommands,
 ];
