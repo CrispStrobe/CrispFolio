@@ -39,7 +39,9 @@ class _TafsirState extends State<_TafsirPage> {
     final available = shelf.packs.where(
       (p) => p.licence.availableInCorpus(forStore: shelf.forStore || storeBuild),
     );
-    final books = available.where(isTafsirInfo);
+    // A privately imported commentary may only exist on this shelf.
+    // Keep store restrictions and the corpus filter for Bible links.
+    final books = (shelf.forStore || storeBuild ? available : shelf.packs).where(isTafsirInfo);
     final related = bibleParallels(verse);
     return Scaffold(
       appBar: AppBar(title: Text('${tr('Compare tafsīr')} · $verse')),
@@ -168,7 +170,14 @@ class _TafsirState extends State<_TafsirPage> {
                                           ),
                                       ],
                                     ),
-                                    textDirection: TextDirection.rtl,
+                                    textDirection: pack.info.rightToLeft
+                                        ? TextDirection.rtl
+                                        : TextDirection.ltr,
+                                  ),
+                                  QuickTranslation.note(
+                                    pack.info,
+                                    pack.passageText(i),
+                                    key: ValueKey((pack.info.id, pack.refs[i], verse)),
                                   ),
                                 ],
                               ],

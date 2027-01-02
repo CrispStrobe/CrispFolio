@@ -26,6 +26,7 @@ class _Reader extends StatefulWidget {
 class _ReaderState extends State<_Reader> {
   Pack get _pack => _controller!.pack;
   PackInfo get _info => _pack.info;
+  bool _recitation = false;
   bool get _scripture => _info.references == 'bible' || isQuran(_pack);
 
   Daf? get _currentDaf => Daf.parse(
@@ -1854,7 +1855,16 @@ class _ReaderState extends State<_Reader> {
     );
     final asideShown = _wide && (!scanOpen || MediaQuery.sizeOf(context).width >= 1200);
     void toggleScan() => setState(() => _showScan = !(_showScan ?? _wide));
+    void recite() {
+      if (shelf.offlineOnly) {
+        shelf.notices.say(tr('Offline-only mode is enabled'));
+        return;
+      }
+      setState(() => _recitation = !_recitation);
+    }
+
     void listen() {
+      if (_recitation) setState(() => _recitation = false);
       final here = controller.current.value;
       final columns = [(_pack, here)];
       for (final book in compared) {
@@ -1868,6 +1878,7 @@ class _ReaderState extends State<_Reader> {
     final menu = _ReaderMenu(
       () => [
         [
+          if (isQuran(_pack) && !languageInBar) (Icons.headphones, tr('Quran recitation'), recite),
           if (supportsReading && !languageInBar)
             (Icons.volume_up_outlined, tr('Read aloud'), listen),
           if (_pack.passageCount > 0 && hasLatinLines(_pack))
@@ -2340,6 +2351,13 @@ class _ReaderState extends State<_Reader> {
                   icon: const Icon(Icons.search),
                   onPressed: _search,
                 ),
+                if (isQuran(_pack) && languageInBar)
+                  IconButton(
+                    tooltip: tr('Quran recitation'),
+                    icon: const Icon(Icons.headphones),
+                    isSelected: _recitation,
+                    onPressed: recite,
+                  ),
                 if (supportsReading && languageInBar)
                   IconButton(
                     tooltip: tr('Read aloud'),
@@ -2352,16 +2370,32 @@ class _ReaderState extends State<_Reader> {
               ],
             ),
             bottomNavigationBar: RepaintBoundary(
-              child: ReaderBar(
-                pack: _pack,
-                current: controller.current,
-                machine: translations.isNotEmpty,
-                onGoTo: _goTo,
-                onJump: _jump,
-                onBack: controller.canGoBack ? _goBack : null,
-                onForward: controller.canGoForward ? _goForward : null,
-                onWarn: () => _translationDetails(translations),
-                onStatistics: openStatistics,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (_recitation && !shelf.offlineOnly && isQuran(_pack))
+                    QuranAudio(
+                      key: ObjectKey(controller),
+                      pack: _pack,
+                      current: controller.current,
+                      onVerse: (at) {
+                        _jump(at);
+                        controller.followStudy();
+                      },
+                      close: () => setState(() => _recitation = false),
+                    ),
+                  ReaderBar(
+                    pack: _pack,
+                    current: controller.current,
+                    machine: translations.isNotEmpty,
+                    onGoTo: _goTo,
+                    onJump: _jump,
+                    onBack: controller.canGoBack ? _goBack : null,
+                    onForward: controller.canGoForward ? _goForward : null,
+                    onWarn: () => _translationDetails(translations),
+                    onStatistics: openStatistics,
+                  ),
+                ],
               ),
             ),
             body: () {

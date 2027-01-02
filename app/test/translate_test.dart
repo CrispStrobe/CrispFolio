@@ -9,6 +9,7 @@ import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'quran_test.dart' show quran;
 import 'support.dart';
 
 class _RecordingService extends TranslationService {
@@ -355,6 +356,31 @@ void main() {
     expect(saved.passageText(saved.find('JHN.1.2').single), 'Translated gloss');
     expect(saved.info.attribution, contains('example.invalid'));
     expect(find.text('Translated gloss'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('tafsir translates only the selected source passage on request', (tester) async {
+    final commentary = importTafsir(
+      '[{"ref":"١.١-٣","text":"تفسير"},{"ref":"۱.۴","text":"آخر"}]',
+      PackInfo.fromJson({
+        ...info('local-note', 'ar', 'plain').toJson(),
+        'licence': 'LicenseRef-Unknown',
+      }),
+    );
+    final service = _RecordingService();
+    final shelf = await shelfWith([quran(), commentary]);
+    await shelf.setService(service);
+    await show(tester, shelf, desktop);
+    await tapVisible(tester, find.text('Title of quran'));
+    await tapVisible(tester, find.byTooltip('Menu'));
+    await tapVisible(tester, find.text('Compare tafsīr'));
+    await tapVisible(tester, find.text('Title of local-note'));
+    await tapVisible(tester, find.text('Translate this note → English'));
+    expect(service.requests, isEmpty);
+    await tapVisible(tester, find.text('Translate with example.invalid'));
+    expect(service.requests, [('تفسير', 'ar', 'en')]);
+    expect(find.text('Translated gloss'), findsOneWidget);
+    expect(shelf.has(machineId('local-note', 'en')), isFalse);
     expect(tester.takeException(), isNull);
   });
 

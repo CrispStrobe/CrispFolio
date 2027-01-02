@@ -29,16 +29,9 @@ Future<Pack> _open(CatalogueEntry entry) async {
 }
 
 void main() {
-  for (final id in [
-    'quran',
-    'bubenheim',
-    'quran-uthmani',
-    'quran-simple-clean',
-    'quran-uthmani-min',
-    'quran-de-rwwad',
-    'quran-de-aburida',
-    'quran-fr-hameedullah',
-  ]) {
+  for (final entry in quranEditions) {
+    final id = entry.info().id;
+    if (localQuranSource(id) == null) continue;
     test('local $id preserves every verse and the original source notice', () async {
       final folder = Platform.environment['SOURCE_FIXTURES'];
       final client = HttpClient();
@@ -57,7 +50,7 @@ void main() {
         expect(isQuran(pack), isTrue);
         expect(pack.info.licence.openCorpus, isFalse);
         final data = jsonDecode(utf8.decode(bytes)) as List;
-        if (id == 'quran') expect(pack.info.notes, contains(data.first['notice']));
+        if (data.first['notice'] != null) expect(pack.info.notes, contains(data.first['notice']));
         var index = 0;
         for (final chapter in data) {
           for (final verse in chapter['verses'] as List) {

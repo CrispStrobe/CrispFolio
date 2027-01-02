@@ -1,5 +1,56 @@
 part of '../details.dart';
 
+// Only the ayah is shared. Scripts, word boundaries and even the
+// presence of the opening formula may differ between editions.
+Iterable<Widget> _quranStudyActions(
+  BuildContext context,
+  Shelf shelf,
+  Pack pack,
+  int passage, {
+  Future<void> Function(PackInfo, List<String>)? inspect,
+}) sync* {
+  final ref = pack.refs[passage];
+  final keys = verseKeys(ref);
+  if (inspect != null && !shelf.offlineOnly && keys.length == 1) {
+    final parts = keys.single.split('.');
+    final address = Uri.https('corpus.quran.com', '/treebank.jsp', {
+      'chapter': parts.first,
+      'verse': parts.last,
+    });
+    yield TextButton.icon(
+      icon: const Icon(Icons.open_in_new, size: 18),
+      label: Text(tr('Quranic Arabic Corpus · Syntax of {0}', [ref])),
+      onPressed: () async {
+        if (!await launchUrl(address, mode: LaunchMode.externalApplication) && context.mounted) {
+          shelf.notices.say(address.toString(), kind: NoticeKind.error);
+        }
+      },
+    );
+  }
+  if (pack.info.edition == quranMorphologyEdition) return;
+  final installed = shelf.packs.where((p) => p.edition == quranMorphologyEdition);
+  if (installed.isEmpty) {
+    yield TextButton.icon(
+      onPressed: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => ImportPage(format: 'qac', ayah: ref, parallel: pack.info.id),
+        ),
+      ),
+      icon: const Icon(Icons.file_open_outlined),
+      label: Text(tr('Import Quran morphology')),
+    );
+  }
+  for (final other in installed) {
+    yield TextButton.icon(
+      onPressed: () => inspect == null
+          ? openReader(context, other.id, ref: ref, compared: [pack.info.id])
+          : inspect(other, [ref]),
+      icon: const Icon(Icons.view_column_outlined),
+      label: Text(tr('Study this ayah · {0}', [other.shownTitle])),
+    );
+  }
+}
+
 class _WordDetails extends StatefulWidget {
   const _WordDetails(
     this.detail, {
@@ -765,7 +816,21 @@ class _WordDetailsState extends State<_WordDetails> {
                 ?_points(context, word.$2),
                 if (dafReading case (final language, final root))
                   Text('${trLanguage(language)} · ${tr("Root · {0}", [root])}'),
-                if (isQuran(_pack) && _pack.layer('root') == null) ..._annotatedAyah(),
+                if (isQuran(_pack) && _pack.layer('root') == null)
+                  ..._quranStudyActions(context, _shelf, _pack, widget.detail.passage),
+                if (info.edition == quranMorphologyEdition && !_shelf.offlineOnly)
+                  if (_parts.first['location']?.split(':') case [
+                    final chapter,
+                    final verse,
+                    final wordNumber,
+                    _,
+                  ])
+                    _dictionaryLink(
+                      tr('Quranic Arabic Corpus · Word {0}', [wordNumber]),
+                      Uri.https('corpus.quran.com', '/wordmorphology.jsp', {
+                        'location': '($chapter:$verse:$wordNumber)',
+                      }),
+                    ),
                 if (info.id == 'munqidh' && !_shelf.forStore && !_pack.hasLayer(classicalLayer))
                   OutlinedButton.icon(
                     icon: const Icon(Icons.download),
@@ -1056,31 +1121,6 @@ class _WordDetailsState extends State<_WordDetails> {
         ],
       ),
     );
-  }
-
-  // Only the ayah is shared. Scripts, word boundaries and even the
-  // presence of the opening formula may differ between editions.
-  Iterable<Widget> _annotatedAyah() sync* {
-    final ref = _pack.refs[widget.detail.passage];
-    final installed = _shelf.packs.where((p) => p.edition == quranMorphologyEdition);
-    if (installed.isEmpty) {
-      yield TextButton.icon(
-        onPressed: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => ImportPage(format: 'qac', ayah: ref, parallel: _pack.info.id),
-          ),
-        ),
-        icon: const Icon(Icons.file_open_outlined),
-        label: Text(tr('Import Quran morphology')),
-      );
-    }
-    for (final other in installed) {
-      yield TextButton.icon(
-        onPressed: () => openReader(context, other.id, ref: ref, compared: [_pack.info.id]),
-        icon: const Icon(Icons.view_column_outlined),
-        label: Text(tr('Study this ayah · {0}', [other.shownTitle])),
-      );
-    }
   }
 
   /// Where the points or accents come from that this text does not have itself.
