@@ -972,6 +972,60 @@ void main() {
       );
     },
   );
+
+  test('PAIR-03 Wave 3D works pair across Greek, Latin, French, English and German', () async {
+    final corpus = corpusOf(await corpusTexts(collections));
+    WorkGroup<CorpusText> work(String id) => corpus.authors
+        .expand((a) => a.works)
+        .singleWhere((w) => w.variants.any((t) => t.id == id), orElse: () => fail('No text $id'));
+
+    // Complete 5-work Corpus Dionysiacum pairs across grc, la, en, fr, de
+    expect(
+      work('speculative-philosophy-b.dionysius-celestial-hierarchy-darboy-fr'),
+      same(work('pg3.de-caelesti-hierarchia')),
+    );
+    expect(
+      work('speculative-philosophy-b.dionysius-ecclesiastical-hierarchy-parker-en'),
+      same(work('pg3.de-ecclesiastica-hierarchia')),
+    );
+    expect(
+      work('speculative-philosophy-b.dionysius-ecclesiastical-hierarchy-darboy-fr'),
+      same(work('pg3.de-ecclesiastica-hierarchia')),
+    );
+    expect(
+      work('speculative-philosophy-b.dionysius-divine-names-darboy-fr'),
+      same(work('pg3.de-divinis-nominibus')),
+    );
+    expect(
+      work('speculative-philosophy-b.dionysius-mystical-theology-darboy-fr'),
+      same(work('pg3.de-mystica-theologia')),
+    );
+    expect(
+      work('speculative-philosophy-b.dionysius-epistles-parker-en'),
+      same(work('pg3.epistolae')),
+    );
+    expect(
+      work('speculative-philosophy-b.dionysius-epistles-darboy-fr'),
+      same(work('pg3.epistolae')),
+    );
+
+    // Descartes Meditations (Luynes FR) pairs directly with Adam & Tannery LA and Molyneux EN
+    expect(
+      work('speculative-philosophy-b.descartes-meditationes-luynes-fr'),
+      same(work('speculative-philosophy-b.descartes-meditationes-at-la')),
+    );
+    expect(
+      work('speculative-philosophy-b.descartes-meditationes-luynes-fr'),
+      same(work('eebo.descartes-meditations-molyneux')),
+    );
+
+    // Anselm De veritate and Aquinas De unitate intellectus resolve under canonical authors
+    expect(work('speculative-philosophy-b.anselm-de-veritate-la').author, 'Anselm of Canterbury');
+    expect(
+      work('speculative-philosophy-b.aquinas-de-unitate-intellectus-la').author,
+      'Thomas Aquinas',
+    );
+  });
 }
 
 /// What a text is, if its title in our sources is wrong.
