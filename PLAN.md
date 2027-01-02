@@ -1,5 +1,9 @@
 # Roadmap
 
+## Desktop read aloud
+
+- Test the direct macOS app on Apple Silicon and Intel. Install `mms-grc`, restart, play an Ancient Greek passage offline and stop mid-passage. Verify sandbox access and cancellation on each architecture.
+
 ## Reader integration, 2 January 2027
 
 1. Reconcile open PRs and active branches by commit ancestry. Keep newer evidence and original source text. Check the combined study commands, archive navigation, Greek and Arabic guides, and translation keys in CI. Keep published assets and in-progress local edits separate.

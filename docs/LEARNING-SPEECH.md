@@ -61,6 +61,19 @@ Direct builds compile the [optional CrispASR CPU backend](https://github.com/Cri
 as `crispasr-grc`. An explicit `CRISPASR_EXECUTABLE` override must expose
 `mms-grc` itself. The web and store editions do not run the desktop helper.
 
+### Check a direct macOS build
+
+To build the universal app from a selected ref, use **Release → Run workflow**
+and enable `macos_only`. The workflow uses a single hosted Mac. It skips
+the store, iOS, CLI and web builds and leaves existing releases unchanged.
+Download the `crispfolio-macos-universal` artifact and expand the inner zip.
+The package uses an ad hoc signature. It has no Developer ID notarization.
+
+For a playback check, open an Ancient Greek passage, install the voice,
+restart the app and search for `mms-grc` with **Read aloud** and **Installed**
+selected. Disconnect from the network and play the passage. Stop playback
+during a longer reading and verify that the next passage does not start.
+
 ---
 
 ## 3. Managing Voice & Model Assets (**Asset manager**)
