@@ -257,7 +257,8 @@ def prepare(args):
     )
 
 
-def layout_candidates(page):
+def layout_candidates(page, *, consecutive=False):
+    """Flag non-body lines immediately above the body or a nearer candidate."""
     body = sorted(
         (
             row
@@ -271,27 +272,40 @@ def layout_candidates(page):
     top = body[:20]
     typical_width = median(row["bbox"][2] - row["bbox"][0] for row in top)
     typical_height = median(row["bbox"][3] - row["bbox"][1] for row in top)
-    first_left, first_top, first_right, first_bottom = top[0]["bbox"]
-    first_center = (first_top + first_bottom) / 2
     candidates = []
-    for row in page["lines"]:
-        if (
-            row["region"] not in ("other", "running-head")
-            or len(row["prediction"].strip()) < 30
-        ):
-            continue
-        left, top, right, bottom = row["bbox"]
-        overlap = min(right, first_right) - max(left, first_left)
-        center_gap = first_center - (top + bottom) / 2
-        if overlap >= 0.67 * typical_width and 0 < center_gap <= 1.5 * typical_height:
-            candidates.append(
-                {
+    remaining = {
+        row["id"]: row
+        for row in page["lines"]
+        if row["region"] in ("other", "running-head")
+        and len(row["prediction"].strip()) >= 30
+    }
+    frontier = [(top[0], 0)]
+    while frontier:
+        below, depth = frontier.pop(0)
+        anchor_left, anchor_top, anchor_right, anchor_bottom = below["bbox"]
+        neighbors = []
+        for row in remaining.values():
+            left, upper, right, bottom = row["bbox"]
+            overlap = min(right, anchor_right) - max(left, anchor_left)
+            center_gap = (anchor_top + anchor_bottom - upper - bottom) / 2
+            if (
+                overlap >= 0.67 * typical_width
+                and 0 < center_gap <= 1.5 * typical_height
+            ):
+                candidate = {
                     "id": row["id"],
                     "bbox": row["bbox"],
                     "text": row["prediction"],
                     "priorRegion": row["region"],
                 }
-            )
+                if consecutive:
+                    candidate.update(depth=depth + 1, belowLine=below["id"])
+                candidates.append(candidate)
+                neighbors.append(row)
+        for row in neighbors:
+            del remaining[row["id"]]
+            if consecutive:
+                frontier.append((row, depth + 1))
     return candidates
 
 

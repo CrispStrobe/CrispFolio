@@ -6,10 +6,38 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from pilot import expansion_edits, freeze_groups, score
+from pilot import expansion_edits, freeze_groups, layout_candidates, score
 
 
 class DuxPilotTest(unittest.TestCase):
+    def test_consecutive_layout_tracks_vertical_chain_without_widening_frozen_pass(
+        self,
+    ):
+        def line(identifier, region, y, x=20, right=400):
+            return {
+                "id": identifier,
+                "region": region,
+                "bbox": [x, y, right, y + 20],
+                "prediction": "The source contains enough text to pass the line threshold.",
+            }
+
+        page = {
+            "lines": [
+                line("preceding", "other", 10),
+                line("nearer", "other", 36),
+                line("margin", "other", 30, x=401, right=540),
+                *[line(f"body-{i}", "body", 62 + i * 27) for i in range(8)],
+            ],
+        }
+        original = layout_candidates(page)
+        self.assertEqual([row["id"] for row in original], ["nearer"])
+        self.assertNotIn("depth", original[0])
+        extended = layout_candidates(page, consecutive=True)
+        self.assertEqual(
+            [(row["id"], row["depth"], row["belowLine"]) for row in extended],
+            [("nearer", 1, "body-0"), ("preceding", 2, "nearer")],
+        )
+
     def test_expansion_marks_in_line_changes_and_context_changes(self):
         original = "Extra aīam suam seruat"
         window = {"text": original, "start": len("Extra "), "length": len("aīam suam")}
