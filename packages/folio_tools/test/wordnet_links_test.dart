@@ -104,4 +104,45 @@ void main() {
     final alone = await define(MemoryLibrary([pack]), {'word': 'شيء', 'language': 'ar'});
     expect((alone['entries'] as List).cast<Json>().single['wordnetLinks'], isNull);
   });
+
+  test(
+    'WN-LMF entries link bidirectionally to OMW and additional installed WordNets without self-links',
+    () async {
+      final hebrew = Pack.open(
+        importHebrewWordNet(
+          '00001740-n\theb:lemma\tדבר\n00001930-n\theb:lemma\t!דבר',
+          _info('hebrew-wordnet', 'he'),
+        ).pack.build(),
+      );
+      final french = _target('french-wordnet', 'fr');
+      final lib = MemoryLibrary([oewn, odenet, french, arabic, hebrew]);
+
+      // 1. Starting from OEWN ("entity") links to OdeNet, French WordNet, Arabic, and exact Hebrew only.
+      final fromEn = await define(lib, {'word': 'entity', 'dictionary': 'oewn'});
+      final enRow = (fromEn['entries'] as List).cast<Json>().single;
+      final enLinks = (enRow['wordnetLinks'] as List).cast<Json>();
+      expect(enLinks.any((l) => l['dictionary'] == 'oewn'), isFalse);
+      expect(enLinks.where((l) => l['dictionary'] == 'french-wordnet'), isNotEmpty);
+      expect(enLinks.where((l) => l['dictionary'] == 'odenet'), isNotEmpty);
+      final arLink = enLinks.singleWhere(
+        (l) => l['dictionary'] == 'arabic-wordnet' && l['ili'] == 'i35545',
+      );
+      expect(arLink['lemmas'], ['شيء']);
+      final heLinks = enLinks.where((l) => l['dictionary'] == 'hebrew-wordnet').toList();
+      // Exact 00001740-n (i35545) links; approximate !דבר (00001930-n / i35546) must NOT link.
+      expect(heLinks, hasLength(1));
+      expect(heLinks.single['ili'], 'i35545');
+      expect(heLinks.single['lemmas'], ['דבר']);
+
+      // 2. Arabic <-> Hebrew and French WordNet cross-link directly via CILI.
+      final fromAr = await define(lib, {'word': 'شيء', 'dictionary': 'arabic-wordnet'});
+      final arEntity = (fromAr['entries'] as List).cast<Json>().singleWhere(
+        (r) => r['pwn30'] == '00001740-n',
+      );
+      final arLinks = (arEntity['wordnetLinks'] as List).cast<Json>();
+      expect(arLinks.any((l) => l['dictionary'] == 'arabic-wordnet'), isFalse);
+      expect(arLinks.singleWhere((l) => l['dictionary'] == 'hebrew-wordnet')['lemmas'], ['דבר']);
+      expect(arLinks.singleWhere((l) => l['dictionary'] == 'french-wordnet')['lemmas'], isNotEmpty);
+    },
+  );
 }

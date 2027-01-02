@@ -68,6 +68,7 @@ class LexicalArticleView extends StatelessWidget {
               final labels = [
                 for (final label in sense.labels)
                   if (label.trim().isNotEmpty &&
+                      label.trim().toLowerCase() != 'needs_review' &&
                       (!hideWordnetIds || !_isWordnetIdLabel(label.trim())) &&
                       (synsetPos == null || !matchesLexiconPos(label.trim(), synsetPos)) &&
                       (!needsOrdinal ||

@@ -234,7 +234,18 @@ class _EntryState extends State<_Entry> {
     final text = _text;
     final long = text.length > 420;
     final arabicBody = id == 'lisan-ar' || id == 'qamus-ar' || id == 'qamus-ilc-pilot';
-    final style = readingStyle(context, arabicBody ? 'ar' : 'en', shelf.textSize * 0.88);
+    final rtlBody =
+        arabicBody ||
+        id == 'dehkhoda-fa' ||
+        id == 'radak-shorashim' ||
+        id == 'sefer-hearukh' ||
+        (info.rightToLeft && id != 'lane-ar' && _startsRtl(text));
+    final bodyDirection = rtlBody
+        ? TextDirection.rtl
+        : id == 'lane-ar'
+        ? TextDirection.ltr
+        : null;
+    final style = readingStyle(context, rtlBody ? info.language : 'en', shelf.textSize * 0.88);
     final headword = e['headword'] as String;
     final articleLabel = (e['articleLabel'] as String? ?? '').trim();
     final headDisplay = articleLabel.isNotEmpty && articleLabel != headword
@@ -393,22 +404,14 @@ class _EntryState extends State<_Entry> {
               highlightSenseId: widget.highlightSenseId,
               hideWordnetIds: wordnetLinks.isNotEmpty || _wordnetProvenance(e) != null,
               firstSensePrefix: _prefix,
-              textDirection: arabicBody
-                  ? TextDirection.rtl
-                  : id == 'lane-ar'
-                  ? TextDirection.ltr
-                  : null,
+              textDirection: bodyDirection,
             ),
             if (_open) ...[
               const SizedBox(height: 4),
               SelectableText.rich(
                 key: _article,
                 _linked(text.length, style),
-                textDirection: arabicBody
-                    ? TextDirection.rtl
-                    : id == 'lane-ar'
-                    ? TextDirection.ltr
-                    : null,
+                textDirection: bodyDirection,
               ),
             ],
           ] else ...[
@@ -418,20 +421,12 @@ class _EntryState extends State<_Entry> {
                 ? SelectableText.rich(
                     key: _article,
                     _linked(long && !_open ? cutAt(text, 380) : text.length, style),
-                    textDirection: arabicBody
-                        ? TextDirection.rtl
-                        : id == 'lane-ar'
-                        ? TextDirection.ltr
-                        : null,
+                    textDirection: bodyDirection,
                   )
                 : SelectionArea(
                     child: Text.rich(
                       _linked(long && !_open ? cutAt(text, 380) : text.length, style),
-                      textDirection: arabicBody
-                          ? TextDirection.rtl
-                          : id == 'lane-ar'
-                          ? TextDirection.ltr
-                          : null,
+                      textDirection: bodyDirection,
                     ),
                   ),
           ],
@@ -480,12 +475,20 @@ class _WordnetLinks extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SelectableText('Princeton WordNet 3.0 · ${entry['pwn30']} → ILI ${entry['ili']}'),
-            SelectableText(entry['ciliCredit'] as String),
-            ModelSource(entry['ciliSource'] as String),
+            if (entry['pwn30'] case final String pwn30 when pwn30.isNotEmpty)
+              SelectableText('Princeton WordNet 3.0 · $pwn30 → ILI ${entry['ili']}')
+            else if (entry['ili'] case final String ili when ili.isNotEmpty)
+              SelectableText('ILI $ili'),
+            if (entry['ciliCredit'] case final String credit when credit.isNotEmpty)
+              SelectableText(credit),
+            if (entry['ciliSource'] case final String source when source.isNotEmpty)
+              ModelSource(source),
             for (final link in links) ...[
               const SizedBox(height: 8),
-              SelectableText('${link['dictionary']} · ${link['synset']} · ${link['licence']}'),
+              SelectableText(
+                '${link['dictionary']} · ${link['synset']}'
+                '${link['ili'] != null ? ' · ${link['ili']}' : ''} · ${link['licence']}',
+              ),
               SelectableText((link['lemmas'] as List).join(', ')),
               SelectableText(link['attribution'] as String),
               ModelSource(link['source'] as String),
@@ -525,6 +528,13 @@ class _WordnetLinks extends StatelessWidget {
 }
 
 final _spacePattern = RegExp(r'\s');
+final _firstLetter = RegExp(r'\p{L}', unicode: true);
+final _rtlScript = RegExp('[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC]');
+
+bool _startsRtl(String text) => switch (_firstLetter.firstMatch(text)?[0]) {
+  final first? => _rtlScript.hasMatch(first),
+  null => false,
+};
 
 /// The end of the last whole word before [near].
 int cutAt(String text, int near) {

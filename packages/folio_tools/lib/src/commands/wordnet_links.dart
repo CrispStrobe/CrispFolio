@@ -55,6 +55,31 @@ String? _pwn30Ili(String synset) {
   return lo < offsets.length && offsets[lo] == key ? 'i${lo + 1}' : null;
 }
 
+String? _iliToPwn30(String ili) {
+  final offsets = _pwn30OffsetsCache;
+  if (offsets == null || !ili.startsWith('i')) return null;
+  final row = int.tryParse(ili.substring(1));
+  if (row == null || row < 1 || row > offsets.length) return null;
+  final key = offsets[row - 1];
+  final posIdx = key ~/ 200000000;
+  if (posIdx < 0 || posIdx >= 4) return null;
+  final rem = key % 200000000;
+  final isSat = (rem & 1) == 1;
+  final offset = rem >> 1;
+  final pos = isSat ? 's' : 'arvn'[posIdx];
+  return '${offset.toString().padLeft(8, '0')}-$pos';
+}
+
+bool _isWordnetPackInfo(PackInfo info) {
+  if (info.references != 'lexicon') return false;
+  final id = info.id.toLowerCase();
+  if (id == 'odenet' || id == 'oewn' || id == 'arabic-wordnet' || id == 'hebrew-wordnet') {
+    return true;
+  }
+  final title = info.title.toLowerCase();
+  return id.contains('wordnet') || title.contains('wordnet') || title.contains('odenet');
+}
+
 String? _omwSynset(Pack pack, int start, String text) {
   if (pack.layer('approximateMapping')?.value(start) == '1') return null;
   final id = pack.layer('synset')?.value(start) ?? '';
@@ -101,19 +126,80 @@ Iterable<Json> _matchingWordnetSenses(Pack pack, String ili) sync* {
   }
 }
 
+Iterable<Json> _matchingOmwSenses(Pack pack, String pwn30, String ili) sync* {
+  final synsetLayer = pack.layer('synset');
+  final lemma = pack.layer('lemma');
+  if (synsetLayer == null || lemma == null) return;
+  final term = synsetLayer.terms.lowerBound(pwn30);
+  if (term == synsetLayer.terms.length || synsetLayer.terms[term] != pwn30) return;
+  final approx = pack.layer('approximateMapping');
+  final matches = <String, String>{};
+  if (synsetLayer.indexed) {
+    for (final token in synsetLayer.firstPositions(term, synsetLayer.count(term))) {
+      final passage = pack.passageOf(token);
+      final start = pack.start(passage);
+      if (approx?.value(start) == '1') continue;
+      final word = lemma.value(start);
+      if (word.isNotEmpty) matches[pack.refs[passage]] = word;
+    }
+  } else {
+    for (var p = 0; p < pack.passageCount; p++) {
+      final start = pack.start(p);
+      if (start >= pack.end(p) || synsetLayer.id(start) != term) continue;
+      if (approx?.value(start) == '1') continue;
+      final word = lemma.value(start);
+      if (word.isNotEmpty) matches[pack.refs[p]] = word;
+    }
+  }
+  if (matches.isEmpty) return;
+  yield {
+    'dictionary': pack.info.id,
+    'language': pack.info.language,
+    'synset': pwn30,
+    'ili': ili,
+    'lemmas': matches.values.toSet().toList(),
+    'refs': matches.keys.toList(),
+    'licence': pack.info.licence.id,
+    'attribution': pack.info.attribution,
+    'source': pack.info.source,
+  };
+}
+
 Future<void> _linkWordnetEntries(Library library, Map<String, List<Json>> pending) async {
   if (pending.isEmpty) return;
   for (final info in library.packs) {
-    if (info.references != 'lexicon' ||
-        !const {('odenet', 'de'), ('oewn', 'en')}.contains((info.id, info.language))) {
-      continue;
-    }
+    if (!_isWordnetPackInfo(info)) continue;
+    final hasForeignRow = pending.values.any((rows) => rows.any((r) => r['dictionary'] != info.id));
+    if (!hasForeignRow) continue;
     final target = await library.open(info.id);
+    final hasIli = target.layer('ili')?.indexed == true;
+    final hasSynset = !hasIli && target.layer('synset') != null;
+    if (!hasIli && !hasSynset) continue;
+    if (hasSynset) await _ensureWordnetIli();
     for (final MapEntry(key: ili, value: rows) in pending.entries) {
-      final links = _matchingWordnetSenses(target, ili).toList();
+      final links = hasIli
+          ? _matchingWordnetSenses(target, ili).toList()
+          : () {
+              final pwn30 = _iliToPwn30(ili);
+              return pwn30 == null
+                  ? const <Json>[]
+                  : _matchingOmwSenses(target, pwn30, ili).toList();
+            }();
       if (links.isEmpty) continue;
       for (final row in rows) {
-        row['wordnetLinks'] = [...?row['wordnetLinks'] as List<Json>?, ...links];
+        if (row['dictionary'] == info.id) continue;
+        final existing = (row['wordnetLinks'] as List<Json>?) ?? <Json>[];
+        final seen = {for (final e in existing) (e['dictionary'], e['synset'], e['ili'])};
+        final added = [
+          for (final link in links)
+            if (seen.add((link['dictionary'], link['synset'], link['ili']))) link,
+        ];
+        if (added.isEmpty) continue;
+        row['wordnetLinks'] = [...existing, ...added];
+        if (hasSynset) {
+          row.putIfAbsent('ciliCredit', () => _ciliCredit);
+          row.putIfAbsent('ciliSource', () => _ciliSource);
+        }
       }
     }
   }

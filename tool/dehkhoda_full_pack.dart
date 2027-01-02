@@ -58,7 +58,11 @@ Future<void> main(List<String> args) async {
     final start = pack.tokenCount;
     final ref = pack.passage('dehkhoda-$id');
     pack.annotations.add(
-      Annotation('head', start, start, {'text': head, 'articleLabel': head}),
+      Annotation('head', start, start, {
+        'text': head,
+        'articleLabel': head,
+        'review': 'needs_review',
+      }),
     );
     pack.token(head, after: '\n', layers: {'lemma': head});
     for (final part in text.split('||')) {
@@ -74,14 +78,7 @@ Future<void> main(List<String> args) async {
       final p = part.trim();
       if (p.isEmpty) continue;
       n++;
-      senses.add(
-        LexicalSenseRecord(
-          id: '$ref.s$n',
-          order: n,
-          definition: p,
-          labels: const ['needs_review'],
-        ),
-      );
+      senses.add(LexicalSenseRecord(id: '$ref.s$n', order: n, definition: p, provisional: true));
     }
     final record = LexicalEntryRecord(
       id: ref,
@@ -102,7 +99,5 @@ Future<void> main(List<String> args) async {
   if (open.passageCount != count) throw StateError('passage count mismatch');
   final gz = gzip.encode(raw);
   File(args[1]).writeAsBytesSync(gz);
-  stdout.writeln(
-    '$count articles · ${raw.length} raw · ${gz.length} gz · ${sha256.convert(gz)}',
-  );
+  stdout.writeln('$count articles · ${raw.length} raw · ${gz.length} gz · ${sha256.convert(gz)}');
 }

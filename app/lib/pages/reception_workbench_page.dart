@@ -49,6 +49,14 @@ class _ReceptionWorkbenchState extends State<ReceptionWorkbenchPage> {
   String _importKind = 'tuk';
   String _importStatus = '';
 
+  (IntertextGraph, String, IntertextEdgeKind?, DatingStratum?)? _graphCacheKey;
+  late IntertextGraph _cachedActiveGraph;
+  late List<GuardrailFinding> _cachedGuardrails;
+  late List<ReceptionChain> _cachedChains;
+
+  (String, SemiticLanguage, String, SemiticLanguage)? _cognateCacheKey;
+  late SemiticCognateAnalysis _cachedCognates;
+
   @override
   void dispose() {
     _refController.dispose();
@@ -58,8 +66,11 @@ class _ReceptionWorkbenchState extends State<ReceptionWorkbenchPage> {
     super.dispose();
   }
 
-  IntertextGraph get _activeGraph {
+  void _ensureGraphCache() {
     final ref = _refController.text.trim();
+    final key = (_graph, ref, _edgeFilter, _stratumFilter);
+    if (_graphCacheKey == key) return;
+    _graphCacheKey = key;
     var g = ref.isEmpty ? _graph : _graph.subgraphForQuran(ref, hops: 2);
     if (_edgeFilter != null || _stratumFilter != null) {
       final filteredEdges = [
@@ -81,7 +92,18 @@ class _ReceptionWorkbenchState extends State<ReceptionWorkbenchPage> {
         edges: filteredEdges,
       );
     }
-    return g;
+    _cachedActiveGraph = g;
+    _cachedGuardrails = g.auditGuardrails();
+    _cachedChains = g.traceReceptionChains(maxDepth: 4);
+  }
+
+  SemiticCognateAnalysis _ensureCognates() {
+    final key = (_textAController.text, _langA, _textBController.text, _langB);
+    if (_cognateCacheKey != key) {
+      _cognateCacheKey = key;
+      _cachedCognates = alignSemiticCognates(key.$1, key.$2, key.$3, key.$4);
+    }
+    return _cachedCognates;
   }
 
   void _copyExport(String label, String content) {
@@ -159,15 +181,11 @@ class _ReceptionWorkbenchState extends State<ReceptionWorkbenchPage> {
 
   @override
   Widget build(BuildContext context) {
-    final active = _activeGraph;
-    final guardrails = active.auditGuardrails();
-    final chains = active.traceReceptionChains(maxDepth: 4);
-    final cognates = alignSemiticCognates(
-      _textAController.text,
-      _langA,
-      _textBController.text,
-      _langB,
-    );
+    _ensureGraphCache();
+    final active = _cachedActiveGraph;
+    final guardrails = _cachedGuardrails;
+    final chains = _cachedChains;
+    final cognates = _ensureCognates();
 
     return Scaffold(
       appBar: AppBar(

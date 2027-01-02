@@ -256,6 +256,15 @@ Future<Json> _define(Library library, Json a) async {
               (wordnetRows[ili] ??= []).add(rows.last);
             }
           }
+        } else if (wnSenses.isNotEmpty) {
+          final ilis = <String>{
+            for (final sense in wnSenses)
+              if ((sense['ili'] ?? '').trim() case final ili when ili.isNotEmpty && ili != 'in')
+                ili,
+          };
+          for (final ili in ilis) {
+            (wordnetRows[ili] ??= []).add(rows.last);
+          }
         }
       }
       if (info.id == 'whitaker-la') {

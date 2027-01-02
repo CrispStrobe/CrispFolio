@@ -47,6 +47,7 @@ final _defineCommand = Command(
                           .where(
                             (l) =>
                                 l.isNotEmpty &&
+                                l.toLowerCase() != 'needs_review' &&
                                 (synsetPos == null || !matchesLexiconPos(l, synsetPos)) &&
                                 l.toLowerCase() != 'sense $order' &&
                                 l != '$order',
