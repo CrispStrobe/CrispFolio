@@ -345,7 +345,7 @@ final _own = {
         '               lector-2b-v1 or lector-4b-v2 with -f16, -q8_0 or -q4_k\n'
         '               Full-page models can omit --segmenter. Lector uses a fixed prompt.\n'
         '  --download-recognizer  allow a missing Lector GGUF to download (1.45–9.09 GB)\n'
-        '  --engine     auto (default), ppocrv6, trocr, qwen35, qwen2vl, tesseract, eynollah,\n'
+        '  --engine     auto (default), ppocrv6, greek_compact, trocr, qwen35, qwen2vl, tesseract, eynollah,\n'
         '               lector2b, lector4b, paddleocr-vl, minicpm, or llm (two-pass Qwen3-VL OCR + DeepSeek review)\n'
         '  --service    configured service to use with --engine=llm (default: service)\n'
         '  --ocr-model  OCR model for --engine=llm (qwen/qwen3-vl-235b-a22b-instruct)\n'
@@ -401,7 +401,7 @@ const _expandModelHelp =
     'folio expand <id> --recognizer=<tridis_v2.gguf> [--id=<out>]\n'
     '  --model      BYOK service name or provider/model (e.g. openai/gpt-4o, ollama/qwen3)\n'
     '  --recognizer local semi-diplomatic HTR GGUF (e.g. tridis_v2 TrOCR)\n'
-    '  --engine     auto (default), ppocrv6, trocr, or qwen35 (with --recognizer)\n'
+    '  --engine     auto (default), ppocrv6, greek_compact, trocr, or qwen35 (with --recognizer)\n'
     '  --mode       expand (default) or normalize\n'
     '  --id         output pack id (default <id>-expanded or <id>-normalized)\n'
     '  --folios     folios to expand now, e.g. 1r-5v,12r; the others stay as they are\n'
@@ -1072,6 +1072,7 @@ void _store(FolderLibrary library, Uint8List bytes, Map<String, int> warnings) {
 HtrRecognizerKind _parseRecognizerKind(String raw) => switch (raw.toLowerCase()) {
   'auto' || '' => HtrRecognizerKind.auto,
   'ppocrv6' || 'kraken' => HtrRecognizerKind.ppocrv6,
+  'greek_compact' => HtrRecognizerKind.greekCompact,
   'trocr' || 'math_ocr' => HtrRecognizerKind.trocr,
   'qwen35' || 'qwen35_ocr' || 'medusa' => HtrRecognizerKind.qwen35,
   'minicpm' || 'minicpm-ocr' || 'minicpm_ocr' => HtrRecognizerKind.minicpm,
@@ -1085,7 +1086,7 @@ HtrRecognizerKind _parseRecognizerKind(String raw) => switch (raw.toLowerCase())
   'lighton4b' || 'lector4b' || 'lector-4b-v2' => HtrRecognizerKind.lighton4b,
   'lector2b' || 'lector-2b-v1' => HtrRecognizerKind.lector2b,
   _ => throw UserError(
-    'Unknown --engine="$raw" (use auto, ppocrv6, trocr, qwen35, qwen2vl, paddleocr-vl, minicpm, tesseract, eynollah, lighton4b, or lector2b)',
+    'Unknown --engine="$raw" (use auto, ppocrv6, greek_compact, trocr, qwen35, qwen2vl, paddleocr-vl, minicpm, tesseract, eynollah, lighton4b, or lector2b)',
   ),
 };
 

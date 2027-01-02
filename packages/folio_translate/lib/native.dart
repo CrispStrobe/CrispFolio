@@ -773,6 +773,7 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
       if (needLayout && !has('crispembed_layout', ['init', 'detect', 'free'])) return false;
       final prefix = switch (recognizer) {
         HtrRecognizerKind.auto || HtrRecognizerKind.ppocrv6 => 'ppocrv6_ocr',
+        HtrRecognizerKind.greekCompact => 'greek_compact_ocr',
         HtrRecognizerKind.trocr => 'math_ocr',
         HtrRecognizerKind.eynollah => 'eynollah_ocr',
         HtrRecognizerKind.qwen35 ||
@@ -785,6 +786,7 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
       return has(prefix, ['init', 'free']) &&
           has(prefix, switch (recognizer) {
             HtrRecognizerKind.auto ||
+            HtrRecognizerKind.greekCompact ||
             HtrRecognizerKind.ppocrv6 => ['recognize_raw_with_confidence'],
             HtrRecognizerKind.tesseract => ['recognize', 'mean_confidence'],
             HtrRecognizerKind.eynollah => ['set_page', 'line', 'baseline_path', 'last_error'],
@@ -1019,14 +1021,16 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
 
     try {
       switch (resolvedKind) {
-        case HtrRecognizerKind.auto || HtrRecognizerKind.ppocrv6:
+        case HtrRecognizerKind.auto || HtrRecognizerKind.ppocrv6 || HtrRecognizerKind.greekCompact:
+          final compact = resolvedKind == HtrRecognizerKind.greekCompact;
+          final prefix = compact ? 'greek_compact_ocr' : 'ppocrv6_ocr';
           recInit = code
               .lookupFunction<
                 Pointer<Void> Function(Pointer<Utf8>, Int),
                 Pointer<Void> Function(Pointer<Utf8>, int)
-              >('ppocrv6_ocr_init');
+              >('${prefix}_init');
           recFree = code.lookupFunction<Void Function(Pointer<Void>), void Function(Pointer<Void>)>(
-            'ppocrv6_ocr_free',
+            '${prefix}_free',
           );
           final recRaw = code
               .lookupFunction<
@@ -1048,11 +1052,14 @@ class NativeHtrEngine implements HtrEngine, HtrLineRecognizer, Closeable {
                   Pointer<Int>,
                   Pointer<Float>,
                 )
-              >('ppocrv6_ocr_recognize_raw_with_confidence');
+              >('${prefix}_recognize_raw_with_confidence');
           recognizeCrop = (arena, rec, cropPtr, cw, ch) {
             final outLen = arena<Int>()..value = 0;
             final meanConf = arena<Float>()..value = -1.0;
             final txtPtr = recRaw(rec, cropPtr, cw, ch, 3, outLen, meanConf);
+            if (compact && txtPtr == nullptr) {
+              throw StateError('Greek Compact could not read this line ($cw × $ch).');
+            }
             final text = txtPtr == nullptr
                 ? ''
                 : utf8.decode(
