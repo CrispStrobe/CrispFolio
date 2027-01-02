@@ -1,6 +1,8 @@
+import 'dart:convert';
 import 'dart:typed_data';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
+import 'package:folio_translate/folio_translate.dart';
 import 'package:test/test.dart';
 
 MeaningIndex fixture(
@@ -404,13 +406,169 @@ void main() {
     expect(model.licence, 'MIT');
     expect(model.storeSafe, isTrue);
     expect(model.languages, isEmpty);
-    expect(
-      model.sha256,
-      'bfa197a0020aad4284ce3492df0e9783672e2aa1be9f764d0e2961390a840f94',
-    );
+    expect(model.sha256, 'bfa197a0020aad4284ce3492df0e9783672e2aa1be9f764d0e2961390a840f94');
     expect(model.address, contains('f9e7e423e1ca0d334b0a0d8a18fc4cab081417c5'));
     final src = fixture('en', model: 'meaning-semitic');
     final tgt = fixture('fr', model: 'meaning-semitic', swap: true);
     expect(src.crossLanguageHits(0, tgt).single.passage, 1);
   });
+
+  test(
+    'CLI and MCP related-passages command supports modes, gating, and JSON/text output',
+    () async {
+      final enPack = _makePack('en-src', 'en', const [
+        'True light shines in darkness always.',
+        'A long road leads through the forest.',
+        'Living water flows from the spring.',
+        'A high mountain stands above the valley.',
+        'Sacred fire burns upon the altar.',
+        'Quiet evening falls over the sea.',
+      ]);
+      final deAligned = _makePack('de-aligned', 'de', const [
+        'Wahres Licht leuchtet in der Finsternis hell.',
+        'Schatten fallen ueber das tiefe Meer.',
+        'Wahres Licht leuchtet in der Finsternis immer.',
+        'Ein langer Weg fuehrt durch den Wald.',
+        'Lebendiges Wasser fliesst aus der Quelle.',
+        'Stiller Abend kommt ueber das Meer.',
+      ]);
+      final frUnaligned = _makePack('fr-unaligned', 'fr', const [
+        'Eau froide dans une vallee sombre.',
+        'La vraie lumiere brille dans les tenebres.',
+        'Une haute montagne domine le nord.',
+        'Un feu ardent brule sur le vieil autel.',
+        'Le vent d hiver souffle sur la mer.',
+        'Les nuages passent au dessus des collines.',
+      ]);
+
+      Uint8List buildDir(Pack p, List<List<double>> vecs) {
+        final idx = MeaningIndex(p, finishedModel);
+        for (final v in vecs) {
+          idx.add(Float32List.fromList(v));
+        }
+        return idx.bytes;
+      }
+
+      final lib = _MemoryMeaningLibrary(
+        [enPack, deAligned, frUnaligned],
+        {
+          ('en-src', finishedModel): buildDir(enPack, const [
+            [1, 0, 0, 0],
+            [0, 1, 0, 0],
+            [0, 0, 1, 0],
+            [0, 0, 0, 1],
+            [-1, 0, 0, 0],
+            [0, -1, 0, 0],
+          ]),
+          ('de-aligned', finishedModel): buildDir(deAligned, const [
+            [1, 0, 0, 0],
+            [0, 0, 0, -1],
+            [1, 0.05, 0, 0],
+            [0, 1, 0, 0],
+            [0, 0, 1, 0],
+            [-1, -1, 0, 0],
+          ]),
+          ('fr-unaligned', finishedModel): buildDir(frUnaligned, const [
+            [0, 0, 0, -1],
+            [1, 0, 0, 0],
+            [0, 0, -1, 0],
+            [-1, 0, 0, 0],
+            [0, -1, 0, 0],
+            [0, 1, 1, 1],
+          ]),
+        },
+      );
+
+      final cmd = commands.firstWhere((c) => c.name == 'related-passages');
+      final res = await cmd(lib, {'text': 'en-src', 'ref': 'p0', 'mode': 'all', 'limit': 3});
+      final results = (res['results']! as List).cast<Json>();
+      expect(results.length, 2);
+
+      final deRes = results.firstWhere((r) => (r['target']! as Json)['id'] == 'de-aligned');
+      expect(deRes['counterpartConfirmed'], isTrue);
+      expect(deRes['counterpart'], 'p2');
+      final deRelatedRefs = [for (final h in (deRes['related']! as List).cast<Json>()) h['ref']];
+      expect(deRelatedRefs, isNot(contains('p2')));
+      expect(deRelatedRefs, contains('p0'));
+
+      final frRes = results.firstWhere((r) => (r['target']! as Json)['id'] == 'fr-unaligned');
+      expect(frRes['counterpartConfirmed'], isFalse);
+      expect(frRes['counterpart'], isNull);
+      final frRelatedRefs = [for (final h in (frRes['related']! as List).cast<Json>()) h['ref']];
+      expect(frRelatedRefs.first, 'p1');
+
+      // Text formatting and MCP tool invocation
+      final formatted = cmd.show(res);
+      expect(formatted, contains('via p2'));
+      expect(formatted, contains('no aligned counterpart'));
+
+      final mcp = McpServer(lib);
+      final raw = await mcp.handle(
+        jsonEncode({
+          'jsonrpc': '2.0',
+          'id': 1,
+          'method': 'tools/call',
+          'params': {
+            'name': 'related_passages',
+            'arguments': {'text': 'en-src', 'ref': 'p0', 'mode': 'related'},
+          },
+        }),
+      );
+      final decoded = jsonDecode(raw!) as Map<String, Object?>;
+      final structured = (decoded['result']! as Map)['structuredContent']! as Map;
+      expect((structured['results']! as List).length, 2);
+    },
+  );
+}
+
+Pack _makePack(String id, String lang, List<String> texts) {
+  final b = PackBuilder(
+    PackInfo(
+      id: id,
+      title: id,
+      language: lang,
+      licence: Licence.parse('CC0-1.0'),
+      source: 'test',
+      attribution: 'test',
+    ),
+  );
+  for (final (i, t) in texts.indexed) {
+    b.passage('p$i');
+    for (final w in t.split(' ')) {
+      b.token(w);
+    }
+  }
+  return Pack.open(b.build());
+}
+
+class _MemoryMeaningLibrary implements MeaningLibrary {
+  _MemoryMeaningLibrary(List<Pack> list, this._directions)
+    : _packs = {for (final p in list) p.info.id: p};
+
+  final Map<String, Pack> _packs;
+  final Map<(String, String), Uint8List> _directions;
+
+  @override
+  List<PackInfo> get packs => [for (final p in _packs.values) p.info];
+
+  @override
+  Future<Pack> open(String id) async => _packs[id] ?? (throw UserError('No pack named "$id"'));
+
+  @override
+  Set<String> get installedModels => const {finishedModel};
+
+  @override
+  Future<Encoder> encoder(MeaningSearchModel model) =>
+      throw UnimplementedError('Not needed when directions are prebuilt');
+
+  @override
+  Future<Uint8List?> readDirections(String text, String model) async => _directions[(text, model)];
+
+  @override
+  Future<void> writeDirections(String text, String model, Uint8List bytes) async {
+    _directions[(text, model)] = bytes;
+  }
+
+  @override
+  Future<Uint8List?> finishedDirections(Uri address) async => null;
 }

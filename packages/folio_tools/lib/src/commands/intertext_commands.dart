@@ -4,6 +4,7 @@ const _intertextCommands = <Command>[
   _semiticCognatesCommand,
   _intertextDiscoverCommand,
   _intertextGraphCommand,
+  _relatedPassagesCommand,
 ];
 
 const _semiticCognatesCommand = Command(
@@ -57,7 +58,7 @@ const _intertextDiscoverCommand = Command(
     ),
     Param(
       'model',
-      'Optional MeaningSearchModel ID (e.g. "meaning", "meaning-large", "meaning-hebrew")',
+      'Optional MeaningSearchModel ID (e.g. "meaning", "meaning-large", "meaning-semitic", "meaning-hebrew")',
       fallback: '',
     ),
     Param('limit', 'Maximum candidate parallels to return', type: 'integer', fallback: 10),
@@ -423,5 +424,230 @@ String _showIntertextGraph(Json j) {
       lines.add('  [${g['severity']} · ${g['kind']}] (${g['edgeId']}): ${g['message']}');
     }
   }
+  return lines.join('\n');
+}
+
+const _relatedPassagesCommand = Command(
+  'related-passages',
+  'related_passages',
+  'Cross-language semantic, contextual, and related-passage retrieval across installed texts '
+      'using a shared multilingual MeaningSearchModel ("meaning", "meaning-large", '
+      '"meaning-semitic"). Uses IDF-weighted asymmetric containment, bidirectional inflection '
+      'stemming, ordered-bigram continuity, neighbourhood-alignment counterpart gating, '
+      'pericope suppression, and non-parallel Semitic cognate fusion without reference IDs.',
+  [
+    Param(
+      'text',
+      'Source pack ID (must have a complete multilingual meaning index)',
+      required: true,
+    ),
+    Param(
+      'ref',
+      'Source passage reference (e.g. "MAT.5.3", "DEU.25.4", "ISA.53.4")',
+      required: true,
+    ),
+    Param(
+      'targets',
+      'Optional comma-separated target pack IDs (defaults to all other languages with the same model)',
+      fallback: '',
+    ),
+    Param(
+      'mode',
+      'Ranking view: related (default), context, similarity, or all',
+      fallback: 'related',
+    ),
+    Param(
+      'model',
+      'Optional multilingual MeaningSearchModel ID (e.g. "meaning", "meaning-large", "meaning-semitic")',
+      fallback: '',
+    ),
+    Param('limit', 'Maximum passages per target edition', type: 'integer', fallback: 5),
+    Param('minimum', 'Minimum raw cross-lingual cosine cutoff (default 0)', fallback: '0'),
+    Param('format', 'Output format: text, markdown, or json', fallback: 'text'),
+  ],
+  _runRelatedPassages,
+  _showRelatedPassages,
+);
+
+Future<Json> _runRelatedPassages(Library library, Json a) async {
+  if (library is! MeaningLibrary) {
+    throw UserError('Cross-language meaning search is not available in this library.');
+  }
+  final srcId = (a['text'] as String).trim();
+  final refQuery = (a['ref'] as String).trim();
+  final targetsRaw = (a['targets'] as String? ?? '').trim();
+  final mode = (a['mode'] as String? ?? 'related').trim().toLowerCase();
+  final modelId = (a['model'] as String? ?? '').trim();
+  final limit = (a['limit'] as int? ?? 5).clamp(1, 50);
+  final minimum = double.tryParse((a['minimum'] as String? ?? '0').trim());
+  final format = (a['format'] as String? ?? 'text').trim().toLowerCase();
+
+  if (!const {'related', 'context', 'similarity', 'all'}.contains(mode)) {
+    throw UserError('Unknown mode "$mode": use related, context, similarity, or all.');
+  }
+  if (minimum == null || !minimum.isFinite) {
+    throw UserError('Invalid minimum cutoff "${a['minimum']}": expected a finite number.');
+  }
+
+  final forStore = storeBuild || isMcpStoreMode();
+  final sourcePack = await library.open(srcId);
+  if (forStore && !sourcePack.info.licence.availableInCorpus(forStore: true)) {
+    throw UserError('Edition "$srcId" is not permitted in store/MCP scope.');
+  }
+  final matches = _find(sourcePack, refQuery);
+  final passage = matches.first;
+
+  final candidateModels = modelId.isEmpty
+      ? meaningModels.where((m) => m.languages.isEmpty).toList()
+      : [meaningModel(modelId)];
+  if (candidateModels.any((m) => m.languages.isNotEmpty)) {
+    throw UserError(
+      'Model "$modelId" is single-language; cross-language search requires a multilingual model '
+      '(${meaningModels.where((m) => m.languages.isEmpty).map((m) => m.id).join(', ')}).',
+    );
+  }
+
+  Future<bool> validIndex(MeaningIndex idx) async {
+    if (!idx.complete) return false;
+    final stated = idx.stated;
+    return stated == null || stated == await idx.digest();
+  }
+
+  final sourceIndexes = <MeaningIndex>[];
+  for (final m in candidateModels) {
+    final bytes = await library.readDirections(sourcePack.info.id, m.id);
+    if (bytes == null) continue;
+    final idx = MeaningIndex.read(sourcePack, m.id, bytes);
+    if (!await validIndex(idx)) continue;
+    final dir = idx.direction(sourcePack.start(passage), sourcePack.end(passage));
+    if (dir != null && dir.any((x) => x != 0)) {
+      sourceIndexes.add(idx);
+    }
+  }
+  if (sourceIndexes.isEmpty) {
+    throw UserError(
+      'No complete multilingual meaning index for "$srcId". '
+      'Prepare it first with: folio prepare $srcId',
+    );
+  }
+
+  final wantedIds = targetsRaw.isEmpty
+      ? null
+      : targetsRaw.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty).toSet();
+
+  List<Json> serializeHits(Pack target, List<MeaningHit> hits) => [
+    for (final (i, h) in hits.indexed)
+      {
+        'rank': i + 1,
+        'ref': target.refs[h.passage],
+        'score': double.parse(h.score.toStringAsFixed(4)),
+        'preview': String.fromCharCodes(target.text(h.start, h.end).runes.take(240)).trim(),
+      },
+  ];
+
+  final results = <Json>[];
+  final skipped = <Json>[];
+  for (final info in library.packs) {
+    if (forStore && !info.licence.availableInCorpus(forStore: true)) continue;
+    if (info.id == sourcePack.info.id) continue;
+    if (wantedIds != null && !wantedIds.contains(info.id)) continue;
+    if (info.language == sourcePack.info.language) {
+      if (wantedIds != null) {
+        skipped.add({'id': info.id, 'reason': 'same language (${info.language})'});
+      }
+      continue;
+    }
+    if (const {'forms', 'lexicon'}.contains(info.references)) continue;
+
+    var matched = false;
+    for (final srcIdx in sourceIndexes) {
+      final bytes = await library.readDirections(info.id, srcIdx.model);
+      if (bytes == null) continue;
+      final targetPack = await library.open(info.id);
+      final targetIdx = MeaningIndex.read(targetPack, srcIdx.model, bytes);
+      if (!await validIndex(targetIdx)) {
+        skipped.add({
+          'id': info.id,
+          'model': srcIdx.model,
+          'reason': 'incomplete or digest mismatch',
+        });
+        continue;
+      }
+      final rankings = srcIdx.crossLanguageRankings(
+        passage,
+        targetIdx,
+        limit: limit,
+        minimum: minimum,
+      );
+      if (rankings.semantic.isEmpty && rankings.related.isEmpty) continue;
+      final selected = switch (mode) {
+        'context' => rankings.contextual,
+        'similarity' => rankings.semantic,
+        _ => rankings.related,
+      };
+      results.add({
+        'target': _source(targetPack.info),
+        'model': srcIdx.model,
+        'counterpart': rankings.counterpart == null ? null : targetPack.refs[rankings.counterpart!],
+        'counterpartConfirmed': rankings.counterpart != null,
+        'hits': serializeHits(targetPack, selected),
+        if (mode == 'all') ...{
+          'related': serializeHits(targetPack, rankings.related),
+          'contextual': serializeHits(targetPack, rankings.contextual),
+          'semantic': serializeHits(targetPack, rankings.semantic),
+        },
+      });
+      matched = true;
+      break;
+    }
+    if (!matched && wantedIds != null && !skipped.any((s) => s['id'] == info.id)) {
+      skipped.add({'id': info.id, 'reason': 'no matching prepared multilingual index'});
+    }
+  }
+
+  return {
+    'format': format,
+    'source': _source(sourcePack.info),
+    'ref': sourcePack.refs[passage],
+    'mode': mode,
+    'minimum': minimum,
+    'results': results,
+    'skipped': skipped,
+    'methodologicalDisclaimer':
+        'Cross-language ranking uses embeddings and target-language wording without reference IDs. '
+        'Similarity alone does not establish quotation or historical dependence.',
+  };
+}
+
+String _showRelatedPassages(Json j) {
+  final format = j['format'] as String? ?? 'text';
+  if (format == 'json') return const JsonEncoder.withIndent('  ').convert(j);
+  final src = j['source'] as Json;
+  final mode = j['mode'] as String? ?? 'related';
+  final results = _list(j, 'results');
+  final lines = <String>[
+    format == 'markdown'
+        ? '# Cross-Language Passages (${src['id']} · ${j['ref']} · mode=$mode)'
+        : 'Cross-Language Passages · ${src['id']} ${j['ref']} (mode: $mode)',
+  ];
+  if (results.isEmpty) {
+    lines.add('No matching cross-language passages found.');
+  }
+  for (final r in results) {
+    final tgt = r['target'] as Json;
+    final cp = r['counterpart'] as String?;
+    final via = cp != null ? ' · via $cp' : ' · no aligned counterpart';
+    lines.add('');
+    lines.add(
+      format == 'markdown'
+          ? '## ${tgt['title']} (`${tgt['id']}`, ${r['model']}$via)'
+          : '${tgt['title']} (${tgt['id']}, ${r['model']}$via):',
+    );
+    for (final h in _list(r, 'hits')) {
+      lines.add("  #${h['rank']} ${h['ref']} (${h['score']}): ${h['preview']}");
+    }
+  }
+  lines.add('');
+  lines.add('Note: ${j['methodologicalDisclaimer']}');
   return lines.join('\n');
 }

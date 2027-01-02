@@ -416,6 +416,7 @@ class MeaningIndex {
             if (byCog[h.passage] case final r?) s += 1.0 / (15 + r);
             return s;
           }
+
           final scores = {for (final h in reranked) h.passage: fuseSem(h)};
           reranked.sort((a, b) {
             final cmp = scores[b.passage]!.compareTo(scores[a.passage]!);
@@ -575,8 +576,9 @@ class MeaningIndex {
         // genuine parallels or paraphrases.
         final lexVal = lexScores[p] ?? 0.0;
         final strength = min(1.0, lexVal / 0.36);
-        final semSupport =
-            (h.score >= 0.14 || (nearby[p] ?? 0.0) >= 0.28 || lexVal >= 0.45) ? 1.0 : 0.45;
+        final semSupport = (h.score >= 0.14 || (nearby[p] ?? 0.0) >= 0.28 || lexVal >= 0.45)
+            ? 1.0
+            : 0.45;
         score += (1.6 * strength * semSupport) / (10 + r);
       }
       return score;
