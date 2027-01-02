@@ -1,4 +1,5 @@
 import 'package:crispfolio/data/arabic_letters.dart';
+import 'package:crispfolio/data/bible_editions.dart';
 import 'package:crispfolio/data/mark.dart';
 import 'package:crispfolio/pages/import_page.dart';
 import 'package:crispfolio/pages/meaning_page.dart';
@@ -70,6 +71,13 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  test('private Quran editions stay out of store offers', () async {
+    final shelf = await shelfWith([], forStore: true);
+    final offers = availableQuranEditions(shelf, info('quran', 'ar', 'plain'));
+    expect(offers.map((e) => e.info().id), contains('pickthall'));
+    expect(offers.where((e) => localQuranSource(e.info().id) != null), isEmpty);
+  });
+
   testWidgets('column and verse menus search all other Quran editions offline', (tester) async {
     final shelf = await shelfWith([quran()]);
     await show(tester, shelf, desktop, route: '/read/quran/2.255');
@@ -82,6 +90,17 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.descendant(of: dialog, matching: find.text('The Koran')), findsOneWidget);
+      await tester.enterText(
+        find.descendant(of: dialog, matching: find.byType(TextField)),
+        'saeed sato',
+      );
+      await tester.pumpAndSettle();
+      expect(find.descendant(of: dialog, matching: find.text('クルアーン')), findsOneWidget);
+      expect(
+        find.descendant(of: dialog, matching: find.byIcon(Icons.file_open_outlined)),
+        findsOneWidget,
+      );
+      expect(shelf.has('quran-ja-saeedsato'), isFalse);
       await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
       expect(shelf.has('quran-en-palmer'), isFalse);

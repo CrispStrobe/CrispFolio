@@ -447,9 +447,35 @@ void main() {
     expect(info.notes, isNotEmpty);
   });
 
+  test('collated QuranEnc editions retain the publisher notice and private import route', () {
+    const sources = {
+      'bs-rwwad': 'bosnian_rwwad',
+      'hr-rwwad': 'croatian_rwwad',
+      'ja-saeedsato': 'japanese_saeedsato',
+      'nl-center': 'dutch_center',
+      'sq-rwwad': 'albanian_rwwad',
+      'sr-rwwad': 'serbian_rwwad',
+      'sv-rwwad': 'swedish_rwwad',
+      'tl-rwwad': 'tagalog_rwwad',
+    };
+    for (final MapEntry(key: file, value: key) in sources.entries) {
+      final id = 'quran-$file';
+      final info = quranEditions.singleWhere((entry) => entry.info().id == id).info();
+      expect(info.licence.corpusTier, CorpusTier.excluded);
+      expect(info.language, file.split('-').first);
+      expect(info.source, 'https://quranenc.com/en/browse/$key/');
+      expect(localQuranSource(id)?.path, '/translations/$file/quran.json');
+      final version = info.attribution.split('version ').last;
+      final notice = info.notes.first;
+      expect(notice, contains('# Translation ID: $key\r\n'));
+      expect(notice, contains('https://quranenc.com/check/$key/v$version-csv.1\r\n'));
+      expect(notice, contains("PLEASE DON'T REMOVE THIS IMPORTANT INFORMATION!"));
+    }
+  });
+
   test('private Quran files are checked and stay outside corpus downloads', () async {
     final private = quranEditions.where((e) => !e.info().licence.openCorpus);
-    expect(private, hasLength(22));
+    expect(private, hasLength(30));
     expect(
       private.map((e) => e.info().language),
       containsAll(['de', 'fr', 'es', 'fa', 'tr', 'zh', 'pt', 'ur', 'hi', 'id']),

@@ -258,7 +258,7 @@ void main() {
       'Old Persian Version', 'القرآن الكريم', 'The Meaning of the Glorious Koran', 'The Koran',
       'Der edle Qur’an', 'Der Koran', 'The Holy Qur’an', 'Коран', 'کنز الایمان', 'قرآن مجید',
       'De Koran', 'Le Coran', 'El Corán', 'قرآن کریم', 'Kur’an-ı Kerim', 'क़ुरआन', 'O Alcorão',
-      '古兰经', 'Al-Qur’an',
+      '古兰经', 'Al-Qur’an', 'Kur’an', 'Kuran', 'クルアーン', 'Kurani', 'Koranen', 'Qur’an',
       'GEN–DEU', 'JOS–EST', 'JOB–SNG', 'ISA–JER', 'LAM–MAL', 'MAT–ACT', 'ROM–REV',
       'Easton’s Bible Dictionary',
       'Smith’s Bible Dictionary',

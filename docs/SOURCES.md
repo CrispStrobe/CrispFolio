@@ -40,7 +40,7 @@ The [Latin Dux neutrorum witness release](DUX_WITNESS_PIPELINE.md#read-and-edit-
 | `quran-en-palmer`, `quran-en-sale`, `quran-en-yusuf-ali` | risan/quran-json | Public domain | [Collated opening initials and seven documented Palmer gaps](QURAN_COLLATION.md). |
 | `qac-standoff` | Quranic Arabic Corpus v0.4 (Kais Dukes) via `mustafa0x/quran-morphology`, mirrored in `cstr/crispfolio-sources` @ `65d952e7` | GPL-3.0-or-later | Tier B decoupled stand-off morphology (130,030 segments, surface Arabic stripped) + 1,651-root lexicon; excluded from store builds |
 | Sablukov, Krachkovsky, Kanzul Iman, Mahmud ul Hasan, Keyzer | [risan/quran-json](https://quran.datatins.com/translations/index.json) | Public domain | |
-| 18 QuranEnc translations in DE, ES, FA, FR, HI, ID, PT, TR, UR and ZH (local files) | [QuranEnc](https://quranenc.com/en/home/about/publishing) | Publisher terms | Unchanged, with credit and version. See [Quran imports](#quran-imports) |
+| 26 QuranEnc translations in BS, DE, ES, FA, FR, HI, HR, ID, JA, NL, PT, SQ, SR, SV, TL, TR, UR and ZH (local files) | [QuranEnc](https://quranenc.com/en/home/about/publishing) | Publisher terms | Unchanged, with credit and version. See [Quran imports](#quran-imports) |
 | `latin-forms` | Universal Dependencies: ITTB, PROIEL | CC BY-NC-SA 3.0 | Only word forms with their counts |
 | `inflection-la`, `-grc`, `-ar`, `-fa`, `-de` | Inflection tables of the English Wiktionary, read out by Wiktextract | CC BY-SA 4.0 | Word forms for finding dictionary forms. Made beforehand, in `cstr/crispfolio-sources` |
 | `greek-forms` | Universal Dependencies: PROIEL, Perseus | CC BY-NC-SA 3.0, 2.5 | |
@@ -199,11 +199,19 @@ What can be had with an open licence:
 ## Quran imports
 
 Open builds also offer Arabic Wikisource. CrispFolio recognises ten public-domain translations, four Tanzil text forms
-and eighteen QuranEnc translations. The latter two sets are private imports.
+and twenty-six QuranEnc translations. The latter two sets are private imports.
 For every local file the importer checks the SHA-256 of the original JSON
 and all 6,236 ayahs. It retains the source notice when present. The file,
 translator, version and digest are recorded together in `_quranEnc` in
 `packages/folio_import/lib/src/catalogue/corpora.dart`.
+
+For the Albanian, Bosnian, Croatian, Dutch, Japanese, Serbian, Swedish and
+Tagalog editions, every reference, translation and footnote matches the
+publisher CSV. The app restores the publisher’s original information header
+from `_quranEncHeaders` because the JSON mirror omits it. To recheck the
+eight mirrors against the current publisher releases without saving the texts,
+run `FOLIO_LIVE=1 python3 -m unittest tool.test_quran_live.QuranLiveTests.test_quranenc_mirrors_against_publisher`.
+The English Saheeh mirror differs from the publisher CSV and is excluded.
 
 Check new [mirror releases](https://quran.datatins.com/translations/index.json)
 against the [publisher’s version list](https://quranenc.com/api/v1/translations/list/).

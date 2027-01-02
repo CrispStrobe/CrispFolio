@@ -219,8 +219,49 @@ const _quranEnc = [
   ('ur-junagarhi', 'Muhammad Junagarhi', 'قرآن مجید', 'urdu_junagarhi', '1.1.3', '7d809efe8850f45c1893ff7dc25e2de3ad7a9352a08f5c705648ad110d677284', 6037562),
   ('zh-makin', 'Muhammad Makeen', '古兰经', 'chinese_makin', '1.0.2', '8a2ed98d8f8053ac7ff41a8aef51fa2996d85572462ed4d52f02e7d0a011a5b7', 905732),
   ('zh-suliman', 'Muhammad Suleiman', '古兰经', 'chinese_suliman', '1.0.8', 'ae85c5a8442bab4c1614849c1790875b2b268979592f13f494674e81b9e90a11', 914307),
+  ('bs-rwwad', 'Rowwad Translation Centre', 'Kur’an', 'bosnian_rwwad', '2.0.4', 'd88fa76fa03d41acc6f521e22b1ea153f8ee8f6195b6b1aaea9a8823ba74a71e', 946113),
+  ('hr-rwwad', 'Rowwad Translation Center', 'Kuran', 'croatian_rwwad', '1.0.1', '9a5f0eab39cb2162eb955fffcbe02c130febc5a46369cec471ebcd18b547721e', 940781),
+  ('ja-saeedsato', 'Saeed Sato', 'クルアーン', 'japanese_saeedsato', '1.0.13', 'c49caedd94ebd1b000937386a9c3112f554729ff8066c6977ff678a939e29ff1', 2803062),
+  ('nl-center', 'Rowwad Translation Center', 'De Koran', 'dutch_center', '2.0.10', 'c8336a44335472f2b63dad13007862bf3d8e077f8af07c32d2557d32ab1bdc1b', 1210092),
+  ('sq-rwwad', 'Rowwad Translation Center', 'Kurani', 'albanian_rwwad', '1.0.5', '11d148bf43cbcd1eca21f9c7204a38b07aeb3349857bb0ca1733ad3f8bc166a7', 1066956),
+  ('sr-rwwad', 'Rowwad Translation Center', 'Kuran', 'serbian_rwwad', '1.0.4', '548b45855f65777b48c6010573d48b926efcc579325f95c8106b757a47a8ed14', 1477649),
+  ('sv-rwwad', 'Rowad Translation', 'Koranen', 'swedish_rwwad', '1.0.2', 'ef2bfe756395d58a9b904d3fc749d61ba13afac1e3127f55c57d0d93a7197f4c', 1019830),
+  ('tl-rwwad', 'Rowwad Translation Center', 'Qur’an', 'tagalog_rwwad', '1.1.4', '5ead453afe485e1fd69324fb10fb5a645221da3efdbc92839ef4d74ffb95f28a', 1291189),
 ];
 // dart format on
+
+// DataTins includes the verse text and footnotes but omits the first CSV
+// record. Restore that publisher notice verbatim for collated releases.
+const _quranEncHeaders = {
+  'bosnian_rwwad': ('Bosnian', '2025-03-04 04:17:23'),
+  'croatian_rwwad': ('Croatian', '2025-05-25 00:18:31'),
+  'japanese_saeedsato': ('Japanese', '2026-06-24 16:33:37'),
+  'dutch_center': ('Dutch', '2025-11-19 16:43:23'),
+  'albanian_rwwad': ('Albanian', '2026-05-25 09:36:32'),
+  'serbian_rwwad': ('Serbian', '2024-04-01 02:44:42'),
+  'swedish_rwwad': ('Swedish', '2026-06-28 14:50:39'),
+  'tagalog_rwwad': ('Tagalog', '2025-02-05 01:31:34'),
+};
+
+String? _quranEncNotice(String source, String version) {
+  final header = _quranEncHeaders[source];
+  if (header == null) return null;
+  final (language, updated) = header;
+  final release = 'v$version-csv.1';
+  return [
+    'Translation Info:',
+    '#---------------------------',
+    "# Translation of the meanings of the Noble Qur'an",
+    '# Language: $language',
+    '# Translation ID: $source',
+    '# Source: https://quranenc.com',
+    '# URL: https://quranenc.com/en/browse/$source',
+    '# Last update: $updated ($release)',
+    '# Check for updates: https://quranenc.com/check/$source/$release',
+    "# PLEASE DON'T REMOVE THIS IMPORTANT INFORMATION!",
+    '#---------------------------',
+  ].join('\r\n');
+}
 
 String _quranId(String file) => file == 'de-bubenheim' ? 'bubenheim' : 'quran-$file';
 
@@ -338,7 +379,8 @@ final List<CatalogueEntry> _quranTranslations = [
         licence: Licence.parse('LicenseRef-QuranEnc'),
         attribution: 'QuranEnc.com, $author, version $version',
         source: 'https://quranenc.com/en/browse/$source/',
-        notes: const [
+        notes: [
+          ?_quranEncNotice(source, version),
           'Keep the translation, version and publisher credits unchanged. See https://quranenc.com/en/home/about/publishing',
         ],
       ),
