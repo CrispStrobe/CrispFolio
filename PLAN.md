@@ -308,6 +308,21 @@ Run CPU-heavy builds and training serially on a busy host. Record results and re
 
 All `DH-33`–`DH-44`, Wave 12 (`DH-49`–`DH-51`: BaseX/eXist-db TEI extraction & entity networks, PAUP* stemma CI/RI diagnostics, outgroup/midpoint rooting & vector SVG, upgraded standalone HTML5 critical web edition), and Wave 13 (`DH-52`–`DH-54`: PCA/K-Means/Ward clustering, rolling stylometry, OLS/Pettitt change-point trends, Tesserae v5 allusions, borrowing heatmaps, `folio eval-reuse`, and Reader App sidecar index management) lanes are complete and archived in [`docs/HISTORY.md`](docs/HISTORY.md#2027-01-01); user guides and API references live in [`docs/DH_WORKBENCH.md`](docs/DH_WORKBENCH.md), [`docs/RESEARCH.md`](docs/RESEARCH.md), and [`docs/CLI_REFERENCE.md`](docs/CLI_REFERENCE.md).
 
+### Philosophy and theology before 1901 (`PHT-01`–`PHT-03`)
+
+Whole proofread volumes from the official Wikimedia dumps, with the pages and notes of the prints, as was done for
+[French](docs/SOURCES.md#french-philosophy-and-theology-wikisource). German, French and English are well covered now; the original works of Italian and
+Spanish thinkers are nearly all missing (one Italian work and the Salamanca prints, 2 January 2027).
+
+#### Active Claims
+| Lane | Status | Scope | Target Files |
+|---|---|---|---|
+| **PHT-01** | In progress (2027-01-02) | Italian: Bruno's dialogues, Campanella, Machiavelli, Galileo, Sarpi, Vico, Beccaria, Gioberti, Rosmini, Labriola and others, and older Italian translations, from the Italian Wikisource dump of 2026-12-01 | `tool/italian_thought*`, `packages/folio_import/lib/src/works/italian_thought.g.dart` |
+
+#### Open Lanes
+- [ ] **PHT-02** Spanish: Teresa de Jesús, Juan de la Cruz, Balmes, Donoso Cortés, Feijoo, Gracián, from the Spanish Wikisource dump.
+- [ ] **PHT-03** What is still missing in German and English: Schleiermacher, Schopenhauer in German, Strauss, Harnack, Ritschl; Coleridge, Whewell, Sidgwick, Bradley, James and Royce up to 1900.
+
 > *Wave 14 (`DH-55`–`DH-57`: Topic Modeling, Authorship Verification, Morphosyntactic Grammar Profiler) is complete and archived in [`docs/HISTORY.md`](docs/HISTORY.md#2027-01-02--archived-roadmap-milestones--receipts).*
 
 ### Independent validation of corpus research
