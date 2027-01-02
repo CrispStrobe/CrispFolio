@@ -65,6 +65,18 @@ const splitProbes = [
   ('DEU.30.14', 'ROM.10.8', 'ROM.10.9'),
 ];
 
+// Separate final check after the first split set became development data.
+const confirmation = [
+  ('AMO.5.25', 'ACT.7.42', 'ACT.7.41'),
+  ('AMO.5.26', 'ACT.7.43', 'ACT.7.44'),
+  ('ISA.59.20', 'ROM.11.26', 'ROM.11.28'),
+  ('ISA.65.2', 'ROM.10.21', 'ROM.11.1'),
+  ('GEN.2.2', 'HEB.4.4', 'HEB.4.3'),
+  ('ISA.28.16', '1PE.2.6', '1PE.2.7'),
+  ('ISA.8.17', 'HEB.2.13', 'HEB.2.14'),
+  ('ISA.40.6', '1PE.1.24', '1PE.1.23'),
+];
+
 const reception = [
   ('GEN.15.6', 'ROM.4.3'),
   ('GEN.2.24', 'EPH.5.31'),
@@ -210,6 +222,12 @@ Future<void> main(List<String> args) async {
       if (flags.contains('--holdout')) ('holdout', holdout),
       if (includeNegatives) ('negative', negativeControls),
     ];
+    if (flags.contains('--confirmation-only')) {
+      groups
+        ..clear()
+        ..add(('confirmation', [for (final p in confirmation) (p.$1, p.$2)]))
+        ..add(('contrast', [for (final p in confirmation) (p.$1, p.$3)]));
+    }
     for (final (name, probes) in groups) {
       final counts = List.filled(10, 0);
       var cpConfirmed = 0;
