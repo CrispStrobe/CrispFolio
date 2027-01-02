@@ -1,8 +1,7 @@
-import 'package:crisp_language/classical.dart' as nlp;
-
 import 'fold.dart';
 import 'latin_context.dart';
 import 'latin_hints.dart';
+import 'latin_tables_vm.dart' if (dart.library.js_interop) 'latin_tables_web.dart' as nlp;
 import 'pack.dart';
 import 'universal.dart';
 
@@ -84,7 +83,8 @@ final _syntaxCache = Expando<Map<int, List<nlp.LatinLink?>>>();
 
 nlp.LatinLink? _syntaxHint(Pack pack, int token) {
   // Don't mix trees or fill intentional gaps in annotated editions.
-  if (pack.hasLayer('relation') ||
+  if (!nlp.latinMorphologyLoaded ||
+      pack.hasLayer('relation') ||
       familyOf(pack.info.language) != 'latin' ||
       token < 0 ||
       token >= pack.tokenCount) {
@@ -96,17 +96,17 @@ nlp.LatinLink? _syntaxHint(Pack pack, int token) {
   if (!cache.containsKey(p) && cache.length >= 32) cache.remove(cache.keys.first);
   final hints = cache.putIfAbsent(p, () {
     final words = pack.layer('text')!, after = pack.layer('after')!;
-    nlp.Reading? reading(int i) {
+    nlp.SharedLatinReading? reading(int i) {
       final pos = wordClassOf(pack.layer('pos')?.value(i) ?? '');
       final morph = pack.layer('morph')?.value(i) ?? '';
       final lemma = pack.layer('lemma')?.value(i) ?? '';
       if (pos.isNotEmpty && morph.contains('=')) {
-        return nlp.Reading(lemma: lemma, form: words.value(i), pos: pos, features: morph);
+        return (lemma: lemma, form: words.value(i), pos: pos, features: morph);
       }
       for (final r in latinStudyReadingsAt(pack, i)) {
         if (pos.isNotEmpty && pos != r.pos) continue;
         if (lemma.isNotEmpty && lemma != '_' && fold(lemma, 'la') != fold(r.lemma, 'la')) continue;
-        return nlp.Reading(lemma: r.lemma, form: r.form, pos: r.pos, features: r.features);
+        return (lemma: r.lemma, form: r.form, pos: r.pos, features: r.features);
       }
       return null;
     }

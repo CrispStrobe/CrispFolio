@@ -49,3 +49,15 @@ List<String> sharedLatinGenderOptions(SharedLatinReading reading, List<SharedLat
 Iterable<String> sharedLatinSpellingVariants(String word) => shared.latinSpellingVariants(word);
 
 Map<String, Object?> sharedAnalyzeLatinJson(String text) => shared.analyzeLatin(text).toJson();
+
+typedef LatinLink = ({int? head, String relation, String evidence});
+
+List<LatinLink?> latinDependencies(List<SharedLatinReading?> readings, List<String> after) {
+  return shared.latinDependencies([
+    for (final r in readings)
+      if (r == null)
+        null
+      else
+        shared.Reading(lemma: r.lemma, form: r.form, features: r.features, pos: r.pos),
+  ], after);
+}

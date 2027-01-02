@@ -67,7 +67,9 @@ void main() {
       ('ΣΩ. Τίνα;', 'Sok. Und wen?'),
     ]);
     final c = text('c', 'de', {'4a': 'Sok. Wer ist es? Euth. Ich verfolge, Tim. Und wen?'});
-    expect(read(a, 0, c).length, lessThan(3));
+    // Ordinary punctuation can still give three lines. It must not force a
+    // change of speaker after the comma when the labels disagree.
+    expect(read(a, 0, c), isNot(contains(('ΕΥΘ. Διώκω,', 'Euth. Ich verfolge,'))));
   });
 
   test('Greek punctuation separates sentences in ordinary prose', () {

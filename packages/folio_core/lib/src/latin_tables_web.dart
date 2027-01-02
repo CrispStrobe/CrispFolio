@@ -1,4 +1,4 @@
-import 'package:crisp_language/classical.dart' deferred as shared_latin;
+import 'package:crisp_language/classical.dart' deferred as shared_latin hide LatinSyntax;
 
 import 'latin_analogy.g.dart' deferred as latin_analogy_lib;
 import 'latin_names.dart' show LatinNameEntry, LatinNameSource;
@@ -117,3 +117,15 @@ Iterable<String> sharedLatinSpellingVariants(String word) =>
 
 Map<String, Object?> sharedAnalyzeLatinJson(String text) =>
     _loaded ? shared_latin.analyzeLatin(text).toJson() : const {};
+
+typedef LatinLink = ({int? head, String relation, String evidence});
+
+List<LatinLink?> latinDependencies(List<SharedLatinReading?> readings, List<String> after) {
+  return shared_latin.latinDependencies([
+    for (final r in readings)
+      if (r == null)
+        null
+      else
+        shared_latin.Reading(lemma: r.lemma, form: r.form, features: r.features, pos: r.pos),
+  ], after);
+}
