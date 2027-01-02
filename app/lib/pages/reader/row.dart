@@ -380,8 +380,9 @@ class _RowState extends State<_Row> {
     final token = widget.recitedWord?.value;
     if (token == null ||
         token < widget.pack.start(widget.passage) ||
-        token >= widget.pack.end(widget.passage))
+        token >= widget.pack.end(widget.passage)) {
       return null;
+    }
     return token;
   }
 
