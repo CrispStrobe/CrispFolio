@@ -39,18 +39,20 @@ import '../data/daf.dart' show Daf, knownDafWord;
 import '../data/mark.dart';
 import '../data/notices.dart' show NoticeKind;
 import '../data/shelf.dart';
-import '../pages/bilingual_concordance_page.dart';
-import '../pages/import_page.dart';
-import '../pages/learn_page.dart';
+import '../pages/bilingual_concordance_page.dart'
+    if (dart.library.js_interop) '../pages/bilingual_concordance_web.dart';
+import '../pages/import_page.dart' if (dart.library.js_interop) '../pages/import_web.dart';
+import '../pages/learn_page.dart' if (dart.library.js_interop) '../pages/learn_web.dart';
 import '../pages/library_page.dart' show ScriptureSources;
-import '../pages/lookup_page.dart';
-import '../pages/meaning_page.dart';
-import '../pages/names_page.dart';
-import '../pages/order_page.dart';
+import '../pages/lookup_page.dart' if (dart.library.js_interop) '../pages/lookup_web.dart';
+import '../pages/meaning_page.dart' if (dart.library.js_interop) '../pages/meaning_web.dart';
+import '../pages/names_page.dart' if (dart.library.js_interop) '../pages/names_web.dart';
+import '../pages/order_page.dart' if (dart.library.js_interop) '../pages/order_web.dart';
 import '../pages/reader_page.dart';
 import '../pages/search_page.dart';
 import '../pages/terminology_page.dart' deferred as terminology_page;
-import '../pages/thematic_dossier_page.dart';
+import '../pages/thematic_dossier_page.dart'
+    if (dart.library.js_interop) '../pages/thematic_dossier_web.dart';
 import '../theme.dart';
 import '../pages/daf_page.dart' show dafWord;
 import '../words/words.dart';

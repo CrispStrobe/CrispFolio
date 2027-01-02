@@ -13,9 +13,10 @@ import '../parts/script_keys.dart';
 import '../parts/hits.dart';
 import '../theme.dart';
 import '../words/words.dart';
-import 'lexicon_page.dart';
-import 'bilingual_concordance_page.dart';
-import 'meaning_page.dart';
+import 'lexicon_page.dart' if (dart.library.js_interop) 'lexicon_web.dart';
+import 'bilingual_concordance_page.dart'
+    if (dart.library.js_interop) 'bilingual_concordance_web.dart';
+import 'meaning_page.dart' if (dart.library.js_interop) 'meaning_web.dart';
 import 'reader_page.dart';
 import 'search_page.dart';
 import 'terminology_page.dart' deferred as terminology_page;

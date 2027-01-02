@@ -33,8 +33,8 @@ _SKIP_PRECACHE_FILES = {
     # These manifests are written after the worker, so stale copies can exist.
     "sw.js", "flutter_service_worker.js", "model-inventory.json", "reader-release.json",
     # Precache the small Arabic metre font and Latin-input word list. The
-    # large vowel font remains a first-use download.
-    "TashkeelKitab.ttf", "reader-index.tsv.gz",
+    # large vowel font, licence dump, and speech model catalogue load on demand.
+    "TashkeelKitab.ttf", "reader-index.tsv.gz", "NOTICES", "crispasr.json",
 }
 
 
@@ -112,7 +112,7 @@ def write_service_worker(site: Path, version: str) -> list[str]:
         if any(part.startswith(".") for part in rel.parts) or rel.suffix in {".symbols", ".map"}:
             continue
         # Keep deferred wasm parts out of initial install precache; they are cached on demand.
-        if ".part." in rel.name or rel.name.startswith("main.dart_module"):
+        if ".part." in rel.name or rel.name.startswith(("main.dart_module", "worker_module")):
             continue
         urls.append("./" + "/".join(quote(part) for part in rel.parts))
 

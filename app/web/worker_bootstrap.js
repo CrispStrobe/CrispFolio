@@ -8,7 +8,15 @@
       fetch('./worker.wasm' + version),
     ]);
     const module = await dart.compileStreaming(response);
-    const app = await module.instantiate({});
+    const app = await module.instantiate({}, {
+      loadDeferredModules: async (moduleNames, handleModule) => {
+        await Promise.all(moduleNames.map(async name => {
+          const res = await fetch('./' + name + version);
+          if (!res.ok) throw new Error('Failed to load worker module ' + name);
+          await handleModule(name, res);
+        }));
+      },
+    });
     app.invokeMain();
   } catch (error) {
     console.warn('Using the JavaScript worker', error);

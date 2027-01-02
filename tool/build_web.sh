@@ -35,7 +35,7 @@ python3 tool/web_startup.py
 # The worker starts on the first job. Match the renderer's runtime, retaining
 # the JS worker for older browsers and failed Wasm initialization. Both compile
 # side by side.
-(cd app && dart compile wasm -O2 --no-source-maps \
+(cd app && dart compile wasm -O2 --enable-deferred-loading --no-source-maps \
   -DGIT_HASH="$hash" -DGIT_HASH_FULL="$full" $store \
   lib/worker.dart -o build/web/worker.wasm) &
 wasm=$!

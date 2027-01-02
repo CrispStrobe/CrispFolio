@@ -196,7 +196,11 @@ class StartupTest(unittest.TestCase):
         (self.site / "ocr-codecs/model.wasm").write_bytes(b"ocr")
 
         (self.site / "main.dart_module4.wasm").touch()
+        (self.site / "worker_module1.wasm").touch()
         (self.site / "main.dart.js_1.part.js").touch()
+        (self.site / "assets/NOTICES").write_text("licences")
+        (self.site / "assets/assets").mkdir(parents=True, exist_ok=True)
+        (self.site / "assets/assets/crispasr.json").write_text("{}")
         urls = write_service_worker(self.site, "0.2.0-abc123")
         rendered = sw.read_text(encoding="utf-8")
         hashes = json.loads(rendered.split("const INTEGRITY = ")[1].split(";")[0])
@@ -216,8 +220,11 @@ class StartupTest(unittest.TestCase):
         self.assertIn("./main.dart.wasm", urls)
         self.assertNotIn("./sw.js", urls)
         self.assertNotIn("./main.dart_module4.wasm", urls)
+        self.assertNotIn("./worker_module1.wasm", urls)
         self.assertNotIn("./main.dart.js_1.part.js", urls)
         self.assertNotIn("./main.dart.part.1.wasm", urls)
+        self.assertNotIn("./assets/NOTICES", urls)
+        self.assertNotIn("./assets/assets/crispasr.json", urls)
         self.assertFalse(any(u.startswith("./sources/") for u in urls))
         self.assertFalse(any(u.startswith("./ocr-codecs/") for u in urls))
 
@@ -226,6 +233,7 @@ class StartupTest(unittest.TestCase):
         source = template.read_text(encoding="utf-8")
         self.assertIn("selectPrecacheUrls", source)
         self.assertIn("supportsWasmGc", source)
+        self.assertIn("hasChromiumBreakIterators", source)
         node = shutil.which("node")
         if not node:
             self.skipTest("node not installed")
@@ -242,41 +250,61 @@ class StartupTest(unittest.TestCase):
             "./worker.js",
             "./canvaskit/skwasm.js",
             "./canvaskit/skwasm.wasm",
+            "./canvaskit/skwasm_heavy.js",
+            "./canvaskit/skwasm_heavy.wasm",
             "./canvaskit/canvaskit.js",
             "./canvaskit/canvaskit.wasm",
+            "./canvaskit/chromium/canvaskit.js",
+            "./canvaskit/chromium/canvaskit.wasm",
+            "./assets/ui-de.json",
+            "./assets/ui-fr.json",
         ]
-        # Extract selectPrecacheUrls from sw.js and evaluate it directly.
-        start = source.index("function selectPrecacheUrls(")
+        # Extract helper functions from sw.js and evaluate them directly.
+        start = source.index("function hasChromiumBreakIterators(")
         end = source.index("\nlet cachePromise;", start)
         script = (
             source[start:end]
             + f"\nconst urls = {json.dumps(urls)};\n"
             + "console.log(JSON.stringify({\n"
-            + "  wasm: selectPrecacheUrls(urls, true),\n"
-            + "  js: selectPrecacheUrls(urls, false),\n"
-            + "  jsOnlySite: selectPrecacheUrls(['./', './main.dart.js', './worker.js'], true),\n"
+            + "  wasmBlinkEn: selectPrecacheUrls(urls, true, true, 'en'),\n"
+            + "  wasmGeckoDe: selectPrecacheUrls(urls, true, false, 'de'),\n"
+            + "  jsBlinkFr: selectPrecacheUrls(urls, false, true, 'fr'),\n"
+            + "  jsSafariEn: selectPrecacheUrls(urls, false, false, 'en'),\n"
+            + "  jsOnlySite: selectPrecacheUrls(['./', './main.dart.js', './worker.js'], true, true, 'en'),\n"
             + "}));\n"
         )
         out = subprocess.check_output([node, "-e", script], text=True)
         result = json.loads(out)
-        self.assertIn("./main.dart.wasm", result["wasm"])
-        self.assertIn("./main.dart.mjs", result["wasm"])
-        self.assertIn("./worker.wasm", result["wasm"])
-        self.assertIn("./worker.mjs", result["wasm"])
-        self.assertNotIn("./main.dart.js", result["wasm"])
-        self.assertNotIn("./worker.js", result["wasm"])
-        self.assertIn("./canvaskit/skwasm.wasm", result["wasm"])
-        self.assertIn("./canvaskit/canvaskit.wasm", result["wasm"])
 
-        self.assertIn("./main.dart.js", result["js"])
-        self.assertIn("./worker.js", result["js"])
-        self.assertNotIn("./main.dart.wasm", result["js"])
-        self.assertNotIn("./main.dart.mjs", result["js"])
-        self.assertNotIn("./worker.wasm", result["js"])
-        self.assertNotIn("./worker.mjs", result["js"])
-        self.assertNotIn("./worker.support.js", result["js"])
-        self.assertNotIn("./canvaskit/skwasm.js", result["js"])
-        self.assertNotIn("./canvaskit/skwasm.wasm", result["js"])
-        self.assertIn("./canvaskit/canvaskit.wasm", result["js"])
+        # Blink + WasmGC + English: keeps only skwasm + wasm executables, skips all 3 other renderers & ui-de/fr
+        for expected in ("./main.dart.wasm", "./main.dart.mjs", "./worker.wasm", "./worker.mjs",
+                         "./canvaskit/skwasm.js", "./canvaskit/skwasm.wasm"):
+            self.assertIn(expected, result["wasmBlinkEn"])
+        for skipped in ("./main.dart.js", "./worker.js", "./canvaskit/skwasm_heavy.wasm",
+                        "./canvaskit/canvaskit.wasm", "./canvaskit/chromium/canvaskit.wasm",
+                        "./assets/ui-de.json", "./assets/ui-fr.json"):
+            self.assertNotIn(skipped, result["wasmBlinkEn"])
+
+        # Non-Blink + WasmGC + German: keeps skwasm_heavy + ui-de.json, skips skwasm + canvaskit + ui-fr.json
+        for expected in ("./main.dart.wasm", "./canvaskit/skwasm_heavy.wasm", "./assets/ui-de.json"):
+            self.assertIn(expected, result["wasmGeckoDe"])
+        for skipped in ("./main.dart.js", "./canvaskit/skwasm.wasm", "./canvaskit/canvaskit.wasm",
+                        "./canvaskit/chromium/canvaskit.wasm", "./assets/ui-fr.json"):
+            self.assertNotIn(skipped, result["wasmGeckoDe"])
+
+        # Blink + JS-only + French: keeps chromium/canvaskit + ui-fr.json, skips wasm + skwasm + plain canvaskit
+        for expected in ("./main.dart.js", "./worker.js", "./canvaskit/chromium/canvaskit.wasm",
+                         "./assets/ui-fr.json"):
+            self.assertIn(expected, result["jsBlinkFr"])
+        for skipped in ("./main.dart.wasm", "./worker.wasm", "./canvaskit/skwasm.wasm",
+                        "./canvaskit/skwasm_heavy.wasm", "./canvaskit/canvaskit.wasm",
+                        "./assets/ui-de.json"):
+            self.assertNotIn(skipped, result["jsBlinkFr"])
+
+        # Non-Blink + JS-only + English: keeps plain canvaskit, skips chromium/canvaskit & all wasm/skwasm
+        self.assertIn("./canvaskit/canvaskit.wasm", result["jsSafariEn"])
+        for skipped in ("./main.dart.wasm", "./canvaskit/chromium/canvaskit.wasm",
+                        "./canvaskit/skwasm.wasm", "./canvaskit/skwasm_heavy.wasm"):
+            self.assertNotIn(skipped, result["jsSafariEn"])
 
         self.assertEqual(result["jsOnlySite"], ["./", "./main.dart.js", "./worker.js"])
