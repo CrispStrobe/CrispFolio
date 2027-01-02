@@ -600,11 +600,17 @@ List<LatinReading> _readings(
 
 // Only lemmas with multiple active infinitives need this secondary index.
 // Preserve all possible links when two principal parts coincide.
-final _citations = _parseCitations();
+Map<String, Map<(String, int), List<String>>>? _citationsCache;
+
+Map<String, Map<(String, int), List<String>>> get _citations {
+  if (!latin_tables.latinMorphologyLoaded) return const {};
+  return _citationsCache ??= _parseCitations();
+}
 
 Map<String, Map<(String, int), List<String>>> _parseCitations() {
   final index = <String, Map<(String, int), List<String>>>{};
-  for (final row in latinVerbCitations.trim().split('\n')) {
+  for (final row in latin_tables.latinVerbCitationsData.trim().split('\n')) {
+    if (row.isEmpty) continue;
     final parts = row.split(' ');
     (index[parts[0]] ??= {})[(parts[1], int.parse(parts[2]))] = parts.sublist(3);
   }

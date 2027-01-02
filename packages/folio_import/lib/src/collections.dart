@@ -446,7 +446,7 @@ Future<List<CatalogueEntry>> _loadMishnahCommentaries() async {
   if (_mishnahCommentaries case final cached?) return cached;
   final collection = _collectionsById['mishnah-commentaries']!;
   final target = _targetInfo('mishnah');
-  final rows = await index.rowsOf('mishnah-commentaries') ?? '';
+  final rows = await index.rowsOf('mishnah-commentaries');
   return _mishnahCommentaries = List<CatalogueEntry>.unmodifiable([
     for (final row in const LineSplitter().convert(rows))
       if (row.isNotEmpty)
@@ -471,7 +471,7 @@ Future<Map<String, List<CatalogueEntry>>> _loadHebrewLawCommentaries() async {
       _targetInfo(id),
   ];
   final out = <String, List<CatalogueEntry>>{};
-  final rows = await index.rowsOf('hebrew-law') ?? '';
+  final rows = await index.rowsOf('hebrew-law');
   for (final row in const LineSplitter().convert(rows)) {
     if (row.isEmpty) continue;
     final entry = collection.entry(Work(row));
@@ -492,7 +492,7 @@ Future<Map<String, List<CatalogueEntry>>> _loadMishnehTorahCommentaries() async 
   if (_mishnehTorahCommentaries case final cached?) return cached;
   final collection = _collectionsById['mishneh-torah-commentaries']!;
   final out = <String, List<CatalogueEntry>>{};
-  final rows = await index.rowsOf('mishneh-torah-commentaries') ?? '';
+  final rows = await index.rowsOf('mishneh-torah-commentaries');
   for (final row in const LineSplitter().convert(rows)) {
     if (row.isEmpty) continue;
     final work = Work(row);
@@ -514,7 +514,7 @@ Future<Map<String, List<CatalogueEntry>>> _loadYerushalmiCommentaries() async {
   if (_yerushalmiCommentaries case final cached?) return cached;
   final collection = _collectionsById['yerushalmi-commentaries']!;
   final out = <String, List<CatalogueEntry>>{};
-  final rows = await index.rowsOf('yerushalmi-commentaries') ?? '';
+  final rows = await index.rowsOf('yerushalmi-commentaries');
   for (final row in const LineSplitter().convert(rows)) {
     if (row.isEmpty) continue;
     final work = Work(row);
@@ -542,9 +542,9 @@ Future<Map<String, List<CatalogueEntry>>> _loadBavliCommentaries() async {
   ]);
   final out = <String, List<CatalogueEntry>>{};
   for (final (id, rows) in [
-    ('talmud-commentaries', rowsList[0] ?? ''),
-    ('talmud-novellae', rowsList[1] ?? ''),
-    ('talmud-acharonim', rowsList[2] ?? ''),
+    ('talmud-commentaries', rowsList[0]),
+    ('talmud-novellae', rowsList[1]),
+    ('talmud-acharonim', rowsList[2]),
   ]) {
     final collection = _collectionsById[id]!;
     for (final row in const LineSplitter().convert(rows)) {

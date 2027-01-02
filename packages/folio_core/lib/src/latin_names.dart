@@ -29,20 +29,7 @@ class LatinNameEntry {
 
 typedef LatinNameSource = ({String title, String licence});
 
-const latinNameSources = <String, LatinNameSource>{
-  'biblical-review': (
-    title: 'Reviewed CrispFolio Vulgate name readings and original glosses',
-    licence: 'AGPL-3.0-only',
-  ),
-  'classical-review': (
-    title: 'Reviewed CrispFolio classical name readings and original glosses',
-    licence: 'AGPL-3.0-only',
-  ),
-  'georges': (
-    title: 'Georges Latin–German dictionary (1913/1918), article identifiers only',
-    licence: 'Public domain',
-  ),
-};
+Map<String, LatinNameSource> get latinNameSources => latin_tables.latinNameSourcesData;
 
 Map<String, List<LatinNameReading>>? _nameFormsCache;
 Map<String, List<LatinNameEntry>>? _nameLemmasCache;

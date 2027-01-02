@@ -594,7 +594,18 @@ class _WordPhilosophicalTerms extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final concordance = ShelfScope.maybeOf(context)?.terminology ?? _sharedTerminology;
+    if (!terminologyLoaded) {
+      return FutureBuilder<void>(
+        future: ensureTerminologyLoaded(),
+        builder: (context, snapshot) =>
+            terminologyLoaded ? _buildConcepts(context) : const SizedBox.shrink(),
+      );
+    }
+    return _buildConcepts(context);
+  }
+
+  Widget _buildConcepts(BuildContext context) {
+    final concordance = ShelfScope.maybeOf(context)?.terminology ?? _sharedTerminology();
     final concepts = concordance.conceptsForWord(word, language, lemma: lemma);
     if (concepts.isEmpty) return const SizedBox.shrink();
     return Padding(

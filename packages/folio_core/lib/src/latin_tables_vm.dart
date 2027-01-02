@@ -1,7 +1,7 @@
 import 'package:crisp_language/classical.dart' as shared;
 
 import 'latin_analogy.g.dart';
-import 'latin_names.dart' show LatinNameEntry;
+import 'latin_names.dart' show LatinNameEntry, LatinNameSource;
 import 'latin_names.g.dart';
 import 'latin_rare.g.dart';
 import 'latin_verbs.g.dart';
@@ -16,7 +16,9 @@ String get latinStemRowsData => latinStemRows;
 String get latinRareRowsData => latinRareRows;
 String get latinLabelsData => latinLabels;
 String get latinEndingsData => latinEndings;
+String get latinVerbCitationsData => latinVerbCitations;
 String get latinAnalogyRowsData => latinAnalogyRows;
+Map<String, LatinNameSource> get latinNameSourcesData => latinNameSourcesTable;
 List<LatinNameEntry> get latinNameEntriesData => latinNameEntriesTable;
 List<(String, String, String)> get latinNameFormsData => latinNameFormsTable;
 
