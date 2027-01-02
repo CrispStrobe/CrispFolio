@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart' show catalogue;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_translate/folio_translate.dart';
 import 'package:test/test.dart';
@@ -519,6 +520,45 @@ void main() {
       expect((structured['results']! as List).length, 2);
     },
   );
+
+  test('finishedMeaning and beginMeaning support precomputed meaning-semitic indexes', () async {
+    expect(finishedSemiticMeanings, hasLength(27));
+    expect(finishedMeaning('lxx-swete', finishedSemiticModel), isNull);
+    final licences = {for (final entry in catalogue) entry.info().id: entry.info().licence};
+    for (final id in finishedSemiticMeanings.keys) {
+      expect(licences[id]?.storeSafe, isTrue, reason: id);
+    }
+    expect(
+      finishedMeaning('pickthall', finishedSemiticModel).toString(),
+      contains('meaning-semitic/pickthall.meaning-semitic'),
+    );
+    expect(finishedMeaning('syriac-narsai-jonah', finishedSemiticModel), isNotNull);
+    expect(finishedMeaning('kjv', finishedSemiticModel), isNotNull);
+    expect(finishedMeaning('pickthall'), isNull);
+    expect(finishedMeaningMegabytes('pickthall', finishedSemiticModel), 5);
+    expect(finishedMeaningMegabytes('kjv', finishedModel), 14);
+    expect(finishedMeaningMegabytes('kjv', finishedSemiticModel), 28);
+
+    final pack = _makePack('pickthall', 'en', [
+      'And lo Jonah verily was of those sent to warn',
+      'And the fish swallowed him while he was blameworthy',
+    ]);
+    final built = MeaningIndex(pack, finishedSemiticModel)
+      ..add(Float32List.fromList([1, 0, 0, 0]))
+      ..add(Float32List.fromList([0, 1, 0, 0]));
+    final hosted = await built.finished();
+    final lib = _MemoryMeaningLibrary(
+      [pack],
+      {},
+      hosted: {finishedMeaning('pickthall', finishedSemiticModel)!: hosted},
+    );
+    final fetched = await beginMeaning(lib, pack, model: finishedSemiticModel);
+    expect(fetched, isNotNull);
+    expect(fetched!.complete, isTrue);
+    expect(fetched.model, finishedSemiticModel);
+    expect(fetched.stated, await fetched.digest());
+    expect(await lib.readDirections('pickthall', finishedSemiticModel), isNotNull);
+  });
 }
 
 Pack _makePack(String id, String lang, List<String> texts) {
@@ -542,11 +582,13 @@ Pack _makePack(String id, String lang, List<String> texts) {
 }
 
 class _MemoryMeaningLibrary implements MeaningLibrary {
-  _MemoryMeaningLibrary(List<Pack> list, this._directions)
-    : _packs = {for (final p in list) p.info.id: p};
+  _MemoryMeaningLibrary(List<Pack> list, this._directions, {Map<Uri, Uint8List>? hosted})
+    : _packs = {for (final p in list) p.info.id: p},
+      _hosted = hosted ?? const {};
 
   final Map<String, Pack> _packs;
   final Map<(String, String), Uint8List> _directions;
+  final Map<Uri, Uint8List> _hosted;
 
   @override
   List<PackInfo> get packs => [for (final p in _packs.values) p.info];
@@ -570,5 +612,5 @@ class _MemoryMeaningLibrary implements MeaningLibrary {
   }
 
   @override
-  Future<Uint8List?> finishedDirections(Uri address) async => null;
+  Future<Uint8List?> finishedDirections(Uri address) async => _hosted[address];
 }

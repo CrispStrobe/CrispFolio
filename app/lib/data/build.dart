@@ -224,7 +224,8 @@ Uint8List _withArabicReadings(Uint8List original, Uint8List download) {
   if (layer == null) throw UserError('The Arabic readings could not be downloaded');
   final existing = pack.layer('camelCandidates');
   final rankings = analyzed.layer(classicalLayer);
-  if (existing != null && (rankings == null || pack.hasLayer(classicalLayer))) return original;
+  final previous = pack.layer(classicalLayer);
+  if (existing != null && rankings == null) return original;
   if (pack.info.id != analyzed.info.id ||
       pack.tokenCount != analyzed.tokenCount ||
       pack.passageCount != analyzed.passageCount ||
@@ -239,6 +240,16 @@ Uint8List _withArabicReadings(Uint8List original, Uint8List download) {
   if (existing == null) builder.copyArabicReadings(analyzed);
   if (rankings != null) {
     final values = List.generate(pack.tokenCount, rankings.value);
+    if (previous != null) {
+      // Only upgrade existing rankings with the new context-bound layer.
+      var changed = false;
+      for (var i = 0; i < values.length; i++) {
+        final old = previous.value(i);
+        if (!values[i].contains('"ichkil:')) values[i] = old;
+        if (values[i] != old) changed = true;
+      }
+      if (!changed) return original;
+    }
     // Suggestions contain indices into the original candidate order. Leave
     // locally enriched candidates alone and never attach unrelated indices.
     if (existing != null) {

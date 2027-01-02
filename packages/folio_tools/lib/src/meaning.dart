@@ -50,15 +50,69 @@ const finishedMeanings = {
 };
 const finishedModel = 'meaning';
 
+/// Tier A (Public Domain and CC-BY-4.0) texts whose directions have been
+/// precomputed with [finishedSemiticModel] (`crispembed-semitic-e5-base-q8_0`),
+/// with their size in MB. See `tool/semitic_meanings_receipt.json`.
+const finishedSemiticMeanings = {
+  'pickthall': 5,
+  'rodwell': 5,
+  'quran-en-yusuf-ali': 5,
+  'quran-en-palmer': 5,
+  'quran-en-sale': 5,
+  'kjv': 28,
+  'vandyck': 24,
+  'wlc': 18,
+  'sblgnt': 6,
+  'vulgata': 27,
+  'luther': 24,
+  'segond': 24,
+  'syriac-aphrahat-demo-1': 1,
+  'syriac-aphrahat-demo-3': 1,
+  'syriac-aphrahat-demo-17': 1,
+  'syriac-aphrahat-demo-22': 1,
+  'syriac-narsai-jonah': 1,
+  'syriac-narsai-creation-1': 1,
+  'syriac-narsai-flood': 1,
+  'syriac-narsai-moses': 1,
+  'syriac-narsai-david-saul': 1,
+  'syriac-narsai-solomon': 1,
+  'syriac-narsai-three-children': 1,
+  'syriac-peshitta-matthew': 1,
+  'syriac-peshitta-luke': 1,
+  'syriac-ephrem-nisibis-46': 1,
+  'syriac-ephrem-nativity-2': 1,
+};
+const finishedSemiticModel = 'meaning-semitic';
+
 /// Where they are. A commit of its own, since these files are newer than the packs of
 /// [CatalogueEntry.ourFiles].
 const _finished =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/482f71be1491c845dd3a7f89375d8bd0422572b1/meaning';
 
-Uri? finishedMeaning(String text, [String? model]) =>
-    finishedMeanings.containsKey(text) && (model ?? finishedModel) == finishedModel
-    ? Uri.parse('$_finished/$text.$finishedModel')
-    : null;
+/// Pinned immutable Hugging Face revision for Tier A precomputed
+/// `meaning-semitic` direction indexes (independently read-back verified).
+const _finishedSemitic =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/13f35a3453222f51cabac3b388d9a708fbb583bf/meaning-semitic';
+
+/// Size in MB of the precomputed direction index for [text] under [model], or
+/// null if none is hosted.
+int? finishedMeaningMegabytes(String text, [String? model]) {
+  final wanted = model ?? finishedModel;
+  if (wanted == finishedModel) return finishedMeanings[text];
+  if (wanted == finishedSemiticModel) return finishedSemiticMeanings[text];
+  return null;
+}
+
+Uri? finishedMeaning(String text, [String? model]) {
+  final wanted = model ?? finishedModel;
+  if (wanted == finishedModel && finishedMeanings.containsKey(text)) {
+    return Uri.parse('$_finished/$text.$finishedModel');
+  }
+  if (wanted == finishedSemiticModel && finishedSemiticMeanings.containsKey(text)) {
+    return Uri.parse('$_finishedSemitic/$text.$finishedSemiticModel');
+  }
+  return null;
+}
 
 /// A place that means something similar: tokens [start] to [end], and how
 /// close they are, at most 1.
@@ -748,14 +802,15 @@ Future<MeaningIndex?> openMeaning(MeaningLibrary library, Pack text, {String? mo
 /// The state of [text] to go on from with [prepareMeaning]. If we have made its
 /// directions, they are fetched, which needs no model.
 Future<MeaningIndex?> beginMeaning(MeaningLibrary library, Pack text, {String? model}) async {
+  final wanted = model ?? finishedModel;
   final own = await openMeaning(library, text, model: model);
-  if (own != null && (own.complete || own.model != finishedModel)) return own;
-  final address = finishedMeaning(text.info.id, model);
+  if (own != null && (own.complete || own.model != wanted)) return own;
+  final address = finishedMeaning(text.info.id, wanted);
   if (address == null) return own;
   final bytes = await library.finishedDirections(address);
-  final finished = MeaningIndex.read(text, finishedModel, bytes);
+  final finished = MeaningIndex.read(text, wanted, bytes);
   if (!finished.complete || finished.stated != await finished.digest()) return own;
-  await library.writeDirections(text.info.id, finishedModel, finished.bytes);
+  await library.writeDirections(text.info.id, wanted, finished.bytes);
   return finished;
 }
 

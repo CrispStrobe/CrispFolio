@@ -12,7 +12,11 @@ Choose Quran recitation to stream one ayah at a time from EveryAyah.com. Playbac
 
 ### Finding roots, themes and parallel ayahs
 
-Open **Roots, themes and parallel ayahs** from the reader menu or the **Words** panel. **Quran roots** puts roots in this ayah first, shows occurrence counts and opens the corresponding search. When the current text has no indexed Arabic roots, the reader can use an installed Quranic Arabic Corpus morphology edition or open the private QAC importer. Estimated roots are identified as estimates. **Themes** searches the curated comparative passages by topic, reference or tradition. Selecting one opens its entire Quran range. **Parallel ayahs** compares repeated Arabic wording and opens the chosen ayah alongside the current translation when applicable. Use the book button to compare tafsir at the original ayah.
+Open **Roots, themes and parallel ayahs** from the reader menu or the **Words** panel. **Quran roots** puts roots in this ayah first, shows occurrence counts and opens the corresponding search. When the current text has no indexed Arabic roots, the reader can use an installed Quranic Arabic Corpus morphology edition or open the private QAC importer. Estimated roots are identified as estimates. **Themes** searches the curated comparative passages by topic, reference or tradition. Selecting one opens its entire Quran range. **Parallel ayahs** compares repeated Arabic wording and opens the chosen ayah alongside the current translation when applicable. Use the toolbar actions at the original ayah to open **Across languages** (starting in **Related passages** mode, automatically preferring `meaning-semitic` indexes when installed), open the **Reception workbench**, or compare **tafsīr**.
+
+### Precomputed Tier A `meaning-semitic` direction indexes (`13f35a3453222f51cabac3b388d9a708fbb583bf`)
+
+The reader offers 27 indexes covering 230,903 pieces across five Quran translations, seven Bibles and fifteen Oxford–BYU Syriac witnesses. The [build receipt](../tool/semitic_meanings_receipt.json) preserves all 28 measurements. The original exporter serialized the licence object as a placeholder. Catalogue review identified Swete as CC BY-SA 4.0, so its 29,353 pieces are excluded from this download list. New builds require an explicit eligible licence ID before loading the model.
 
 ### Repetition and local word timings
 

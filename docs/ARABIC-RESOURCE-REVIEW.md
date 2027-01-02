@@ -298,3 +298,72 @@ python3 tool/web_crispnlp.py build/worker/crispnlp
 cp app/web/crisp_nlp_worker.mjs build/worker/
 node tool/check_crispnlp_worker.mjs build/worker model.gguf passive.json participle.json
 ```
+
+### Edition checks and offline context
+
+The three instances of العلم in Munqidh 1.8 distinguish a predicate after
+إنما مطلوبي, a genitive complement of حقيقة, and the accusative subject of أن.
+The first two words of the nominal clause (مطلوبي العلم) have reviewed readings
+bound to edition revision, position, surrounding text and the full candidate
+inventory. Personal selections take precedence. Modern ranking stays independent.
+
+Run these checks against the published download and a matching deployment.
+Use the shared Chromium installation. The optional final argument
+`--baseline` is for the earlier deployment with the genitive error.
+Cold time includes edition download. Warm time measures reload of the same
+route in the same profile. Both include automation and accessibility overhead.
+
+```sh
+dart packages/folio_tools/tool/check_arabic_readings.dart munqidh.folio.gz
+node tool/munqidh_smoke.mjs https://crispstrobe.github.io/CrispFolio/ FULL_COMMIT
+```
+
+For offline production, use the pinned Linux helper and the continued Arabic
+Q8 model, CAMeL v1 manifest with its files and Ichkil Q8. The optional trailing
+arguments turn on single-threaded prediction for bare spans of 3–45 tokens.
+The generator checks all three input hashes, retains explicit classical rules
+only, and requires one matching edition analysis. Review the output before
+updating the catalogue. Browser readers need no Ichkil weights. The previous
+three-argument ranker remains available.
+
+```sh
+dart packages/folio_tools/tool/precompute_classical.dart "$PWD/crisp-ar" input.folio.gz ranked.folio.gz model.gguf manifest.json ichkil.gguf
+python3 tool/arabic_controlled.py ./crisp-ar model.gguf manifest.json ichkil.gguf > controlled.json
+```
+
+The controlled panel contains 24 authored targets, six each for weak verbs,
+clitics, participial contrasts and supplied marks. It is a diagnostic set,
+separate from the sampled prose and transfer panels. The noun/adjective split
+uses the stated lexical reading, including substantivized participles.
+Exact NFC surface, stem category, their conjunction and whole-token category
+are scored separately. Missing selections remain in the denominator.
+
+#### Munqidh review and controlled run, 2 January 2027
+
+Source archive SHA-256 `5609137ce3c3ee6204a1d9ca0578d7eb8aba4eda47acdadf99cb08b2bfdcab20`.
+The frame release matched 622 unique candidates. Of those, 510 agreed with
+the old layer. I reviewed the 112 remaining differences in context and
+retained 89. These are editorial decisions from an AI-assisted review,
+pending independent verification. The compact table in
+`packages/folio_tools/lib/src/commands/munqidh_review.dart` stores the
+token, clause bounds, candidate index and digest from each accepted record.
+It applies to existing downloads without rewriting the text. Recheck
+each difference when changing packs. Do not publish the unfiltered output.
+
+For example, the natural philosophers investigate the **world** of nature
+at 2077. The context at 6553 concerns struggling to **teach**, so the model's
+proposed reading ‘study’ was excluded. At 7149 the person expressing a
+thought is the subject of an active verb. Other exclusions include ambiguous
+voice and cases where the surface matched but the lemma was wrong.
+
+| Mode | Exact surface / 24 | Stem POS / 24 | Token POS matching stem label / 24 |
+|---|---:|---:|---:|
+| Isolated | 12 | 23 | 17 |
+| Context | 12 | 24 | 21 |
+| Classical | 15 | 24 | 21 |
+| Classical + Ichkil | 22 | 24 | 21 |
+
+For the last mode the two misses were يدع (leave vs call) and العالم
+(scholar vs world). All six supplied readings were preserved. The last column
+compares different annotation units on clitic-bearing words. It is not a
+whole-token tagging accuracy estimate.

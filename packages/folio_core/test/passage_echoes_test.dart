@@ -90,7 +90,7 @@ void main() {
     ('2', 'Patient study guides wisdom and reason toward justice'),
     ('3', 'A sailor watches silver waves crossing the harbor'),
   ]);
-  final q = PassageEchoQuery(a, 0);
+  late final q = PassageEchoQuery(a, 0);
   test('folded wording outranks overlap', () => expect(q.match(b, 0)?.kind, EchoKind.wording));
   test(
     'reordered terms are only a candidate',

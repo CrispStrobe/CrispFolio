@@ -4,6 +4,11 @@ const _duxPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
     '30ae2b3beb2eb3860aa028b79563978b75840578/packs';
 
+const _duxMunichLayoutId = 'maimonides-dux-1520-munich-layout-repaired';
+const _duxMunichLayoutPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+    '2284056edc39f9729aaf358c3049138fdca9e711/packs';
+
 final _duxWitnesses = [
   for (final witness in _duxWitnessReleases)
     if (Licence.parse(witness.licence).availableInCorpus(forStore: storeBuild))
@@ -27,7 +32,7 @@ final _duxWitnesses = [
             witness.coverage,
           ],
         ),
-        madeAt: _duxPacks,
+        madeAt: witness.id == _duxMunichLayoutId ? _duxMunichLayoutPacks : _duxPacks,
         madeSha256: witness.sha256,
       ),
 ];
@@ -59,6 +64,22 @@ const _duxWitnessReleases = [
     coverage: "Complete scan sequence, including blank and non-text scans.",
     bytes: 2462076,
     sha256: "dc6075fab2ea55b30c3d5b862c163599b341c8be0565030596e79ffa346bb20b",
+    draft: true,
+  ),
+  (
+    id: _duxMunichLayoutId,
+    edition:
+        "Paris, Josse Bade, 1520. Bayerische Staatsbibliothek, 2 A.hebr. 180. Layout repair review.",
+    licence: "LicenseRef-NoC-NC-1.0",
+    credit:
+        "Bayerische Staatsbibliothek, 2 A.hebr. 180, via MDZ. No Copyright – Non-Commercial Use Only 1.0, https://rightsstatements.org/vocab/NoC-NC/1.0/. Digital facsimile digitized by Google. OCR by CrispFolio.",
+    source: "https://www.digitale-sammlungen.de/en/view/bsb10140241",
+    references: "plain",
+    revision: "sha256:35e70fee4e0a5218d248061aad3e76f6941b6c791fb95fdc92d9853ad04f6124",
+    coverage:
+        "Complete Munich scan sequence with diplomatic and normalized Latin. Provisional layout repairs restore 42 prose lines and three list rows.",
+    bytes: 3077463,
+    sha256: "e0c1a22825bfb72b85c21ebae5a490d34de80725aa8cc56c49604287cbc0b24f",
     draft: true,
   ),
   (
