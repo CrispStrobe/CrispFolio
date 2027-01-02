@@ -29,13 +29,14 @@ const Map<String, ({String arabic, String english})> eqtbIrabGlossary = {
 };
 
 /// Sniffs an EQTB (Enhanced Quranic Treebank) CoNLL-X file:
-/// 10-column CoNLL-X with Quranic `# sent_id = 1:1` (or `Q1:1`) or EQTB
+/// Plain numeric sentence IDs also occur in ordinary CoNLL-U. Require an
+/// explicit Quranic ID (such as `# sent_id = Q1:1`) or EQTB
 /// traditional *iʿrāb* / `TAQDIR` / `IMLAI=` markers.
 bool isEqtbConllx(String source) {
   final head = source.substring(0, source.length.clamp(0, 4096));
   final hasEqtbHeader =
       RegExp(
-        r'#\s*(?:sent_id|ayah|verse)\s*=\s*Q?[1-9]\d{0,2}[:.][1-9]\d{0,2}',
+        r'#\s*(?:sent_id\s*=\s*Q|(?:ayah|verse)\s*=\s*Q?)[1-9]\d{0,2}[:.][1-9]\d{0,2}',
         caseSensitive: false,
       ).hasMatch(head) ||
       head.contains('EQTB') ||

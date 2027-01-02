@@ -1791,7 +1791,6 @@ const french = {
   'Compare tafsīr': 'Comparer les tafsīrs',
   'Browse tafsīr': 'Parcourir les tafsīrs',
   'Author, century or tradition': 'Auteur, siècle ou tradition',
-  'Related passage': 'Passage apparenté',
   'No passage for this verse': 'Aucun passage pour ce verset',
   'Machine translation': 'Traduction automatique',
   'One passage could not be translated: {1}': 'Un passage n’a pas pu être traduit : {1}',

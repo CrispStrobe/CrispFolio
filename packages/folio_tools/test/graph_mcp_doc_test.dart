@@ -142,7 +142,16 @@ void main() {
       expect(featText, contains('WayX'));
 
       final pList = await _rpc(server, 'prompts/list');
-      expect(((pList['result']! as Json)['prompts']! as List), hasLength(2));
+      final prompts = ((pList['result']! as Json)['prompts']! as List).cast<Json>();
+      expect(
+        prompts.map((p) => p['name']),
+        containsAll([
+          'explore_corpus',
+          'graph_query_guide',
+          'quran_verse_study',
+          'cross_tradition_reception',
+        ]),
+      );
       final pGet = await _rpc(server, 'prompts/get', {
         'name': 'explore_corpus',
         'arguments': {'text': 'bhsa-demo', 'question': 'Find clauses crossing verse boundaries'},

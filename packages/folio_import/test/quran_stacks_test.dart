@@ -24,6 +24,7 @@ void main() {
 2\tٱللَّهِ\tالله\tPN\tPN\tGEN|ROOT=أله|IMLAI=الله\t1\tMUD\t_\t_
 ''';
     expect(isEqtbConllx(conllx), isTrue);
+    expect(isEqtbConllx('# sent_id = 1.1\n1\tword\tword\tNOUN\t_\t_\t0\troot\t_\t_'), isFalse);
     final pack = Pack.open(importEqtbConllx(conllx, _info('eqtb-test')).pack.build());
     expect(pack.passageCount, 1);
     expect(pack.refs[0], '1.1');

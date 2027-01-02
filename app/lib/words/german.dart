@@ -1794,7 +1794,6 @@ const german = {
   'Compare tafsīr': 'Tafsīr vergleichen',
   'Browse tafsīr': 'Tafsīr durchsuchen',
   'Author, century or tradition': 'Autor, Jahrhundert oder Tradition',
-  'Related passage': 'Verwandte Stelle',
   'No passage for this verse': 'Keine Passage zu diesem Vers',
   'Machine translation': 'Maschinelle Übersetzung',
   'One passage could not be translated: {1}': 'Eine Stelle ließ sich nicht übersetzen: {1}',
