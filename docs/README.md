@@ -4,6 +4,8 @@
 
 [Quran research tools](QURAN_WORKBENCH.md) · [Cross-tradition reception](INTERTEXT_RECEPTION.md)
 
+[Six investigations](RESEARCH_COOKBOOK.md) · [GUI, CLI and MCP comparison](RESEARCH_INTERFACES.md) · [55-minute seminar](TEACHING.md#one-passage-two-kinds-of-evidence)
+
 ## Choose a starting point
 
 | I am looking for… | Guides |
