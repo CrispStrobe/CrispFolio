@@ -138,13 +138,12 @@ class _SearchPageState extends State<SearchPage> {
     }
   }
 
-  void _showStatistics(List<Hit> shown) => Navigator.of(context).push(
-    MaterialPageRoute<void>(
-      builder: (_) => DeferredPage(
-        load: statistics_page.loadLibrary,
-        builder: (_) =>
-            statistics_page.StatisticsPage(pack: widget.pack, query: _field.text, hits: shown),
-      ),
+  void _showStatistics(List<Hit> shown) => unawaited(
+    pushDeferredPage<void>(
+      context,
+      load: statistics_page.loadLibrary,
+      builder: (_) =>
+          statistics_page.StatisticsPage(pack: widget.pack, query: _field.text, hits: shown),
     ),
   );
 
@@ -450,12 +449,11 @@ class _Help extends StatelessWidget {
           leading: const Icon(Icons.format_list_numbered),
           title: Text(tr('Word statistics')),
           subtitle: Text(tr('Frequent and characteristic words of this text.')),
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => DeferredPage(
-                load: statistics_page.loadLibrary,
-                builder: (_) => statistics_page.StatisticsPage(pack: pack),
-              ),
+          onTap: () => unawaited(
+            pushDeferredPage<void>(
+              context,
+              load: statistics_page.loadLibrary,
+              builder: (_) => statistics_page.StatisticsPage(pack: pack),
             ),
           ),
         ),

@@ -1091,14 +1091,13 @@ class _ProofreadPageState extends State<ProofreadPage> {
                   leadingIcon: const Icon(Icons.document_scanner_outlined, size: 18),
                   onPressed: _runningOcr || _saving
                       ? null
-                      : () => Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (_) => DeferredPage(
-                              load: batch_ocr_page.loadLibrary,
-                              builder: (_) => batch_ocr_page.BatchOcrPage(
-                                language: _pack.info.language,
-                                httpClient: widget.httpClient,
-                              ),
+                      : () => unawaited(
+                          pushDeferredPage<void>(
+                            context,
+                            load: batch_ocr_page.loadLibrary,
+                            builder: (_) => batch_ocr_page.BatchOcrPage(
+                              language: _pack.info.language,
+                              httpClient: widget.httpClient,
                             ),
                           ),
                         ),

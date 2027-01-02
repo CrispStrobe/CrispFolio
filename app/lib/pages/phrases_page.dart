@@ -145,13 +145,10 @@ class _PhrasesPageState extends State<PhrasesPage> {
             tooltip: 'Text reuse',
             icon: const Icon(Icons.compare_arrows),
             onPressed: () => unawaited(
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => DeferredPage(
-                    load: reuse_page.loadLibrary,
-                    builder: (_) => reuse_page.ReusePage(pack: _pack),
-                  ),
-                ),
+              pushDeferredPage<void>(
+                context,
+                load: reuse_page.loadLibrary,
+                builder: (_) => reuse_page.ReusePage(pack: _pack),
               ),
             ),
           ),

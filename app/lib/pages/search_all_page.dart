@@ -515,12 +515,11 @@ class _SearchAllPageState extends State<SearchAllPage> {
           leading: const Icon(Icons.translate_outlined),
           title: Text(tr('Terminology concordance')),
           subtitle: Text(tr('Browse multilingual concepts and attributed passage matches.')),
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => DeferredPage(
-                load: terminology_page.loadLibrary,
-                builder: (_) => terminology_page.TerminologyPage(),
-              ),
+          onTap: () => unawaited(
+            pushDeferredPage<void>(
+              context,
+              load: terminology_page.loadLibrary,
+              builder: (_) => terminology_page.TerminologyPage(),
             ),
           ),
         ),

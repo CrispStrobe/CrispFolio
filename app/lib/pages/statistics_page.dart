@@ -836,14 +836,11 @@ class _StatisticsPageState extends State<StatisticsPage> {
             tooltip: 'Word Sketch',
             icon: const Icon(Icons.hub_outlined),
             onPressed: () => unawaited(
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => DeferredPage(
-                    load: word_sketch_page.loadLibrary,
-                    builder: (_) =>
-                        word_sketch_page.WordSketchPage(pack: _pack, initialWord: widget.query),
-                  ),
-                ),
+              pushDeferredPage<void>(
+                context,
+                load: word_sketch_page.loadLibrary,
+                builder: (_) =>
+                    word_sketch_page.WordSketchPage(pack: _pack, initialWord: widget.query),
               ),
             ),
           ),
@@ -851,13 +848,10 @@ class _StatisticsPageState extends State<StatisticsPage> {
             tooltip: 'Text reuse',
             icon: const Icon(Icons.compare_arrows),
             onPressed: () => unawaited(
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => DeferredPage(
-                    load: reuse_page.loadLibrary,
-                    builder: (_) => reuse_page.ReusePage(pack: _pack),
-                  ),
-                ),
+              pushDeferredPage<void>(
+                context,
+                load: reuse_page.loadLibrary,
+                builder: (_) => reuse_page.ReusePage(pack: _pack),
               ),
             ),
           ),
@@ -1529,14 +1523,11 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   avatar: const Icon(Icons.hub_outlined, size: 16),
                   label: const Text('Word Sketch'),
                   onPressed: () => unawaited(
-                    Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => DeferredPage(
-                          load: word_sketch_page.loadLibrary,
-                          builder: (_) =>
-                              word_sketch_page.WordSketchPage(pack: _pack, initialWord: term),
-                        ),
-                      ),
+                    pushDeferredPage<void>(
+                      context,
+                      load: word_sketch_page.loadLibrary,
+                      builder: (_) =>
+                          word_sketch_page.WordSketchPage(pack: _pack, initialWord: term),
                     ),
                   ),
                 ),

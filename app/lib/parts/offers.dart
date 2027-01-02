@@ -550,25 +550,25 @@ Future<void> showAbout(
               onPressed: () {
                 final navigator = Navigator.of(context);
                 navigator.pop();
-                navigator.push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => DeferredPage(
-                      load: corpus_graph_page.loadLibrary,
-                      builder: (_) => corpus_graph_page.CorpusGraphPage(
-                        forStore: forStore,
-                        pack: pack,
-                        library: shelf?.has(pack.info.id) == true ? shelf : null,
-                        service: !(shelf?.offlineOnly ?? false) && shelf?.service?.missing == null
-                            ? shelf?.service
-                            : null,
-                        initialRef: currentRef,
-                        onOpenRef: onOpenRef == null
-                            ? null
-                            : (ref) {
-                                navigator.pop();
-                                onOpenRef(ref);
-                              },
-                      ),
+                unawaited(
+                  pushDeferredPage<void>(
+                    context,
+                    navigator: navigator,
+                    load: corpus_graph_page.loadLibrary,
+                    builder: (_) => corpus_graph_page.CorpusGraphPage(
+                      forStore: forStore,
+                      pack: pack,
+                      library: shelf?.has(pack.info.id) == true ? shelf : null,
+                      service: !(shelf?.offlineOnly ?? false) && shelf?.service?.missing == null
+                          ? shelf?.service
+                          : null,
+                      initialRef: currentRef,
+                      onOpenRef: onOpenRef == null
+                          ? null
+                          : (ref) {
+                              navigator.pop();
+                              onOpenRef(ref);
+                            },
                     ),
                   ),
                 );

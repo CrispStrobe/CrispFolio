@@ -210,15 +210,10 @@ class _ScreenPageState extends State<ScreenPage> {
         actions: [
           BarAction(
             onPressed: () => unawaited(
-              Navigator.push(
+              pushDeferredPage<void>(
                 context,
-                MaterialPageRoute<void>(
-                  builder: (_) => DeferredPage(
-                    load: proofread_page.loadLibrary,
-                    builder: (_) =>
-                        proofread_page.ProofreadPage(pack: _pack, onJump: widget.onJump),
-                  ),
-                ),
+                load: proofread_page.loadLibrary,
+                builder: (_) => proofread_page.ProofreadPage(pack: _pack, onJump: widget.onJump),
               ),
             ),
             icon: Icons.edit_document,

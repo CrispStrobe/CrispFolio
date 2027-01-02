@@ -1687,39 +1687,31 @@ class _ReaderState extends State<_Reader> {
     }
 
     void openStatistics() => unawaited(
-      Navigator.push(
+      pushDeferredPage<void>(
         context,
-        MaterialPageRoute<void>(
-          builder: (_) => DeferredPage(
-            load: statistics_page.loadLibrary,
-            builder: (_) => statistics_page.StatisticsPage(pack: _pack),
-          ),
-        ),
+        load: statistics_page.loadLibrary,
+        builder: (_) => statistics_page.StatisticsPage(pack: _pack),
       ),
     );
     void openCorpusGraph() {
       final navigator = Navigator.of(context);
       final forStore = storeBuild || shelf.forStore;
       unawaited(
-        navigator.push(
-          MaterialPageRoute<void>(
-            builder: (_) => DeferredPage(
-              load: corpus_graph_page.loadLibrary,
-              builder: (_) => corpus_graph_page.CorpusGraphPage(
-                forStore: forStore,
-                pack: _pack,
-                library: shelf.has(_pack.info.id) ? shelf : null,
-                service: !shelf.offlineOnly && shelf.service?.missing == null
-                    ? shelf.service
-                    : null,
-                initialRef: currentRef(),
-                onOpenRef: (ref) {
-                  navigator.pop();
-                  final target = _pack.findExact(ref) ?? _pack.find(ref).firstOrNull;
-                  if (target != null) _jump(target);
-                },
-              ),
-            ),
+        pushDeferredPage<void>(
+          context,
+          navigator: navigator,
+          load: corpus_graph_page.loadLibrary,
+          builder: (_) => corpus_graph_page.CorpusGraphPage(
+            forStore: forStore,
+            pack: _pack,
+            library: shelf.has(_pack.info.id) ? shelf : null,
+            service: !shelf.offlineOnly && shelf.service?.missing == null ? shelf.service : null,
+            initialRef: currentRef(),
+            onOpenRef: (ref) {
+              navigator.pop();
+              final target = _pack.findExact(ref) ?? _pack.find(ref).firstOrNull;
+              if (target != null) _jump(target);
+            },
           ),
         ),
       );
@@ -1734,17 +1726,13 @@ class _ReaderState extends State<_Reader> {
       ),
     );
     void openCollate() => unawaited(
-      Navigator.push(
+      pushDeferredPage<void>(
         context,
-        MaterialPageRoute<void>(
-          builder: (_) => DeferredPage(
-            load: collation_page.loadLibrary,
-            builder: (_) => collation_page.CollationPage(
-              pack: _pack,
-              initialWitnessId: beside?.info.id,
-              onJump: _jump,
-            ),
-          ),
+        load: collation_page.loadLibrary,
+        builder: (_) => collation_page.CollationPage(
+          pack: _pack,
+          initialWitnessId: beside?.info.id,
+          onJump: _jump,
         ),
       ),
     );
@@ -1760,17 +1748,13 @@ class _ReaderState extends State<_Reader> {
       Navigator.push(context, MaterialPageRoute<void>(builder: (_) => ExportPage(_info))),
     );
     void openProofread() => unawaited(
-      Navigator.push(
+      pushDeferredPage<void>(
         context,
-        MaterialPageRoute<void>(
-          builder: (_) => DeferredPage(
-            load: proofread_page.loadLibrary,
-            builder: (_) => proofread_page.ProofreadPage(
-              pack: _pack,
-              initialPassage: controller.current.value,
-              onJump: _jump,
-            ),
-          ),
+        load: proofread_page.loadLibrary,
+        builder: (_) => proofread_page.ProofreadPage(
+          pack: _pack,
+          initialPassage: controller.current.value,
+          onJump: _jump,
         ),
       ),
     );
@@ -2029,13 +2013,10 @@ class _ReaderState extends State<_Reader> {
             Icons.translate,
             tr('Terminology concordance'),
             () => unawaited(
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => DeferredPage(
-                    load: terminology_page.loadLibrary,
-                    builder: (_) => terminology_page.TerminologyPage(),
-                  ),
-                ),
+              pushDeferredPage<void>(
+                context,
+                load: terminology_page.loadLibrary,
+                builder: (_) => terminology_page.TerminologyPage(),
               ),
             ),
           ),
@@ -2043,13 +2024,10 @@ class _ReaderState extends State<_Reader> {
             Icons.analytics_outlined,
             tr('Concepts in this text'),
             () => unawaited(
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => DeferredPage(
-                    load: terminology_page.loadLibrary,
-                    builder: (_) => terminology_page.TerminologyPage(initialWorkId: _info.id),
-                  ),
-                ),
+              pushDeferredPage<void>(
+                context,
+                load: terminology_page.loadLibrary,
+                builder: (_) => terminology_page.TerminologyPage(initialWorkId: _info.id),
               ),
             ),
           ),
@@ -2115,15 +2093,11 @@ class _ReaderState extends State<_Reader> {
                     ? verseKeys(_pack.refs[controller.current.value])
                     : const <String>[];
                 unawaited(
-                  Navigator.push(
+                  pushDeferredPage<void>(
                     context,
-                    MaterialPageRoute<void>(
-                      builder: (_) => DeferredPage(
-                        load: reception_workbench_page.loadLibrary,
-                        builder: (_) => reception_workbench_page.ReceptionWorkbenchPage(
-                          initialQuranRef: keys.isEmpty ? '' : keys.first.replaceAll('.', ':'),
-                        ),
-                      ),
+                    load: reception_workbench_page.loadLibrary,
+                    builder: (_) => reception_workbench_page.ReceptionWorkbenchPage(
+                      initialQuranRef: keys.isEmpty ? '' : keys.first.replaceAll('.', ':'),
                     ),
                   ),
                 );

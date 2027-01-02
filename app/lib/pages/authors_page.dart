@@ -774,14 +774,11 @@ class _ReceptionLinksSection extends StatelessWidget {
                             visualDensity: VisualDensity.compact,
                             label: Text(item.concept.label),
                             onPressed: () => unawaited(
-                              Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                  builder: (_) => DeferredPage(
-                                    load: terminology_page.loadLibrary,
-                                    builder: (_) => terminology_page.TerminologyPage(
-                                      initialQuery: item.concept.label,
-                                    ),
-                                  ),
+                              pushDeferredPage<void>(
+                                context,
+                                load: terminology_page.loadLibrary,
+                                builder: (_) => terminology_page.TerminologyPage(
+                                  initialQuery: item.concept.label,
                                 ),
                               ),
                             ),

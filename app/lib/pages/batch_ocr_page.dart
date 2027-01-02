@@ -503,13 +503,10 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
       if (local) await cache.clear();
       if (mounted) {
         unawaited(
-          Navigator.of(context).pushReplacement<void, void>(
-            MaterialPageRoute<void>(
-              builder: (_) => DeferredPage(
-                load: proofread_page.loadLibrary,
-                builder: (_) => proofread_page.ProofreadPage(pack: pack),
-              ),
-            ),
+          pushReplacementDeferredPage<void, void>(
+            context,
+            load: proofread_page.loadLibrary,
+            builder: (_) => proofread_page.ProofreadPage(pack: pack),
           ),
         );
       }
