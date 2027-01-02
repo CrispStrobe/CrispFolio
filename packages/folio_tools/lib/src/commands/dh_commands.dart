@@ -109,11 +109,6 @@ Future<Json> _sketch(Library library, Json a) async {
   if (!const {'no', 'yes', 'dot', 'graphml'}.contains(netMode)) {
     throw UserError('Unknown network "$netMode": use no, yes, dot, or graphml');
   }
-  if (netMode != 'no' && (structure.isNotEmpty || graphNode.isNotEmpty)) {
-    throw UserError(
-      'Collocation networks do not support structural scope; use a scoped word sketch without network',
-    );
-  }
   final useGdex = gdexRaw != 'no' && gdexRaw != 'false';
   final overTime = overTimeRaw == 'yes' || overTimeRaw == 'true';
 
@@ -127,6 +122,13 @@ Future<Json> _sketch(Library library, Json a) async {
   }
 
   final packs = await _resolveTextPacks(library, a['text'] as String);
+  final scoped = structure.isNotEmpty || graphNode.isNotEmpty;
+  final scope = scoped
+      ? Subcorpus.ofPacks('sketch', packs, structure: structure, graphNode: graphNode)
+      : null;
+  final tokenScope = scope == null
+      ? null
+      : {for (final slice in scope.slices) slice.pack: slice.tokens().toSet()};
   final res = wordSketch(
     packs,
     word,
@@ -178,7 +180,7 @@ Future<Json> _sketch(Library library, Json a) async {
   Json? netJson;
   String? netExport;
   if (netMode != 'no') {
-    final net = collocationNetwork(packs, word, depth: 2, maxNeighbors: 6);
+    final net = collocationNetwork(packs, word, depth: 2, maxNeighbors: 6, tokenScope: tokenScope);
     netJson = {
       'seed': net.seed,
       'nodes': net.nodes,
@@ -226,7 +228,10 @@ Future<Json> _sketch(Library library, Json a) async {
       a,
       {'text': packs},
       normalization: 'sketch-layer-specific-v1',
-      selection: 'unfiltered',
+      selection: scoped ? 'scope-endpoints-and-bridges; contiguous-network-windows-v1' : 'unfiltered',
+      effectiveSelection: tokenScope == null
+          ? null
+          : {for (final e in tokenScope.entries) e.key.info.id: e.value.length},
     ),
     'sources': [for (final p in packs) _source(p.info)],
   };
@@ -422,6 +427,7 @@ const _textometryCommand = Command(
   [
     Param('text', 'Comma-separated installed text IDs or all', required: true),
     Param('query', 'Optional query for collocation and dispersion analysis'),
+    Param('part', 'Optional exact passage reference or part identifier'),
     Param('exclude_terms', 'Comma-separated words or lemmas to hide from collocation candidates'),
     Param('structure', 'Optional TEI structural subcorpus selector (e.g. quote or -quote)'),
     Param(
@@ -445,6 +451,7 @@ Future<Json> _textometry(Library library, Json a) async {
   final packs = await _resolveTextPacks(library, a['text'] as String);
   final structure = a['structure'] as String?;
   final graphNode = a['graph_node'] as String?;
+  final part = (a['part'] as String?)?.trim();
   final metricName = (a['metric'] as String).trim().toLowerCase();
   final metric = switch (metricName) {
     'logdice' => AssociationMetric.logDice,
@@ -461,23 +468,22 @@ Future<Json> _textometry(Library library, Json a) async {
   final runCa = (a['ca'] as String).trim().toLowerCase() == 'yes';
 
   final subName = [
+    if (part != null && part.isNotEmpty) part,
     if (structure != null && structure.trim().isNotEmpty) structure.trim(),
     if (graphNode != null && graphNode.trim().isNotEmpty) graphNode.trim(),
   ].join(' & ');
   final rawQuery = (a['query'] as String?)?.trim();
   final excludeTerms = _lexicalExcludeTerms(a);
-  if (subName.isNotEmpty && (runCa || (rawQuery != null && rawQuery.isNotEmpty))) {
-    throw UserError(
-      'Structural textometry currently supports scoped richness only; '
-      'remove structure/graph_node for collocations, dispersion or CA',
-    );
-  }
   final sub = Subcorpus.ofPacks(
     subName.isEmpty ? 'corpus' : subName,
     packs,
+    part: part,
     structure: structure,
     graphNode: graphNode,
   );
+  final tokenScope = subName.isEmpty
+      ? null
+      : {for (final slice in sub.slices) slice.pack: slice.tokens().toSet()};
   final rich = lexicalRichness(sub);
 
   final ocrWarn = assessCorpusOcrShare(packs);
@@ -500,8 +506,13 @@ Future<Json> _textometry(Library library, Json a) async {
     a,
     {'text': packs},
     normalization: 'pack-search-fold-v1',
-    selection: 'collocation-candidates-only; richness/dispersion/CA unfiltered',
+    selection: subName.isEmpty
+        ? 'collocation-candidates-only; richness/dispersion/CA unfiltered'
+        : 'scope-original-tokens-contiguous-windows-v1; collocation-candidates-only exclusions',
     excludeTerms: excludeTerms,
+    effectiveSelection: tokenScope == null
+        ? null
+        : {for (final e in tokenScope.entries) e.key.info.id: e.value.length},
   );
   if (excludeTerms.isNotEmpty && (rawQuery == null || rawQuery.isEmpty)) {
     throw UserError('exclude_terms in textometry requires a collocation query');
@@ -520,6 +531,7 @@ Future<Json> _textometry(Library library, Json a) async {
       sortBy: metric,
       limit: limit,
       excludeTerms: excludeTerms,
+      tokenScope: tokenScope,
     );
     if (excludeTerms.isNotEmpty) out['exclude_terms'] = excludeTerms;
     out['query'] = rawQuery;
@@ -538,9 +550,14 @@ Future<Json> _textometry(Library library, Json a) async {
         },
     ];
     if (packs.length == 1) {
-      final disp = computeDispersion(packs.single, q.run(packs.single));
+      final disp = computeDispersion(
+        packs.single,
+        q.run(packs.single),
+        allowedTokens: tokenScope?[packs.single],
+      );
       out['dispersion'] = {
         'matches': disp.totalMatches,
+        'eligible_tokens': disp.totalWords,
         'parts': disp.partsCount,
         'parts_with_hits': disp.partsWithHits,
         'juilland_d': double.parse(disp.juillandD.toStringAsFixed(4)),
@@ -556,6 +573,7 @@ Future<Json> _textometry(Library library, Json a) async {
         final layer = p.layer('lemma~') ?? p.layer('form')!;
         final counts = <String, int>{};
         for (var t = 0; t < p.tokenCount; t++) {
+          if (tokenScope != null && !tokenScope[p]!.contains(t)) continue;
           final k = layer.value(t);
           if (k.isNotEmpty) counts.update(k, (n) => n + 1, ifAbsent: () => 1);
         }
@@ -568,6 +586,7 @@ Future<Json> _textometry(Library library, Json a) async {
         final part = p.partOf(i);
         final counts = table.putIfAbsent(part, () => {});
         for (var t = p.start(i); t < p.end(i); t++) {
+          if (tokenScope != null && !tokenScope[p]!.contains(t)) continue;
           final k = layer.value(t);
           if (k.isNotEmpty) counts.update(k, (n) => n + 1, ifAbsent: () => 1);
         }
@@ -2231,7 +2250,10 @@ Future<Json> _concordance(Library library, Json a) async {
       a,
       {'text': packs},
       normalization: 'query-layer-specific-v1',
-      selection: 'unfiltered',
+      selection: ((a['structure'] as String?)?.trim().isNotEmpty ?? false) ||
+              ((a['graph_node'] as String?)?.trim().isNotEmpty ?? false)
+          ? 'whole-node-and-dispersion-scoped; original-document-context-and-offsets-v1'
+          : 'unfiltered',
       output: output,
     ),
     if (breakdown != null) 'breakdown': breakdown.toJson(),
