@@ -3,14 +3,14 @@
   "model_url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f9e7e423e1ca0d334b0a0d8a18fc4cab081417c5/models/semitic-aligner/crispembed-semitic-e5-base-q8_0.gguf",
   "model_sha256": "bfa197a0020aad4284ce3492df0e9783672e2aa1be9f764d0e2961390a840f94",
   "dimension": 768,
-  "tier": "Tier A (Public Domain + CC-BY-4.0 only)",
+  "tier": "Mixed build. Catalogue review admits 27 Tier A indexes. Swete is held.",
   "count": 28,
   "total_pieces": 260256,
   "elapsed_seconds": 893.8,
   "items": [
     {
       "id": "pickthall",
-      "licence": "Instance of 'Licence'",
+      "licence": "LicenseRef-Public-Domain",
       "language": "en",
       "words": 155391,
       "pieces": 6447,
@@ -23,7 +23,7 @@
     },
     {
       "id": "rodwell",
-      "licence": "Instance of 'Licence'",
+      "licence": "LicenseRef-Public-Domain",
       "language": "en",
       "words": 157549,
       "pieces": 6458,
@@ -36,7 +36,7 @@
     },
     {
       "id": "quran-en-yusuf-ali",
-      "licence": "Instance of 'Licence'",
+      "licence": "LicenseRef-Public-Domain",
       "language": "en",
       "words": 167854,
       "pieces": 6510,
@@ -49,7 +49,7 @@
     },
     {
       "id": "quran-en-palmer",
-      "licence": "Instance of 'Licence'",
+      "licence": "LicenseRef-Public-Domain",
       "language": "en",
       "words": 149874,
       "pieces": 6404,
@@ -62,7 +62,7 @@
     },
     {
       "id": "quran-en-sale",
-      "licence": "Instance of 'Licence'",
+      "licence": "LicenseRef-Public-Domain",
       "language": "en",
       "words": 171783,
       "pieces": 6547,
@@ -75,7 +75,7 @@
     },
     {
       "id": "kjv",
-      "licence": "Instance of 'Licence'",
+      "licence": "LicenseRef-Public-Domain",
       "language": "en",
       "words": 932179,
       "pieces": 37019,
@@ -88,7 +88,7 @@
     },
     {
       "id": "vandyck",
-      "licence": "Instance of 'Licence'",
+      "licence": "LicenseRef-Public-Domain",
       "language": "ar",
       "words": 434634,
       "pieces": 31171,
@@ -101,7 +101,7 @@
     },
     {
       "id": "wlc",
-      "licence": "Instance of 'Licence'",
+      "licence": "CC-BY-4.0",
       "language": "hbo",
       "words": 469476,
       "pieces": 23209,
@@ -114,7 +114,7 @@
     },
     {
       "id": "sblgnt",
-      "licence": "Instance of 'Licence'",
+      "licence": "CC-BY-4.0",
       "language": "grc",
       "words": 137741,
       "pieces": 7937,
@@ -127,7 +127,7 @@
     },
     {
       "id": "vulgata",
-      "licence": "Instance of 'Licence'",
+      "licence": "LicenseRef-Public-Domain",
       "language": "la",
       "words": 612221,
       "pieces": 35804,
@@ -140,7 +140,7 @@
     },
     {
       "id": "lxx-swete",
-      "licence": "Instance of 'Licence'",
+      "licence": "CC-BY-SA-4.0",
       "language": "grc",
       "words": 588251,
       "pieces": 29353,
@@ -153,7 +153,7 @@
     },
     {
       "id": "luther",
-      "licence": "Instance of 'Licence'",
+      "licence": "LicenseRef-Public-Domain",
       "language": "de",
       "words": 698579,
       "pieces": 31108,
@@ -166,7 +166,7 @@
     },
     {
       "id": "segond",
-      "licence": "Instance of 'Licence'",
+      "licence": "LicenseRef-Public-Domain",
       "language": "fr",
       "words": 731884,
       "pieces": 31194,
@@ -179,7 +179,7 @@
     },
     {
       "id": "syriac-aphrahat-demo-1",
-      "licence": "Instance of 'Licence'",
+      "licence": "CC-BY-4.0",
       "language": "syr",
       "words": 2679,
       "pieces": 38,
@@ -192,7 +192,7 @@
     },
     {
       "id": "syriac-aphrahat-demo-3",
-      "licence": "Instance of 'Licence'",
+      "licence": "CC-BY-4.0",
       "language": "syr",
       "words": 2571,
       "pieces": 34,
@@ -205,7 +205,7 @@
     },
     {
       "id": "syriac-aphrahat-demo-17",
-      "licence": "Instance of 'Licence'",
+      "licence": "CC-BY-4.0",
       "language": "syr",
       "words": 1955,
       "pieces": 26,
@@ -218,7 +218,7 @@
     },
     {
       "id": "syriac-aphrahat-demo-22",
-      "licence": "Instance of 'Licence'",
+      "licence": "CC-BY-4.0",
       "language": "syr",
       "words": 3899,
       "pieces": 53,
@@ -231,7 +231,7 @@
     },
     {
       "id": "syriac-narsai-jonah",
-      "licence": "Instance of 'Licence'",
+      "licence": "CC-BY-4.0",
       "language": "syr",
       "words": 3205,
       "pieces": 64,
@@ -244,7 +244,7 @@
     },
     {
       "id": "syriac-narsai-creation-1",
-      "licence": "Instance of 'Licence'",
+      "licence": "CC-BY-4.0",
       "language": "syr",
       "words": 2972,
       "pieces": 60,
@@ -257,7 +257,7 @@
     },
     {
       "id": "syriac-narsai-flood",
-      "licence": "Instance of 'Licence'",
+      "licence": "CC-BY-4.0",
       "language": "syr",
       "words": 3131,
       "pieces": 66,
@@ -270,7 +270,7 @@
     },
     {
       "id": "syriac-narsai-moses",
-      "licence": "Instance of 'Licence'",
+      "licence": "CC-BY-4.0",
       "language": "syr",
       "words": 3121,
       "pieces": 63,
@@ -283,7 +283,7 @@
     },
     {
       "id": "syriac-narsai-david-saul",
-      "licence": "Instance of 'Licence'",
+      "licence": "CC-BY-4.0",
       "language": "syr",
       "words": 3515,
       "pieces": 70,
@@ -296,7 +296,7 @@
     },
     {
       "id": "syriac-narsai-solomon",
-      "licence": "Instance of 'Licence'",
+      "licence": "CC-BY-4.0",
       "language": "syr",
       "words": 2315,
       "pieces": 47,
@@ -309,7 +309,7 @@
     },
     {
       "id": "syriac-narsai-three-children",
-      "licence": "Instance of 'Licence'",
+      "licence": "CC-BY-4.0",
       "language": "syr",
       "words": 2873,
       "pieces": 59,
@@ -322,7 +322,7 @@
     },
     {
       "id": "syriac-peshitta-matthew",
-      "licence": "Instance of 'Licence'",
+      "licence": "CC-BY-4.0",
       "language": "syr",
       "words": 14000,
       "pieces": 165,
@@ -335,7 +335,7 @@
     },
     {
       "id": "syriac-peshitta-luke",
-      "licence": "Instance of 'Licence'",
+      "licence": "CC-BY-4.0",
       "language": "syr",
       "words": 15248,
       "pieces": 311,
@@ -348,7 +348,7 @@
     },
     {
       "id": "syriac-ephrem-nisibis-46",
-      "licence": "Instance of 'Licence'",
+      "licence": "CC-BY-4.0",
       "language": "syr",
       "words": 546,
       "pieces": 17,
@@ -361,7 +361,7 @@
     },
     {
       "id": "syriac-ephrem-nativity-2",
-      "licence": "Instance of 'Licence'",
+      "licence": "CC-BY-4.0",
       "language": "syr",
       "words": 796,
       "pieces": 22,
@@ -425,7 +425,7 @@
     {
       "id": "vandyck",
       "piece_index": 0,
-      "text": "query: \u0641\u064a \u0671\u0644\u0628\u062f\u0621 \u062e\u0644\u0642 \u0671\u0644\u0644\u0647 \u0671\u0644\u0633\u0645\u0627\u0648\u0627\u062a \u0648\u0671\u0644\u0627\u0631\u0636.",
+      "text": "query: في ٱلبدء خلق ٱلله ٱلسماوات وٱلارض.",
       "vector_head16": [
         0.014337,
         -0.014036,
@@ -449,7 +449,7 @@
     {
       "id": "wlc",
       "piece_index": 0,
-      "text": "query: \u05d1\u05e8\u05d0\u05e9\u05d9\u05ea \u05d1\u05e8\u05d0 \u05d0\u05dc\u05d4\u05d9\u05dd \u05d0\u05ea \u05d4\u05e9\u05de\u05d9\u05dd \u05d5\u05d0\u05ea \u05d4\u05d0\u05e8\u05e5\u05c3",
+      "text": "query: בראשית ברא אלהים את השמים ואת הארץ׃",
       "vector_head16": [
         0.017768,
         -0.02909,
@@ -473,7 +473,7 @@
     {
       "id": "sblgnt",
       "piece_index": 0,
-      "text": "query: \u0392\u03af\u03b2\u03bb\u03bf\u03c2 \u03b3\u03b5\u03bd\u03ad\u03c3\u03b5\u03c9\u03c2 \u1f38\u03b7\u03c3\u03bf\u1fe6 \u03c7\u03c1\u03b9\u03c3\u03c4\u03bf\u1fe6 \u03c5\u1f31\u03bf\u1fe6 \u0394\u03b1\u03c5\u1f76\u03b4 \u03c5\u1f31\u03bf\u1fe6 \u1f08\u03b2\u03c1\u03b1\u03ac\u03bc.",
+      "text": "query: Βίβλος γενέσεως Ἰησοῦ χριστοῦ υἱοῦ Δαυὶδ υἱοῦ Ἀβραάμ.",
       "vector_head16": [
         -0.020415,
         0.035928,
@@ -497,7 +497,7 @@
     {
       "id": "syriac-narsai-jonah",
       "piece_index": 0,
-      "text": "query: \u0725\u0720 \u071d\u0718\u0722\u0722 \u0722\u0712\u071d\u0710",
+      "text": "query: ܥܠ ܝܘܢܢ ܢܒܝܐ",
       "vector_head16": [
         -0.02954,
         -0.013631,
@@ -520,5 +520,13 @@
     }
   ],
   "hf_repo": "cstr/crispfolio-sources",
-  "hf_revision": "13f35a3453222f51cabac3b388d9a708fbb583bf"
+  "hf_revision": "13f35a3453222f51cabac3b388d9a708fbb583bf",
+  "review": {
+    "source": "packages/folio_import/lib/src/catalogue/{biblical,corpora}.dart",
+    "original_licence_field": "Instance of 'Licence'",
+    "held": [
+      "lxx-swete"
+    ],
+    "admitted_pieces": 230903
+  }
 }
