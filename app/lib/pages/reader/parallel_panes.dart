@@ -919,13 +919,14 @@ class _ParallelPaneState extends State<_ParallelPane> {
                   );
                 } else {
                   unawaited(
-                    pushDeferredPage<void>(
+                    Navigator.push(
                       context,
-                      load: collation_page.loadLibrary,
-                      builder: (_) => collation_page.CollationPage(
-                        pack: widget.pack,
-                        initialWitnessId: widget.witness.info.id,
-                        onJump: widget.onJump,
+                      MaterialPageRoute<void>(
+                        builder: (_) => collation_page.CollationPage(
+                          pack: widget.pack,
+                          initialWitnessId: widget.witness.info.id,
+                          onJump: widget.onJump,
+                        ),
                       ),
                     ),
                   );

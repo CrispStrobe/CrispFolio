@@ -363,6 +363,32 @@ class _CollectionsPageState extends State<CollectionsPage> {
     );
   }
 
+  // Leave room for the first result and its Read button when the
+  // download notice appears at the bottom of a narrow screen.
+  Widget _qualityMenu(
+    BuildContext context, {
+    bool compact = false,
+  }) => PopupMenuButton<_QualityFilter>(
+    tooltip: tr('Text quality'),
+    onSelected: (v) => setState(() => _quality = v),
+    itemBuilder: (_) => [
+      for (final f in _QualityFilter.values) PopupMenuItem(value: f, child: Text(_qualityLabel(f))),
+    ],
+    icon: compact
+        ? Icon(
+            Icons.fact_check_outlined,
+            color: _quality == _QualityFilter.all ? null : Theme.of(context).colorScheme.primary,
+          )
+        : null,
+    child: compact
+        ? null
+        : _filterChip(
+            context,
+            label: _qualityLabel(_quality),
+            active: _quality != _QualityFilter.all,
+          ),
+  );
+
   @override
   Widget build(BuildContext context) {
     FolioWords.of(context);
@@ -374,6 +400,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
           null => tr('Collections'),
         }),
         actions: [
+          if (MediaQuery.sizeOf(context).width < 600) _qualityMenu(context, compact: true),
           if (kIsWeb &&
               widget.collection == null &&
               const String.fromEnvironment('DATASET_REVISION').isNotEmpty)
@@ -613,19 +640,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
               active: _licence != _LicenceFilter.all,
             ),
           ),
-          PopupMenuButton<_QualityFilter>(
-            tooltip: tr('Text quality'),
-            onSelected: (v) => setState(() => _quality = v),
-            itemBuilder: (_) => [
-              for (final f in _QualityFilter.values)
-                PopupMenuItem(value: f, child: Text(_qualityLabel(f))),
-            ],
-            child: _filterChip(
-              context,
-              label: _qualityLabel(_quality),
-              active: _quality != _QualityFilter.all,
-            ),
-          ),
+          if (MediaQuery.sizeOf(context).width >= 600) _qualityMenu(context),
           if (langCounts.containsKey('ar') || _coverage != null)
             ArabicFilterButton(_coverage, (v) => setState(() => _coverage = v)),
           TextButton.icon(

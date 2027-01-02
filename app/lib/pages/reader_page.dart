@@ -75,7 +75,7 @@ import '../words/words.dart';
 import 'authors_page.dart';
 import 'bilingual_concordance_page.dart';
 import 'citations_page.dart';
-import 'collation_page.dart' deferred as collation_page;
+import 'collation_page.dart' if (dart.library.js_interop) 'collation_web.dart' as collation_page;
 import 'collation_support.dart' show canCollate;
 import 'collections_page.dart';
 import 'contribute_page.dart';
