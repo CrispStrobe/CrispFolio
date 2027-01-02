@@ -1,5 +1,6 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  'Import from source': 'Importer depuis la source',
   'Next sura': 'Sourate suivante',
   'Previous sura': 'Sourate précédente',
   'Choose an ayah': 'Choisir un verset',

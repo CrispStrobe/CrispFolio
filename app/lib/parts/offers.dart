@@ -1,4 +1,7 @@
 import 'dart:async';
+import 'dart:typed_data';
+
+import 'package:http/http.dart' as http;
 
 import 'package:file_selector/file_selector.dart' show XFile, openFile;
 import 'package:url_launcher/url_launcher.dart' show launchUrl;
@@ -29,6 +32,34 @@ Future<void> getScriptureEdition(BuildContext context, Shelf shelf, CatalogueEnt
   return getEntry(shelf, entry);
 }
 
+const _quranLimit = 8 * 1024 * 1024;
+
+/// Keep the private copy on the reader's device. The importer requires
+/// the exact pinned file, including the publisher's notice.
+Future<void> _readQuranSource(Shelf shelf, PackInfo info, Uri source) async {
+  final client = http.Client();
+  try {
+    if (shelf.offlineOnly) throw UserError(tr('Offline-only mode is enabled'));
+    final response = await client
+        .send(http.Request('GET', source))
+        .timeout(const Duration(seconds: 20));
+    if (response.statusCode != 200)
+      throw http.ClientException('HTTP ${response.statusCode}', source);
+    final bytes = BytesBuilder(copy: false);
+    await for (final chunk in response.stream.timeout(const Duration(seconds: 20))) {
+      if (shelf.offlineOnly) throw UserError(tr('Offline-only mode is enabled'));
+      if (bytes.length + chunk.length > _quranLimit) {
+        throw FormatException('The text differs from the verified copy of ${info.title}');
+      }
+      bytes.add(chunk);
+    }
+    if (!shelf.has(info.id))
+      await shelf.add(importLocalQuran(info.id, bytes.takeBytes()).pack.build());
+  } finally {
+    client.close();
+  }
+}
+
 Future<void> _openQuranFile(
   BuildContext context,
   Shelf shelf,
@@ -53,15 +84,29 @@ Future<void> _openQuranFile(
       ),
       actions: [
         TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
-        FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('Choose file'))),
+        TextButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('Choose file'))),
+        if (!shelf.offlineOnly)
+          FilledButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(tr('Import from source')),
+          ),
       ],
     ),
   );
-  if (choose != true || !context.mounted) return;
+  if (choose == null || !context.mounted) return;
+  if (!choose) {
+    await _tell(
+      shelf,
+      tr('Downloading {0}', [info.shownTitle]),
+      _readQuranSource(shelf, info, source),
+      done: tr('{0} is ready', [info.shownTitle]),
+    );
+    return;
+  }
   try {
     final file = await (pickArchive?.call() ?? openFile());
     if (file == null || !context.mounted) return;
-    if (await file.length() > 8 * 1024 * 1024) {
+    if (await file.length() > _quranLimit) {
       throw FormatException('The text differs from the verified copy of ${info.title}');
     }
     final bytes = await file.readAsBytes();

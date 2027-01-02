@@ -741,6 +741,12 @@ class _ReaderState extends State<_Reader> {
       ),
     );
     if (id == null || !mounted) return;
+    if (id.startsWith(_installPrefix)) {
+      final target = id.substring(_installPrefix.length);
+      final entry = _controller!.suggestedEditions.where((e) => e.info().id == target).firstOrNull;
+      if (entry != null) await _installAndCompareEdition(entry);
+      return;
+    }
     await (id == _machine
         ? _translate()
         : id.startsWith(_downloadPrefix)

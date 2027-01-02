@@ -1,5 +1,6 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'Import from source': 'Von der Quelle importieren',
   'Next sura': 'Nächste Sure',
   'Previous sura': 'Vorherige Sure',
   'Choose an ayah': 'Vers auswählen',

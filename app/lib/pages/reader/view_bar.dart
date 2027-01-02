@@ -440,7 +440,12 @@ class _ViewBar extends StatelessWidget {
                         ),
                       ),
                     ],
-                    if (!isBible) _OtherLanguages(pack.info, {for (final o in others) o.id}),
+                    if (!isBible)
+                      _OtherLanguages(pack.info, {
+                        for (final o in others) o.id,
+                        if (isQuran(pack))
+                          for (final entry in quranEditions) entry.info().id,
+                      }),
                     const PopupMenuDivider(),
                     PopupMenuItem<String>(
                       value: _machine,
@@ -1201,6 +1206,8 @@ class _EditionSelectors extends StatelessWidget {
                 if (base.references != 'bible')
                   _OtherLanguages(base, {
                     for (final o in [...others, ...all]) o.id,
+                    if (authorGroupOf(base) == quranAuthor)
+                      for (final entry in quranEditions) entry.info().id,
                   }),
               ],
               child: Semantics(
@@ -1316,6 +1323,9 @@ class _BesideChoiceState extends State<_BesideChoice> {
   Widget build(BuildContext context) {
     ShelfScope.of(context);
     final others = widget.others();
+    final offers = isQuran(widget.pack)
+        ? scriptureEditions(ShelfScope.read(context), widget.pack, widget.pack.refs.first)
+        : const <CatalogueEntry>[];
     return ListView(
       controller: widget.controller,
       padding: const EdgeInsets.fromLTRB(20, 0, 16, 40),
@@ -1355,6 +1365,16 @@ class _BesideChoiceState extends State<_BesideChoice> {
           title: Text(tr('Translate by machine…')),
           onTap: () => Navigator.pop(context, _machine),
         ),
+        for (final entry in offers)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(_ViewBar.nameOf(entry.info(), widget.pack.info)),
+            subtitle: Text(trLanguage(entry.info().language)),
+            trailing: localQuranSource(entry.info().id) != null
+                ? Icon(Icons.file_open_outlined, semanticLabel: tr('Import'))
+                : Icon(Icons.download, semanticLabel: tr('Download')),
+            onTap: () => Navigator.pop(context, '$_installPrefix${entry.info().id}'),
+          ),
         FutureBuilder(
           future: _catalogue,
           builder: (context, found) {
@@ -1366,7 +1386,11 @@ class _BesideChoiceState extends State<_BesideChoice> {
             }
             final info = widget.pack.info;
             final work = found.data?.corpus.workOf(factsOf(info));
-            final without = {info.id, for (final o in others) o.id};
+            final without = {
+              info.id,
+              for (final o in others) o.id,
+              for (final entry in offers) entry.info().id,
+            };
             final editions = work == null
                 ? null
                 : WorkTexts(
@@ -1389,7 +1413,7 @@ class _BesideChoiceState extends State<_BesideChoice> {
                       child: Text(tr('Retry')),
                     ),
                   )
-                else if (!available && others.isEmpty)
+                else if (!available && others.isEmpty && offers.isEmpty)
                   Message(tr('No other texts of this work are known.')),
                 ?editions,
               ],
