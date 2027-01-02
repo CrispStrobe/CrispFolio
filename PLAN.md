@@ -46,6 +46,17 @@ Compared [Codex Archives 1.0.6][ca-overview] with [CrispFolio at review time](ht
   | la_vulg.json | la | 13 → 14 | 0 → 0 |
 
   The additional German hit (Luke 16:17 for Matthew 24:35) shares wording about heaven and earth but differs in meaning. All 40 targeted core tests passed, including [multilingual cases](packages/folio_core/test/passage_echoes_test.dart). Targeted analysis passed. Skipping impossible phrase starts preserved all five result lists. The Flutter reader was not retested in this pass.
+- [x] **CA-08 cross-language retrieval pilot.** Open **Menu → Across languages** from an indexed passage. The [reader](app/lib/pages/reader/echoes.dart) uses complete local indexes built with the same multilingual model. It checks stored digests when present, skips incompatible editions and opens a selected passage at its own reference. Up to five candidates per edition are ranked by [vector similarity](packages/folio_tools/lib/src/meaning.dart), separately from the lexical results. No reference labels enter the ranking. Results can be coincidental.
+  - **Data.** Rebuilt KJV, Luther, Segond and Vulgata with the [catalogue importers](packages/folio_import/lib/src/catalogue/biblical.dart) from eBible USFM. All four text digests matched the [published E5-small indexes](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/482f71be1491c845dd3a7f89375d8bd0422572b1/meaning). From packages/folio_tools run `dart tool/benchmark_cross_language.dart kjv luther segond vulgata` with local .folio and .meaning files for each stem. [Benchmark](packages/folio_tools/tool/benchmark_cross_language.dart) uses the same 20 Matthew queries per target. Each search covers the entire target edition, including the translated Matthew passages that compete with the Luke parallels.
+
+  | Target | Translation first | Translation top five | Luke parallel first | Luke parallel top five |
+  | --- | ---: | ---: | ---: | ---: |
+  | Luther | 13 | 19 | 5 | 13 |
+  | Segond | 14 | 20 | 5 | 12 |
+  | Vulgata | 13 | 18 | 4 | 11 |
+  | Total out of 60 | 40 | 57 | 14 | 36 |
+
+  A 0.60 cutoff kept only 25 expected translations and 9 Luke parallels, including one translation and no Luke parallels in Latin. The reader shows ranked nonnegative candidates instead. These are selected retrieval probes, not precision estimates or evidence for dependence. [Two unit tests](packages/folio_tools/test/cross_language_test.dart) passed. The new reader test still needs execution.
 - [ ] **CA-08 validation and performance.** Three Athanasius probes against 612 sampled paragraphs yielded 75/87/28 thematic candidates before tightening coverage and 2/11/8 after. No wording or paraphrase hits for those probes. Review matched and missed pairs blind across languages, including genuine paraphrases and recurring formulas. Measure precision at 10 and recall. Profile full shelves on web and mobile before automatic scanning. Consider a persistent index, semantic vector retrieval, language-specific stop lists and preview centering. Verify cancellation during large pack opens, translate labels and check the 60-result cap for category starvation.
 
 ### First steps in the reader
