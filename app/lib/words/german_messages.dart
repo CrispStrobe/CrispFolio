@@ -43,7 +43,7 @@ const germanMessages = {
   "Low motif rarity ({0}) on \"{1}\". Risk of parallelomania: verify distinctive vocabulary or narrative detail beyond common monotheistic tropes.": "Das Motiv „{1}“ ist verbreitet (Seltenheit {0}). Prüfen Sie, ob besondere Wörter oder Erzähldetails die Parallele über gängige monotheistische Motive hinaus stützen.",
   "Cross-lingual edge ({0} → {1}) typed as direct_quotation. Late-antique Arabia was heavily oral and multilingual; prefer shared_oral_motif, allusion, or polemical_reworking unless verbatim written transmission is established.": "Die sprachübergreifende Verbindung ({0} → {1}) ist als wörtliches Zitat erfasst. In der Spätantike war Arabien mehrsprachig und stark von mündlicher Überlieferung geprägt. Erwägen Sie ein gemeinsames mündliches Motiv, eine Anspielung oder eine polemische Umarbeitung, solange eine wörtliche schriftliche Überlieferung unbelegt ist.",
   "ANACHRONISM RISK: \"{0}\" ({1}) postdates \"{2}\" ({3}). Post-7th-century Rabbinic or apocryphal redactions may reflect Islamic influence rather than serving as a pre-Quranic source.": "Möglicher Anachronismus. „{0}“ ({1}) ist jünger als „{2}“ ({3}). Rabbinische oder apokryphe Fassungen nach dem 7. Jahrhundert können islamische Einflüsse aufweisen. Prüfen Sie die Datierung, bevor Sie sie als vorkoranische Quellen einordnen.",
-  "Dating stratum uncertain on {0} → {1}; attach terminus post/ante quem before inferring direction of transmission.": "Die Datierung von {0} → {1} ist unsicher. Geben Sie die frühest- und spätestmögliche Datierung an, bevor Sie auf die Überlieferungsrichtung schließen.",
+  "Dating bounds missing on {0} → {1}; attach terminus post/ante quem before inferring direction of transmission.": "Für {0} → {1} fehlen Datierungsgrenzen. Geben Sie die frühest- und spätestmögliche Datierung an, bevor Sie auf die Überlieferungsrichtung schließen.",
   "No Semitic cognate cluster detected between the supplied segments.":
       "Zwischen den Textstellen wurde keine Gruppe verwandter semitischer Wörter gefunden.",
   "High parallelomania risk: only ubiquitous monotheistic/basic Semitic roots matched. Do not treat shared baseline vocabulary as evidence of textual dependence.": "Hohes Risiko einer Überinterpretation. Nur weitverbreitete monotheistische Begriffe oder semitische Grundwurzeln stimmen überein. Gemeinsamer Grundwortschatz belegt keine textliche Abhängigkeit.",
@@ -1282,6 +1282,10 @@ const germanMessages = {
   '{0} is not UTF-8. Save or export it as UTF-8.':
       '{0} ist nicht UTF-8. Speichern oder exportieren Sie die Datei als UTF-8.',
   '{0} is not a valid gzip archive.': '{0} ist kein gültiges gzip-Archiv.',
+  'Edition concordance input is empty.': 'Die Eingabe für die Editionskonkordanz ist leer.',
+  'Importing a TSV concordance requires a valid --id (lowercase letters, digits, ., _, -).': 'Für den Import einer TSV-Konkordanz ist eine gültige --id nötig (Kleinbuchstaben, Ziffern, ., _, -).',
+  'Invalid edition concordance payload: expected JSON, TSV, or gzipped .edition-concordance.json.gz.': 'Ungültige Editionskonkordanz: Erwartet wird JSON, TSV oder eine gepackte Datei .edition-concordance.json.gz.',
+  'Unsafe edition concordance id "{0}"': 'Unsichere Kennung der Editionskonkordanz „{0}“',
   'Unsafe stand-off alignment pair key "{0}"':
       'Unsicherer Paarschlüssel für externe Ausrichtung „{0}“',
   'Stand-off alignment input is empty.': 'Die Eingabe für die externe Ausrichtung ist leer.',

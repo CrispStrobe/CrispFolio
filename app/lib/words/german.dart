@@ -1460,10 +1460,7 @@ const german = {
   // Statistics
   'Statistics': 'Statistik',
   'Words that often stand near': 'Wörter, die oft in der Nähe stehen',
-  'Up to five words away, more often than chance would have it.':
-      'Bis zu fünf Wörter entfernt, häufiger als durch Zufall.',
   'Where it is found': 'Wo es vorkommt',
-  '{0} times in all': 'Insgesamt {0}-mal',
   '{0} in 10,000 words': '{0} auf 10.000 Wörter',
   'Part': 'Teil',
   'The whole text': 'Der ganze Text',

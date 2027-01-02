@@ -43,7 +43,7 @@ const frenchMessages = {
   "Low motif rarity ({0}) on \"{1}\". Risk of parallelomania: verify distinctive vocabulary or narrative detail beyond common monotheistic tropes.": "Le motif « {1} » est courant (rareté {0}). Pour éviter de surinterpréter la ressemblance, cherchez des mots ou des détails narratifs qui dépassent les thèmes monothéistes habituels.",
   "Cross-lingual edge ({0} → {1}) typed as direct_quotation. Late-antique Arabia was heavily oral and multilingual; prefer shared_oral_motif, allusion, or polemical_reworking unless verbatim written transmission is established.": "Le lien entre langues ({0} → {1}) est classé comme citation directe. Dans l’Arabie de l’Antiquité tardive, la transmission était surtout orale et multilingue. En l’absence de preuve d’une transmission écrite mot à mot, envisagez un motif oral partagé, une allusion ou un remaniement polémique.",
   "ANACHRONISM RISK: \"{0}\" ({1}) postdates \"{2}\" ({3}). Post-7th-century Rabbinic or apocryphal redactions may reflect Islamic influence rather than serving as a pre-Quranic source.": "Risque d’anachronisme. « {0} » ({1}) est postérieur à « {2} » ({3}). Les rédactions rabbiniques ou apocryphes postérieures au VIIᵉ siècle peuvent refléter une influence islamique. Vérifiez leur datation avant de les retenir comme sources précoraniques.",
-  "Dating stratum uncertain on {0} → {1}; attach terminus post/ante quem before inferring direction of transmission.": "La datation de {0} → {1} reste incertaine. Précisez les dates limites de composition avant de déduire le sens de la transmission.",
+  "Dating bounds missing on {0} → {1}; attach terminus post/ante quem before inferring direction of transmission.": "Les limites de datation manquent pour {0} → {1}. Précisez les dates limites de composition avant de déduire le sens de la transmission.",
   "No Semitic cognate cluster detected between the supplied segments.":
       "Aucun groupe de mots sémitiques apparentés détecté entre les deux passages.",
   "High parallelomania risk: only ubiquitous monotheistic/basic Semitic roots matched. Do not treat shared baseline vocabulary as evidence of textual dependence.": "Risque élevé de surinterprétation. Les rapprochements se limitent à des termes monothéistes courants ou à des racines sémitiques de base. Le vocabulaire commun ne prouve aucune dépendance textuelle.",
@@ -1280,6 +1280,11 @@ const frenchMessages = {
   '{0} is not UTF-8. Save or export it as UTF-8.':
       '{0} n’est pas en UTF-8. Enregistrez-le ou exportez-le en UTF-8.',
   '{0} is not a valid gzip archive.': '{0} n’est pas une archive gzip valide.',
+  'Edition concordance input is empty.': 'Les données de la concordance d’éditions sont vides.',
+  'Importing a TSV concordance requires a valid --id (lowercase letters, digits, ., _, -).':
+      'L’import d’une concordance TSV exige un --id valide (minuscules, chiffres, ., _, -).',
+  'Invalid edition concordance payload: expected JSON, TSV, or gzipped .edition-concordance.json.gz.': 'Concordance d’éditions non valide : un fichier JSON, TSV ou .edition-concordance.json.gz est attendu.',
+  'Unsafe edition concordance id "{0}"': 'Identifiant de concordance d’éditions non sûr : « {0} »',
   'Unsafe stand-off alignment pair key "{0}"':
       'Clé de paire d’alignement externe non sécurisée « {0} »',
   'Stand-off alignment input is empty.': 'L’entrée d’alignement externe est vide.',
