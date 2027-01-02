@@ -1,0 +1,32 @@
+[
+  {
+    "scan": 18,
+    "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00018/full/,2400/0/default.jpg",
+    "sourceLine": "bsb10140241-00018-003-running-head",
+    "originalOcr": "veſtrum:id eſt ambulate in viis eius, & addiſcite mores ipſius: quoniā natura rei deciſæ ſequit̉",
+    "bbox": [
+      223,
+      159,
+      1405,
+      199
+    ],
+    "beforeRestoredRef": "18.0",
+    "cropSha256": "66ae73a337b09c579f493df13c36b69a74c0d9d07ef6a4625d25bcdf48bc64f6",
+    "status": "image-confirmed-body-awaiting-transcription"
+  },
+  {
+    "scan": 81,
+    "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00081/full/,2400/0/default.jpg",
+    "sourceLine": "bsb10140241-00081-003-running-head",
+    "originalOcr": "in nouitate mundi: ſed intendo modo adunare ꝓpoſitiones neceſſarias in iſtis tribus quęſtio",
+    "bbox": [
+      159,
+      147,
+      1339,
+      190
+    ],
+    "beforeRestoredRef": "81.0",
+    "cropSha256": "d1674b2908a7c63a150fa44aeca041798eacc469ec816055638ccb07f0f0d518",
+    "status": "image-confirmed-body-awaiting-transcription"
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "import": "maimonides-dux-1520-munich-body-review: 76 passages, 1068 words",
+  "allReferencesMatch": true,
+  "allPassageTextsMatch": true,
+  "restoredPagesWithSourceNotes": 38,
+  "unresolvedReferences": [
+    "35.0",
+    "81.0"
+  ],
+  "referencesChecked": 76,
+  "cliSourceCommit": "490ac92bf",
+  "liveReader": "https://crispstrobe.github.io/CrispFolio/",
+  "liveRestoredReferences": [
+    "4.0",
+    "81.0",
+    "228.0"
+  ],
+  "liveContextReferences": [
+    "4.1",
+    "81.1",
+    "228.1"
+  ],
+  "liveEditSaveAdvanceAndReload": "4.0",
+  "originalPackNeighborReferencesMatched": 38,
+  "originalPackNeighborTextMatchedAfterNfc": 38,
+  "derivedReferencesCheckedForOriginalPackCollisions": 38
+}
