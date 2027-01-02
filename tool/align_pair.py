@@ -40,7 +40,8 @@ _HE_SUFFIXES = ("יהם", "יהן", "כם", "כן", "הם", "הן", "ים", "ו�
 
 _RAW_STOPWORDS = {
     "en": {"the", "of", "and", "to", "in", "a", "is", "that", "for", "it", "as", "was", "with", "be", "by", "on", "not", "he", "this", "are", "or", "from", "at", "which", "but", "have", "an", "they", "his", "all", "its", "their", "so", "if", "no", "we", "our", "you", "your", "i", "my", "me", "him", "her", "them", "been", "were", "has", "had", "into", "upon", "than", "then", "also", "more", "some", "any", "such", "may", "can", "will", "would", "should"},
-    "de": {"der", "die", "das", "und", "in", "zu", "den", "von", "mit", "ist", "des", "sich", "nicht", "ein", "eine", "dem", "auf", "auch", "es", "als", "für", "er", "sie", "im", "aus", "so", "wie", "oder", "aber", "nach", "bei", "um", "daß", "dass", "sind", "war", "wird", "werden", "nur", "noch", "über", "durch", "einer", "einem", "einen"},
+    "de": {"der", "die", "das", "und", "in", "zu", "den", "von", "mit", "ist", "sich", "nicht", "ein", "eine", "dem", "auf", "auch", "es", "als", "für", "er", "sie", "im", "aus", "so", "wie", "oder", "aber", "nach", "bei", "um", "daß", "dass", "sind", "war", "wird", "werden", "nur", "noch", "über", "durch", "einer", "einem", "einen"},
+    "gmh": {"der", "die", "diu", "daz", "das", "des", "dem", "den", "und", "unde", "unt", "in", "ze", "zuo", "zu", "von", "mit", "ist", "sich", "niht", "nicht", "ein", "eine", "einem", "einen", "einer", "eines", "uf", "auf", "ouch", "auch", "ez", "es", "als", "alse", "also", "er", "si", "sie", "im", "ime", "ir", "uz", "aus", "so", "wie", "swie", "oder", "aber", "nach", "bi", "umbe", "sint", "was", "wirt", "werdent", "wan", "wand", "wande", "noch", "uber", "durch", "da", "do", "hat", "hant", "sol", "mac", "muoz", "wil", "nu", "daran", "darinne", "darumbe", "hin", "her"},
     "fr": {"le", "la", "les", "de", "du", "des", "et", "en", "un", "une", "que", "qui", "dans", "est", "il", "ce", "ne", "pas", "plus", "par", "sur", "pour", "au", "aux", "avec", "son", "sa", "ses", "se", "ou", "comme", "mais", "cette", "ces", "sont", "ont", "leur", "leurs", "nous", "vous", "ils", "elles"},
     "la": {"et", "in", "est", "non", "ad", "ut", "cum", "per", "de", "ex", "sed", "si", "aut", "vel", "nec", "ab", "a", "e", "quod", "qui", "quae", "quam", "enim", "autem", "vero", "hoc", "id", "se", "sunt", "esse", "etiam", "tamen", "igitur", "ergo", "ita", "sicut", "quia", "nam", "velut"},
     "grc": {"και", "δε", "τε", "μεν", "γαρ", "ουν", "ο", "η", "το", "του", "της", "τω", "τη", "τον", "την", "οι", "αι", "τα", "των", "τοις", "ταις", "τους", "τας", "εν", "εις", "εκ", "εξ", "επι", "προς", "δια", "κατα", "περι", "υπο", "ου", "ουκ", "ουχ", "μη", "ως", "ει", "οτι", "αλλα", "αν", "αρα", "γε", "δη", "ειναι"},
@@ -48,6 +49,64 @@ _RAW_STOPWORDS = {
     "he": {"את", "של", "על", "אל", "מן", "עם", "כי", "לא", "אשר", "הוא", "היא", "הם", "זה", "זאת", "אלה", "כל", "גם", "או", "אם", "אבל", "רק", "כן", "לו", "לה", "בו", "בה", "בין", "אלא", "אין", "יש", "עוד", "אחר", "לפי", "כמו"},
 }
 _STOPWORDS: dict[str, set[str]] = {}
+
+_GMH_TO_DE_LEX = {
+    "got": "gott",
+    "gote": "gott",
+    "gotes": "gott",
+    "gotheit": "gottheit",
+    "sele": "seele",
+    "selen": "seele",
+    "geist": "geist",
+    "geiste": "geist",
+    "geistes": "geist",
+    "warheit": "wahrheit",
+    "vernunft": "vernunft",
+    "vernunst": "vernunft",
+    "bekantnisse": "erkenntnis",
+    "bekennen": "erkennen",
+    "minne": "liebe",
+    "einikeit": "einheit",
+    "einunge": "einheit",
+    "abegescheidenheit": "abgeschiedenheit",
+    "abgescheidenheit": "abgeschiedenheit",
+    "luter": "lauter",
+    "wille": "wille",
+    "willen": "wille",
+    "wesen": "wesen",
+    "wesene": "wesen",
+    "wesens": "wesen",
+    "bilde": "bild",
+    "bilte": "bild",
+    "kreatur": "kreatur",
+    "creatur": "kreatur",
+    "nature": "natur",
+    "ewikeit": "ewigkeit",
+    "ewicheit": "ewigkeit",
+    "zit": "zeit",
+    "zite": "zeit",
+    "tugent": "tugend",
+    "gnade": "gnade",
+    "genade": "gnade",
+    "liht": "licht",
+    "lieht": "licht",
+    "sun": "sohn",
+    "sune": "sohn",
+    "vater": "vater",
+    "mensche": "mensch",
+    "menschen": "mensch",
+    "werc": "werk",
+    "werke": "werk",
+    "worte": "wort",
+    "wortes": "wort",
+    "nihtes": "nichts",
+    "niht": "nichts",
+    "grunt": "grund",
+    "grunde": "grund",
+    "ursprunc": "ursprung",
+    "kraft": "kraft",
+    "krefte": "kraft",
+}
 
 _SENTENCE_END = re.compile(r"[.!?;؟؛·\u05C3]+[\"'»”’\)\]]*$")
 _ABBREV = re.compile(r"^(?:mr|mrs|dr|st|cf|ed|vol|ch|chap|bk|lib|cap|prop|art|q|a|p|pp|ff|etc|viz|i\.e|e\.g|d\.h|z\.b|u\.a|vgl|s|nr|no|fig|art)\.$", re.I)
@@ -119,6 +178,10 @@ def stem_token(norm: str, lang: str) -> str:
             for suf in ("ομενω", "ομενο", "ουσιν", "οντων", "οισιν", "εσθαι", "οντασ", "ων", "οσ", "ον", "ου", "οι", "ασ", "εσ", "ην", "ησ"):
                 if norm.endswith(suf) and len(norm) - len(suf) >= 3:
                     return norm[:-len(suf)]
+        elif lang == "gmh":
+            for suf in ("ungen", "unge", "heit", "keit", "icheit", "ikeit", "lich", "liche", "lichen", "en", "er", "es", "em", "et", "te", "e", "s"):
+                if norm.endswith(suf) and len(norm) - len(suf) >= 3:
+                    return norm[:-len(suf)]
         elif lang in ("de", "fr"):
             for suf in ("ungen", "heit", "keit", "isch", "ment", "tion", "ique", "en", "er", "es", "em", "e", "s"):
                 if norm.endswith(suf) and len(norm) - len(suf) >= 3:
@@ -173,11 +236,23 @@ class TerminologyIndex:
 
     def concepts_of(self, norm: str, stem: str, lang: str) -> set[str]:
         table = self.by_lang.get(lang)
-        if not table:
-            return set()
-        out = set(table.get(norm, ()))
-        if stem:
-            out.update(table.get(stem, ()))
+        out: set[str] = set()
+        if table:
+            out.update(table.get(norm, ()))
+            if stem:
+                out.update(table.get(stem, ()))
+        if lang == "gmh":
+            de_table = self.by_lang.get("de")
+            if de_table:
+                out.update(de_table.get(norm, ()))
+                if stem:
+                    out.update(de_table.get(stem, ()))
+                mapped = _GMH_TO_DE_LEX.get(norm) or _GMH_TO_DE_LEX.get(stem)
+                if mapped:
+                    out.update(de_table.get(mapped, ()))
+                    m_stem = stem_token(mapped, "de")
+                    if m_stem:
+                        out.update(de_table.get(m_stem, ()))
         return out
 
     def span_concepts(self, tokens: list[str], lang: str) -> set[str]:
@@ -837,6 +912,7 @@ def align_packs(
     *,
     quarantine_front_matter: bool = True,
     band_radius: int = 28,
+    anchored_sections: list[tuple[list[int], list[int]]] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     src_info = src_data["info"]
     tgt_info = tgt_data["info"]
@@ -849,77 +925,128 @@ def align_packs(
     tgt_feats = _build_passage_features(tgt_passages, tgt_lang, terms)
     coalesced_side: str | None = None
 
-    # Fast path: when >=75% of passages share unique, monotone *structural* refs
-    # (e.g. TEI section-XXXX or book.section IDs, never plain auto-numbered 1..N
-    # paragraphs from independent plain-text splits), lock directly onto those
-    # anchors and only run local DP on unmatched gaps.
-    structural_beads = _align_by_structural_refs(src_feats, tgt_feats)
-    if structural_beads is not None:
+    if anchored_sections is not None:
         src_off = 0
         tgt_off = 0
-        src_total_chars = max(1, sum(f["chars"] for f in src_feats))
-        tgt_total_chars = max(1, sum(f["chars"] for f in tgt_feats))
+        src_total_chars = max(1, sum(src_feats[i]["chars"] for s_idxs, _ in anchored_sections for i in s_idxs))
+        tgt_total_chars = max(1, sum(tgt_feats[j]["chars"] for _, t_idxs in anchored_sections for j in t_idxs))
         char_ratio = tgt_total_chars / src_total_chars
-        p_beads = structural_beads
+        p_beads: list[tuple[list[int], list[int], float]] = []
+        covered_src: set[int] = set()
+        covered_tgt: set[int] = set()
+        for s_idxs, t_idxs in anchored_sections:
+            s_valid = [i for i in s_idxs if 0 <= i < len(src_feats) and i not in covered_src]
+            t_valid = [j for j in t_idxs if 0 <= j < len(tgt_feats) and j not in covered_tgt]
+            if not s_valid or not t_valid:
+                continue
+            covered_src.update(s_valid)
+            covered_tgt.update(t_valid)
+            sub_s = [src_feats[i] for i in s_valid]
+            sub_t = [tgt_feats[j] for j in t_valid]
+            sec_ratio = max(1, sum(f["chars"] for f in sub_t)) / max(1, sum(f["chars"] for f in sub_s))
+            s_groups: list[list[int]] | None = None
+            t_groups: list[list[int]] | None = None
+            dp_s, dp_t = sub_s, sub_t
+            if min(len(sub_s), len(sub_t)) >= 1 and (max(len(sub_s), len(sub_t)) / min(len(sub_s), len(sub_t))) >= 1.6:
+                if len(sub_t) > len(sub_s):
+                    dp_t, t_groups = _coalesce_to_target_count(sub_t, sub_s)
+                    coalesced_side = "target"
+                else:
+                    dp_s, s_groups = _coalesce_to_target_count(sub_s, sub_t)
+                    coalesced_side = "source"
+            vecs_a = encoder.encode([f["text"] for f in dp_s]) if encoder.enabled and len(dp_s) > 1 and len(dp_t) > 1 else None
+            vecs_b = encoder.encode([f["text"] for f in dp_t]) if encoder.enabled and len(dp_s) > 1 and len(dp_t) > 1 else None
+            sec_beads = monotone_bead_dp(
+                dp_s,
+                dp_t,
+                ratio=sec_ratio,
+                band_radius=max(band_radius, abs(len(dp_s) - len(dp_t)) + 4),
+                allow_3_1=True,
+                vecs_a=vecs_a,
+                vecs_b=vecs_b,
+            )
+            for sa, sb, conf in sec_beads:
+                exp_a = [s_valid[k] for i in sa for k in (s_groups[i] if s_groups is not None else [i])]
+                exp_b = [t_valid[k] for j in sb for k in (t_groups[j] if t_groups is not None else [j])]
+                p_beads.append((exp_a, exp_b, conf))
+        for i in range(len(src_feats)):
+            if i not in covered_src:
+                p_beads.append(([i], [], 0.0))
+        for j in range(len(tgt_feats)):
+            if j not in covered_tgt:
+                p_beads.append(([], [j], 0.0))
     else:
-        # Quarantine unmatched editorial front matter if one side has an obvious translator preface
-        src_off = _detect_front_matter_offset(src_feats, src_lang) if quarantine_front_matter else 0
-        tgt_off = _detect_front_matter_offset(tgt_feats, tgt_lang) if quarantine_front_matter else 0
-        # Only quarantine if there is genuine asymmetry (don't strip both if both start with Preface)
-        if src_off > 0 and tgt_off > 0:
+        # Fast path: when >=75% of passages share unique, monotone *structural* refs
+        # (e.g. TEI section-XXXX or book.section IDs, never plain auto-numbered 1..N
+        # paragraphs from independent plain-text splits), lock directly onto those
+        # anchors and only run local DP on unmatched gaps.
+        structural_beads = _align_by_structural_refs(src_feats, tgt_feats)
+        if structural_beads is not None:
             src_off = 0
             tgt_off = 0
+            src_total_chars = max(1, sum(f["chars"] for f in src_feats))
+            tgt_total_chars = max(1, sum(f["chars"] for f in tgt_feats))
+            char_ratio = tgt_total_chars / src_total_chars
+            p_beads = structural_beads
+        else:
+            # Quarantine unmatched editorial front matter if one side has an obvious translator preface
+            src_off = _detect_front_matter_offset(src_feats, src_lang) if quarantine_front_matter else 0
+            tgt_off = _detect_front_matter_offset(tgt_feats, tgt_lang) if quarantine_front_matter else 0
+            # Only quarantine if there is genuine asymmetry (don't strip both if both start with Preface)
+            if src_off > 0 and tgt_off > 0:
+                src_off = 0
+                tgt_off = 0
 
-        src_body_feats = src_feats[src_off:]
-        tgt_body_feats = tgt_feats[tgt_off:]
+            src_body_feats = src_feats[src_off:]
+            tgt_body_feats = tgt_feats[tgt_off:]
 
-        src_total_chars = max(1, sum(f["chars"] for f in src_body_feats))
-        tgt_total_chars = max(1, sum(f["chars"] for f in tgt_body_feats))
-        char_ratio = tgt_total_chars / src_total_chars
+            src_total_chars = max(1, sum(f["chars"] for f in src_body_feats))
+            tgt_total_chars = max(1, sum(f["chars"] for f in tgt_body_feats))
+            char_ratio = tgt_total_chars / src_total_chars
 
-        n_src, n_tgt = len(src_body_feats), len(tgt_body_feats)
-        src_groups: list[list[int]] | None = None
-        tgt_groups: list[list[int]] | None = None
-        dp_src_feats = src_body_feats
-        dp_tgt_feats = tgt_body_feats
-        if min(n_src, n_tgt) >= 12 and (max(n_src, n_tgt) / min(n_src, n_tgt)) >= 1.6:
-            if n_tgt > n_src:
-                dp_tgt_feats, tgt_groups = _coalesce_to_target_count(tgt_body_feats, src_body_feats)
-                coalesced_side = "target"
-            else:
-                dp_src_feats, src_groups = _coalesce_to_target_count(src_body_feats, tgt_body_feats)
-                coalesced_side = "source"
+            n_src, n_tgt = len(src_body_feats), len(tgt_body_feats)
+            src_groups: list[list[int]] | None = None
+            tgt_groups: list[list[int]] | None = None
+            dp_src_feats = src_body_feats
+            dp_tgt_feats = tgt_body_feats
+            if min(n_src, n_tgt) >= 12 and (max(n_src, n_tgt) / min(n_src, n_tgt)) >= 1.6:
+                if n_tgt > n_src:
+                    dp_tgt_feats, tgt_groups = _coalesce_to_target_count(tgt_body_feats, src_body_feats)
+                    coalesced_side = "target"
+                else:
+                    dp_src_feats, src_groups = _coalesce_to_target_count(src_body_feats, tgt_body_feats)
+                    coalesced_side = "source"
 
-        vecs_a = encoder.encode([f["text"] for f in dp_src_feats]) if encoder.enabled else None
-        vecs_b = encoder.encode([f["text"] for f in dp_tgt_feats]) if encoder.enabled else None
+            vecs_a = encoder.encode([f["text"] for f in dp_src_feats]) if encoder.enabled else None
+            vecs_b = encoder.encode([f["text"] for f in dp_tgt_feats]) if encoder.enabled else None
 
-        # Stage 2: Passage alignment (paragraph granularity)
-        raw_p_beads = monotone_bead_dp(
-            dp_src_feats,
-            dp_tgt_feats,
-            ratio=char_ratio,
-            band_radius=band_radius,
-            allow_3_1=True,
-            vecs_a=vecs_a,
-            vecs_b=vecs_b,
-        )
-        p_beads = []
-        for i in range(src_off):
-            p_beads.append(([i], [], 0.0))
-        for j in range(tgt_off):
-            p_beads.append(([], [j], 0.0))
-        for sa, sb, conf in raw_p_beads:
-            exp_a = (
-                [k + src_off for i in sa for k in src_groups[i]]
-                if src_groups is not None
-                else [i + src_off for i in sa]
+            # Stage 2: Passage alignment (paragraph granularity)
+            raw_p_beads = monotone_bead_dp(
+                dp_src_feats,
+                dp_tgt_feats,
+                ratio=char_ratio,
+                band_radius=band_radius,
+                allow_3_1=True,
+                vecs_a=vecs_a,
+                vecs_b=vecs_b,
             )
-            exp_b = (
-                [k + tgt_off for j in sb for k in tgt_groups[j]]
-                if tgt_groups is not None
-                else [j + tgt_off for j in sb]
-            )
-            p_beads.append((exp_a, exp_b, conf))
+            p_beads = []
+            for i in range(src_off):
+                p_beads.append(([i], [], 0.0))
+            for j in range(tgt_off):
+                p_beads.append(([], [j], 0.0))
+            for sa, sb, conf in raw_p_beads:
+                exp_a = (
+                    [k + src_off for i in sa for k in src_groups[i]]
+                    if src_groups is not None
+                    else [i + src_off for i in sa]
+                )
+                exp_b = (
+                    [k + tgt_off for j in sb for k in tgt_groups[j]]
+                    if tgt_groups is not None
+                    else [j + tgt_off for j in sb]
+                )
+                p_beads.append((exp_a, exp_b, conf))
 
     units: list[dict[str, Any]] = []
     p_seq = 0
