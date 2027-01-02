@@ -353,7 +353,10 @@ class _PredictionState extends State<_Prediction> {
     final shelf = ShelfScope.of(context);
     final model = widget.model;
     final ready = shelf.installedModels.contains(model.id);
-    final tokens = !ready ? null : (_document?['tokens'] as List<Object?>?)?.cast<Json>();
+    final tokens = !ready
+        ? null
+        : shelf.arabicDisplayTokens(_document) ??
+              (_document?['tokens'] as List<Object?>?)?.cast<Json>();
     final aligned = tokens == null ? null : (_edition?['tokens'] as List?)?.cast<Json>();
     final selected = aligned == null ? null : _selected(aligned);
     final compact =

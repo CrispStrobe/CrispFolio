@@ -84,7 +84,16 @@ function rankEdition(engine, call, tokens, rows) {
     // ccall copies UTF-8 strings onto the 4 MiB Wasm stack.
     if (size + row[3].length > 512 * 1024 || span.length >= 256) flush();
     size += row[3].length;
-    span.push({text: token.text, upos: token.pos, analyses: forms});
+    // Mirror the native first pass for bare lexical words. Prefer a faithful
+    // analysis with the model's class, keeping the edition indices stable.
+    const entry = {text: token.text, upos: token.pos, analyses: forms};
+    if (['NOUN', 'VERB', 'ADJ'].includes(token.pos)) {
+      const pos = token.pos.toLowerCase();
+      const selected = forms.findIndex(form =>
+        form.pos === pos && form.diac.replace(/[\u064b-\u0652\u0670]/gu, '') === token.text);
+      if (selected >= 0) entry.selected = selected;
+    }
+    span.push(entry);
     words.push(token);
   }
   flush();
