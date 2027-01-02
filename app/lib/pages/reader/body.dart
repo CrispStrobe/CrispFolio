@@ -1918,13 +1918,41 @@ class _ReaderState extends State<_Reader> {
             ),
           ],
           if (_info.references == 'bible' && _pack.passageCount > 0)
-            for (final ref
-                in athanasiusLinks[_pack.refs[controller.current.value]] ?? const <String>[])
+            if (athanasiusLinks[_pack.refs[controller.current.value]] case final links?)
               (
                 Icons.history_edu,
-                'Athanasius · ${ref.startsWith('xi.') ? 'On Luke 10:22' : 'Defence of Dionysius'}'
-                    '\nNPNF II.4 · $ref',
-                () => unawaited(openReader(context, 'church.npnf2-04', ref: ref)),
+                'Athanasius · NPNF II.4 (${links.length})',
+                () async {
+                  final pack = _pack;
+                  final verse = pack.refs[controller.current.value];
+                  final ref = await showDialog<String>(
+                    context: context,
+                    builder: (context) => AlertDialog(
+                      title: Text('Athanasius · $verse'),
+                      content: SingleChildScrollView(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            for (final (work, target, preview) in links)
+                              ListTile(
+                                title: Text('$work · $target'),
+                                subtitle: Text(preview),
+                                onTap: () => Navigator.pop(context, target),
+                              ),
+                          ],
+                        ),
+                      ),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(context),
+                          child: Text(tr('Close')),
+                        ),
+                      ],
+                    ),
+                  );
+                  if (!context.mounted || ref == null || !identical(pack, _pack)) return;
+                  await openReader(context, 'church.npnf2-04', ref: ref);
+                },
               ),
           if (_info.id == 'church.npnf2-14')
             (
@@ -2089,6 +2117,30 @@ class _ReaderState extends State<_Reader> {
           (Icons.hub_outlined, tr('Schema & graph'), openCorpusGraph),
           (Icons.fact_check_outlined, tr('Check text & expand edition'), openScreen),
           if (canCol) (Icons.compare_outlined, tr('Collate with witness'), openCollate),
+          if (_pack.passageCount > 0)
+            (
+              Icons.compare_arrows,
+              'Possible parallels',
+              () {
+                final search = _EchoSearch(shelf, _pack, controller.current.value);
+                unawaited(Navigator.push(context, MaterialPageRoute<void>(builder: (_) => search)));
+              },
+            ),
+          if (_pack.passageCount > 0)
+            (
+              Icons.translate,
+              'Across languages',
+              () {
+                final search = _AcrossLanguages(shelf, _pack, controller.current.value);
+                unawaited(Navigator.push(context, MaterialPageRoute<void>(builder: (_) => search)));
+              },
+            ),
+          if (canCite && _pack.passageCount > 0 && canBeCited(_info))
+            (
+              Icons.history_edu,
+              tr('Cited by'),
+              () => unawaited(_showSharedCitations(context, shelf, _pack, controller.current.value)),
+            ),
           if (canCite) (Icons.format_quote_outlined, tr('Inline citations'), openCitations),
         ],
         [

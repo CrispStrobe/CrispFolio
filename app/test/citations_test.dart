@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/pages/citations_page.dart';
 import 'package:crispfolio/parts/citations.dart';
@@ -5,6 +7,7 @@ import 'package:crispfolio/parts/passage_text.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
+import 'package:folio_tools/folio_tools.dart' show MeaningIndex, finishedModel;
 import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
@@ -78,6 +81,68 @@ Future<void> openAquinas(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('across languages ranks a different reference and opens it', (tester) async {
+    final shelf = await shelfWith([
+      _packFromPassages(
+        id: 'aquinas-st',
+        title: 'Summa Theologiae',
+        language: 'la',
+        references: 'plain',
+        passages: const [('1', 'Lux in tenebris lucet semper.'), ('2', 'Via per silvam ducit.')],
+      ),
+      _packFromPassages(
+        id: 'english',
+        title: 'English witness',
+        language: 'en',
+        references: 'plain',
+        passages: const [('1', 'A path through the wood.'), ('9', 'Light shines in the darkness.')],
+      ),
+    ]);
+    for (final id in ['aquinas-st', 'english']) {
+      final index = MeaningIndex(await shelf.open(id), finishedModel);
+      for (final n in (id == 'english' ? [1, 0] : [0, 1])) {
+        index.add(Float32List.fromList(n == 0 ? [1, 0] : [0, 1]));
+      }
+      await shelf.writeDirections(id, finishedModel, index.bytes);
+    }
+    await show(tester, shelf, desktop);
+    await openAquinas(tester);
+    await tester.tap(find.byTooltip('Menu'));
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Across languages'));
+    expect(find.text('English witness · 1'), findsNothing);
+    await tapVisible(tester, find.text('English witness · 9'));
+    expect(find.text('English witness'), findsAtLeastNWidgets(1));
+  });
+
+  testWidgets('a displayed citation leads to another citing work and a wording match', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      ..._citationLibrary(),
+      _packFromPassages(
+        id: 'other-la',
+        title: 'Second witness',
+        language: 'la',
+        references: 'plain',
+        passages: const [
+          ('8', 'Ut dicit Apostolus Rom. 5, 12 et Philosophus Arist. Metaph. IV 2 et Gen. 99, 1.'),
+        ],
+      ),
+    ]);
+    await show(tester, shelf, desktop);
+    await openAquinas(tester);
+    await tapVisible(tester, find.text('Cited by · Rom. 5, 12'));
+    expect(find.text('Second witness'), findsOneWidget);
+    await tapVisible(tester, find.text('Close'));
+    await tester.tap(find.byTooltip('Menu'));
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Possible parallels'));
+    expect(find.textContaining('Shared wording · Second witness'), findsOneWidget);
+    await tapVisible(tester, find.textContaining('Shared wording · Second witness'));
+    expect(find.text('Second witness'), findsAtLeastNWidgets(1));
+  });
+
   testWidgets('verified inline citations are underlined and jump to target passage on tap', (
     tester,
   ) async {
