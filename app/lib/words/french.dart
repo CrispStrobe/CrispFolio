@@ -1,5 +1,22 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Reception workbench": "Étude de la réception",
+  "Cross-Tradition Reception Workbench": "Étude de la réception entre traditions",
+  "Export graph": "Exporter le graphe",
+  "Filter by Quran verse (e.g. 112:1, 5:32, 18:10; empty = all)":
+      "Filtrer par verset du Coran (p. ex. 112:1, 5:32, 18:10). Laisser vide pour tout afficher.",
+  "All relations": "Toutes les relations",
+  "All strata": "Toutes les strates chronologiques",
+  "Methodological guardrails": "Précautions méthodologiques",
+  "Typed intertextual edges": "Relations intertextuelles par type",
+  "Layer 2: Comparative Semitic Cognate Aligner":
+      "Niveau 2 · Comparer les mots apparentés des langues sémitiques",
+  "Passage A": "Passage A",
+  "Passage B": "Passage B",
+  "Import local TUK TEI / Sefaria / BIBLINDEX links":
+      "Importer des liens locaux de TUK TEI, Sefaria ou BIBLINDEX",
+  "Paste TEI-XML, CSV, or JSON payload": "Coller des données TEI-XML, CSV ou JSON",
+  "Merge into live graph": "Fusionner avec le graphe actuel",
   'Context and wording': 'Contexte et formulation',
   'Similarity only': 'Similarité seule',
   "Landmark digitized codices (IIIF)": "Grands codex numérisés (IIIF)",

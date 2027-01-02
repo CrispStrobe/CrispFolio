@@ -3,6 +3,26 @@ import 'package:folio_core/folio_core.dart' show storeBuild;
 /// Titles and editions of the works in the catalogue, in French. They are looked
 /// up as a whole, so that the titles of other texts stay as they are.
 const frenchTitles = {
+  "Demonstration 1: On Faith (Syriac)": "Exposé 1 sur la foi (syriaque)",
+  "Demonstration 3: On Fasting (Syriac)": "Exposé 3 sur le jeûne (syriaque)",
+  "Demonstration 17: On the Messiah (Syriac)": "Exposé 17 sur le Messie (syriaque)",
+  "Demonstration 22: On Death and the Last Times (Syriac)":
+      "Exposé 22 sur la mort et la fin des temps (syriaque)",
+  "Narsai: Homily on Jonah (Syriac)": "Homélie de Narsaï sur Jonas (syriaque)",
+  "Narsai: Homily on Creation I (Syriac)": "Première homélie de Narsaï sur la création (syriaque)",
+  "Narsai: Homily on the Flood (Syriac)": "Homélie de Narsaï sur le Déluge (syriaque)",
+  "Narsai: Homily on the Miracles of Moses (Syriac)":
+      "Homélie de Narsaï sur les miracles de Moïse (syriaque)",
+  "Peshitta Gospel of Matthew (Syriac)": "Évangile selon Matthieu dans la Peshitta (syriaque)",
+  "Narsai: Homily on David and Saul (Syriac)": "Homélie de Narsaï sur David et Saül (syriaque)",
+  "Narsai: Homily on Solomon (Syriac)": "Homélie de Narsaï sur Salomon (syriaque)",
+  "Narsai: Homily on the Three Children (Syriac)":
+      "Homélie de Narsaï sur les trois jeunes gens (syriaque)",
+  "Peshitta Gospel of Luke (Syriac)": "Évangile selon Luc dans la Peshitta (syriaque)",
+  "Ephrem the Syrian: Hymns on Nisibis 46 (Syriac)":
+      "Éphrem le Syrien, hymne 46 sur Nisibe (syriaque)",
+  "Ephrem the Syrian: Hymns on the Nativity 2 (Syriac)":
+      "Éphrem le Syrien, hymne 2 sur la Nativité (syriaque)",
   'Radak · Sefer HaShorashim (ספר השרשים)':
       'Radak · Sefer HaShorashim (ספר השרשים, Livre des racines)',
   'Berlin 1847 · Sefaria Public Domain digitization · 2,101 entries':

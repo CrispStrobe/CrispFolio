@@ -236,6 +236,14 @@ void main() {
             entry.info().notes.isNotEmpty &&
             entry.info().edition?.startsWith('OpenITI · ') == true)
           entry.info().edition!,
+      // Retain the corpus name and Syriaca identifier as printed in the edition.
+      for (final entry in catalogue)
+        if (entry.ticket.startsWith('syriac-') &&
+            entry.info().edition?.startsWith(
+                  'Oxford–BYU Digital Syriac Corpus · http://syriaca.org/work/',
+                ) ==
+                true)
+          entry.info().edition!,
       'Muir 1894', 'Lane-Poole 1882', 'Redhouse 1881',
       'Novum Testamentum Graece', 'Novum Testamentum Graece 1904', 'Biblia Hebraica', //
       'Septuaginta', 'Open Scriptures Hebrew Lexicon', 'OdeNet, Offenes Deutsches Wordnet',

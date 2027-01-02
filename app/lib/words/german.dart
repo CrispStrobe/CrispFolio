@@ -1,5 +1,22 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Reception workbench": "Rezeptionsgeschichte",
+  "Cross-Tradition Reception Workbench": "Rezeption zwischen den Traditionen",
+  "Export graph": "Graph exportieren",
+  "Filter by Quran verse (e.g. 112:1, 5:32, 18:10; empty = all)":
+      "Nach Koranvers filtern (z. B. 112:1, 5:32, 18:10). Leer lassen für alle Verse.",
+  "All relations": "Alle Beziehungen",
+  "All strata": "Alle Zeitschichten",
+  "Methodological guardrails": "Methodische Hinweise",
+  "Typed intertextual edges": "Textbezüge nach Art",
+  "Layer 2: Comparative Semitic Cognate Aligner":
+      "Ebene 2 · Semitische Wortverwandtschaften vergleichen",
+  "Passage A": "Textstelle A",
+  "Passage B": "Textstelle B",
+  "Import local TUK TEI / Sefaria / BIBLINDEX links":
+      "Lokale Verknüpfungen aus TUK TEI, Sefaria oder BIBLINDEX importieren",
+  "Paste TEI-XML, CSV, or JSON payload": "TEI-XML, CSV oder JSON einfügen",
+  "Merge into live graph": "In den aktuellen Graphen übernehmen",
   'Context and wording': 'Kontext und Wortlaut',
   'Similarity only': 'Nur Ähnlichkeit',
   "Landmark digitized codices (IIIF)": "Bedeutende digitalisierte Kodizes (IIIF)",
