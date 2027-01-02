@@ -1,0 +1,152 @@
+{
+  "referenceStatus": "Provisional image-only agent reference. First five body rows, not a whole-page scholarly transcription.",
+  "totalBodyLines": 642,
+  "suppliedLines": 58,
+  "scoreableCharacters": 5049,
+  "totals": {
+    "diplomatic": 501,
+    "consensus": 501,
+    "diplomaticLongSFold": 340,
+    "consensusLongSFold": 340,
+    "lines": 54
+  },
+  "cer": {
+    "diplomatic": 0.0992275698158051,
+    "consensus": 0.0992275698158051,
+    "diplomaticLongSFold": 0.06734006734006734,
+    "consensusLongSFold": 0.06734006734006734
+  },
+  "pages": {
+    "dux-1520-031": {
+      "lines": 5,
+      "characters": 481,
+      "diplomatic": 34,
+      "diplomaticLongSFold": 19,
+      "consensus": 34,
+      "consensusLongSFold": 19
+    },
+    "dux-1520-045": {
+      "lines": 4,
+      "characters": 417,
+      "diplomatic": 52,
+      "diplomaticLongSFold": 36,
+      "consensus": 52,
+      "consensusLongSFold": 36
+    },
+    "dux-1520-057": {
+      "lines": 5,
+      "characters": 470,
+      "diplomatic": 46,
+      "diplomaticLongSFold": 31,
+      "consensus": 46,
+      "consensusLongSFold": 31
+    },
+    "dux-1520-074": {
+      "lines": 4,
+      "characters": 319,
+      "diplomatic": 26,
+      "diplomaticLongSFold": 12,
+      "consensus": 26,
+      "consensusLongSFold": 12
+    },
+    "dux-1520-085": {
+      "lines": 5,
+      "characters": 499,
+      "diplomatic": 109,
+      "diplomaticLongSFold": 96,
+      "consensus": 109,
+      "consensusLongSFold": 96
+    },
+    "dux-1520-100": {
+      "lines": 5,
+      "characters": 443,
+      "diplomatic": 30,
+      "diplomaticLongSFold": 19,
+      "consensus": 30,
+      "consensusLongSFold": 19
+    },
+    "dux-1520-115": {
+      "lines": 4,
+      "characters": 358,
+      "diplomatic": 28,
+      "diplomaticLongSFold": 15,
+      "consensus": 28,
+      "consensusLongSFold": 15
+    },
+    "dux-1520-133": {
+      "lines": 4,
+      "characters": 380,
+      "diplomatic": 52,
+      "diplomaticLongSFold": 43,
+      "consensus": 52,
+      "consensusLongSFold": 43
+    },
+    "dux-1520-153": {
+      "lines": 5,
+      "characters": 468,
+      "diplomatic": 35,
+      "diplomaticLongSFold": 21,
+      "consensus": 35,
+      "consensusLongSFold": 21
+    },
+    "dux-1520-158": {
+      "lines": 4,
+      "characters": 379,
+      "diplomatic": 29,
+      "diplomaticLongSFold": 10,
+      "consensus": 29,
+      "consensusLongSFold": 10
+    },
+    "dux-1520-197": {
+      "lines": 5,
+      "characters": 467,
+      "diplomatic": 43,
+      "diplomaticLongSFold": 31,
+      "consensus": 43,
+      "consensusLongSFold": 31
+    },
+    "dux-1520-225": {
+      "lines": 4,
+      "characters": 368,
+      "diplomatic": 17,
+      "diplomaticLongSFold": 7,
+      "consensus": 17,
+      "consensusLongSFold": 7
+    }
+  },
+  "joins": {
+    "v2": {
+      "tn": 31,
+      "tp": 14,
+      "fn": 7,
+      "fp": 1
+    },
+    "canine": {
+      "tn": 25,
+      "fp": 7,
+      "tp": 20,
+      "fn": 1
+    }
+  },
+  "expansions": {
+    "annotated": 8
+  },
+  "observedLayoutOmissions": [
+    {
+      "group": "dux-1520-045",
+      "beforeSourceRef": "47.1",
+      "text": "sunt ab eo removenda: non qꝙ attribuetur ei aliquid non additum super substantiam eius: vel qꝙ id",
+      "unclear": false,
+      "source": "https://www.digitale-sammlungen.de/en/view/bsb10140241?page=47",
+      "reason": "Image shows a body line that the published layout classified outside MainZone."
+    },
+    {
+      "group": "dux-1520-225",
+      "beforeSourceRef": "227.1",
+      "text": "est qꝙ probat ea quæ recipimus ex lege, ex ipsis potentiis animalibus. Quicquid autem invenietis",
+      "unclear": false,
+      "source": "https://www.digitale-sammlungen.de/en/view/bsb10140241?page=227",
+      "reason": "Image shows a body line that the published layout classified outside MainZone."
+    }
+  ]
+}
