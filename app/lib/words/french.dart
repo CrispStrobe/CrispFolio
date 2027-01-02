@@ -1,5 +1,7 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  'OpenITI AOCP / MAKHZAN classical Arabic & Persian print/lithograph HTR; use baseline line crops and verify CER against held-out tafsir/print pages.': 'OpenITI AOCP / MAKHZAN pour les imprimés et lithographies classiques en arabe et en persan. Découper les lignes selon leur ligne de base et vérifier le taux d’erreur sur des pages de tafsīr et des imprimés réservés au test.',
+  'OpenITI MAKHZAN manuscript HTR benchmark & Kraken baseline pipeline (Naskh/Maghribi; early Hijazi/Kufic rasm transcription remains experimental/needs_review).': 'OpenITI MAKHZAN pour la reconnaissance des manuscrits et les lignes de base Kraken (naskh et maghrébin). La transcription du rasm ancien en hijazi et en coufique reste expérimentale et demande une vérification.',
   "Reception workbench": "Étude de la réception",
   "Cross-Tradition Reception Workbench": "Étude de la réception entre traditions",
   "Export graph": "Exporter le graphe",
