@@ -8,7 +8,7 @@ Pack _pack(String id, String lang, List<(String ref, String text)> passages) {
       id: id,
       title: id,
       language: lang,
-      licence: Licence.parse('LicenseRef-Public-Domain'),
+      licence: Licence.parse('LicenseRef-Unknown'),
       attribution: 'Ed. $id',
       source: 'test',
       references: 'numbers',
@@ -24,7 +24,7 @@ Pack _pack(String id, String lang, List<(String ref, String text)> passages) {
   return Pack.open(b.build());
 }
 
-/// Input: thiagobodruk/bible json/en_kjv.json. Matthew/Luke parallels
+/// Input: thiagobodruk/bible JSON with optional --lang=grc. Matthew/Luke parallels
 /// are retrieval probes, not assertions about literary dependence.
 /// The second half is reserved for checking changes after tuning.
 const pairs = [
@@ -52,16 +52,19 @@ const pairs = [
 
 void main(List<String> args) {
   final books = jsonDecode(File(args.first).readAsStringSync()) as List;
-  final matt = books[39]['chapters'] as List;
-  final luke = books[41]['chapters'] as List;
-  final queries = _pack('Matthew', 'en', [
+  final lang = args.where((a) => a.startsWith('--lang=')).firstOrNull?.substring(7) ?? 'en';
+  List chapters(Set<String> ids) =>
+      books.singleWhere((b) => ids.contains(b['abbrev']))['chapters'] as List;
+  final matt = chapters({'mt'});
+  final luke = chapters({'lk', 'lc'});
+  final queries = _pack('Matthew', lang, [
     for (final (ref, _) in pairs)
       (
         ref,
         matt[int.parse(ref.split('.').first) - 1][int.parse(ref.split('.').last) - 1] as String,
       ),
   ]);
-  final targets = _pack('Luke', 'en', [
+  final targets = _pack('Luke', lang, [
     for (final (c, chapter) in luke.indexed)
       for (final (v, text) in (chapter as List).indexed) ('${c + 1}.${v + 1}', text as String),
   ]);
