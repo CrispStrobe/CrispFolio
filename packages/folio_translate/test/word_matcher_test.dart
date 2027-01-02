@@ -3,13 +3,37 @@ import 'dart:typed_data';
 import 'package:folio_core/folio_core.dart' show Sentence;
 import 'package:folio_translate/folio_translate.dart';
 import 'package:folio_translate/src/byte_pieces.dart';
+import 'package:folio_translate/src/word_cutter.dart';
 import 'package:test/test.dart';
 
+import 'random_gguf.dart';
 import 'tiny_roberta.dart';
 
 void main() {
   Sentence sentence(List<String> words, [List<String>? gaps]) =>
       (words: words, gaps: gaps ?? List.filled(words.length, ' '));
+
+  test('CrispEmbed Unigram word alignment accepts scores without token types', () {
+    final file = GgufFile(
+      gguf({
+        'tokenizer.ggml.type': 2,
+        'tokenizer.ggml.bos_token_id': 0,
+        'tokenizer.ggml.padding_token_id': 1,
+        'tokenizer.ggml.eos_token_id': 2,
+        'tokenizer.ggml.unknown_token_id': 3,
+        'tokenizer.ggml.tokens': ['<s>', '<pad>', '</s>', '<unk>', '▁ὁ', '▁παῖ', 'ς', '▁παῖς'],
+        'tokenizer.ggml.scores': <double>[0, 0, 0, 0, -2, -3, -1, -6],
+      }, {}),
+    );
+    final cut = wordCutter(file);
+    expect(cut('ὁ'), [4]);
+    expect(cut('παῖς'), [5, 6]);
+    expect(cut('ξ'), [3]);
+    file.values['tokenizer.ggml.type'] = 1;
+    expect(() => wordCutter(file), throwsFormatException);
+    file.values['tokenizer.ggml.token_type'] = [3, 3, 3, 2, 1, 3, 1, 1];
+    expect(wordCutter(file)('παῖς'), [7]);
+  });
 
   group('a RoBERTa model', () {
     late Uint8List file;
