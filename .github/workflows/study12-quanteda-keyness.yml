@@ -1,5 +1,6 @@
 name: STUDY-12 quanteda keyness reference
 on:
+  workflow_call:
   workflow_dispatch:
   pull_request:
     paths:

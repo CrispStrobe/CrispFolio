@@ -1,0 +1,105 @@
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from scientific_validation_report import LANES, build, markdown, panel_stats, strict_json
+
+
+class ReportTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.commit = "a" * 40
+        self.statuses = {lane: "success" if lane in {"cqp", "quanteda", "paired_scale"}
+                         else "skipped" for lane in LANES}
+        self.put("study12-cqp-reference/receipt.json", {"passed": True, "cases": [{"passed": True}]})
+        self.put("study12-cqp-reference/study19-window-receipt.json", {"passed": True})
+        self.put("study12-quanteda-keyness/study17-historical-receipt.json", {"passed": True})
+        self.put("study12-quanteda-keyness/study19-multilingual-receipt.json", {"passed": True})
+        (self.root / "study12-quanteda-keyness/keyness.csv").write_text(
+            "case_id,target,feature,passed\nc1,a,word,TRUE\n", encoding="utf-8")
+        for side in ("baseline", "candidate"):
+            self.put(f"study14-paired-scale/{side}.json", {"example": side})
+        metric = {"baseline": 2, "candidate": 3, "review": False}
+        keys = ("cold_index_ms", "warm_index_ms", "first_hit_p95_ms", "full_query_p95_ms",
+                "peak_rss_bytes", "index_bytes")
+        self.pair = {"passed": True, "candidate_commit": self.commit, "baseline_commit": "b" * 40,
+                     "scales": [100000, 1000000],
+                     "tiers": [{"tokens": n, "metrics": {k: metric for k in keys}}
+                               for n in (100000, 1000000)]}
+        for side in ("baseline", "candidate"):
+            self.pair[f"{side}_receipt_sha256"] = hashlib.sha256(
+                (self.root / f"study14-paired-scale/{side}.json").read_bytes()).hexdigest()
+        self.put("study14-paired-scale/comparison.json", self.pair)
+
+    def put(self, name, value):
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(value), encoding="utf-8")
+
+    def report(self, suite="weekly"):
+        return build(self.root, self.statuses, suite, self.commit, "https://example.test/run/1")
+
+    def test_weekly_selects_exact_evidence(self):
+        r = self.report()
+        self.assertTrue(r["passed"])
+        self.assertEqual(r["lanes"]["grammar"]["status"], "not_requested")
+        self.assertEqual(r["lanes"]["quanteda"]["measurements"]["keyness_comparisons"], 1)
+        self.assertEqual(len(r["lanes"]["paired_scale"]["evidence"]), 3)
+        self.assertIn(self.commit, markdown(r))
+
+    def test_failed_or_skipped_required_job_fails(self):
+        for status in ("failure", "skipped", "cancelled"):
+            self.statuses["cqp"] = status
+            r = self.report()
+            self.assertFalse(r["passed"])
+            self.assertEqual(r["lanes"]["cqp"]["status"], "not_verified")
+
+    def test_missing_and_duplicate_receipts_fail(self):
+        f = self.root / "study12-cqp-reference/receipt.json"
+        f.unlink()
+        self.assertFalse(self.report()["passed"])
+        self.put("study12-cqp-reference/receipt.json", {"passed": True, "cases": [{"passed": True}]})
+        self.put("study12-cqp-reference/repeated/receipt.json", {"passed": True})
+        self.assertFalse(self.report()["passed"])
+
+    def test_stale_or_tampered_scale_rejected(self):
+        self.pair["candidate_commit"] = "c" * 40
+        self.put("study14-paired-scale/comparison.json", self.pair)
+        self.assertFalse(self.report()["passed"])
+        self.pair["candidate_commit"] = self.commit
+        self.put("study14-paired-scale/comparison.json", self.pair)
+        self.put("study14-paired-scale/candidate.json", {"tampered": True})
+        self.assertFalse(self.report()["passed"])
+
+    def test_extended_not_green_with_weekly_evidence(self):
+        self.assertFalse(self.report("monthly")["passed"])
+        self.assertFalse(self.report("release")["passed"])
+
+    def test_strict_json(self):
+        for bad in ('{"key":1,"key":2}', '{"x":NaN}'):
+            with self.assertRaises(ValueError):
+                strict_json(bad)
+
+    def test_panel_only_reports_workload_not_precision(self):
+        panel = {"protocol": "study19-blind-review-v1", "panel_id": "p",
+                 "pairs": [{"pair_id": "one"}]}
+        template = {"protocol": panel["protocol"], "panel_id": "p",
+                    "judgments": [{"pair_id": "one", "label": None, "reason": ""}]}
+        report = panel_stats(panel, template)
+        self.assertIsNone(report["human_precision"])
+        self.assertEqual(report["human_first_pass_judgments_required"], 2)
+        template["judgments"][0]["label"] = "relevant"
+        with self.assertRaises(ValueError):
+            panel_stats(panel, template)
+
+    def test_no_arbitrary_artifact_contents(self):
+        self.put("study12-cqp-reference/private-data.json", {"text": "PRIVATE TEXT"})
+        self.assertNotIn("PRIVATE TEXT", json.dumps(self.report()))
+
+
+if __name__ == "__main__":
+    unittest.main()
