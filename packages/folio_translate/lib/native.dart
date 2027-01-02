@@ -452,16 +452,16 @@ class NativeMatcher implements Closeable {
   /// After how long without work the model leaves the memory.
   final Duration idle;
 
-  late final _worker = _NativeWorker(_work, (library, model, threads, idle, matching));
+  late final _worker = _NativeWorker(_work, (library, model, threads, idle));
 
   /// Frees the native session and shuts down the worker isolate.
   @override
   Future<void> close() => _worker.close();
 
   /// See [WordMatcher.judge].
-  Stream<Float32List> judge(List<SentencePair> pairs) async* {
+  Stream<Float32List> judge(List<SentencePair> pairs, {WordMatching? matching}) async* {
     for (final pair in pairs) {
-      final answer = await _worker.call(pair);
+      final answer = await _worker.call((pair, matching ?? this.matching));
       if (answer is! Float32List) throw FormatException('${(answer as List).first}');
       yield answer;
     }
@@ -469,8 +469,7 @@ class NativeMatcher implements Closeable {
 
   static Future<void> _work((SendPort, Object) init) async {
     final (handshake, config) = init;
-    final (library, model, threads, idle, matching) =
-        config as (String, String, int, Duration, WordMatching);
+    final (library, model, threads, idle) = config as (String, String, int, Duration);
     final DynamicLibrary code;
     try {
       code = DynamicLibrary.open(library);
@@ -548,16 +547,16 @@ class NativeMatcher implements Closeable {
       );
     });
 
-    await _serve<SentencePair>(
+    await _serve<(SentencePair, WordMatching)>(
       handshake,
       idle,
       model: model,
       open: () => using((arena) => open(model.toNativeUtf8(allocator: arena), threads)),
       close: closeSession,
-      answer: (session, pair) => WordMatcher.compareWords(
-        read(session, pair.source),
-        read(session, pair.target),
-        matching: matching,
+      answer: (session, request) => WordMatcher.compareWords(
+        read(session, request.$1.source),
+        read(session, request.$1.target),
+        matching: request.$2,
       ),
     );
   }

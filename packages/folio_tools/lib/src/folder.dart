@@ -413,9 +413,9 @@ class FolderLibrary
     final path = modelFile(model.id).path, processors = Platform.numberOfProcessors;
     if (matchingLibrary case final library?) {
       final matcher = _matchers[model.id] ??= NativeMatcher(library, path, threads: _nativeThreads);
-      return matcher.judge(pairs);
+      return matcher.judge(pairs, matching: model.matching);
     }
-    return matchWords(path, pairs, workers: processors.clamp(1, 4));
+    return matchWords(path, pairs, workers: processors.clamp(1, 4), matching: model.matching);
   }
 
   @override
