@@ -309,6 +309,66 @@ class MeaningIndex {
         .toList();
   }
 
+  /// Two views of one retrieval. Raw scores are preserved in both so that
+  /// evidence from neighbouring passages never changes the similarity cutoff.
+  ({List<MeaningHit> semantic, List<MeaningHit> contextual}) crossLanguageRankings(
+    int passage,
+    MeaningIndex target, {
+    int limit = 5,
+    double minimum = 0,
+  }) {
+    if (limit <= 0) return (semantic: const [], contextual: const []);
+    final candidates = crossLanguageHits(passage, target, limit: max(150, limit), minimum: minimum);
+    final semantic = candidates.take(limit).toList();
+    if (candidates.length < 2) return (semantic: semantic, contextual: semantic);
+
+    // Find a likely counterpart without assuming aligned editions. Allow a
+    // one-passage shift on either side for differing paragraph boundaries.
+    final support = <int, double>{};
+    for (final step in [-1, 1]) {
+      final next = passage + step;
+      if (next < 0 || next >= pack.passageCount) continue;
+      final neighbour = direction(pack.start(next), pack.end(next));
+      if (neighbour == null) continue;
+      final wanted = {
+        for (final h in candidates)
+          for (final d in [1, 2]) h.passage + d * step,
+      };
+      final scores = {
+        for (final hit in target.nearest(neighbour, limit: wanted.length, where: wanted.contains))
+          if (hit.score > 0.22) hit.passage: hit.score,
+      };
+      for (final h in candidates) {
+        final p = h.passage;
+        support[p] = (support[p] ?? 0) + max(scores[p + step] ?? 0.0, scores[p + 2 * step] ?? 0.0);
+      }
+    }
+    double contextualScore(MeaningHit hit) => hit.score + 0.25 * (support[hit.passage] ?? 0);
+    final anchor = candidates.reduce((a, b) => contextualScore(a) >= contextualScore(b) ? a : b);
+
+    // Compare wording within the target language only. Keep the original
+    // similarity as the public score and apply the minimum before reranking.
+    Set<String> terms(MeaningHit hit) => fold(
+      target.pack.text(hit.start, hit.end),
+      target.pack.info.language,
+    ).split(_echoBreaks).where((w) => w.length >= 4).toSet();
+    final base = terms(anchor);
+    if (base.isEmpty) return (semantic: semantic, contextual: semantic);
+    final ranks = <int, double>{};
+    for (final h in candidates) {
+      final words = terms(h);
+      final overlap = 2 * base.intersection(words).length / (1 + base.length + words.length);
+      ranks[h.passage] = h.score + 0.6 * overlap;
+    }
+    candidates.sort((a, b) {
+      final cmp = ranks[b.passage]!.compareTo(ranks[a.passage]!);
+      return cmp == 0 ? a.passage.compareTo(b.passage) : cmp;
+    });
+    return (semantic: semantic, contextual: candidates.take(limit).toList());
+  }
+
+  static final _echoBreaks = RegExp(r'[^\p{L}]+', unicode: true);
+
   /// The passages closest to [direction], each at most once.
   List<MeaningHit> nearest(Float32List direction, {int limit = 20, bool Function(int)? where}) {
     _prepareRowNorms();
