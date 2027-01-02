@@ -9,7 +9,7 @@ import 'standoff_alignment_store.dart';
 
 /// Pinned immutable Hugging Face dataset commit in `cstr/crispfolio-sources`
 /// for the verified stand-off alignment catalog (`alignments/index.json`).
-const defaultStandoffCatalogRevision = '358cf209a792e48dbe96263451fc20ffc03a2cad';
+const defaultStandoffCatalogRevision = '809484de90680852d785712daad588db377c546f';
 
 /// Relative path of the stand-off alignment catalog index within the dataset.
 const defaultStandoffCatalogIndexPath = 'alignments/index.json';
