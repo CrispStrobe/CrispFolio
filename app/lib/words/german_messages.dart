@@ -43,7 +43,7 @@ const germanMessages = {
   "Low motif rarity ({0}) on \"{1}\". Risk of parallelomania: verify distinctive vocabulary or narrative detail beyond common monotheistic tropes.": "Das Motiv „{1}“ ist verbreitet (Seltenheit {0}). Prüfen Sie, ob besondere Wörter oder Erzähldetails die Parallele über gängige monotheistische Motive hinaus stützen.",
   "Cross-lingual edge ({0} → {1}) typed as direct_quotation. Late-antique Arabia was heavily oral and multilingual; prefer shared_oral_motif, allusion, or polemical_reworking unless verbatim written transmission is established.": "Die sprachübergreifende Verbindung ({0} → {1}) ist als wörtliches Zitat erfasst. In der Spätantike war Arabien mehrsprachig und stark von mündlicher Überlieferung geprägt. Erwägen Sie ein gemeinsames mündliches Motiv, eine Anspielung oder eine polemische Umarbeitung, solange eine wörtliche schriftliche Überlieferung unbelegt ist.",
   "ANACHRONISM RISK: \"{0}\" ({1}) postdates \"{2}\" ({3}). Post-7th-century Rabbinic or apocryphal redactions may reflect Islamic influence rather than serving as a pre-Quranic source.": "Möglicher Anachronismus. „{0}“ ({1}) ist jünger als „{2}“ ({3}). Rabbinische oder apokryphe Fassungen nach dem 7. Jahrhundert können islamische Einflüsse aufweisen. Prüfen Sie die Datierung, bevor Sie sie als vorkoranische Quellen einordnen.",
-  "Dating stratum uncertain on {0} → {1}; attach terminus post/ante quem before inferring direction of transmission.": "Die Datierung von {0} → {1} ist unsicher. Geben Sie die frühest- und spätestmögliche Datierung an, bevor Sie auf die Überlieferungsrichtung schließen.",
+  "Dating bounds missing on {0} → {1}; attach terminus post/ante quem before inferring direction of transmission.": "Für {0} → {1} fehlen Zeitgrenzen. Geben Sie die frühest- und spätestmögliche Datierung an, bevor Sie auf die Überlieferungsrichtung schließen.",
   "No Semitic cognate cluster detected between the supplied segments.":
       "Zwischen den Textstellen wurde keine Gruppe verwandter semitischer Wörter gefunden.",
   "High parallelomania risk: only ubiquitous monotheistic/basic Semitic roots matched. Do not treat shared baseline vocabulary as evidence of textual dependence.": "Hohes Risiko einer Überinterpretation. Nur weitverbreitete monotheistische Begriffe oder semitische Grundwurzeln stimmen überein. Gemeinsamer Grundwortschatz belegt keine textliche Abhängigkeit.",
@@ -1613,6 +1613,10 @@ const germanMessages = {
   'Commentary map input is empty.': 'Die Kommentarkarte enthält keine Daten.',
   'Invalid commentary map payload: expected JSON or gzipped .commentary-map.json.gz bytes.': 'Ungültige Kommentarkarte: Erwartet werden JSON- oder gzip-komprimierte .commentary-map.json.gz-Daten.',
   'Unsafe commentary map id "{0}"': 'Unsichere Kommentarkarten-Kennung „{0}“',
+  'Edition concordance input is empty.': 'Die Konkordanz der Ausgaben enthält keine Daten.',
+  'Importing a TSV concordance requires a valid --id (lowercase letters, digits, ., _, -).': 'Für den Import einer TSV-Konkordanz ist eine gültige Angabe --id nötig (Kleinbuchstaben, Ziffern, ., _, -).',
+  'Invalid edition concordance payload: expected JSON, TSV, or gzipped .edition-concordance.json.gz.': 'Ungültige Konkordanz der Ausgaben: Erwartet werden JSON, TSV oder gzip-komprimierte .edition-concordance.json.gz-Daten.',
+  'Unsafe edition concordance id "{0}"': 'Unsichere Kennung „{0}“ für eine Konkordanz der Ausgaben',
   'Voice pack file missing: {0}': 'Datei im Sprachpaket fehlt: {0}',
   'SHA-256 mismatch for {0}': 'Die SHA-256-Prüfsumme für {0} stimmt nicht überein.',
   'Duplicate tensor or invalid shape for {0}':

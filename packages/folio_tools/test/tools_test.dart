@@ -1391,7 +1391,12 @@ void main() {
       },
       'reuse-budget': {'dataset': 'builtin', 'external': 'builtin', 'budget': 8},
       'commentary-map': {'action': 'list'},
-      'edition-concordance': {'concordance': 'eckhart', 'ref': 'DW 52', 'to': 'pfeiffer'},
+      'edition-concordance': {
+        'concordance': 'eckhart',
+        'ref': 'DW 52',
+        'from': 'dw',
+        'to': 'pfeiffer',
+      },
       'quran': {'ref': '1:1', 'presets': 'yes'},
       'tafsir': {'ref': '1:1'},
       'qiraat': {'readers': 'yes'},
