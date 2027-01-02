@@ -3,6 +3,8 @@ part of '../catalogue.dart';
 /// Dictionary source bytes mirrored in cstr/crispfolio-sources at this commit.
 /// See tool/mirror_lexicon_sources.py and tool/lexicon_sources_published.json.
 const _lexiconSourcesRevision = 'be07fef1976cf25d31b996ddce7e3a37e78b8322';
+const _seferHeArukhPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/4fab5a68a1ada387794a37a61e67c5feea038964/packs';
 const _radakShorashimPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/76749cc435842d893d83d14b4cda7de3dc0aac5f/packs';
 const _jastrowPacks =
@@ -200,6 +202,33 @@ final _radakShorashim = CatalogueEntry.made(
   madeAt: _radakShorashimPacks,
   madeSha256: '296ff2eef1ebcc8897481432d9dafddb8ec6b967ae070345b71b117fd9421b86',
 );
+final _seferHeArukh = CatalogueEntry.made(
+  4.5,
+  () => PackInfo(
+    id: 'sefer-hearukh',
+    title: 'Sefer HeArukh · הערוך (Rabbinic dictionary)',
+    author: 'Rabbi Natan ben Yehiel',
+    edition: 'Lublin 1883 · Sefaria Public Domain digitization · 8,329 entries',
+    language: 'he',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Rabbi Natan ben Yehiel, Sefer HeArukh (the Arukh), Lublin 1883 edition. Digital text '
+        'from Sefaria (https://www.sefaria.org/Sefer_HeArukh), version "Sefer HeArukh, Lublin 1883", '
+        'marked Public Domain by Sefaria. Converted to plain text and packed by CrispFolio.',
+    source: 'https://www.sefaria.org/Sefer_HeArukh',
+    revision: 'Lublin 1883 · Sefaria Public Domain',
+    references: 'lexicon',
+    notes: const [
+      'Earliest comprehensive dictionary of rabbinic literature (compiled c. 1100), covering Talmudic Hebrew, Aramaic and loanwords with German/Yiddish glosses in the Lublin 1883 edition.',
+      'Plain-text conversion of the Sefaria Public Domain digitization; HTML markup/links removed, line breaks normalized. Check the printed edition before quoting.',
+      'Raw JSONL with original HTML and metadata are mirrored under lexicons/a/sefer-hearukh/.',
+    ],
+  ),
+  madeAt: _seferHeArukhPacks,
+  madeSha256: '989c80945d436172600b50c15f344ca7e33e17b0f1d87a2d3a1c7d96f35f9f5a',
+);
+
+
 
 
 

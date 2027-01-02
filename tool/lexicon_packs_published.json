@@ -985,6 +985,22 @@
           "sha256": "296ff2eef1ebcc8897481432d9dafddb8ec6b967ae070345b71b117fd9421b86"
         }
       ]
+    },
+    {
+      "revision": "4fab5a68a1ada387794a37a61e67c5feea038964",
+      "note": "Published Sefer HeArukh rabbinic dictionary from Sefaria Lublin 1883 Public Domain text.",
+      "files": [
+        {
+          "path": "lexicons/a/sefer-hearukh/sefer-hearukh.jsonl.gz",
+          "bytes": 1411168,
+          "sha256": "49cf473427a9a5980bdddf7a01719e669eeabb8097052a4304e7dc3e5e0662a4"
+        },
+        {
+          "path": "packs/sefer-hearukh.folio.gz",
+          "bytes": 4516787,
+          "sha256": "989c80945d436172600b50c15f344ca7e33e17b0f1d87a2d3a1c7d96f35f9f5a"
+        }
+      ]
     }
   ]
 }

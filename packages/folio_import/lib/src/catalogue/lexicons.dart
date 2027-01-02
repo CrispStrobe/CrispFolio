@@ -209,6 +209,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _hebrewStrong,
   _jastrow,
   _radakShorashim,
+  _seferHeArukh,
   _fuerstEn,
   _bdbUnabridged,
   _geseniusBuhlIndexDe,

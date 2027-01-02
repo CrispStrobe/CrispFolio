@@ -1636,6 +1636,25 @@
       "pack_sha256": "296ff2eef1ebcc8897481432d9dafddb8ec6b967ae070345b71b117fd9421b86",
       "catalogue_id": "radak-shorashim",
       "articles": 2101
+    },
+    {
+      "id": "sefer-hearukh",
+      "direction": "he->he",
+      "format": "Sefaria JSON API -> JSONL.gz -> folio pack",
+      "source": "https://www.sefaria.org/Sefer_HeArukh",
+      "licence": "Public Domain (Sefaria version of Lublin 1883)",
+      "tier": "A",
+      "status": "integrated",
+      "entries": 8329,
+      "notes": "Sefer HeArukh, Lublin 1883 edition, Sefaria Public Domain digitization; 8,329 rabbinic dictionary entries with German/Yiddish glosses in Hebrew script; plain-text conversion; needs_review.",
+      "hf_revision": "4fab5a68a1ada387794a37a61e67c5feea038964",
+      "hf_path": "lexicons/a/sefer-hearukh/sefer-hearukh.jsonl.gz",
+      "pack_revision": "4fab5a68a1ada387794a37a61e67c5feea038964",
+      "pack_path": "packs/sefer-hearukh.folio.gz",
+      "pack_bytes": 4516787,
+      "pack_sha256": "989c80945d436172600b50c15f344ca7e33e17b0f1d87a2d3a1c7d96f35f9f5a",
+      "catalogue_id": "sefer-hearukh",
+      "articles": 8329
     }
   ],
   "held_or_unclear": [
