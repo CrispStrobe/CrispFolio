@@ -128,8 +128,7 @@ void main() {
       await tester.tap(find.byTooltip('Download Ion'));
       await tester.pumpAndSettle();
       expect(shelf.has('tlg0059.tlg027.perseus-grc2'), isTrue);
-      await tester.tap(find.byTooltip('Read Ion'));
-      await tester.pumpAndSettle();
+      await tapVisible(tester, find.byTooltip('Read Ion'));
       expect(find.byTooltip('Read Ion'), findsNothing);
       expect(tester.takeException(), isNull);
     });

@@ -384,7 +384,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
         ? null
         : _filterChip(
             context,
-            label: _qualityLabel(_quality),
+            label: _quality == _QualityFilter.all ? tr('Text quality') : _qualityLabel(_quality),
             active: _quality != _QualityFilter.all,
           ),
   );
