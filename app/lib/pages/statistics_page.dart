@@ -1437,7 +1437,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
 
   Future<void> _openLexicalFilter() async {
     _lexicalFilterController.text = _lexicalTerms.join(', ');
-    final preset = commonFunctionWordsV1(_pack.info.language);
+    final preset = commonFunctionWordsV2(_pack.info.language);
     final apply = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -2444,6 +2444,14 @@ class _StatisticsPageState extends State<StatisticsPage> {
   Future<void> _openTopicStops(Shelf shelf, List<PackInfo> others) async {
     _topicStopsController.text = _topicStops.join(', ');
     var defaults = _topicDefaults;
+    // The expanded preset is an explicit editable list only for one language.
+    // Avoid applying words from the displayed pack to multilingual models.
+    final language = _pack.info.language;
+    final expanded =
+        others.take(16).every((p) => p.language == language) &&
+            commonFunctionWordsV1(language).isEmpty
+        ? commonFunctionWordsV2(language)
+        : const <String>[];
     final apply = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => StatefulBuilder(
@@ -2464,6 +2472,14 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   decoration: const InputDecoration(labelText: 'Additional topic stopwords'),
                   onSubmitted: (_) => Navigator.pop(dialogContext, true),
                 ),
+                if (expanded.isNotEmpty)
+                  TextButton(
+                    onPressed: () {
+                      _topicStopsController.text = expanded.join(', ');
+                      update(() => defaults = false);
+                    },
+                    child: const Text('Use expanded language preset (editable)'),
+                  ),
               ],
             ),
           ),

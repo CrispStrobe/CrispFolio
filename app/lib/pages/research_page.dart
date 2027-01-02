@@ -645,7 +645,7 @@ class _ResearchPageState extends State<ResearchPage> {
               hintText: 'Comma-separated words or lemmas',
             ),
           ),
-          if (commonFunctionWordsV1(widget.pack.info.language).isNotEmpty)
+          if (commonFunctionWordsV2(widget.pack.info.language).isNotEmpty)
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton(
@@ -653,7 +653,7 @@ class _ResearchPageState extends State<ResearchPage> {
                     ? null
                     : () => setState(() {
                         _activeLexicalProfile = null;
-                        _excludeTerms.text = commonFunctionWordsV1(widget.pack.info.language)
+                        _excludeTerms.text = commonFunctionWordsV2(widget.pack.info.language)
                             .join(', ');
                       }),
                 child: const Text('Use common function words (editable)'),
