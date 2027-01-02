@@ -132,11 +132,19 @@ typedef _LanguageMatch = ({
   int rank,
 });
 
+enum _Ranking { context, similarity, related }
+
 class _AcrossLanguagesState extends State<_AcrossLanguages> {
   final byContext = <_LanguageMatch>[];
   final bySimilarity = <_LanguageMatch>[];
-  bool contextual = true;
-  List<_LanguageMatch> get hits => contextual ? byContext : bySimilarity;
+  final related = <_LanguageMatch>[];
+  final counterparts = <String, String>{};
+  var ranking = _Ranking.context;
+  List<_LanguageMatch> get hits => switch (ranking) {
+    _Ranking.context => byContext,
+    _Ranking.similarity => bySimilarity,
+    _Ranking.related => related,
+  };
   bool running = true;
   int skipped = 0;
   String status = 'Checking local meaning indexes…';
@@ -202,7 +210,9 @@ class _AcrossLanguagesState extends State<_AcrossLanguages> {
           if (!mounted || !running) return;
           final rankings = query.crossLanguageRankings(widget.passage, index);
           if (rankings.semantic.isEmpty) continue;
+          if (rankings.counterpart case final p?) counterparts[info.id] = target.refs[p];
           for (final (matches, list) in [
+            (rankings.related, related),
             (rankings.contextual, byContext),
             (rankings.semantic, bySimilarity),
           ]) {
@@ -227,7 +237,7 @@ class _AcrossLanguagesState extends State<_AcrossLanguages> {
     if (mounted && running) {
       setState(() {
         running = false;
-        status = hits.isEmpty
+        status = byContext.isEmpty
             ? 'No matches. Prepare another language with the same multilingual model.'
             : 'Search complete';
       });
@@ -245,20 +255,27 @@ class _AcrossLanguagesState extends State<_AcrossLanguages> {
           children: [
             ChoiceChip(
               label: const Text('Context and wording'),
-              selected: contextual,
-              onSelected: (_) => setState(() => contextual = true),
+              selected: ranking == _Ranking.context,
+              onSelected: (_) => setState(() => ranking = _Ranking.context),
+            ),
+            ChoiceChip(
+              label: const Text('Related passages'),
+              selected: ranking == _Ranking.related,
+              onSelected: (_) => setState(() => ranking = _Ranking.related),
             ),
             ChoiceChip(
               label: const Text('Similarity only'),
-              selected: !contextual,
-              onSelected: (_) => setState(() => contextual = false),
+              selected: ranking == _Ranking.similarity,
+              onSelected: (_) => setState(() => ranking = _Ranking.similarity),
             ),
           ],
         ),
         ListTile(
           title: Text(status),
           subtitle: Text(
-            'Up to five suggestions per edition. Similarity alone does not establish a quotation. Skipped indexes: $skipped',
+            ranking == _Ranking.related
+                ? 'The likely counterpart is set aside. Each suggestion is a possible parallel. Skipped indexes: $skipped'
+                : 'Up to five suggestions per edition. Similarity alone does not establish a quotation. Skipped indexes: $skipped',
           ),
           trailing: running
               ? TextButton(
@@ -270,14 +287,17 @@ class _AcrossLanguagesState extends State<_AcrossLanguages> {
                 )
               : null,
         ),
+        if (!running && ranking == _Ranking.related && related.isEmpty && byContext.isNotEmpty)
+          const Text('No additional passages found. Try Context and wording.'),
         Expanded(
           child: ListView.builder(
             itemCount: hits.length,
             itemBuilder: (_, i) {
               final h = hits[i];
+              final basis = ranking == _Ranking.related ? ' · via ${counterparts[h.id]}' : '';
               return ListTile(
                 title: Text('${h.title} · ${h.ref}'),
-                subtitle: Text('#${h.rank} · ${h.model}\n${h.preview}'),
+                subtitle: Text('#${h.rank} · ${h.model}$basis\n${h.preview}'),
                 onTap: () => unawaited(openReader(context, h.id, ref: h.ref)),
               );
             },
