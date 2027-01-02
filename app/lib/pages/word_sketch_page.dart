@@ -1,8 +1,10 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_tools/folio_tools.dart' show buildStatisticsReceipt;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
@@ -17,10 +19,11 @@ import 'search_page.dart';
 /// Interactive Sketch Engine-style Word Sketch, Sketch Diff, and #LancsBox-style
 /// 2-hop Collocation Network explorer (DH-14, DH-17).
 class WordSketchPage extends StatefulWidget {
-  const WordSketchPage({super.key, required this.pack, this.initialWord});
+  const WordSketchPage({super.key, required this.pack, this.initialWord, this.initialStructure});
 
   final Pack pack;
   final String? initialWord;
+  final String? initialStructure;
 
   @override
   State<WordSketchPage> createState() => _WordSketchPageState();
@@ -31,6 +34,8 @@ class _WordSketchPageState extends State<WordSketchPage> {
     text: widget.initialWord ?? '',
   );
   final TextEditingController _compareController = TextEditingController();
+  late final List<String> _teiTags = StructureIndex.of(widget.pack).tags;
+  late String? _structureTag = widget.initialStructure;
   AssociationMetric _metric = AssociationMetric.logDice;
   int _window = 5;
   String? _posFilter;
@@ -43,6 +48,7 @@ class _WordSketchPageState extends State<WordSketchPage> {
   SketchDiffResult? _diff;
   CollocationNetwork? _network;
   ThesaurusResult? _thesaurus;
+  CollocationContextResult? _collocContext;
   List<CollocationScore> _collocations = const [];
   String? _queryError;
 
@@ -61,6 +67,10 @@ class _WordSketchPageState extends State<WordSketchPage> {
     super.dispose();
   }
 
+  Set<int>? _scopeTokens() => _structureTag == null
+      ? null
+      : SubcorpusSlice(widget.pack, structureSelector: _structureTag).tokens().toSet();
+
   void _run() {
     final raw = _controller.text.trim();
     final cmp = _compareController.text.trim();
@@ -71,17 +81,21 @@ class _WordSketchPageState extends State<WordSketchPage> {
         _diff = null;
         _network = null;
         _thesaurus = null;
+        _collocContext = null;
         _collocations = const [];
         _queryError = null;
       });
       return;
     }
     try {
+      final allowed = _scopeTokens();
+      final tokenScope = allowed == null ? null : {widget.pack: allowed};
       final sketch = wordSketch(
         [widget.pack],
         raw,
         limitPerRelation: 15,
         pos: _posFilter,
+        structure: _structureTag,
         useGdex: _useGdex,
       );
       final diachronic = _showDiachronic
@@ -97,15 +111,16 @@ class _WordSketchPageState extends State<WordSketchPage> {
       final diff = cmp.isEmpty ? null : sketchDiff([widget.pack], raw, cmp, limitPerRelation: 15);
       final qStr = WordStatistics.hasLemmas(widget.pack) && !raw.contains(':') ? 'lemma:$raw' : raw;
       final q = Query.parse(qStr);
-      final collocs = collocationsFor(
+      final collocContext = collocationContextAnalysis(
         [widget.pack],
         q,
         window: _window,
         sortBy: _metric,
-        opportunity: CollocationOpportunity.uniqueTokenContext,
         minFreq: 1,
         limit: 30,
+        tokenScope: tokenScope,
       );
+      final collocs = [for (final row in collocContext.rows) row.score];
       final net = _showNetwork
           ? collocationNetwork(
               [widget.pack],
@@ -126,12 +141,96 @@ class _WordSketchPageState extends State<WordSketchPage> {
         _diff = diff;
         _network = net;
         _thesaurus = thes;
+        _collocContext = collocContext;
         _collocations = collocs;
         _queryError = null;
       });
     } catch (e) {
       setState(() => _queryError = explain(e));
     }
+  }
+
+  void _copyReceipt(Shelf shelf) {
+    final sketch = _sketch;
+    final ctx = _collocContext;
+    if (sketch == null && ctx == null) return;
+    final allowed = _scopeTokens();
+    final hasScope = allowed != null;
+    final out = <String, Object?>{
+      'word': _controller.text.trim(),
+      if (_structureTag != null) 'structure': _structureTag,
+      if (_posFilter != null) 'pos': _posFilter,
+      'window': _window,
+      'metric': _metric.name,
+      if (sketch != null)
+        'sketch': {
+          'target': sketch.target,
+          'total_occurrences': sketch.totalOccurrences,
+          'has_syntax': sketch.hasSyntax,
+          'relations': {
+            for (final entry in sketch.relations.entries)
+              entry.key: [
+                for (final item in entry.value)
+                  {
+                    'word': item.word,
+                    'count': item.count,
+                    'log_dice': item.logDice,
+                    'sample_ref': ?item.sampleRef,
+                  },
+              ],
+          },
+        },
+      if (ctx != null) ...{
+        'collocation_opportunity': 'token-context',
+        'collocation_population': {
+          'query_matches': ctx.queryMatches,
+          'excluded_node_tokens': ctx.excludedNodeTokens,
+          'eligible_tokens': ctx.eligibleTokens,
+          'context_tokens': ctx.contextTokens,
+          'background_tokens': ctx.eligibleTokens - ctx.contextTokens,
+        },
+        'collocations': [
+          for (final row in ctx.rows)
+            {
+              'word': row.score.word,
+              'cooccurrence': row.score.cooccurrence,
+              'corpus_freq': row.score.corpusFreq,
+              'log_dice': row.score.logDice,
+              'mi': row.score.mi,
+              'mi3': row.score.mi3,
+              't_score': row.score.tScore,
+              'll': row.score.logLikelihood,
+              'contingency': row.table.toJson(),
+            },
+        ],
+      },
+    };
+    final payloadText = jsonEncode(out);
+    out['methods_receipt'] = buildStatisticsReceipt(
+      'sketch',
+      {
+        'text': widget.pack.info.id,
+        'word': _controller.text.trim(),
+        if (_structureTag != null) 'structure': _structureTag,
+        if (_posFilter != null) 'pos': _posFilter,
+        'window': _window,
+        'metric': _metric.name,
+        'opportunity': 'token-context',
+        'gdex': _useGdex ? 'yes' : 'no',
+      },
+      {
+        'text': [widget.pack],
+      },
+      normalization: 'pack-search-fold-v1',
+      selection: hasScope
+          ? 'scope-original-tokens-contiguous-windows-v1'
+          : 'unfiltered-original-tokens-contiguous-windows-v1',
+      effectiveSelection: hasScope ? {widget.pack.info.id: allowed.length} : null,
+      output: _network?.toGraphMl() ?? payloadText,
+      surface: 'reader',
+    );
+    unawaited(Clipboard.setData(ClipboardData(text: jsonEncode(out))));
+    shelf.notices.say('Copied Word Sketch JSON receipt');
   }
 
   String _metricLabel(AssociationMetric m) => switch (m) {
@@ -178,6 +277,12 @@ class _WordSketchPageState extends State<WordSketchPage> {
       appBar: AppBar(
         title: Text('Word Sketch · ${info.shownTitle}', overflow: TextOverflow.ellipsis),
         actions: [
+          if (sketch != null || _collocContext != null)
+            IconButton(
+              tooltip: 'Copy Word Sketch JSON receipt',
+              icon: const Icon(Icons.receipt_long_outlined),
+              onPressed: () => _copyReceipt(shelf),
+            ),
           IconButton(
             tooltip: 'Open in Workbench Console',
             icon: const Icon(Icons.terminal),
@@ -185,6 +290,7 @@ class _WordSketchPageState extends State<WordSketchPage> {
               final w = _controller.text.trim();
               final args = <String>[
                 if (_posFilter != null) 'pos=$_posFilter',
+                if (_structureTag != null) 'structure=$_structureTag',
                 if (_showDiachronic) 'over_time=yes',
                 if (!_useGdex) 'gdex=no',
                 if (_showNetwork) 'network=yes',
@@ -244,6 +350,21 @@ class _WordSketchPageState extends State<WordSketchPage> {
                             onSubmitted: (_) => _run(),
                           ),
                         ),
+                        if (_teiTags.isNotEmpty)
+                          DropdownMenu<String?>(
+                            key: ValueKey('sketch-tei $_structureTag'),
+                            label: const Text('TEI tag'),
+                            initialSelection: _structureTag,
+                            requestFocusOnTap: false,
+                            dropdownMenuEntries: [
+                              const DropdownMenuEntry(value: null, label: 'All text'),
+                              for (final t in _teiTags) DropdownMenuEntry(value: t, label: '<$t>'),
+                            ],
+                            onSelected: (t) {
+                              setState(() => _structureTag = t);
+                              _run();
+                            },
+                          ),
                         FilledButton(onPressed: _run, child: const Text('Sketch')),
                         if (sketch != null) ...[
                           FilterChip(

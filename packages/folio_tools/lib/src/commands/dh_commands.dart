@@ -384,34 +384,16 @@ Json _statisticsReceipt(
   List<String> excludeTerms = const [],
   Object? effectiveSelection,
   String? output,
-}) => {
-  'schema': 'folio.statistics-receipt',
-  'version': 1,
-  'engine': folioVersionLabel,
-  'operation': operation,
-  'normalization': normalization,
-  'selection': selection,
-  'exclude_terms': excludeTerms,
-  'effective_selection': ?effectiveSelection,
-  if (output != null) 'output_sha256': sha256.convert(utf8.encode(output)).toString(),
-  'settings': {
-    for (final entry in args.entries)
-      if (entry.key != 'format' && entry.key != 'exclude_terms') entry.key: entry.value,
-  },
-  'inputs': {
-    for (final role in roles.entries)
-      role.key: [
-        for (final pack in role.value)
-          {
-            ..._source(pack.info),
-            'sha256': sha256.convert(pack.bytes).toString(),
-            'tokens': pack.tokenCount,
-            'passages': pack.passageCount,
-            'layers': pack.layerNames.toList()..sort(),
-          },
-      ],
-  },
-};
+}) => buildStatisticsReceipt(
+  operation,
+  args,
+  roles,
+  normalization: normalization,
+  selection: selection,
+  excludeTerms: excludeTerms,
+  effectiveSelection: effectiveSelection,
+  output: output,
+);
 
 List<String> _lexicalExcludeTerms(Json a) {
   try {

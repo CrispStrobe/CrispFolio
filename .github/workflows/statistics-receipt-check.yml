@@ -7,6 +7,7 @@ on:
       - 'packages/folio_core/test/scoped_textometry_test.dart'
       - 'packages/folio_core/test/textometry_test.dart'
       - 'packages/folio_tools/lib/src/commands/dh_commands.dart'
+      - 'packages/folio_tools/lib/src/statistics_receipt.dart'
       - 'packages/folio_tools/test/statistics_receipt_test.dart'
       - 'app/lib/pages/statistics_page.dart'
       - 'app/lib/pages/word_sketch_page.dart'
@@ -39,17 +40,12 @@ jobs:
       - run: dart pub get
       - run: flutter pub get
         working-directory: app
-      - name: Format touched sources
+      - name: Check format of touched sources
         run: |
-          dart format packages/folio_core/lib/src/textometry.dart packages/folio_core/test/scoped_textometry_test.dart packages/folio_core/test/textometry_test.dart packages/folio_tools/lib/src/commands/dh_commands.dart packages/folio_tools/test/statistics_receipt_test.dart tool/study24_collocation_opportunity.dart tool/study23_correspondence_analysis.dart
-          (cd app && dart format lib/pages/statistics_page.dart lib/pages/word_sketch_page.dart test/dh_workbench_ui_test.dart)
-          git diff --binary > "$RUNNER_TEMP/statistics-format.patch"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: statistics-format
-          path: ${{ runner.temp }}/statistics-format.patch
+          dart format --output=none --set-exit-if-changed packages/folio_core/lib/src/textometry.dart packages/folio_core/test/scoped_textometry_test.dart packages/folio_core/test/textometry_test.dart packages/folio_tools/lib/src/commands/dh_commands.dart packages/folio_tools/lib/src/statistics_receipt.dart packages/folio_tools/test/statistics_receipt_test.dart tool/study24_collocation_opportunity.dart tool/study23_correspondence_analysis.dart
+          (cd app && dart format --output=none --set-exit-if-changed lib/pages/statistics_page.dart lib/pages/word_sketch_page.dart test/dh_workbench_ui_test.dart)
       - run: dart test packages/folio_core/test/scoped_textometry_test.dart packages/folio_core/test/textometry_test.dart packages/folio_tools/test/statistics_receipt_test.dart packages/folio_tools/test/lexical_selection_commands_test.dart packages/folio_tools/test/cross_language_test.dart
-      - run: dart analyze packages/folio_core packages/folio_tools
+      - run: dart analyze --fatal-infos packages/folio_core packages/folio_tools
       - name: Word Sketch and correspondence analysis UI regression
         working-directory: app
         run: |

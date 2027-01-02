@@ -60,8 +60,10 @@ existing `collocationsFor` default preserves legacy replay; use
 `collocationContextAnalysis` for the table or explicitly select
 `CollocationOpportunity.uniqueTokenContext`. The undirected lexical network
 retains its legacy convention (labeled as such); grammatical word-sketch
-relations are separate. Reader collocation tables use the new context
-ranking, but full Reader scope/export provenance remains a follow-up.
+relations are separate. Reader collocation tables, hit dispersion, brushed KWIC,
+and Word Sketch now enforce the same original-token part and TEI structure scope,
+and share the `folio.statistics-receipt` v1 provenance builder (`surface: "reader"`)
+with CLI and MCP commands.
 
 ### Correspondence analysis
 
@@ -72,15 +74,27 @@ count before row cap, selected/excluded row labels, selected features, and
 input/retained lexical-token counts after row/column selection). A row with
 no mass in the selected columns is removed, not placed at the origin.
 Rank-zero/one-margin tables have no plotted axes. Percent inertia is already
-a percentage, not a fraction. The CLI exports unrounded coordinates for all
-selected features and exact total inertia; human display rounds its values.
+a percentage, not a fraction. Both CLI and Reader JSON receipts export
+unrounded coordinates for all selected features and exact total inertia;
+human display rounds its values.
 
 The Reader intentionally uses first 24 nonempty part rows and top 60 terms.
 Replay this with `ca=yes ca_max_rows=24 ca_max_columns=60` and the same
-part or TEI selection. The CLI default remains all nonempty rows and the
-top 100 features; the feature limit is explicit. Changing the feature
-population changes CA itself, unlike candidate-only term exclusion in
-collocations. No automatic stopword exclusions are applied.
+part or TEI selection (also prefilled by the Workbench Console button).
+The CLI default remains all nonempty rows and the top 100 features; the
+feature limit is explicit. Changing the feature population changes CA itself,
+unlike candidate-only term exclusion in collocations. No automatic stopword
+exclusions are applied.
+
+### Reader GUI receipts
+
+`StatisticsPage` (`Copy statistics JSON receipt`, `Copy collocation JSON receipt`,
+`Copy CA JSON receipt`, `Copy DFM JSON receipt`, `Copy keyness JSON receipt`,
+`Copy n-gram JSON receipt`) and `WordSketchPage` (`Copy Word Sketch JSON receipt`)
+emit `folio.statistics-receipt` v1 envelopes via `buildStatisticsReceipt` with
+`surface: "reader"`, engine version, input pack SHA-256 byte digests, active
+part/TEI `effective_selection` token counts, `exclude_terms`, settings, and
+`output_sha256`.
 
 No global lexical filtering is added to stylometry, trends or concordance,
 and no existing raw export columns are changed.

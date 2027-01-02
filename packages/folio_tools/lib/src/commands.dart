@@ -46,6 +46,7 @@ import 'script_runner.dart' show FolioScriptSession;
 import 'sidecar_manager.dart';
 import 'standoff_alignment_remote.dart';
 import 'standoff_alignment_store.dart';
+import 'statistics_receipt.dart';
 import 'study_job_store.dart';
 import 'version.dart';
 import 'columns.dart';

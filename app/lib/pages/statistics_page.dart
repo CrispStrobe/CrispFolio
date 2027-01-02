@@ -4,6 +4,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_tools/folio_tools.dart' show buildStatisticsReceipt;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
@@ -60,8 +61,9 @@ class _StatisticsPageState extends State<StatisticsPage> {
   bool _isLexical(FeatureUnit unit) =>
       const {FeatureUnit.auto, FeatureUnit.word, FeatureUnit.lemma}.contains(unit);
   List<String> _termsFor(FeatureUnit unit) => _isLexical(unit) ? _lexicalTerms : const [];
-  late final _spread = spread(_pack, widget.hits!);
-  late final _dispersion = widget.hits == null ? null : computeDispersion(_pack, widget.hits!);
+  List<({String part, int matches, int words, double rate})> _spread = const [];
+  DispersionResult? _dispersion;
+  List<Hit> _scopedHits = const [];
   late final _teiTags = StructureIndex.of(_pack).tags;
   String? _structureTag;
   String _teiGroupBy = 'text';
@@ -70,6 +72,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
   StructureCrossTab? _teiCrossTab;
   late LexicalRichness _richness;
   AssociationMetric _collocMetric = AssociationMetric.logDice;
+  CollocationContextResult? _metricCollocContext;
   List<CollocationScore> _metricCollocs = const [];
   bool _showMetricCollocs = false;
   bool _showCa = false;
@@ -82,6 +85,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
   WordTrendsResult? _trends;
   bool _showKeyness = false;
   String? _keynessRefId;
+  List<Pack> _keynessRefPacks = const [];
   bool _keynessLoading = false;
   FeatureUnit _keynessUnit = FeatureUnit.auto;
   KeynessSort _keynessSort = KeynessSort.logLikelihood;
@@ -132,9 +136,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
   GrammarProfileResult? _grammarResult;
   bool _showKwic = false;
   KwicSortKey _kwicSort = KwicSortKey.right1;
-  late final KwicConcordanceResult? _kwicBase = widget.hits == null
-      ? null
-      : kwicFromHits(_pack, widget.hits!, sortBy: KwicSortKey.document, limit: 120);
+  KwicConcordanceResult? _kwicBase;
   bool _showWordCloud = false;
   bool _showVocabGrowth = false;
   VocabGrowthResult? _vocabGrowth;
@@ -186,11 +188,45 @@ class _StatisticsPageState extends State<StatisticsPage> {
     return out;
   }
 
+  Set<int>? _scopeTokens() => _part == null && _structureTag == null
+      ? null
+      : SubcorpusSlice(_pack, part: _part, structureSelector: _structureTag).tokens().toSet();
+
+  Map<Pack, Set<int>>? _tokenScope([Set<int>? allowed]) {
+    final tokens = allowed ?? _scopeTokens();
+    return tokens == null ? null : {_pack: tokens};
+  }
+
+  List<Hit> _filterHits(List<Hit> hits, Set<int>? allowed) {
+    if (allowed == null) return hits;
+    final out = <Hit>[];
+    for (final hit in hits) {
+      final spans = <Span>[
+        for (final span in hit.spans)
+          if (_spanInScope(span, allowed)) span,
+      ];
+      if (spans.isNotEmpty) out.add((passage: hit.passage, spans: spans));
+    }
+    return out;
+  }
+
+  static bool _spanInScope(Span span, Set<int> allowed) {
+    if (span.start >= span.end) return false;
+    for (var t = span.start; t < span.end; t++) {
+      if (!allowed.contains(t)) return false;
+    }
+    return true;
+  }
+
   void _count() {
+    final allowed = _scopeTokens();
+    final tokenScope = _tokenScope(allowed);
     _richness = lexicalRichness(
       Subcorpus('view', [SubcorpusSlice(_pack, part: _part, structureSelector: _structureTag)]),
     );
     if (_showCa) _computeCa();
+    if (_showVocabGrowth) _computeVocabGrowth();
+    if (_showMatrix) _computeMatrix();
     if (_structureTag != null) {
       _teiAggregate = aggregateStructure(
         _pack,
@@ -213,21 +249,32 @@ class _StatisticsPageState extends State<StatisticsPage> {
       _teiCrossTab = null;
     }
     if (widget.hits case final hits?) {
-      _telling = _statistics.near(hits, excludeTerms: _lexicalTerms);
+      final scopedHits = _filterHits(hits, allowed);
+      _scopedHits = scopedHits;
+      _spread = spread(_pack, scopedHits);
+      _dispersion = computeDispersion(_pack, hits, allowedTokens: allowed);
+      _kwicBase = kwicFromHits(_pack, scopedHits, sortBy: KwicSortKey.document, limit: 120);
+      _telling = _statistics.near(scopedHits, excludeTerms: _lexicalTerms);
       if (widget.query case final q? when q.trim().isNotEmpty) {
         try {
-          _metricCollocs = collocationsFor(
+          final ctx = collocationContextAnalysis(
             [_pack],
             Query.parse(q),
             sortBy: _collocMetric,
-            opportunity: CollocationOpportunity.uniqueTokenContext,
             minFreq: 1,
             limit: 25,
             excludeTerms: _lexicalTerms,
+            tokenScope: tokenScope,
           );
+          _metricCollocContext = ctx;
+          _metricCollocs = [for (final row in ctx.rows) row.score];
         } catch (_) {
+          _metricCollocContext = null;
           _metricCollocs = const [];
         }
+      } else {
+        _metricCollocContext = null;
+        _metricCollocs = const [];
       }
       return;
     }
@@ -236,24 +283,128 @@ class _StatisticsPageState extends State<StatisticsPage> {
         ? const []
         : _statistics.characteristicOf(passages, limit: 40, excludeTerms: _lexicalTerms);
     _frequent = _statistics.frequent(passages: passages, limit: 40, excludeTerms: _lexicalTerms);
+    if (_brushedTerm case final term?) {
+      _brushedKwic = _computeBrushedKwic(term, allowed);
+    }
   }
 
   void _computeCa() {
     final scope = (_part, _structureTag);
     if (_ca != null && _caScope == scope) return;
-    final tokenScope = _part == null && _structureTag == null
-        ? null
-        : {
-            _pack: SubcorpusSlice(
-              _pack,
-              part: _part,
-              structureSelector: _structureTag,
-            ).tokens().toSet(),
-          };
-    final input = correspondenceInput([_pack], tokenScope: tokenScope, maxRows: 24);
+    final input = correspondenceInput([_pack], tokenScope: _tokenScope(), maxRows: 24);
     _ca = correspondenceAnalysis(input.table, dims: 2, maxColumns: 60);
     _caSourceRows = input.sourceRows;
     _caScope = scope;
+  }
+
+  Map<String, Object?> _buildTextometryReceipt() {
+    final allowed = _scopeTokens();
+    final hasScope = allowed != null;
+    final settings = <String, Object?>{
+      'text': _pack.info.id,
+      if (_part != null) 'part': _part,
+      if (_structureTag != null) 'structure': _structureTag,
+      if (widget.query case final q? when q.trim().isNotEmpty) ...{
+        'query': q,
+        'metric': _collocMetric.name,
+        'window': 5,
+        'opportunity': 'token-context',
+      },
+      if (_showCa && _ca != null) ...{'ca': 'yes', 'ca_max_rows': 24, 'ca_max_columns': 60},
+    };
+    final out = <String, Object?>{
+      'subcorpus': [
+        if (_part != null) 'part:$_part',
+        if (_structureTag != null) 'structure:$_structureTag',
+      ].join(' & '),
+      'richness': {
+        'tokens': _richness.tokens,
+        'types': _richness.types,
+        'hapax': _richness.hapax,
+        'ttr': _richness.ttr,
+        'mattr': _richness.mattr,
+        'mattr_window': _richness.mattrWindow,
+      },
+      if (_ocrWarning.hasWarning) 'ocr_warning': _ocrWarning.toJson(),
+      if (widget.query case final q? when q.trim().isNotEmpty) 'query': q,
+      if (_metricCollocContext case final ctx?) ...{
+        'metric': _collocMetric.name,
+        'collocation_opportunity': 'token-context',
+        'collocation_population': {
+          'query_matches': ctx.queryMatches,
+          'excluded_node_tokens': ctx.excludedNodeTokens,
+          'eligible_tokens': ctx.eligibleTokens,
+          'context_tokens': ctx.contextTokens,
+          'background_tokens': ctx.eligibleTokens - ctx.contextTokens,
+        },
+        'collocations': [
+          for (final row in ctx.rows)
+            {
+              'word': row.score.word,
+              'cooccurrence': row.score.cooccurrence,
+              'corpus_freq': row.score.corpusFreq,
+              'log_dice': row.score.logDice,
+              'mi': row.score.mi,
+              'mi3': row.score.mi3,
+              't_score': row.score.tScore,
+              'll': row.score.logLikelihood,
+              'contingency': row.table.toJson(),
+            },
+        ],
+      },
+      if (_dispersion case final disp?)
+        'dispersion': {
+          'matches': disp.totalMatches,
+          'eligible_tokens': disp.totalWords,
+          'parts': disp.partsCount,
+          'parts_with_hits': disp.partsWithHits,
+          'juilland_d': disp.juillandD,
+          'gries_dp': disp.griesDP,
+        },
+      if (_showCa && _ca != null)
+        'correspondence_analysis': {
+          'eigenvalues': _ca!.eigenvalues,
+          'explained_inertia_pct': _ca!.explainedInertia,
+          'total_inertia': _ca!.totalInertia,
+          'rows': _ca!.rowCoords,
+          'columns': _ca!.colCoords,
+          'population': {
+            'source_rows': _caSourceRows,
+            'row_cap': 24,
+            'column_cap': 60,
+            'retained_rows': _ca!.retainedRows,
+            'retained_columns': _ca!.retainedColumns,
+            'excluded_zero_mass_rows': _ca!.excludedRows,
+            'input_tokens': _ca!.inputTokens,
+            'retained_tokens': _ca!.retainedTokens,
+            'feature_unit': 'lemma-else-word-else-form',
+            'grouping': 'part',
+          },
+        },
+    };
+    final payloadText = jsonEncode(out);
+    out['methods_receipt'] = buildStatisticsReceipt(
+      'textometry',
+      settings,
+      {
+        'text': [_pack],
+      },
+      normalization: 'pack-search-fold-v1',
+      selection: hasScope
+          ? 'scope-original-tokens-contiguous-windows-v1; collocation-candidates-only exclusions'
+          : 'collocation-candidates-only; richness/dispersion/CA unfiltered',
+      excludeTerms: _lexicalTerms,
+      effectiveSelection: hasScope ? {_pack.info.id: allowed.length} : null,
+      output: payloadText,
+      surface: 'reader',
+    );
+    return out;
+  }
+
+  void _copyTextometryReceipt(Shelf shelf) {
+    final encoded = jsonEncode(_buildTextometryReceipt());
+    unawaited(Clipboard.setData(ClipboardData(text: encoded)));
+    shelf.notices.say('Copied statistics JSON receipt');
   }
 
   void _computeTrends() {
@@ -285,18 +436,20 @@ class _StatisticsPageState extends State<StatisticsPage> {
     );
   }
 
+  KwicConcordanceResult? _computeBrushedKwic(String term, Set<int>? allowed) {
+    try {
+      final hits = _filterHits(Query.parse(term).run(_pack), allowed);
+      if (hits.isEmpty) return null;
+      return kwicFromHits(_pack, hits, sortBy: KwicSortKey.gdex, limit: 8);
+    } catch (_) {
+      return null;
+    }
+  }
+
   void _brushTerm(String rawTerm) {
     final term = rawTerm.trim();
     if (term.isEmpty) return;
-    KwicConcordanceResult? kwic;
-    try {
-      final hits = Query.parse(term).run(_pack);
-      if (hits.isNotEmpty) {
-        kwic = kwicFromHits(_pack, hits, sortBy: KwicSortKey.gdex, limit: 8);
-      }
-    } catch (_) {
-      kwic = null;
-    }
+    final kwic = _computeBrushedKwic(term, _scopeTokens());
     setState(() {
       _brushedTerm = term;
       _brushedKwic = kwic;
@@ -351,6 +504,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
       );
       setState(() {
         _keyness = res;
+        _keynessRefPacks = refPacks;
         _keynessLoading = false;
       });
     } catch (e) {
@@ -774,7 +928,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
     }
 
     final others = _othersFor(ShelfScope.of(context).items);
-    final matches = hits?.fold<int>(0, (n, h) => n + h.spans.length);
+    final matches = hits == null ? null : _scopedHits.fold<int>(0, (n, h) => n + h.spans.length);
     final maxRate = hits != null && _spread.isNotEmpty
         ? _spread.map((p) => p.rate).reduce((a, b) => a > b ? a : b)
         : 0.0;
@@ -802,6 +956,11 @@ class _StatisticsPageState extends State<StatisticsPage> {
               onPressed: () => unawaited(_openLexicalFilter()),
             ),
           IconButton(
+            tooltip: 'Copy statistics JSON receipt',
+            icon: const Icon(Icons.receipt_long_outlined),
+            onPressed: () => _copyTextometryReceipt(ShelfScope.of(context)),
+          ),
+          IconButton(
             tooltip: 'Workbench Console',
             icon: const Icon(Icons.terminal),
             onPressed: () {
@@ -810,6 +969,11 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   : (_showKeyness && _keynessRefId != null)
                   ? 'keyness ${_pack.info.id} reference=$_keynessRefId unit=${_keynessUnit.name} sort=${_keynessSort == KeynessSort.welchT ? 'welcht' : 'll'}'
                   : 'textometry ${_pack.info.id}${widget.query != null ? ' query="${widget.query}"' : ''}';
+              if (_part != null && !_showMatrix) cmd += ' part=$_part';
+              if (_structureTag != null) cmd += ' structure=$_structureTag';
+              if (!_showMatrix && !(_showKeyness && _keynessRefId != null) && _showCa) {
+                cmd += ' ca=yes ca_max_rows=24 ca_max_columns=60';
+              }
               final terms = _showMatrix
                   ? _termsFor(_matrixUnit)
                   : (_showKeyness && _keynessRefId != null)
@@ -839,8 +1003,11 @@ class _StatisticsPageState extends State<StatisticsPage> {
               pushDeferredPage<void>(
                 context,
                 load: word_sketch_page.loadLibrary,
-                builder: (_) =>
-                    word_sketch_page.WordSketchPage(pack: _pack, initialWord: widget.query),
+                builder: (_) => word_sketch_page.WordSketchPage(
+                  pack: _pack,
+                  initialWord: widget.query,
+                  initialStructure: _structureTag,
+                ),
               ),
             ),
           ),
@@ -893,6 +1060,46 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               if (hits != null) ...[
+                if (_teiTags.isNotEmpty || _parts.isNotEmpty) ...[
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      if (_teiTags.isNotEmpty)
+                        DropdownMenu<String?>(
+                          key: ValueKey('tei $_structureTag'),
+                          label: const Text('TEI tag'),
+                          initialSelection: _structureTag,
+                          requestFocusOnTap: false,
+                          dropdownMenuEntries: [
+                            const DropdownMenuEntry(value: null, label: 'All text'),
+                            for (final t in _teiTags) DropdownMenuEntry(value: t, label: '<$t>'),
+                          ],
+                          onSelected: (t) => setState(() {
+                            _structureTag = t;
+                            _count();
+                          }),
+                        ),
+                      if (_parts.isNotEmpty)
+                        DropdownMenu<String?>(
+                          key: ValueKey('part $_part'),
+                          label: Text(tr('Part')),
+                          initialSelection: _part,
+                          requestFocusOnTap: false,
+                          dropdownMenuEntries: [
+                            DropdownMenuEntry(value: null, label: tr('The whole text')),
+                            for (final p in _parts) DropdownMenuEntry(value: p, label: _name(p)),
+                          ],
+                          onSelected: (p) => setState(() {
+                            _part = p;
+                            _count();
+                          }),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                ],
                 _Words(
                   tr('Words that often stand near'),
                   tr('Up to five words away, more often than chance would have it.'),
@@ -901,7 +1108,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   onTap: _search,
                 ),
                 if (_metricCollocs.isNotEmpty ||
-                    (_kwicBase != null && _kwicBase.totalHits > 0)) ...[
+                    (_kwicBase != null && _kwicBase!.totalHits > 0)) ...[
                   const SizedBox(height: 16),
                   Wrap(
                     spacing: 8,
@@ -913,7 +1120,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                           selected: _showMetricCollocs,
                           onSelected: (v) => setState(() => _showMetricCollocs = v),
                         ),
-                      if (_kwicBase != null && _kwicBase.totalHits > 0)
+                      if (_kwicBase != null && _kwicBase!.totalHits > 0)
                         FilterChip(
                           label: const Text('KWIC & dispersion'),
                           selected: _showKwic,
@@ -925,7 +1132,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     const SizedBox(height: 12),
                     _KwicDispersionCard(
                       pack: _pack,
-                      baseResult: _kwicBase,
+                      baseResult: _kwicBase!,
                       sortKey: _kwicSort,
                       onSortChanged: (k) => setState(() => _kwicSort = k),
                       onCopyCsv: (csv) {
@@ -947,6 +1154,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     Wrap(
                       spacing: 8,
                       runSpacing: 6,
+                      crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         for (final m in AssociationMetric.values)
                           ChoiceChip(
@@ -957,6 +1165,10 @@ class _StatisticsPageState extends State<StatisticsPage> {
                               _count();
                             }),
                           ),
+                        TextButton(
+                          onPressed: () => _copyTextometryReceipt(ShelfScope.of(context)),
+                          child: const Text('Copy collocation JSON receipt'),
+                        ),
                       ],
                     ),
                     const SizedBox(height: 8),
@@ -974,12 +1186,12 @@ class _StatisticsPageState extends State<StatisticsPage> {
                       ),
                   ],
                 ],
-                if (_spread.length > 1 && _parts.isNotEmpty) ...[
+                if ((_spread.length > 1 || _dispersion != null) && _parts.isNotEmpty) ...[
                   const SizedBox(height: 28),
                   _Heading(
                     tr('Where it is found'),
                     '${tr('{0} times in all', [grouped(matches!)])}'
-                    '${_dispersion == null ? '' : ' · Juilland D ${_dispersion.juillandD.toStringAsFixed(2)} · Gries DP ${_dispersion.griesDP.toStringAsFixed(2)}'}',
+                    '${_dispersion == null ? '' : ' · Juilland D ${_dispersion!.juillandD.toStringAsFixed(2)} · Gries DP ${_dispersion!.griesDP.toStringAsFixed(2)}'}',
                   ),
                   for (final p in _spread)
                     Column(
@@ -1191,6 +1403,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                       sourceRows: _caSourceRows,
                       selectedTerm: _brushedTerm,
                       onSelectTerm: _brushTerm,
+                      onCopyReceipt: () => _copyTextometryReceipt(ShelfScope.of(context)),
                     ),
                   ],
                 ],
@@ -1679,20 +1892,41 @@ class _StatisticsPageState extends State<StatisticsPage> {
                 'vs ${res.referenceName} (${res.referenceTokens} tok)',
                 style: theme.textTheme.bodySmall,
               ),
-              if (_termsFor(_keynessUnit).isNotEmpty)
-                TextButton(
-                  onPressed: () => unawaited(
-                    Clipboard.setData(
-                      ClipboardData(
-                        text: jsonEncode({
-                          ...res.toJson(),
-                          'exclude_terms': _termsFor(_keynessUnit),
-                        }),
-                      ),
+              TextButton(
+                onPressed: () {
+                  final terms = _termsFor(_keynessUnit);
+                  final allowed = _scopeTokens();
+                  final payload = <String, Object?>{
+                    ...res.toJson(),
+                    'exclude_terms': terms,
+                    'methods_receipt': buildStatisticsReceipt(
+                      'keyness',
+                      {
+                        'text': _pack.info.id,
+                        if (_keynessRefId != null) 'reference': _keynessRefId,
+                        'unit': _keynessUnit.name,
+                        'sort': _keynessSort.name,
+                        if (_part != null) 'part': _part,
+                        if (_structureTag != null) 'structure': _structureTag,
+                      },
+                      {
+                        'target': [_pack],
+                        'reference': _keynessRefPacks,
+                      },
+                      normalization: 'pack-search-fold-v1',
+                      selection: _isLexical(_keynessUnit)
+                          ? 'lexical-exclusions-applied'
+                          : 'unfiltered-nonlexical-unit',
+                      excludeTerms: terms,
+                      effectiveSelection: allowed == null ? null : {_pack.info.id: allowed.length},
+                      surface: 'reader',
                     ),
-                  ),
-                  child: const Text('Copy keyness JSON receipt'),
-                ),
+                  };
+                  unawaited(Clipboard.setData(ClipboardData(text: jsonEncode(payload))));
+                  shelf.notices.say('Copied keyness JSON receipt');
+                },
+                child: const Text('Copy keyness JSON receipt'),
+              ),
               if (res.items.length >= 2) ...[
                 const SizedBox(height: 8),
                 SizedBox(
@@ -1869,7 +2103,35 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     onPressed: () => copy('DFM CSV', dfm.toCsv()),
                   ),
                   OutlinedButton(
-                    onPressed: () => copy('DFM JSON receipt', jsonEncode(dfm.toJson())),
+                    onPressed: () {
+                      final terms = _termsFor(_matrixUnit);
+                      final payload = <String, Object?>{
+                        ...dfm.toJson(),
+                        'methods_receipt': buildStatisticsReceipt(
+                          'matrix',
+                          {
+                            'text': _pack.info.id,
+                            'unit': _matrixUnit.name,
+                            'weighting': _matrixWeighting.name,
+                            'by_part': _matrixByPart ? 'yes' : 'no',
+                            'min_docs': _matrixMinDocs,
+                            if (_matrixMaxDocs != null) 'max_docs': _matrixMaxDocs,
+                            if (_structureTag != null) 'structure': _structureTag,
+                          },
+                          {
+                            'text': [_pack],
+                          },
+                          normalization: 'pack-search-fold-v1',
+                          selection: _isLexical(_matrixUnit)
+                              ? 'lexical-exclusions-applied'
+                              : 'unfiltered-nonlexical-unit',
+                          excludeTerms: terms,
+                          output: dfm.toCsv(),
+                          surface: 'reader',
+                        ),
+                      };
+                      copy('DFM JSON receipt', jsonEncode(payload));
+                    },
                     child: const Text('Copy DFM JSON receipt'),
                   ),
                   OutlinedButton.icon(
@@ -1961,13 +2223,32 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   ),
                 if (res != null)
                   TextButton(
-                    onPressed: () => unawaited(
-                      Clipboard.setData(
-                        ClipboardData(
-                          text: jsonEncode({...res.toJson(), 'exclude_terms': _lexicalTerms}),
+                    onPressed: () {
+                      final payload = <String, Object?>{
+                        ...res.toJson(),
+                        'exclude_terms': _lexicalTerms,
+                        'methods_receipt': buildStatisticsReceipt(
+                          'ngrams',
+                          {
+                            'text': _pack.info.id,
+                            'n': _ngramSize,
+                            'max_skip': _ngramSkip,
+                            if (_ngramFilterController.text.trim().isNotEmpty)
+                              'contains': _ngramFilterController.text.trim(),
+                          },
+                          {
+                            'text': [_pack],
+                          },
+                          normalization: 'pack-search-fold-v1',
+                          selection: 'lexical-exclusions-applied',
+                          excludeTerms: _lexicalTerms,
+                          output: res.toCsv(),
+                          surface: 'reader',
                         ),
-                      ),
-                    ),
+                      };
+                      unawaited(Clipboard.setData(ClipboardData(text: jsonEncode(payload))));
+                      shelf.notices.say('Copied n-gram JSON receipt');
+                    },
                     child: const Text('Copy n-gram JSON receipt'),
                   ),
               ],
@@ -3166,12 +3447,14 @@ class _CaScatterCard extends StatelessWidget {
     required this.sourceRows,
     this.selectedTerm,
     this.onSelectTerm,
+    this.onCopyReceipt,
   });
 
   final CorrespondenceAnalysisResult ca;
   final int sourceRows;
   final String? selectedTerm;
   final ValueChanged<String>? onSelectTerm;
+  final VoidCallback? onCopyReceipt;
 
   @override
   Widget build(BuildContext context) {
@@ -3191,9 +3474,18 @@ class _CaScatterCard extends StatelessWidget {
               'Dim 1: ${d1.toStringAsFixed(1)}% · Dim 2: ${d2.toStringAsFixed(1)}% inertia · '
                   '${ca.retainedRows.length}/$sourceRows parts, ${ca.retainedColumns.length} words',
             ),
-            Text(
-              'First 24 nonempty parts · top 60 terms · ${ca.retainedTokens}/${ca.inputTokens} input tokens retained',
-              style: theme.textTheme.bodySmall,
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(
+                  'First 24 nonempty parts · top 60 terms · ${ca.retainedTokens}/${ca.inputTokens} input tokens retained',
+                  style: theme.textTheme.bodySmall,
+                ),
+                if (onCopyReceipt != null)
+                  TextButton(onPressed: onCopyReceipt, child: const Text('Copy CA JSON receipt')),
+              ],
             ),
             if (ca.eigenvalues.isEmpty)
               const Text('No nonzero correspondence axes for the selected table.')

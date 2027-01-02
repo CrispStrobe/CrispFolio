@@ -306,7 +306,7 @@ folio reuse-budget --dataset=@docs/benchmarks/study13_reuse_budget_v1.json \
   --external=@docs/benchmarks/study13_passim_baseline_v1.json --budget=10 --format=misses
 ```
 
-The bundled STUDY-13 panel uses invented CC0 texts, hand-specified vectors and
+The bundled reuse-budget panel uses invented CC0 texts, hand-specified vectors and
 a **Passim-format fixture**, not an executed Passim run or unseen historical
 adjudication. It checks the evaluator and import contract. An empirical reuse
 claim needs a separately sourced and adjudicated dataset and the actual pinned

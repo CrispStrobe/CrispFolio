@@ -33,7 +33,7 @@ Keyness uses the signed, **uncorrected full 2×2 likelihood-ratio statistic**
 select `measure = "lr", correction = "none"`, not its default Williams
 correction. This supersedes the earlier occurrence-only calculation:
 historical G², BIC and rankings can differ, even with unchanged counts.
-The log-ratio smoothing rule is unchanged. The STUDY-01 synthetic fixture
+The log-ratio smoothing rule is unchanged. The bundled keyness synthetic fixture
 now checks exact signed G² and log ratio, both corpus sizes and term counts;
 `tool/study12_quanteda_keyness.R` independently evaluates the same fixture
 in both corpus orientations using pinned quanteda source revisions. It compares

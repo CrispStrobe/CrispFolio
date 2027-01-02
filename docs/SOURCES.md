@@ -1344,7 +1344,7 @@ Names in Latin, German, English and French come from the pipelines that analyse 
   upload whose own rights statement is not enough to treat the text as cleared; use Perseus's
   `lexica` terms for any full LSJ distribution.
 
-### Scholarly medieval e-texts (MED-17–23)
+### Scholarly medieval e-texts
 
 See [MEDIEVAL_ETEXTS.md](MEDIEVAL_ETEXTS.md) for per-edition admission, high-quality TEI download inventory, publication verification and remaining discovery-only sources. The new catalogues use the reviewed openMGH and School of Salamanca edition headers, not raw OCR.
 
@@ -1355,7 +1355,7 @@ The [source records](../tool/vetera_commentaries.json) identify the source,
 credit, terms, language and translation status of each witness. Greek and
 English sections share identifiers. Word links require separate review.
 
-## Cross-Tradition Reception Corpora (`REC-01`–`06`)
+## Cross-Tradition Reception Corpora
 
 See [INTERTEXT_RECEPTION.md](INTERTEXT_RECEPTION.md) for the 4-layer reception pipeline and methodological guardrails:
 

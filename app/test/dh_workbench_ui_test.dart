@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:crispfolio/data/dh_worker.dart';
 import 'package:crispfolio/data/shelf.dart';
@@ -12,6 +11,8 @@ import 'package:crispfolio/pages/reuse_page.dart';
 import 'package:crispfolio/pages/statistics_page.dart';
 import 'package:crispfolio/pages/word_sketch_page.dart';
 import 'package:crispfolio/parts/details.dart';
+import 'package:crypto/crypto.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
@@ -196,6 +197,157 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets(
+    'DH-14: StatisticsPage scopes collocations and dispersion to TEI tags and emits provenance JSON receipts',
+    (tester) async {
+      final tei = importTei(
+        '<TEI><text><body>'
+        '<div type="textpart" n="1"><p n="1"><cit><quote>in principio verbum</quote><bibl corresp="Jn.1.1">Jn 1:1</bibl></cit> lux mundi.</p></div>'
+        '<div type="textpart" n="2"><p n="1"><cit><quote>verbum caro factum</quote><bibl corresp="Jn.1.14">Jn 1:14</bibl></cit> gloria patris.</p></div>'
+        '<div type="textpart" n="3"><p n="1">pax vobis verbum veritatis.</p></div>'
+        '</body></text></TEI>',
+        info('tei-scope', 'la', 'TEI Scoped Study'),
+      );
+      final shelf = await shelfWith([tei]);
+      final pack = await shelf.open('tei-scope');
+      final quoteTokens = SubcorpusSlice(pack, structureSelector: 'quote').tokens().toSet();
+      final packDigest = sha256.convert(pack.bytes).toString();
+
+      String? copied;
+      final messenger = tester.binding.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied = (call.arguments as Map<Object?, Object?>)['text'] as String?;
+        }
+        return null;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(SystemChannels.platform, null));
+
+      final hits = Query.parse('verbum').run(pack);
+      await _pumpPage(
+        tester,
+        shelf,
+        StatisticsPage(key: const ValueKey('scoped-hits'), pack: pack, query: 'verbum', hits: hits),
+      );
+
+      // Unscoped hits cover all 3 occurrences across all 3 parts.
+      expect(find.textContaining('3 times in all'), findsOneWidget);
+      await tester.tap(find.text('Association metrics'));
+      await tester.pumpAndSettle();
+      expect(find.text('veritatis'), findsWidgets);
+
+      // Select TEI <quote>: collocations and dispersion must restrict to quote tokens only.
+      final selector = tester.widget<DropdownMenu<String?>>(find.byKey(const ValueKey('tei null')));
+      selector.onSelected!('quote');
+      await tester.pumpAndSettle();
+
+      final expectedDisp = computeDispersion(pack, hits, allowedTokens: quoteTokens);
+      expect(find.textContaining('2 times in all'), findsOneWidget);
+      expect(
+        find.textContaining('Juilland D ${expectedDisp.juillandD.toStringAsFixed(2)}'),
+        findsOneWidget,
+      );
+      expect(find.text('veritatis'), findsNothing);
+      expect(find.text('principio'), findsWidgets);
+
+      // Copy collocation JSON receipt and verify folio.statistics-receipt v1 contract.
+      await tester.tap(find.text('Copy collocation JSON receipt'));
+      await tester.pumpAndSettle();
+      expect(copied, isNotNull);
+      final receiptDoc = jsonDecode(copied!) as Map<String, Object?>;
+      final methods = receiptDoc['methods_receipt'] as Map<String, Object?>;
+      expect(methods['schema'], 'folio.statistics-receipt');
+      expect(methods['version'], 1);
+      expect(methods['surface'], 'reader');
+      expect(methods['operation'], 'textometry');
+      expect(methods['effective_selection'], {'tei-scope': quoteTokens.length});
+      expect((methods['output_sha256'] as String).length, 64);
+      final inputs = ((methods['inputs'] as Map)['text'] as List).single as Map;
+      expect(inputs['sha256'], packDigest);
+      final pop = receiptDoc['collocation_population'] as Map<String, Object?>;
+      expect(pop['query_matches'], 2);
+      final colls = (receiptDoc['collocations'] as List).cast<Map<String, Object?>>();
+      expect(colls.map((c) => c['word']), isNot(contains('veritatis')));
+      expect(colls.every((c) => c['contingency'] is Map), isTrue);
+
+      // Also check CA JSON receipt in non-hit mode under TEI <quote> scope.
+      copied = null;
+      await _pumpPage(tester, shelf, StatisticsPage(key: const ValueKey('scoped-ca'), pack: pack));
+      await tester.tap(find.text('Correspondence Analysis'));
+      await tester.pumpAndSettle();
+      final caSelector = tester.widget<DropdownMenu<String?>>(
+        find.byKey(const ValueKey('tei null')),
+      );
+      caSelector.onSelected!('quote');
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Copy CA JSON receipt'));
+      await tester.pumpAndSettle();
+      expect(copied, isNotNull);
+      final caDoc = jsonDecode(copied!) as Map<String, Object?>;
+      final caMethods = caDoc['methods_receipt'] as Map<String, Object?>;
+      expect(caMethods['surface'], 'reader');
+      expect(caMethods['effective_selection'], {'tei-scope': quoteTokens.length});
+      final caMap = caDoc['correspondence_analysis'] as Map<String, Object?>;
+      final caPop = caMap['population'] as Map<String, Object?>;
+      expect(caPop['row_cap'], 24);
+      expect(caPop['column_cap'], 60);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('DH-14: WordSketchPage scopes TEI structures and emits provenance JSON receipt', (
+    tester,
+  ) async {
+    final tei = importTei(
+      '<TEI><text><body>'
+      '<div type="textpart" n="1"><p n="1"><quote>in principio verbum</quote> lux mundi.</p></div>'
+      '<div type="textpart" n="2"><p n="1"><quote>verbum caro factum</quote> gloria patris.</p></div>'
+      '<div type="textpart" n="3"><p n="1">pax vobis verbum veritatis.</p></div>'
+      '</body></text></TEI>',
+      info('tei-ws', 'la', 'TEI Word Sketch'),
+    );
+    final shelf = await shelfWith([tei]);
+    final pack = await shelf.open('tei-ws');
+    final quoteTokens = SubcorpusSlice(pack, structureSelector: 'quote').tokens().toSet();
+    final packDigest = sha256.convert(pack.bytes).toString();
+
+    String? copied;
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData') {
+        copied = (call.arguments as Map<Object?, Object?>)['text'] as String?;
+      }
+      return null;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(SystemChannels.platform, null));
+
+    await _pumpPage(tester, shelf, WordSketchPage(pack: pack, initialWord: 'verbum'));
+    final selector = tester.widget<DropdownMenu<String?>>(
+      find.byKey(const ValueKey('sketch-tei null')),
+    );
+    selector.onSelected!('quote');
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Copy Word Sketch JSON receipt'));
+    await tester.pumpAndSettle();
+    expect(copied, isNotNull);
+    final doc = jsonDecode(copied!) as Map<String, Object?>;
+    final methods = doc['methods_receipt'] as Map<String, Object?>;
+    expect(methods['schema'], 'folio.statistics-receipt');
+    expect(methods['surface'], 'reader');
+    expect(methods['operation'], 'sketch');
+    expect(methods['effective_selection'], {'tei-ws': quoteTokens.length});
+    final settings = methods['settings'] as Map<String, Object?>;
+    expect(settings['structure'], 'quote');
+    final inputs = ((methods['inputs'] as Map)['text'] as List).single as Map;
+    expect(inputs['sha256'], packDigest);
+    final pop = doc['collocation_population'] as Map<String, Object?>;
+    expect(pop['query_matches'], 2);
+    final colls = (doc['collocations'] as List).cast<Map<String, Object?>>();
+    expect(colls.map((c) => c['word']), isNot(contains('veritatis')));
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('DH-15: CollationPage multi-witness mode aligns 3 witnesses and exports formats', (
     tester,
