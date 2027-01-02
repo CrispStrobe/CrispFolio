@@ -122,10 +122,11 @@ void main() {
     expect(find.text('obj'), findsOneWidget);
     expect(find.text('deus'), findsWidgets);
 
-    // Switch collocation association metric to MI and G².
+    // Verify the opportunity model and switch to MI and signed G².
+    expect(find.text('Context LogDice'), findsOneWidget);
+    expect(find.textContaining('Unique context tokens'), findsOneWidget);
     await tester.tap(find.text('MI'));
     await tester.pumpAndSettle();
-    expect(find.text('Context LogDice'), findsOneWidget);
     await tester.tap(find.text('Signed G²'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
