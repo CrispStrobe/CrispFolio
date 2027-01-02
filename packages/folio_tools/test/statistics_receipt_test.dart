@@ -102,6 +102,22 @@ void main() {
       final rows = (result['collocations'] as List).cast<Json>();
       expect(rows.map((r) => r['word']), isNot(contains('outside')));
       expect(rows.map((r) => r['word']), containsAll(['left', 'right']));
+      expect(result['collocation_opportunity'], 'token-context');
+      expect(result['collocation_population'], {
+        'query_matches': 4, 'excluded_node_tokens': 4, 'eligible_tokens': 4,
+        'context_tokens': 4, 'background_tokens': 0,
+      });
+      for (final row in rows) {
+        expect(row['contingency'], {'near_term': 2, 'near_other': 2, 'far_term': 0, 'far_other': 0});
+        expect(row['ll'], 0);
+      }
+      final legacy = await run('textometry', {
+        'text': 'parts', 'structure': 'quote', 'query': 'anchor', 'opportunity': 'legacy-window',
+      }, lib);
+      expect(legacy['collocation_opportunity'], 'legacy-window');
+      expect(legacy['collocation_population'], isNull);
+      expect((legacy['collocations'] as List).cast<Json>().every((r) => !r.containsKey('contingency')), isTrue);
+
       final ca = result['correspondence_analysis'] as Json;
       expect((ca['columns'] as Json).keys, unorderedEquals(['anchor', 'left', 'right']));
       final receipt = result['methods_receipt'] as Json;

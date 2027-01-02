@@ -102,6 +102,7 @@ class _WordSketchPageState extends State<WordSketchPage> {
         q,
         window: _window,
         sortBy: _metric,
+        opportunity: CollocationOpportunity.uniqueTokenContext,
         minFreq: 1,
         limit: 30,
       );
@@ -134,11 +135,11 @@ class _WordSketchPageState extends State<WordSketchPage> {
   }
 
   String _metricLabel(AssociationMetric m) => switch (m) {
-    AssociationMetric.logDice => 'LogDice',
+    AssociationMetric.logDice => 'Context LogDice',
     AssociationMetric.mi => 'MI',
     AssociationMetric.mi3 => 'MI³',
     AssociationMetric.tScore => 't-score',
-    AssociationMetric.logLikelihood => 'G²',
+    AssociationMetric.logLikelihood => 'Signed G²',
   };
 
   double _metricValue(CollocationScore c, AssociationMetric m) => switch (m) {
@@ -533,7 +534,7 @@ class _WordSketchPageState extends State<WordSketchPage> {
                             crossAxisAlignment: WrapCrossAlignment.center,
                             children: [
                               Text(
-                                'Collocation Network (${net.nodes.length} nodes · ${net.edges.length} edges)',
+                                'Legacy window network (${net.nodes.length} nodes · ${net.edges.length} edges)',
                                 style: theme.textTheme.titleMedium,
                               ),
                               OutlinedButton.icon(
@@ -640,6 +641,7 @@ class _WordSketchPageState extends State<WordSketchPage> {
                   ),
                 const SizedBox(height: 24),
                 Text('Collocations (±$_window words)', style: theme.textTheme.titleMedium),
+                const Text('Unique context tokens; scores describe enrichment, not statistical significance.'),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
@@ -687,8 +689,8 @@ class _WordSketchPageState extends State<WordSketchPage> {
                       ),
                       subtitle: Text(
                         'f=${c.cooccurrence} (corpus ${c.corpusFreq}) · '
-                        'LogDice ${c.logDice.toStringAsFixed(2)} · MI ${c.mi.toStringAsFixed(2)} · '
-                        'G² ${c.logLikelihood.toStringAsFixed(1)}',
+                        'Context LogDice ${c.logDice.toStringAsFixed(2)} · MI ${c.mi.toStringAsFixed(2)} · '
+                        'Signed G² ${c.logLikelihood.toStringAsFixed(1)}',
                         style: theme.textTheme.bodySmall,
                       ),
                       trailing: Text(

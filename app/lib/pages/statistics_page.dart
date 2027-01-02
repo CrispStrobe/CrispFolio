@@ -216,6 +216,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
             [_pack],
             Query.parse(q),
             sortBy: _collocMetric,
+            opportunity: CollocationOpportunity.uniqueTokenContext,
             minFreq: 1,
             limit: 25,
             excludeTerms: _lexicalTerms,
@@ -741,11 +742,11 @@ class _StatisticsPageState extends State<StatisticsPage> {
   String _name(String part) => shownRef(part, _pack.info.references);
 
   String _metricLabel(AssociationMetric m) => switch (m) {
-    AssociationMetric.logDice => 'LogDice',
+    AssociationMetric.logDice => 'Context LogDice',
     AssociationMetric.mi => 'MI',
     AssociationMetric.mi3 => 'MI³',
     AssociationMetric.tScore => 't-score',
-    AssociationMetric.logLikelihood => 'G²',
+    AssociationMetric.logLikelihood => 'Signed G²',
   };
 
   double _metricValue(CollocationScore c, AssociationMetric m) => switch (m) {
@@ -936,7 +937,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     const SizedBox(height: 12),
                     _Heading(
                       'Collocation association metrics',
-                      'Switch between LogDice, MI, MI³, t-score, and Dunning G².',
+                      'Unique lexical tokens near the query versus the rest of the text; signed G² is descriptive.',
                     ),
                     Wrap(
                       spacing: 8,

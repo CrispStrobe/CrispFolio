@@ -183,6 +183,7 @@ Future<Json> _sketch(Library library, Json a) async {
     final net = collocationNetwork(packs, word, depth: 2, maxNeighbors: 6, tokenScope: tokenScope);
     netJson = {
       'seed': net.seed,
+      'opportunity': 'legacy-window',
       'nodes': net.nodes,
       'edges': [
         for (final e in net.edges)
@@ -275,7 +276,7 @@ String _showSketch(Json r) {
   if (r['network'] case final Json net) {
     final edges = (net['edges'] as List).cast<Json>();
     lines.add(
-      '  Collocation network (${(net['nodes'] as List).length} nodes, ${edges.length} edges):',
+      '  Legacy window collocation network (${(net['nodes'] as List).length} nodes, ${edges.length} edges):',
     );
     for (final e in edges.take(20)) {
       lines.add(
@@ -442,6 +443,7 @@ const _textometryCommand = Command(
       fallback: 'logdice',
     ),
     Param('window', 'Collocation window radius in tokens (1-20)', type: 'integer', fallback: 5),
+    Param('opportunity', 'Collocation population: token-context or legacy-window', fallback: 'token-context'),
     Param('ca', 'yes: compute 2D Correspondence Analysis across texts/parts', fallback: 'no'),
     Param('limit', 'Most collocates to return, up to 100', type: 'integer', fallback: 25),
   ],
@@ -463,10 +465,14 @@ Future<Json> _textometry(Library library, Json a) async {
     'll' => AssociationMetric.logLikelihood,
     _ => throw UserError('Unknown metric "$metricName": use logdice, mi, mi3, tscore, or ll'),
   };
+  final opportunity = (a['opportunity'] as String).trim().toLowerCase();
+  if (!const {'token-context', 'legacy-window'}.contains(opportunity)) {
+    throw UserError('Unknown opportunity "$opportunity": use token-context or legacy-window');
+  }
   final window = a['window'] as int;
   if (window < 1 || window > 20) throw UserError('Window must be between 1 and 20');
   final limit = a['limit'] as int;
-  if (limit > 100) throw UserError('At most 100 collocates');
+  if (limit < 0 || limit > 100) throw UserError('Expected 0 to 100 collocates');
   final runCa = (a['ca'] as String).trim().toLowerCase() == 'yes';
 
   final subName = [
@@ -526,7 +532,18 @@ Future<Json> _textometry(Library library, Json a) async {
     } on FormatException catch (e) {
       throw UserError(e.message);
     }
-    final colls = collocationsFor(
+    final context = opportunity == 'token-context'
+        ? collocationContextAnalysis(
+            packs,
+            q,
+            window: window,
+            sortBy: metric,
+            limit: limit,
+            excludeTerms: excludeTerms,
+            tokenScope: tokenScope,
+          )
+        : null;
+    final colls = context?.rows.map((row) => row.score).toList() ?? collocationsFor(
       packs,
       q,
       window: window,
@@ -538,17 +555,28 @@ Future<Json> _textometry(Library library, Json a) async {
     if (excludeTerms.isNotEmpty) out['exclude_terms'] = excludeTerms;
     out['query'] = rawQuery;
     out['metric'] = metricName;
+    out['collocation_opportunity'] = opportunity;
+    if (context != null) {
+      out['collocation_population'] = {
+        'query_matches': context.queryMatches,
+        'excluded_node_tokens': context.excludedNodeTokens,
+        'eligible_tokens': context.eligibleTokens,
+        'context_tokens': context.contextTokens,
+        'background_tokens': context.eligibleTokens - context.contextTokens,
+      };
+    }
     out['collocations'] = [
-      for (final c in colls)
+      for (var i = 0; i < colls.length; i++)
         {
-          'word': c.word,
-          'cooccurrence': c.cooccurrence,
-          'corpus_freq': c.corpusFreq,
-          'log_dice': double.parse(c.logDice.toStringAsFixed(2)),
-          'mi': double.parse(c.mi.toStringAsFixed(2)),
-          'mi3': double.parse(c.mi3.toStringAsFixed(2)),
-          't_score': double.parse(c.tScore.toStringAsFixed(2)),
-          'll': double.parse(c.logLikelihood.toStringAsFixed(2)),
+          'word': colls[i].word,
+          'cooccurrence': colls[i].cooccurrence,
+          'corpus_freq': colls[i].corpusFreq,
+          'log_dice': double.parse(colls[i].logDice.toStringAsFixed(2)),
+          'mi': double.parse(colls[i].mi.toStringAsFixed(2)),
+          'mi3': double.parse(colls[i].mi3.toStringAsFixed(2)),
+          't_score': double.parse(colls[i].tScore.toStringAsFixed(2)),
+          'll': double.parse(colls[i].logLikelihood.toStringAsFixed(2)),
+          if (context != null) 'contingency': context.rows[i].table.toJson(),
         },
     ];
     if (packs.length == 1) {
@@ -628,6 +656,11 @@ String _showTextometry(Json r) {
     );
   }
   final colls = _list(r, 'collocations');
+  if (r['collocation_opportunity'] case final String opportunity) {
+    lines.add(opportunity == 'token-context'
+        ? 'Unique-token contexts; signed G² and context LogDice are descriptive.'
+        : 'Legacy window presence; corpus-token margins may be incompatible (heuristic only).');
+  }
   if (colls.isNotEmpty) {
     lines.add('Collocations (sorted by ${r['metric']}):');
     for (final c in colls) {

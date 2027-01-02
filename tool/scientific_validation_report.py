@@ -90,8 +90,40 @@ def inspect_lane(lane, evidence, commit, suite):
             check_true(evidence.data("study12-quanteda-keyness", name), "passed")
         keys = {(r["case_id"], r["target"], r["feature"]) for r in rows}
         require(len(keys) == len(rows), "duplicate comparison row")
+        sklearn = evidence.data("study12-quanteda-keyness", "study25-sklearn-receipt.json")
+        check_true(sklearn, "passed")
+        require(sklearn["protocol"] == "study25-sklearn-dfm-v1" and
+                set(sklearn["corpora"]) == {"grc", "ar", "de", "en"},
+                "incomplete scikit-learn multilingual comparison")
+        cells, errors = 0, []
+        for corpus in sklearn["corpora"].values():
+            check_true(corpus, "passed")
+            require(set(corpus["policies"]) == {"none", "preset", "adaptive", "combined"},
+                    "incomplete scikit-learn policies")
+            for policy in corpus["policies"].values():
+                check_true(policy, "passed")
+                n = policy["cells_compared"]
+                require(type(n) is int and n > 0 and n == 3 * policy["documents"] * policy["features"],
+                        "invalid scikit-learn matrix comparison count")
+                cells += n
+                require(set(policy["max_abs_errors"]) == {"raw", "per10k", "tfidf"},
+                        "incomplete scikit-learn weighting comparisons")
+                errors.extend(numeric(v) for v in policy["max_abs_errors"].values())
+        require(all(0 <= v <= 1e-8 for v in errors), "scikit-learn tolerance exceeded")
+        context = evidence.data("study12-quanteda-keyness", "study24-receipt.json")
+        check_true(context, "passed")
+        require(context["protocol"] == "study24-collocation-opportunity-v1" and
+                context["tables_compared"] == 520 and context["production_fixture_rows"] == 2 and
+                0 <= numeric(context["max_absolute_error"]) <= 1e-9,
+                "incomplete or failed SciPy collocation comparison")
+        observations = evidence.file("study12-quanteda-keyness", "study24-observations.json")[0]
+        require(hashlib.sha256(observations.read_bytes()).hexdigest() == context["observations_sha256"],
+                "collocation observation digest mismatch")
         return {"keyness_comparisons": len(rows),
-                "historical_and_multilingual_selection_passed": True}
+                "historical_and_multilingual_selection_passed": True,
+                "sklearn_cells_compared": cells, "sklearn_max_absolute_error": max(errors),
+                "scipy_collocation_tables": context["tables_compared"],
+                "scipy_collocation_max_absolute_error": context["max_absolute_error"]}
     if lane == "paired_scale":
         r = evidence.data("study14-paired-scale", "comparison.json")
         check_true(r, "passed")
