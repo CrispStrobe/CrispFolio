@@ -1,0 +1,168 @@
+{
+  "corpusPages": 222,
+  "corpusSha256": "1125265e1d0acdcdceeb753ac1697f1d0de35f776ef1a5c07643049f6f41c361",
+  "excludedBambergScans": [
+    6,
+    15,
+    16,
+    21,
+    22,
+    31,
+    45,
+    57,
+    74,
+    77,
+    85,
+    100,
+    115,
+    133,
+    153,
+    158,
+    177,
+    197,
+    214,
+    225,
+    227,
+    229
+  ],
+  "minimumAttestingPages": 2,
+  "developmentScores": {
+    "v2": {
+      "tp": 23,
+      "fp": 0,
+      "fn": 5,
+      "tn": 19
+    },
+    "canine": {
+      "tp": 28,
+      "fp": 2,
+      "fn": 0,
+      "tn": 17
+    },
+    "v2PlusPriority": {
+      "tp": 27,
+      "fp": 0,
+      "fn": 1,
+      "tn": 19
+    }
+  },
+  "heldoutScores": {
+    "v2": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 4,
+      "tn": 19
+    },
+    "canine": {
+      "tp": 14,
+      "fp": 2,
+      "fn": 0,
+      "tn": 17
+    },
+    "v2PlusPriority": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 4,
+      "tn": 19
+    }
+  },
+  "reviewReasons": {
+    "both-fragments-attested": 33,
+    "weak-joined-attestation": 29,
+    "abbreviated-fragments": 29,
+    "attested-joined-form": 6,
+    "explicit-ocr-division": 2,
+    "unusable-fragments": 3
+  },
+  "proposals": [
+    {
+      "id": "bsb10140241-00059-007-body",
+      "sourceRef": "59.6",
+      "evidence": {
+        "priority": true,
+        "reason": "attested-joined-form",
+        "joined": "tibi",
+        "leftPages": 0,
+        "rightPages": 0,
+        "joinedPages": 123
+      }
+    },
+    {
+      "id": "bsb10140241-00059-054-body",
+      "sourceRef": "59.53",
+      "evidence": {
+        "priority": true,
+        "reason": "explicit-ocr-division"
+      }
+    },
+    {
+      "id": "bsb10140241-00076-051-body",
+      "sourceRef": "76.49",
+      "evidence": {
+        "priority": true,
+        "reason": "attested-joined-form",
+        "joined": "inter",
+        "leftPages": 220,
+        "rightPages": 1,
+        "joinedPages": 101
+      }
+    },
+    {
+      "id": "bsb10140241-00087-040-body",
+      "sourceRef": "87.38",
+      "evidence": {
+        "priority": true,
+        "reason": "attested-joined-form",
+        "joined": "angelis",
+        "leftPages": 0,
+        "rightPages": 1,
+        "joinedPages": 11
+      }
+    },
+    {
+      "id": "bsb10140241-00102-014-body",
+      "sourceRef": "102.14",
+      "evidence": {
+        "priority": true,
+        "reason": "attested-joined-form",
+        "joined": "duas",
+        "leftPages": 1,
+        "rightPages": 3,
+        "joinedPages": 22
+      }
+    },
+    {
+      "id": "bsb10140241-00117-002-body",
+      "sourceRef": "117.1",
+      "evidence": {
+        "priority": true,
+        "reason": "attested-joined-form",
+        "joined": "sion",
+        "leftPages": 174,
+        "rightPages": 1,
+        "joinedPages": 2
+      }
+    },
+    {
+      "id": "bsb10140241-00117-006-body",
+      "sourceRef": "117.5",
+      "evidence": {
+        "priority": true,
+        "reason": "attested-joined-form",
+        "joined": "expositores",
+        "leftPages": 188,
+        "rightPages": 0,
+        "joinedPages": 3
+      }
+    },
+    {
+      "id": "bsb10140241-00199-055-body",
+      "sourceRef": "199.54",
+      "evidence": {
+        "priority": true,
+        "reason": "explicit-ocr-division"
+      }
+    }
+  ],
+  "proposalsFile": "review.json in the text-only export retains evidence for all 111 CANINE disagreements."
+}

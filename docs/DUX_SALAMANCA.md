@@ -94,3 +94,10 @@ CANINE Q8_0. The independent image reads cover the first five body rows
 per page. Use the continuous reading draft and keep machine candidates in
 the separate editing copy until review. The provisional line sample does
 not establish whole-page CER or qualify a fine-tune.
+
+The [layout follow-up](benchmarks/dux-1520-layout-followup/README.md)
+restores two image-checked body lines in the 12-page derived edition and
+identifies 38 more confirmed layout omissions for transcription review
+in the Munich volume. A lexical priority rule improved the development
+joins but did not recover extra splits on the agreed holdout. CANINE
+additions remain editorial proposals.

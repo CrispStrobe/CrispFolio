@@ -1,0 +1,380 @@
+[
+  {
+    "scan": 4,
+    "id": "bsb10140241-00004-005-running-head",
+    "expectedOcr": "Ecentiores hebręi Stephane præ ſul humaniſſime duos in",
+    "imageSha256": "e5296f0e99eee08ab000644b5455baf13e45a067a873c2e22dd44e745bb0da0f",
+    "status": "body"
+  },
+  {
+    "scan": 6,
+    "id": "bsb10140241-00006-006-running-head",
+    "expectedOcr": "\" ne ſ vel ambiguorum: & remanſit in magna ambiguitate & corde dubio:& ignorat, vtrum ſequa",
+    "imageSha256": "8b595544e7bd60a505624f7913e66359519c7120ae87b1ffb5cd78ae68cac50b",
+    "status": "body"
+  },
+  {
+    "scan": 12,
+    "id": "bsb10140241-00012-000-running-head",
+    "expectedOcr": "Rabi Moſſei Aegyptij: ductoris dubi.",
+    "imageSha256": "af7b67b6226de243d303327c4400199c5dd6afd39c1bc02fd85eb8c2d7338228",
+    "status": "running-head"
+  },
+  {
+    "scan": 17,
+    "id": "bsb10140241-00017-002-running-head",
+    "expectedOcr": "ſecundum ſubſtantiam neq alio modo. neq mutatur eius compoſitio ad aliud extra ſe: quia",
+    "imageSha256": "596d265c8d57d949af0c52694ec359df51d5a4ee08c97725111461fc82d77e53",
+    "status": "body"
+  },
+  {
+    "scan": 18,
+    "id": "bsb10140241-00018-004-running-head",
+    "expectedOcr": "neceſſario naturã rei de qua decifa eſt. Et ſecundũ hunc modum vltimũ Creator vocatur Pe",
+    "imageSha256": "df332ca8eda3a7abaacb21ee25154ac28e9ad772f97be182742418ea666ae0b9",
+    "status": "body"
+  },
+  {
+    "scan": 27,
+    "id": "bsb10140241-00027-003-running-head",
+    "expectedOcr": "ciunt in eis alia iuuamēta, in rebus q̄ ducunt hoīem ad illam ſapientiā. Quicūqꝫ vero voluerit Nota de ne",
+    "imageSha256": "6c03a659240da57f52019d07953de49049dfb2efc874070b728d2b64a567c26d",
+    "status": "body"
+  },
+  {
+    "scan": 32,
+    "id": "bsb10140241-00032-000-running-head",
+    "expectedOcr": "Rabi Moſſei Aegyptij: ductoris dubi.",
+    "imageSha256": "4e21ec140728b9dc18ef7bccf2df84b0fcdbdbad6f2086e935891dca9181a1e1",
+    "status": "running-head"
+  },
+  {
+    "scan": 35,
+    "id": "bsb10140241-00035-002-running-head",
+    "expectedOcr": "ſunt creatę quas deus creauit: quoniam omnis figura quæ aſcendit in cogitatione eſt creata.",
+    "imageSha256": "c8fa42b9ed8709f0fb9d23dcb045a4b6e99825424ee3fdada1937d6588ddb943",
+    "status": "body"
+  },
+  {
+    "scan": 36,
+    "id": "bsb10140241-00036-001-running-head",
+    "expectedOcr": "Nā alicubi exponit ſic, Vidit dominus, id eſt vidit. alicubi ſic, vidit dominus, id eſt reuelatũ eſt",
+    "imageSha256": "6bac82eac52cd42b6eb617412a6807e617cf84decd8f1ea9ed610e52c369edea",
+    "status": "body"
+  },
+  {
+    "scan": 37,
+    "id": "bsb10140241-00037-002-running-head",
+    "expectedOcr": "letur ſine alis: ſicut nec aſcēdit ambulare ſine pedibus: quia efſentia talium rerum non aſcendit",
+    "imageSha256": "dfb518017e03648ba1afbabc9cc4ffa68c66d1ecbb8595e0492135930cbe782e",
+    "status": "body"
+  },
+  {
+    "scan": 38,
+    "id": "bsb10140241-00038-003-running-head",
+    "expectedOcr": "quę manifeſta erant: & ad deſtruēdū illas vanas cogitatiōes, ſicut inuenimus Ariſtot. ꝙ probat",
+    "imageSha256": "2754efce93aa059ab6a58e08cd5c341611a009929815cc4abbb7cb329711d59f",
+    "status": "body"
+  },
+  {
+    "scan": 47,
+    "id": "bsb10140241-00047-002-running-head",
+    "expectedOcr": "ſunt abeo remouenda: non ꝙ attribuatur ei aliquid nõ additũ ſuper ſubſtantiã eius: vel ꝙ id",
+    "imageSha256": "bfe1e52025590d6e84162d9991b153899d0e72189393de7ea2d973f521a369dd",
+    "status": "body"
+  },
+  {
+    "scan": 48,
+    "id": "bsb10140241-00048-001-running-head",
+    "expectedOcr": "illorū, vt intelligeres in eis defectū. Sed ſunt verba cōtinētia defectū manifeſte quantū ad intel",
+    "imageSha256": "6dfdf40266b2bd3ac5d3e1b52558e781809df1f989bd422bc42b2ba685309ea2",
+    "status": "body"
+  },
+  {
+    "scan": 49,
+    "id": "bsb10140241-00049-002-running-head",
+    "expectedOcr": "et quæ non multiplicat̉: & ſcit variabilia quæ ſemper renouantur ſine renouatione ſcientię: &",
+    "imageSha256": "b7188e16f5e182271b65c9a90f4d5545501e91f6ee7588e85b2c3bdc172196ea",
+    "status": "body"
+  },
+  {
+    "scan": 50,
+    "id": "bsb10140241-00050-001-running-head",
+    "expectedOcr": "participatio. Alia vero nomina ipſius glorioſa ſignificant cum participatiōe: quia ſumpta ſunt",
+    "imageSha256": "6733277a68a379846b7fb7c931c9d84c5f6bb8ad54810c20d4207ccaed5533cf",
+    "status": "body"
+  },
+  {
+    "scan": 52,
+    "id": "bsb10140241-00052-000-running-head",
+    "expectedOcr": "Rabi Moſſei Aegyptij: ductoris dubi.",
+    "imageSha256": "7db3f7d46504f4724a387a56c1e805ac13346660287c86bafc0897f8ed2add9f",
+    "status": "running-head"
+  },
+  {
+    "scan": 55,
+    "id": "bsb10140241-00055-002-running-head",
+    "expectedOcr": "Ꝙz in deo íntellectus & intelligens & intellectũ ſunt íde. Capítulũ.LXVII.",
+    "imageSha256": "4bfae36cbadca3eb5f46c8be8046fbb0a78770e8f3fa07db999d093694a5536f",
+    "status": "chapter-heading"
+  },
+  {
+    "scan": 78,
+    "id": "bsb10140241-00078-001-running-head",
+    "expectedOcr": "ſi cut cætera corpora, tibiipſi contradicis: quoniam omne corpus ſimile eſt cuilibet corpori ex",
+    "imageSha256": "ec4c2d77e338f78121b674e2f8f9cccc8ed60005efea01cc0ca13f0a483dbd47",
+    "status": "body"
+  },
+  {
+    "scan": 81,
+    "id": "bsb10140241-00081-004-running-head",
+    "expectedOcr": "nibus. Poſtꝗͣ ergo p̄miſi p̄dictas ꝓpoſitiōes & cōueni in illas: incipiā exponere qd ſeꝗt̉ ex illis.",
+    "imageSha256": "6615c5ff44a911e8feec4e42afea5afd0303805210362a4b4781faaf20f719cf",
+    "status": "body"
+  },
+  {
+    "scan": 82,
+    "id": "bsb10140241-00082-001-running-head",
+    "expectedOcr": "quinta & ſeptima. Hic aūt motor eſt Creator benedictus. ſ. cauſa prima motus cœli. Ex hoc",
+    "imageSha256": "1686c04db446a08f83759d3274dfb8285ac3258a56e90c5cc451e9efe2ece31f",
+    "status": "body"
+  },
+  {
+    "scan": 89,
+    "id": "bsb10140241-00089-002-running-head",
+    "expectedOcr": "iſtam & dixit. Audi vocem eius & nō reſiſtas ei: quia nō parcet errori noſtro: qm̄ nomen meū",
+    "imageSha256": "73e8f5c2da23485c0803fdac72682700ed6ffaa364f83e8f5bdcbe07b470b1b6",
+    "status": "body"
+  },
+  {
+    "scan": 91,
+    "id": "bsb10140241-00091-002-running-head",
+    "expectedOcr": "cauſæ vitæ ipſorum, & curę tēpore definito. Conuenit autē ꝙ ſit mens ſpiritualis ex qua pro",
+    "imageSha256": "dc6d5c6efa0cb03ae4412ef11139032cb3ef71f84a5f44a1dea84d97c8e7189c",
+    "status": "body"
+  },
+  {
+    "scan": 92,
+    "id": "bsb10140241-00092-001-running-head",
+    "expectedOcr": "Sed tota intentio eſt ꝙ omnia entia praster creatorem tripertite diuiduntur. Prima pars,",
+    "imageSha256": "967d47836f3643becffe9c708f33b7da45565833e0372219998f40c62fa9b1f9",
+    "status": "body"
+  },
+  {
+    "scan": 100,
+    "id": "bsb10140241-00100-002-running-head",
+    "expectedOcr": "manus ſuas: & non extendit pedes membris ſuis, omnibus exiſtentibus ſanis, ſicut dicitur.",
+    "imageSha256": "92937ed68de51f6f56d39f983ec30f7571b82c20ae99ea27a26f94388079d99a",
+    "status": "body"
+  },
+  {
+    "scan": 106,
+    "id": "bsb10140241-00106-001-running-head",
+    "expectedOcr": "minator illarū ſunt virtutes cœleſtes: & poſitiones materiæ ſunt de cœlo, ſicut Ariſtot. fecit",
+    "imageSha256": "57aa0942ecd330be217ba474ce8e8ff11075a862dfc1120c2f486ab7be4dfd8c",
+    "status": "body"
+  },
+  {
+    "scan": 108,
+    "id": "bsb10140241-00108-001-running-head",
+    "expectedOcr": "uenit aſperitas, & lęuitas, durities, & mollities, denſitas, & raritas. Nec eſt dubium quin ca¬",
+    "imageSha256": "2daa8986a845b285ed63295da2bde47419113b660cb59e39858df4a16069435f",
+    "status": "body"
+  },
+  {
+    "scan": 119,
+    "id": "bsb10140241-00119-003-running-head",
+    "expectedOcr": "magiius & terribilis. Et erit omnís quicunq inuocauerit nomen Domini faluus: quia in mõ",
+    "imageSha256": "38744d3a0045c1671c97df327e80cbc578f2d7fd9a7ebbbc6ec0825f3fe1083a",
+    "status": "body"
+  },
+  {
+    "scan": 140,
+    "id": "bsb10140241-00140-000-running-head",
+    "expectedOcr": "Rabi Moſſei Aegyptij: ductoris dubi.",
+    "imageSha256": "fc4d520a1861310a9087ee75d5c06148dd489001a2c6e98dc4a292ccccc91e3a",
+    "status": "running-head"
+  },
+  {
+    "scan": 146,
+    "id": "bsb10140241-00146-001-running-head",
+    "expectedOcr": "abſtulit ita reſtituat: vel fuerunt varietates ſicut dixit Dauid. Fortaſſis videbit Dñs in ocu¬",
+    "imageSha256": "d9285403f7ec2c5f5322b08feaa842565c89030cc193859c37a50ca900127233",
+    "status": "body"
+  },
+  {
+    "scan": 147,
+    "id": "bsb10140241-00147-007-running-head",
+    "expectedOcr": "Pus eſt vt doceā te ſuꝑ rōne mētis Ionathę ꝗ quod vidit fecit ſcire cū diceret. Rotas",
+    "imageSha256": "cfc80e4f66e04d202b98b743cd00c50b05ce427b765059917f7c3aef60df9290",
+    "status": "body"
+  },
+  {
+    "scan": 148,
+    "id": "bsb10140241-00148-001-running-head",
+    "expectedOcr": "Cito ꝙ ratio iſta grādis & difficilis quā Ezechiel incepit nos docere de rōne Merca¬",
+    "imageSha256": "556ecc15d4e97b5cacff3f1f3dcb65465ea4506d729f163d10e114b271d40803",
+    "status": "body"
+  },
+  {
+    "scan": 156,
+    "id": "bsb10140241-00156-002-running-head",
+    "expectedOcr": "hoc enī eſt probatio ſuper intentione factoris vel aptatoris: vel aſcendit in cor intentio cum",
+    "imageSha256": "4deb3906aa440975e882483bf855e24bb93482397ad0687848d15184756020cc",
+    "status": "body"
+  },
+  {
+    "scan": 167,
+    "id": "bsb10140241-00167-003-running-head",
+    "expectedOcr": "manus meas. in fine vero rationis dicit, Exiſtimaui vt cognoſcerē, hic labor eſt in oculis meis",
+    "imageSha256": "bba631a1edb9e18a94e824934d4a7aa4d266c0cb05010b5ce9e9f6f530e2caca",
+    "status": "body"
+  },
+  {
+    "scan": 173,
+    "id": "bsb10140241-00173-002-running-head",
+    "expectedOcr": "autē cogitabat in principio ꝙ iſti ſucceſſus & ꝓſperitates imaginabiles erant finis qui requi¬",
+    "imageSha256": "76a36cdf00c4969904c0fd711b79bd6928b36fde24fb2079ada9385859d5ef6f",
+    "status": "body"
+  },
+  {
+    "scan": 174,
+    "id": "bsb10140241-00174-001-running-head",
+    "expectedOcr": "recipietur oratio eius, & ruina eius alleuiabitur, & euadet, & reuertetur ad bonitatē morū",
+    "imageSha256": "ff4ab6ebca9315ba423a994f85d3137153cc0a040c8b6f9b7e5eb9918823d48a",
+    "status": "body"
+  },
+  {
+    "scan": 177,
+    "id": "bsb10140241-00177-003-running-head",
+    "expectedOcr": "animā ſuam vl̓' faciat aliqua quorū finis eſt vt riſus moueat̉ ex eis. Et dicit̉ ꝙ tale opus eſt lu",
+    "imageSha256": "4dee9f05bcd862d3230058d592bc79a0f7a6f44032c7c1988cf600355e88c532",
+    "status": "body"
+  },
+  {
+    "scan": 178,
+    "id": "bsb10140241-00178-001-running-head",
+    "expectedOcr": "prehēdimus, fecit debere eſſe mūdū iſtū de neceſſitate in ſuo eſſe vniuerſo ſicut eſt: & ꝙ ipſa",
+    "imageSha256": "bfb7d0f2ffc48c5e699a1542d3d8625279b397e2286c62d97359cd19fd84b658",
+    "status": "body"
+  },
+  {
+    "scan": 179,
+    "id": "bsb10140241-00179-002-running-head",
+    "expectedOcr": "detur de aliquo illoꝝe ꝙ non ſit vtilitas in eo: defectus eſt in nobis & in intellectu noſtro. Tu",
+    "imageSha256": "cf91c74ff539d2a4b93b7af70a879b20e127707dd9000cfffdca5eaf03cba581",
+    "status": "body"
+  },
+  {
+    "scan": 188,
+    "id": "bsb10140241-00188-000-running-head",
+    "expectedOcr": "Rabi Moſſei Aegyptij:ductoris dubi.",
+    "imageSha256": "2b4d2b7ca4c60d32fb16dad97a04c4f88787204189f60f59d1e9671edad584d9",
+    "status": "running-head"
+  },
+  {
+    "scan": 193,
+    "id": "bsb10140241-00193-002-running-head",
+    "expectedOcr": "poteſt caſus foliorum nucum & aliarum arborum: & propter hęc omnia nota dixit in verbis",
+    "imageSha256": "e29e6cebe158f06c47a93650a10e8f22247046fcfd0c3ebd3188c74febf7541e",
+    "status": "body"
+  },
+  {
+    "scan": 194,
+    "id": "bsb10140241-00194-002-running-head",
+    "expectedOcr": "vtilitatem aliquam percipiat ex operimentis idolorum, ſiue idololatitio, ſiue veſtimento, ſiue",
+    "imageSha256": "f8f28e251472bd85d920b64b9ebf6246e416904152522125f4b4eefa53977441",
+    "status": "body"
+  },
+  {
+    "scan": 198,
+    "id": "bsb10140241-00198-001-running-head",
+    "expectedOcr": "Et quidam etiam præponunt pecuniam animæ ſuæ. Sed ęqualitas in ipſis eſt conſueta in pluri",
+    "imageSha256": "cb65269fa1cd4b4ab238b3f2bf8ba420b6c9ec8efe454fb066fcf583f3ab28af",
+    "status": "body"
+  },
+  {
+    "scan": 200,
+    "id": "bsb10140241-00200-000-running-head",
+    "expectedOcr": "Rabi MRoſſei Aegyptij: ductoris dubi.",
+    "imageSha256": "a269f0d706b0dc3409d1872cd35691b3e47f88d795106b394806530e83e7df2f",
+    "status": "running-head"
+  },
+  {
+    "scan": 204,
+    "id": "bsb10140241-00204-001-running-head",
+    "expectedOcr": "terrarum. Et totum illud fuit de miſericordia creatoris, & propter implēdas promiſſiones ſuas",
+    "imageSha256": "fd26c406f041153d14ad1fcf944121051fa2ed277f27acd9a6c98354abe7a430",
+    "status": "body"
+  },
+  {
+    "scan": 206,
+    "id": "bsb10140241-00206-001-running-head",
+    "expectedOcr": "tus capite neqꝫ pannoſus, et vt omnis qui deſeruierit in ſanctuario lauet manus ſuas et pedes.",
+    "imageSha256": "5f7aaa740befcbcd0a8d1ab67017e925a7cb35f5d967288912773ae4929ecb6e",
+    "status": "body"
+  },
+  {
+    "scan": 210,
+    "id": "bsb10140241-00210-000-running-head",
+    "expectedOcr": "Rabi Moſſei Aegyptij: ductoris dubi.",
+    "imageSha256": "2d8e33093ff54ecd3b274ac669a2c5858887c2145beebee2120bf8a7da1cc89a",
+    "status": "running-head"
+  },
+  {
+    "scan": 218,
+    "id": "bsb10140241-00218-000-running-head",
+    "expectedOcr": "Rabi Moſſei Aegyptij: ductoris dubi.",
+    "imageSha256": "f23686e7045a3ebbe7e5a5f2612d76a5409309fd1f52716ef7fae011a1298432",
+    "status": "running-head"
+  },
+  {
+    "scan": 227,
+    "id": "bsb10140241-00227-002-running-head",
+    "expectedOcr": "eſt qđ probat ea quæ recipimus ex lege, ex ipſis potētiis aialibus. Quicquid autem inueneris",
+    "imageSha256": "0e536ee90c05b363f2c1290c658a427cfd664c6175415824b31825a96e886d9a",
+    "status": "body"
+  },
+  {
+    "scan": 228,
+    "id": "bsb10140241-00228-001-running-head",
+    "expectedOcr": "Cantic. quę cõgruit iſti ratiõi. Videtis ꝙ nigra ſum: quia decolorauit me ſol: filii matris meæ",
+    "imageSha256": "ebee6fff24eb4f8becc5a026f27911936170f1f5bf3ab5dad3f664c36550b12f",
+    "status": "body"
+  },
+  {
+    "scan": 230,
+    "id": "bsb10140241-00230-006-running-head",
+    "expectedOcr": "Vt additaretur holocauſtum in.8. die qui eſt feſtū per ſe. Nume.",
+    "imageSha256": "a04facf9c73e2b552e8c1991305d4ea4cb2ad89c09eda3a27916cf4caf16090b",
+    "status": "numbered-list"
+  },
+  {
+    "scan": 232,
+    "id": "bsb10140241-00232-001-running-head",
+    "expectedOcr": "132 Vt quieſcatur in prima die paſchę. Nu.",
+    "imageSha256": "ffbf362dd6eaaea67d5a521279b48fad903af63837725b96fd0f0ff85cbb4780",
+    "status": "numbered-list"
+  },
+  {
+    "scan": 234,
+    "id": "bsb10140241-00234-001-running-head",
+    "expectedOcr": "39 Vt nonrequirantur idonei. Deutero.",
+    "imageSha256": "20745398b6b1412d3a97e8db28b5e684bc10c6470950b537b14c237f9a1c4944",
+    "status": "numbered-list"
+  },
+  {
+    "scan": 235,
+    "id": "bsb10140241-00235-003-running-head",
+    "expectedOcr": "95 Vt non offeratur maculatum etiam per modum aduenæ. Leui.",
+    "imageSha256": "554db1792f0c8f3f228bf79e859c7d5b769d5527d2e3d16337c5e5368816be2b",
+    "status": "numbered-list"
+  },
+  {
+    "scan": 236,
+    "id": "bsb10140241-00236-000-running-head",
+    "expectedOcr": "Rabi Moſſei Aegyptij: ductoris dubi.",
+    "imageSha256": "0a7a0e9f9938dc658e21d41e783543fcbd3c63d02c4ad795cb8c1253acd1f468",
+    "status": "running-head"
+  }
+]
