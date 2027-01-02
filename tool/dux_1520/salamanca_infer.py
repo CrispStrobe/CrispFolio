@@ -5,19 +5,8 @@ import gc
 import hashlib
 import json
 from pathlib import Path
-import unicodedata
+from salamanca_native import boundary_lines, infer_native, nfc
 
-import torch
-import transformers
-from safetensors import safe_open
-from huggingface_hub import hf_hub_download
-from transformers import (
-    AutoTokenizer,
-    CanineConfig,
-    CanineModel,
-    CanineTokenizer,
-    T5ForConditionalGeneration,
-)
 
 PINS = {
     "expander": (
@@ -40,42 +29,44 @@ PINS = {
 
 
 def model_file(key, name):
+    from huggingface_hub import hf_hub_download
+
     repo, revision = PINS[key]
     return hf_hub_download(repo, name, revision=revision, token=False)
 
 
-class Boundary(torch.nn.Module):
-    def __init__(self):
-        super().__init__()
-        repo, revision = PINS["boundary_tokenizer"]
-        self.canine = CanineModel(CanineConfig.from_pretrained(repo, revision=revision))
-        self.classifier = torch.nn.Linear(self.canine.config.hidden_size, 1)
-
-    def forward(self, input_ids, attention_mask):
-        hidden = self.canine(
-            input_ids=input_ids, attention_mask=attention_mask
-        ).last_hidden_state
-        return self.classifier(hidden[:, 0, :]).squeeze(1)
-
-
-def nfc(text):
-    return unicodedata.normalize("NFC", text)
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("panel", type=Path)
-    parser.add_argument("output", type=Path)
-    parser.add_argument(
-        "--device", default="cuda:0" if torch.cuda.is_available() else "cpu"
+def infer_reference(panel, requested_device):
+    import torch
+    import transformers
+    from safetensors import safe_open
+    from transformers import (
+        AutoTokenizer,
+        CanineConfig,
+        CanineModel,
+        CanineTokenizer,
+        T5ForConditionalGeneration,
     )
-    args = parser.parse_args()
-    args.output.mkdir(parents=True, exist_ok=False)
-    device = torch.device(args.device)
+
+    class Boundary(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            repo, revision = PINS["boundary_tokenizer"]
+            self.canine = CanineModel(
+                CanineConfig.from_pretrained(repo, revision=revision)
+            )
+            self.classifier = torch.nn.Linear(self.canine.config.hidden_size, 1)
+
+        def forward(self, input_ids, attention_mask):
+            hidden = self.canine(
+                input_ids=input_ids, attention_mask=attention_mask
+            ).last_hidden_state
+            return self.classifier(hidden[:, 0, :]).squeeze(1)
+
+    device = torch.device(
+        requested_device or ("cuda:0" if torch.cuda.is_available() else "cpu")
+    )
     print(device, torch.__version__, flush=True)
     torch.set_num_threads(2)
-    panel_bytes = args.panel.read_bytes()
-    panel = json.loads(panel_bytes)
     repo, rev = PINS["expander_tokenizer"]
     tokenizer = AutoTokenizer.from_pretrained(repo, revision=rev, use_fast=False)
     repo, rev = PINS["expander"]
@@ -115,9 +106,6 @@ def main():
                 strict=True,
             )
         )
-    (args.output / "expansions.json").write_text(
-        json.dumps(predictions, ensure_ascii=False, indent=2)
-    )
     print("expansions", len(predictions), flush=True)
     del model, tokenizer
     gc.collect()
@@ -141,8 +129,7 @@ def main():
     for start in range(0, len(panel["boundaries"]), 16):
         batch = panel["boundaries"][start : start + 16]
         inputs = [
-            nfc(item["left"]).removesuffix("¬")[-40:] + "↵" + nfc(item["right"])[:40]
-            for item in batch
+            left[-40:] + "↵" + right[:40] for left, right in map(boundary_lines, batch)
         ]
         enc = bc(
             inputs,
@@ -157,21 +144,99 @@ def main():
             dict(id=r["id"], score=score, join=score >= threshold)
             for r, score in zip(batch, scores, strict=True)
         )
-    (args.output / "boundaries.json").write_text(json.dumps(boundaries, indent=2))
-    (args.output / "receipt.json").write_text(
-        json.dumps(
-            {
-                "pins": PINS,
-                "device": str(device),
-                "torch": torch.__version__,
-                "threshold": threshold,
-                "transformers": transformers.__version__,
-                "panel_sha256": hashlib.sha256(panel_bytes).hexdigest(),
-            },
-            indent=2,
-        )
-    )
     print("boundaries", len(boundaries), flush=True)
+    return (
+        predictions,
+        boundaries,
+        {
+            "backend": "transformers",
+            "pins": PINS,
+            "device": str(device),
+            "torch": torch.__version__,
+            "threshold": threshold,
+            "transformers": transformers.__version__,
+        },
+    )
+
+
+def validate_panel(panel):
+    for name in ("abbreviations", "boundaries"):
+        identifiers = [row["id"] for row in panel[name]]
+        if any(
+            not isinstance(label, str) or not label.strip() for label in identifiers
+        ):
+            raise ValueError(f"{name} requires nonempty string IDs")
+        if len(identifiers) != len(set(identifiers)):
+            raise ValueError(f"{name} contains duplicate IDs")
+
+
+def write_results(output, files):
+    output.mkdir(parents=True, exist_ok=False)
+    try:
+        # The receipt is written last. The scorer requires it before using predictions.
+        for name, value in files.items():
+            (output / name).write_text(
+                json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+            )
+    except BaseException:
+        for name in files:
+            (output / name).unlink(missing_ok=True)
+        output.rmdir()
+        raise
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("panel", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--backend", choices=("transformers", "crispembed"), default="transformers"
+    )
+    parser.add_argument(
+        "--device", help="Transformers device, using CUDA when available by default"
+    )
+    parser.add_argument("--byt5-binary", type=Path)
+    parser.add_argument("--byt5-model", type=Path)
+    parser.add_argument("--canine-binary", type=Path)
+    parser.add_argument("--canine-model", type=Path)
+    parser.add_argument("--canine-batch-size", choices=range(1, 5), type=int)
+    parser.add_argument("--canine-fixed-padding", action="store_true")
+    args = parser.parse_args()
+    if args.backend == "crispembed":
+        if args.device is not None:
+            parser.error("--device applies to the transformers backend")
+        args.canine_batch_size = args.canine_batch_size or 2
+    elif any(
+        (
+            args.byt5_binary,
+            args.byt5_model,
+            args.canine_binary,
+            args.canine_model,
+            args.canine_batch_size,
+            args.canine_fixed_padding,
+        )
+    ):
+        parser.error(
+            "Native executable, model, and batch options require --backend crispembed"
+        )
+    if args.output.exists() or args.output.is_symlink():
+        raise FileExistsError(args.output)
+    panel_bytes = args.panel.read_bytes()
+    panel = json.loads(panel_bytes)
+    validate_panel(panel)
+    if args.backend == "crispembed":
+        expansions, boundaries, receipt = infer_native(panel, args)
+    else:
+        expansions, boundaries, receipt = infer_reference(panel, args.device)
+    receipt["panel_sha256"] = hashlib.sha256(panel_bytes).hexdigest()
+    write_results(
+        args.output,
+        {
+            "expansions.json": expansions,
+            "boundaries.json": boundaries,
+            "receipt.json": receipt,
+        },
+    )
 
 
 if __name__ == "__main__":

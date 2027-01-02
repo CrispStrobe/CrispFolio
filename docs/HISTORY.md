@@ -21,6 +21,17 @@ Completed plan items and lanes, newest first.
 - Limited the Read Aloud language menu to available voices and the current
   selection. Recognition models remain in the general asset catalog.
 
+## 2027-01-02 · Native Salamanca review for the 1520 Dux
+
+The existing Dux review CLI can run pinned F16 or Q8_0 Salamanca GGUFs
+through CrispEmbed. The Q8_0 Colab CPU replay matched the earlier
+Transformers development scores. CANINE's compact-padding mode reduced
+the median boundary CLI run from 18.74 to 14.92 seconds and preserved
+identical prediction files. The reviewed panel still records two false
+joins and two incorrect abbreviation spans.
+[Usage](DUX_SALAMANCA.md#run-with-crispembed-ggufs) ·
+[Replay receipt](benchmarks/dux-salamanca-native-results.json)
+
 ## 2027-01-01 · Desktop speech and voice metadata
 
 - Preserved all 704 existing download URLs and added 80 more. The catalog
