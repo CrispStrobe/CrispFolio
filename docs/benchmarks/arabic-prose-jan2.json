@@ -1,0 +1,174 @@
+{
+  "tokens": 62,
+  "isolated": {
+    "lemma": 42,
+    "pos": 51,
+    "joint": 36,
+    "selected_joint": 41,
+    "available": 57
+  },
+  "base": {
+    "lemma": 44,
+    "pos": 56,
+    "joint": 41,
+    "selected_joint": 41,
+    "available": 57
+  },
+  "classical": {
+    "lemma": 47,
+    "pos": 56,
+    "joint": 45,
+    "selected_joint": 44,
+    "available": 57
+  },
+  "vowels": {
+    "lemma": 56,
+    "pos": 56,
+    "joint": 53,
+    "selected_joint": 52,
+    "available": 57
+  },
+  "isolated_to_base": {
+    "gains": 6,
+    "losses": 1
+  },
+  "base_to_classical": {
+    "gains": 4,
+    "losses": 0
+  },
+  "classical_to_vowels": {
+    "gains": 8,
+    "losses": 0
+  },
+  "works": {
+    "18403864": {
+      "tokens": 25,
+      "isolated": {
+        "lemma": 19,
+        "pos": 18,
+        "joint": 14,
+        "selected_joint": 19,
+        "available": 24
+      },
+      "base": {
+        "lemma": 19,
+        "pos": 21,
+        "joint": 17,
+        "selected_joint": 17,
+        "available": 24
+      },
+      "classical": {
+        "lemma": 19,
+        "pos": 21,
+        "joint": 17,
+        "selected_joint": 17,
+        "available": 24
+      },
+      "vowels": {
+        "lemma": 22,
+        "pos": 21,
+        "joint": 20,
+        "selected_joint": 19,
+        "available": 24
+      },
+      "isolated_to_base": {
+        "gains": 4,
+        "losses": 1
+      },
+      "base_to_classical": {
+        "gains": 0,
+        "losses": 0
+      },
+      "classical_to_vowels": {
+        "gains": 3,
+        "losses": 0
+      }
+    },
+    "20851796": {
+      "tokens": 16,
+      "isolated": {
+        "lemma": 10,
+        "pos": 15,
+        "joint": 10,
+        "selected_joint": 9,
+        "available": 15
+      },
+      "base": {
+        "lemma": 11,
+        "pos": 16,
+        "joint": 11,
+        "selected_joint": 10,
+        "available": 15
+      },
+      "classical": {
+        "lemma": 14,
+        "pos": 16,
+        "joint": 14,
+        "selected_joint": 13,
+        "available": 15
+      },
+      "vowels": {
+        "lemma": 16,
+        "pos": 16,
+        "joint": 16,
+        "selected_joint": 15,
+        "available": 15
+      },
+      "isolated_to_base": {
+        "gains": 1,
+        "losses": 0
+      },
+      "base_to_classical": {
+        "gains": 3,
+        "losses": 0
+      },
+      "classical_to_vowels": {
+        "gains": 2,
+        "losses": 0
+      }
+    },
+    "51616319": {
+      "tokens": 21,
+      "isolated": {
+        "lemma": 13,
+        "pos": 18,
+        "joint": 12,
+        "selected_joint": 13,
+        "available": 18
+      },
+      "base": {
+        "lemma": 14,
+        "pos": 19,
+        "joint": 13,
+        "selected_joint": 14,
+        "available": 18
+      },
+      "classical": {
+        "lemma": 14,
+        "pos": 19,
+        "joint": 14,
+        "selected_joint": 14,
+        "available": 18
+      },
+      "vowels": {
+        "lemma": 18,
+        "pos": 19,
+        "joint": 17,
+        "selected_joint": 18,
+        "available": 18
+      },
+      "isolated_to_base": {
+        "gains": 1,
+        "losses": 0
+      },
+      "base_to_classical": {
+        "gains": 1,
+        "losses": 0
+      },
+      "classical_to_vowels": {
+        "gains": 3,
+        "losses": 0
+      }
+    }
+  }
+}

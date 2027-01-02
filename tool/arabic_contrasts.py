@@ -1,9 +1,10 @@
-"""Measure contextual lemma and POS selection on paired Arabic homographs."""
+"""Measure contextual lemma and POS selection on Arabic homographs or classical prose."""
 import argparse
 import csv
 from hashlib import sha256
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 from unicodedata import normalize
@@ -23,6 +24,68 @@ def panel():
     return list(csv.DictReader(data.decode().splitlines(), delimiter="\t"))
 
 
+PROSE = PANEL.with_name("arabic_prose.tsv")
+PROSE_DIGEST = "2da6e6c719a85a51ad655936c4a48b9c1370734cc297bb93d6be5352e33d2042"
+
+
+def sampled_clauses(text):
+    """Select unique 9–14 word clauses in edition order at five fixed quantiles."""
+    from collections import Counter
+    text = re.sub(r"[ـً-ْٰ]", "", nfc(text))
+    parts = [s.strip() for s in re.split(r"[.،:؛؟!\n]", text)]
+    counts = Counter(parts)
+    eligible = [s for s in parts if counts[s] == 1 and
+                re.fullmatch(r"[ء-غف-ي]+( [ء-غف-ي]+){8,13}", s)]
+    if len(eligible) < 5:
+        raise ValueError("Too few unique clauses")
+    return [eligible[len(eligible) * n // 10] for n in (1, 3, 5, 7, 9)]
+
+
+def verify_sources(rows, directory):
+    for work in {r["work"] for r in rows}:
+        text = (directory / (work + ".txt")).read_text(encoding="utf-8")
+        selected = sampled_clauses(text)
+        expected = {int(r["clause"]): r["sentence"] for r in rows if r["work"] == work}
+        if dict(enumerate(selected)) != expected:
+            raise ValueError(f"Different prose selection for {work}")
+
+
+def prose_panel():
+    data = PROSE.read_bytes()
+    if sha256(data).hexdigest() != PROSE_DIGEST:
+        raise ValueError("Unexpected prose panel")
+    return expand_prose(csv.DictReader(data.decode().splitlines(), delimiter="\t"))
+
+
+def expand_prose(clauses):
+    rows = []
+    seen = set()
+    for clause in clauses:
+        sentence = clause["sentence"]
+        ref = (clause["work"], clause["clause"])
+        if ref in seen or not clause["targets"].strip():
+            raise ValueError(f"Duplicate or empty clause {ref}")
+        seen.add(ref)
+        words = sentence.split()
+        last = -1
+        for label in clause["targets"].split():
+            match = re.fullmatch(r"([0-9]+)([NVA])([ء-غف-يٱ][ء-غف-يً-ْٱ]*)", label)
+            if not match or not last < int(match[1]) < len(words):
+                raise ValueError(f"Invalid target {label} at {ref}")
+            last = int(match[1])
+            rows.append(dict(work=ref[0], clause=ref[1], sentence=sentence, index=last,
+                             word=words[last], lemma=match[3],
+                             pos={"V": "VERB", "N": "NOUN", "A": "ADJ"}[match[2]]))
+    return rows
+
+
+def identity(row):
+    # A clause may contain repeated occurrences of the same word.
+    if "work" in row:
+        return row["work"], row["clause"], int(row["index"])
+    return row["sentence"]
+
+
 def modes_for(diacritizer):
     return (*MODES, "vowels") if diacritizer else MODES
 
@@ -39,6 +102,7 @@ def predict(rows, helper, model, manifest, diacritizer=None):
                "--model", model, "--manifest", manifest, "--sha256", MANIFEST]
     env = dict(os.environ, CRISPEMBED_AR_MORPH="1", CRISPEMBED_ARABIC_NLP="1",
                CRISPEMBED_DIACRITIZER="1")
+    cache = {}
     for row in rows:
         for mode in modes_for(diacritizer):
             isolated = mode == "isolated"
@@ -46,10 +110,17 @@ def predict(rows, helper, model, manifest, diacritizer=None):
             args = ["--classical"] if mode in ("classical", "vowels") else []
             if mode == "vowels":
                 args.extend(["--diacritizer", diacritizer])
-            doc = json.loads(subprocess.check_output([*command, *args, text], env=env, timeout=90))
-            if doc["text"] != text or [t["text"] for t in doc["tokens"]] != text.split():
-                raise ValueError(f"Unaligned helper output for {text}")
-            yield row["sentence"], mode, doc["tokens"][0 if isolated else int(row["index"])]
+            key = mode, text
+            if key not in cache:
+                raw = subprocess.check_output([*command, *args, text], env=env, timeout=90)
+                cache[key] = aligned_tokens(json.loads(raw), text)
+            yield identity(row), mode, cache[key][0 if isolated else int(row["index"])]
+
+
+def aligned_tokens(doc, text):
+    if doc["text"] != text or [t["text"] for t in doc["tokens"]] != text.split():
+        raise ValueError(f"Unaligned helper output for {text}")
+    return doc["tokens"]
 
 
 def nfc(text):
@@ -58,7 +129,7 @@ def nfc(text):
 
 def score(rows, predictions, modes=MODES):
     """Report document POS separately from the POS of the selected analysis."""
-    expected = {(r["sentence"], m) for r in rows for m in modes}
+    expected = {(identity(r), m) for r in rows for m in modes}
     if not rows or len(expected) != len(rows) * len(modes):
         raise ValueError("Empty or duplicate panel")
     actual = {}
@@ -80,8 +151,10 @@ def score(rows, predictions, modes=MODES):
         label = nfc(row["lemma"]), row["pos"]
         groups.setdefault(word, set()).add(label)
         record = {"word": word, "sentence": sentence, "target": label}
+        if "work" in row:
+            record.update(work=row["work"], clause=row["clause"], index=index)
         for mode in modes:
-            t = actual[sentence, mode]
+            t = actual[identity(row), mode]
             prefix = "" if mode == "isolated" or index == 0 else " ".join(words[:index]) + " "
             start = len(prefix.encode())
             if (t["text"], t["start"], t["end"]) != (word, start, start + len(word.encode())):
@@ -103,21 +176,33 @@ def score(rows, predictions, modes=MODES):
                 available=any(nfc(a.get("lex", "")) == label[0] and a.get("pos") == category
                               for a in analyses))
         audit.append(record)
+    if "work" in rows[0]:
+        report = summarize(audit, modes)
+        report["works"] = {work: summarize([r for r in audit if r["work"] == work], modes)
+                           for work in sorted({r["work"] for r in audit})}
+        return report, audit
     if len(groups) * 2 != len(rows) or any(len(labels) != 2 for labels in groups.values()):
         raise ValueError("Each word needs exactly two contrasting labels")
-    report = {"tokens": len(rows), "pairs": len(groups)}
+    return summarize(audit, modes, groups), audit
+
+
+def summarize(audit, modes, groups=None):
+    report = {"tokens": len(audit)}
+    if groups:
+        report["pairs"] = len(groups)
     for mode in modes:
         counts = {field: sum(r[mode][field] for r in audit)
                   for field in ("lemma", "pos", "joint", "selected_joint", "available")}
-        counts["both"] = sum(all(r[mode]["joint"] for r in audit if r["word"] == word)
-                             for word in groups)
+        if groups:
+            counts["both"] = sum(all(r[mode]["joint"] for r in audit if r["word"] == word)
+                                 for word in groups)
         report[mode] = counts
     for before, after in zip(modes, modes[1:]):
         report[before + "_to_" + after] = {
             "gains": sum(not r[before]["joint"] and r[after]["joint"] for r in audit),
             "losses": sum(r[before]["joint"] and not r[after]["joint"] for r in audit),
         }
-    return report, audit
+    return report
 
 
 if __name__ == "__main__":
@@ -126,8 +211,14 @@ if __name__ == "__main__":
         parser.add_argument(name, type=Path)
     parser.add_argument("--diacritizer", type=Path)
     parser.add_argument("--audit", type=Path)
+    parser.add_argument("--prose", action="store_true", help="Score the fixed three-work panel")
+    parser.add_argument("--source-dir", type=Path, help="Verify prose clauses against WORK.txt files")
     args = parser.parse_args()
-    rows = panel()
+    rows = prose_panel() if args.prose else panel()
+    if args.source_dir:
+        if not args.prose:
+            parser.error("--source-dir requires --prose")
+        verify_sources(rows, args.source_dir)
     report, audit = score(rows, predict(rows, args.helper, args.model, args.manifest, args.diacritizer),
                           modes_for(args.diacritizer))
     if args.audit:

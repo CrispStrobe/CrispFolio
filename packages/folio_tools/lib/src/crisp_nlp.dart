@@ -5,6 +5,53 @@ import 'package:folio_core/folio_core.dart';
 import 'commands.dart' show Json;
 import 'library.dart';
 
+/// Keep the native choice first. Only surface-identical analyses differing
+/// solely in their lemma qualify. A shared spelling or root alone is unsafe.
+({List<String> lemmas, String form, String pos})? arabicNlpMorphology(Json token) {
+  final index = token['selected'];
+  final analyses = token['analyses'];
+  final source = token['text'];
+  if (source is! String ||
+      !isArabicWord(source) ||
+      index is! int ||
+      analyses is! List ||
+      index < 0 ||
+      index >= analyses.length) {
+    return null;
+  }
+  final selected = analyses[index];
+  if (selected is! Json) return null;
+  final lemma = selected['lex'], form = selected['diac'], pos = selected['pos'];
+  if (lemma is! String ||
+      lemma.isEmpty ||
+      form is! String ||
+      pos is! String ||
+      pos.isEmpty ||
+      !compatibleArabicReading(source, form)) {
+    return null;
+  }
+  final lemmas = {compose(lemma): lemma};
+  for (final other in analyses) {
+    if (other is! Json ||
+        identical(other, selected) ||
+        other.length != selected.length ||
+        other['pos'] != pos ||
+        !sameArabicReading(other['diac'], form)) {
+      continue;
+    }
+    final lex = other['lex'];
+    if (lex is! String || lex.isEmpty) continue;
+    final agrees = selected.entries.every(
+      (e) =>
+          e.key == 'diac' ||
+          e.key == 'lex' ||
+          (other.containsKey(e.key) && other[e.key] == e.value),
+    );
+    if (agrees) lemmas.putIfAbsent(compose(lex), () => lex);
+  }
+  return (lemmas: lemmas.values.toList(), form: form, pos: pos);
+}
+
 /// Validate native byte ranges against the exact passage, without normalization.
 Json parseCrispNlp(String source, String output) {
   final Object? result = jsonDecode(output);

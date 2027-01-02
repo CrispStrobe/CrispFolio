@@ -1,5 +1,33 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'Possible parallels': 'Mögliche Parallelen',
+  'Across languages': 'Sprachübergreifend',
+  'Shared wording': 'Gemeinsamer Wortlaut',
+  'Possible paraphrase': 'Mögliche Paraphrase',
+  'Shared concepts': 'Gemeinsame Begriffe',
+  'No matches in the passages scanned.': 'Keine Treffer in den geprüften Abschnitten.',
+  'Up to 60 suggestions. Shared wording or ideas may be coincidental.':
+      'Bis zu 60 Vorschläge. Übereinstimmungen können zufällig sein.',
+  'Checking local meaning indexes…': 'Lokale Bedeutungsindizes werden geprüft…',
+  'No usable vector for this passage. Prepare this text for multilingual meaning search.':
+      'Kein Vektor verfügbar. Bereiten Sie den Text für die mehrsprachige Bedeutungssuche vor.',
+  'No matches. Prepare another language with the same multilingual model.':
+      'Keine Treffer. Bereiten Sie eine weitere Sprache mit demselben mehrsprachigen Modell vor.',
+  'Search complete': 'Suche abgeschlossen',
+  'Stopped': 'Angehalten',
+  '{0} passages · {1} editions skipped': '{0} Abschnitte · {1} Ausgaben übersprungen',
+  'Up to five nearest passages per edition. Similarity alone does not establish a quotation. Skipped indexes: {0}': 'Bis zu fünf ähnliche Abschnitte pro Ausgabe. Ähnlichkeit allein belegt kein Zitat. Übersprungene Indizes: {0}',
+  'Copied Tesserae anchor profile': 'Tesserae-Ankerprofil kopiert',
+  'Copy anchor profile': 'Ankerprofil kopieren',
+  'Copied reuse methods receipt': 'Methodennachweis zur Textübernahme kopiert',
+  'Copy methods receipt': 'Methodennachweis kopieren',
+  'Paste anchor profile': 'Ankerprofil einfügen',
+  'Clear anchor profile': 'Ankerprofil entfernen',
+  'Use expanded language preset (editable)': 'Erweiterte Sprachvorgabe verwenden (bearbeitbar)',
+  'Paste vocabulary profile': 'Wortschatzprofil einfügen',
+  'Copied topic vocabulary profile': 'Themenwortschatzprofil kopiert',
+  'Copy vocabulary profile': 'Wortschatzprofil kopieren',
+  'Clear imported profile': 'Importiertes Profil entfernen',
   'Noncommercial use only': 'Nur zur nichtkommerziellen Nutzung',
   'Import from source': 'Von der Quelle importieren',
   'Next sura': 'Nächste Sure',
@@ -905,6 +933,7 @@ const german = {
   'Download classical Arabic rankings': 'Klassische arabische Lesarten herunterladen',
   'Download CAMeL Morph readings': 'Lesarten von CAMeL Morph herunterladen',
   'CAMeLBERT-CA suggestion (experimental)': 'CAMeLBERT-CA-Vorschlag (experimentell)',
+  'Possible lemmas (CAMeL Morph, selected first)': 'Mögliche Lemmata (CAMeL Morph, Auswahl zuerst)',
   'Possible lemma (CAMeL Morph)': 'Mögliches Lemma (CAMeL Morph)',
   'CAMeL Morph readings': 'Lesarten von CAMeL Morph',
   'Classical spelling and case cues with modern context scores':

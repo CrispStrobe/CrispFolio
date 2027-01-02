@@ -64,9 +64,11 @@ class _RowStyle {
     showPlaces = shelf.showPlaces;
     showTerms = shelf.showTerms;
     showTransliteration = shelf.showTransliteration;
+    showLemmas =
+        shelf.showLemmas && (pack.hasLayer('lemma') || familyOf(pack.info.language) == 'latin');
     showMorphology = shelf.showMorphology && _hasForms(pack);
     showSyntax = shelf.showSyntax && pack.hasLayer('relation');
-    estimated = (showMorphology || showSyntax) && isGuessed(pack.info);
+    estimated = (showLemmas || showMorphology || showSyntax) && isGuessed(pack.info);
     showGlosses = shelf.glossEditions.contains(pack.info.id);
     scoreLimits = shelf.scoreLimits;
     scoreColors = shelf.scoreColors;
@@ -147,6 +149,7 @@ class _RowStyle {
       showPlaces,
       showTerms,
       showTransliteration,
+      showLemmas,
       showMorphology,
       showSyntax,
       estimated,
@@ -537,10 +540,11 @@ class _RowState extends State<_Row> {
     // second line the word grid would still pad every word and wrapped run.
     final needsGrid =
         rs.besideLinked ||
+        rs.showLemmas ||
         rs.showMorphology ||
         rs.showSyntax ||
         rs.showTransliteration ||
-        (rs.showGlosses && pack.hasLayer('gloss'));
+        (rs.showGlosses && (pack.hasLayer('gloss') || familyOf(pack.info.language) == 'latin'));
     if (widget.view == ReadingView.words && needsGrid) {
       final beside = widget.beside;
       return Padding(
@@ -552,6 +556,7 @@ class _RowState extends State<_Row> {
           translation: rs.besideLinked ? beside : null,
           originals: _arranged.originals,
           transliteration: rs.showTransliteration,
+          lemmas: rs.showLemmas,
           morphology: rs.showMorphology,
           syntax: rs.showSyntax,
           estimated: rs.estimated,
@@ -947,7 +952,12 @@ class _RowState extends State<_Row> {
           )
         : verseRow;
 
+    final shared = {
+      for (final c in widget.citations)
+        if (c.targetPassages.isNotEmpty) (c.targetPackId, c.targetRef, c.targetPassages.last): c,
+    };
     final hasExtras =
+        shared.isNotEmpty ||
         startsSection ||
         onlyPassages.before.isNotEmpty ||
         onlyPassages.after.isNotEmpty ||
@@ -985,6 +995,22 @@ class _RowState extends State<_Row> {
                   ),
                 ),
               mainRow,
+              if (shared.isNotEmpty)
+                inset(
+                  SelectionContainer.disabled(
+                    child: Wrap(
+                      children: [
+                        for (final c in shared.values)
+                          TextButton(
+                            onPressed: () => unawaited(
+                              _showSharedCitations(context, shelf, pack, widget.passage, c),
+                            ),
+                            child: Text('${tr('Cited by')} · ${c.citation.display}'),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
               for (final q in onlyPassages.after) inset(only(q)),
             ],
           );

@@ -1,5 +1,34 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  'Possible parallels': 'Parallèles possibles',
+  'Across languages': 'Entre les langues',
+  'Shared wording': 'Formulations communes',
+  'Possible paraphrase': 'Paraphrase possible',
+  'Shared concepts': 'Concepts communs',
+  'No matches in the passages scanned.': 'Aucun résultat dans les passages examinés.',
+  'Up to 60 suggestions. Shared wording or ideas may be coincidental.':
+      'Jusqu’à 60 suggestions. Les ressemblances peuvent être fortuites.',
+  'Checking local meaning indexes…': 'Vérification des index sémantiques locaux…',
+  'No usable vector for this passage. Prepare this text for multilingual meaning search.':
+      'Aucun vecteur utilisable. Préparez ce texte pour la recherche sémantique multilingue.',
+  'No matches. Prepare another language with the same multilingual model.':
+      'Aucun résultat. Préparez une autre langue avec le même modèle multilingue.',
+  'Search complete': 'Recherche terminée',
+  'Stopped': 'Interrompu',
+  '{0} passages · {1} editions skipped': '{0} passages · {1} éditions ignorées',
+  'Up to five nearest passages per edition. Similarity alone does not establish a quotation. Skipped indexes: {0}': 'Jusqu’à cinq passages proches par édition. La ressemblance seule ne prouve pas une citation. Index ignorés : {0}',
+  'Copied Tesserae anchor profile': 'Profil d’ancrage Tesserae copié',
+  'Copy anchor profile': 'Copier le profil d’ancrage',
+  'Copied reuse methods receipt': 'Relevé des méthodes de réemploi copié',
+  'Copy methods receipt': 'Copier le relevé des méthodes',
+  'Paste anchor profile': 'Coller le profil d’ancrage',
+  'Clear anchor profile': 'Supprimer le profil d’ancrage',
+  'Use expanded language preset (editable)':
+      'Utiliser le préréglage linguistique étendu (modifiable)',
+  'Paste vocabulary profile': 'Coller le profil de vocabulaire',
+  'Copied topic vocabulary profile': 'Profil du vocabulaire thématique copié',
+  'Copy vocabulary profile': 'Copier le profil de vocabulaire',
+  'Clear imported profile': 'Supprimer le profil importé',
   'Noncommercial use only': 'Usage non commercial uniquement',
   'Import from source': 'Importer depuis la source',
   'Next sura': 'Sourate suivante',
@@ -899,6 +928,8 @@ const french = {
   'Download classical Arabic rankings': 'Télécharger le classement des lectures en arabe classique',
   'Download CAMeL Morph readings': 'Télécharger les lectures de CAMeL Morph',
   'CAMeLBERT-CA suggestion (experimental)': 'Suggestion de CAMeLBERT-CA (expérimental)',
+  'Possible lemmas (CAMeL Morph, selected first)':
+      'Lemmes possibles (CAMeL Morph, sélection en premier)',
   'Possible lemma (CAMeL Morph)': 'Lemme possible (CAMeL Morph)',
   'CAMeL Morph readings': 'Lectures de CAMeL Morph',
   'Classical spelling and case cues with modern context scores':

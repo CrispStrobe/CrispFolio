@@ -595,7 +595,11 @@ void main() {
           (PackBuilder(info('gr', 'grc', 'bible'))
                 ..passage('JHN.1.1')
                 ..token('ἐν', after: ' ')
-                ..token('ἀρχῇ', after: ' ')
+                ..token(
+                  'ἀρχῇ',
+                  after: ' ',
+                  layers: const {'lemma': 'ἀρχή', 'relation': 'obl', 'head': '2'},
+                )
                 ..token('λόγος', after: '.'))
               .build(),
         );
@@ -607,6 +611,8 @@ void main() {
                 pack: pack,
                 units: interlinear(pack, 0),
                 size: 18,
+                lemmas: true,
+                syntax: true,
                 onWord: tapped.add,
               ),
             ),
@@ -614,8 +620,10 @@ void main() {
         );
         await tapInterlinear(tester, 'ἐν');
         await tapInterlinear(tester, 'archē');
+        await tapInterlinear(tester, 'ἀρχή');
+        await tapInterlinear(tester, 'obl → λόγος');
         await tapInterlinear(tester, 'λόγος.');
-        expect(tapped, [0, 1, 2]);
+        expect(tapped, [0, 1, 1, 1, 2]);
       },
       semanticsEnabled: accessible,
     );

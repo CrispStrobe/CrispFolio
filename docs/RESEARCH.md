@@ -8,101 +8,6 @@ Use **Statistics → Research recipes** to assemble an analysis, or supply its J
 and a fixed set of analysis steps. Opening a file never runs it. No recipe can launch a
 process, install a model, edit an edition or promote a quotation.
 
-## Optional lexical candidate exclusions
-
-Use `exclude_terms` on lexical `features` / `keyness` (surface or lemma),
-`collocations` and `ngrams` steps. For example, an English collocation step:
-
-```json
-{"op":"collocations","query":"wisdom","layer":"form","exclude_terms":["the","of","and"],"window":5}
-```
-
-The Research recipe editor offers an editable, language-specific starter list
-for supported languages. The exact list is saved in the resolved recipe and
-methods appendix. Matching uses the pack’s normal search folding (case,
-diacritics and language-specific orthography), but **does not merge counted
-categories or delete tokens**. Filters apply before ranking limits, and rates,
-keyness contingency-table margins, collocation windows and original token
-positions do not change. N-grams are hidden only if *every* selected member
-is excluded; a phrase such as `in the beginning` can still be counted.
-A report with every observed category excluded returns no candidate rows;
-use `coverage` or the unfiltered recipe for complete evidence. Comparisons
-with exclusions need a shared folding convention. Grammatical counts,
-lexical richness, concordances and stylometry do not accept this option.
-
-This follows the distinction between configurable word selection in
-[AntConc](https://antconc-manual.readthedocs.io/en/latest/word_list.html) and
-[Sketch Engine](https://www.sketchengine.eu/quick-start-guide/word-list-lesson/),
-and positional versus feature selection in
-[quanteda](https://quanteda.io/reference/tokens_select.html). The preset is
-an exploratory convenience, not a historically validated stoplist. Review
-it for genre, era and language, especially negation and technical terms.
-
-### Standalone Statistics, CLI and MCP
-
-The standalone Statistics page has the same optional editable exclusion list.
-Apply it to frequency/characteristic/near-word results, keyword and collocation
-candidates, n-grams, and word/lemma matrix columns. Nonlexical matrix/keyness
-units, richness, grammar, stylometry and concordances are not filtered.
-Copy the JSON receipt alongside CSV data for the exact settings.
-
-```sh
-folio keyness demo --reference=reference --unit=word --exclude_terms=the,and
-folio textometry demo --query=wisdom --exclude_terms=the,and
-folio ngrams demo --n=3 --exclude_terms=the,and
-folio matrix demo --unit=word --exclude_terms=the,and --min_docs=2 --max_docs=8
-```
-
-Matrix document-frequency bounds count distinct matrix rows containing a
-feature, not occurrences. They are inclusive; with `by_part=yes`, parts
-are rows. Removing columns leaves empty rows, document lengths, retained
-raw counts, per-10k rates and TF-IDF cells intact. JSON receipts give the
-requested bounds, document count, selected vocabulary and exact exclusion
-list when filtering is in use. No automatic stoplist is inferred from
-judgments or held-out corpora.
-
-Topic modelling is a different operation: it *does* select modelling
-vocabulary. Language-scoped default lists and independently editable custom
-terms are folded per pack language. The JSON preprocessing receipt records
-effective terms per language, unsupported defaults, requested/effective
-document-frequency bounds and tokens before/after preprocessing. The
-conservative defaults retain negators as stopwords are concerned, but
-length, POS and document-frequency conditions still apply. The model
-vocabulary intentionally changes relative to the prior multilingual union;
-the old union is not a comparable scientific baseline. Use the same
-parameters, inputs and model version for reproducibility.
-
-### Portable lexical candidate profiles (version 1)
-
-The research recipe editor can copy and paste an operation-specific lexical
-candidate profile. Choose the corresponding analysis, layer and unit first,
-then paste the JSON and add the step. The same profile can be embedded as
-`lexical_profile` in a CLI/MCP research recipe:
-
-```json
-{
-  "schema": "folio.lexical-candidate-profile",
-  "version": 1,
-  "normalization": "pack-search-fold-v1",
-  "selection": "candidate-only-v1",
-  "language": "en",
-  "operation": "features",
-  "layer": "surface",
-  "document_unit": "pack",
-  "exclude_terms": ["and", "the"]
-}
-```
-
-This profile freezes the exact candidate selection, language, lexical layer
-and analysis unit. It rejects incompatible or unknown versions; if a recipe
-also gives `exclude_terms`, the canonical lists must agree. Old recipes
-without a profile retain their original unfiltered/explicit-list behavior.
-Profiles do not delete corpus tokens, fit topic models or impose text-reuse
-anchor rules. Those policies use their own configuration/receipts and are
-not silently translated into candidate profiles. Full replay also requires
-the enclosing recipe's query/analysis parameters, input pins and engine
-version.
-
 ## Try a complete study
 
 The [target](research/target.conllu) and [reference](research/reference.conllu) contain four
@@ -529,6 +434,101 @@ held-out, independently annotated text, import the predictions and gold data as 
 editions with matching tokenization and run `folio eval-ud --predicted=pred --gold=gold`.
 Report token mismatches alongside the accuracy and attachment scores. The four demo
 sentences only exercise the workflow.
+
+## Optional lexical candidate exclusions
+
+Use `exclude_terms` on lexical `features` / `keyness` (surface or lemma),
+`collocations` and `ngrams` steps. For example, an English collocation step:
+
+```json
+{"op":"collocations","query":"wisdom","layer":"form","exclude_terms":["the","of","and"],"window":5}
+```
+
+The Research recipe editor offers an editable, language-specific starter list
+for supported languages. The exact list is saved in the resolved recipe and
+methods appendix. Matching uses the pack’s normal search folding (case,
+diacritics and language-specific orthography), but **does not merge counted
+categories or delete tokens**. Filters apply before ranking limits, and rates,
+keyness contingency-table margins, collocation windows and original token
+positions do not change. N-grams are hidden only if *every* selected member
+is excluded; a phrase such as `in the beginning` can still be counted.
+A report with every observed category excluded returns no candidate rows;
+use `coverage` or the unfiltered recipe for complete evidence. Comparisons
+with exclusions need a shared folding convention. Grammatical counts,
+lexical richness, concordances and stylometry do not accept this option.
+
+This follows the distinction between configurable word selection in
+[AntConc](https://antconc-manual.readthedocs.io/en/latest/word_list.html) and
+[Sketch Engine](https://www.sketchengine.eu/quick-start-guide/word-list-lesson/),
+and positional versus feature selection in
+[quanteda](https://quanteda.io/reference/tokens_select.html). The preset is
+an exploratory convenience, not a historically validated stoplist. Review
+it for genre, era and language, especially negation and technical terms.
+
+### Standalone Statistics, CLI and MCP
+
+The standalone Statistics page has the same optional editable exclusion list.
+Apply it to frequency/characteristic/near-word results, keyword and collocation
+candidates, n-grams, and word/lemma matrix columns. Nonlexical matrix/keyness
+units, richness, grammar, stylometry and concordances are not filtered.
+Copy the JSON receipt alongside CSV data for the exact settings.
+
+```sh
+folio keyness demo --reference=reference --unit=word --exclude_terms=the,and
+folio textometry demo --query=wisdom --exclude_terms=the,and
+folio ngrams demo --n=3 --exclude_terms=the,and
+folio matrix demo --unit=word --exclude_terms=the,and --min_docs=2 --max_docs=8
+```
+
+Matrix document-frequency bounds count distinct matrix rows containing a
+feature, not occurrences. They are inclusive; with `by_part=yes`, parts
+are rows. Removing columns leaves empty rows, document lengths, retained
+raw counts, per-10k rates and TF-IDF cells intact. JSON receipts give the
+requested bounds, document count, selected vocabulary and exact exclusion
+list when filtering is in use. No automatic stoplist is inferred from
+judgments or held-out corpora.
+
+Topic modelling is a different operation: it *does* select modelling
+vocabulary. Language-scoped default lists and independently editable custom
+terms are folded per pack language. The JSON preprocessing receipt records
+effective terms per language, unsupported defaults, requested/effective
+document-frequency bounds and tokens before/after preprocessing. The
+conservative defaults retain negators as stopwords are concerned, but
+length, POS and document-frequency conditions still apply. The model
+vocabulary intentionally changes relative to the prior multilingual union;
+the old union is not a comparable scientific baseline. Use the same
+parameters, inputs and model version for reproducibility.
+
+### Portable lexical candidate profiles (version 1)
+
+The research recipe editor can copy and paste an operation-specific lexical
+candidate profile. Choose the corresponding analysis, layer and unit first,
+then paste the JSON and add the step. The same profile can be embedded as
+`lexical_profile` in a CLI/MCP research recipe:
+
+```json
+{
+  "schema": "folio.lexical-candidate-profile",
+  "version": 1,
+  "normalization": "pack-search-fold-v1",
+  "selection": "candidate-only-v1",
+  "language": "en",
+  "operation": "features",
+  "layer": "surface",
+  "document_unit": "pack",
+  "exclude_terms": ["and", "the"]
+}
+```
+
+This profile freezes the exact candidate selection, language, lexical layer
+and analysis unit. It rejects incompatible or unknown versions; if a recipe
+also gives `exclude_terms`, the canonical lists must agree. Old recipes
+without a profile retain their original unfiltered/explicit-list behavior.
+Profiles do not delete corpus tokens, fit topic models or impose text-reuse
+anchor rules. Those policies use their own configuration/receipts and are
+not silently translated into candidate profiles. Full replay also requires
+the enclosing recipe's query/analysis parameters, input pins and engine
+version.
 
 ## Recipe reference
 

@@ -1,0 +1,35 @@
+name: Statistical receipt and scope regression
+
+on:
+  pull_request:
+    paths:
+      - 'packages/folio_tools/lib/src/commands/dh_commands.dart'
+      - 'packages/folio_tools/test/statistics_receipt_test.dart'
+      - '.github/workflows/statistics-receipt-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  receipts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - run: dart pub get
+      - name: Format touched sources
+        run: |
+          dart format packages/folio_tools/lib/src/commands/dh_commands.dart packages/folio_tools/test/statistics_receipt_test.dart
+          git diff --binary > "$RUNNER_TEMP/statistics-format.patch"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: statistics-format
+          path: ${{ runner.temp }}/statistics-format.patch
+      - run: dart test packages/folio_tools/test/statistics_receipt_test.dart packages/folio_tools/test/lexical_selection_commands_test.dart
+      - run: dart analyze packages/folio_tools

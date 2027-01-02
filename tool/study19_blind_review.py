@@ -143,6 +143,14 @@ def agreement(a, b):
 
 def score(receipt, first, second, adjudicator=None):
     panel, rankings, lookup = build_panel(receipt)
+    return score_panel(panel, rankings, lookup, first, second, adjudicator)
+
+
+def score_panel(panel, rankings, lookup, first, second, adjudicator=None):
+    """Score a validated, digest-bound panel from any frozen retrieval protocol."""
+    budget_per_query = panel["review_budget_per_query"]
+    if type(budget_per_query) is not int or budget_per_query <= 0:
+        raise ValueError("Invalid review budget")
     reviewer_a, a = read_labels(first, panel, LABELS)
     reviewer_b, b = read_labels(second, panel, LABELS)
     if reviewer_a == reviewer_b:
@@ -167,7 +175,7 @@ def score(receipt, first, second, adjudicator=None):
                 final[pid] = label
                 resolved_by_adjudication += 1
     result = {"protocol": PROTOCOL, "panel_id": panel["panel_id"],
-              "dataset": DATASET, "revision": REVISION, "unique_pairs": len(lookup),
+              "dataset": panel["dataset"], "revision": panel["revision"], "unique_pairs": len(lookup),
               "reviewer_1_submitted": len(a), "reviewer_2_submitted": len(b),
               "double_reviewed": len(a.keys() & b.keys()),
               "unsubmitted_double_reviews": len(incomplete), "conflicts_or_uncertain": len(conflicts),
@@ -181,7 +189,7 @@ def score(receipt, first, second, adjudicator=None):
         judged = sum(counts.values())
         n = len(returned)
         unresolved = n - judged
-        budget = len(qs) * BUDGET
+        budget = len(qs) * budget_per_query
         result["methods"][method] = {
             "queries": len(qs), "budget_slots": budget, "returned_pairs": n,
             "unfilled_slots": budget - n, "adjudicated_pairs": judged,

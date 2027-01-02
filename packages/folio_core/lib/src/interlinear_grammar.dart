@@ -1,5 +1,6 @@
 import 'fold.dart';
 import 'latin_context.dart';
+import 'latin_hints.dart';
 import 'pack.dart';
 import 'universal.dart';
 
@@ -77,14 +78,51 @@ String inlineForm(Pack pack, int token, {bool estimated = false}) {
 String inlineSyntax(Pack pack, int token, {bool estimated = false}) {
   final relation = pack.layer('relation')?.value(token) ?? '';
   if (relation.isEmpty || relation == '_') return '';
-  final head = int.tryParse(pack.layer('head')?.value(token) ?? '');
-  final label = estimated ? '~$relation' : relation;
-  if (head == null ||
-      head == token ||
-      head < 0 ||
-      head >= pack.tokenCount ||
-      relation.toLowerCase() == 'root') {
-    return label;
-  }
+  final head = inlineHead(pack, token);
+  final label = estimated || (pack.layer('guess')?.value(token) ?? '').isNotEmpty
+      ? '~$relation'
+      : relation;
+  if (head == null) return label;
   return '$label → ${pack.layer('text')!.value(head)}';
+}
+
+/// Resolve a dependency once for inline labels, highlighting and navigation.
+/// Head indices are absolute pack offsets, including a valid token zero.
+int? inlineHead(Pack pack, int token) {
+  if (token < 0 || token >= pack.tokenCount) return null;
+  final relation = pack.layer('relation')?.value(token) ?? '';
+  if (relation.isEmpty || relation == '_' || relation.toLowerCase() == 'root') return null;
+  final head = int.tryParse(pack.layer('head')?.value(token) ?? '');
+  if (head == null || head == token || head < 0 || head >= pack.tokenCount) return null;
+  return head;
+}
+
+/// Edition lemmas take precedence. Show a contextual candidate with the same
+/// estimate marker used by the morphology row.
+String inlineLemma(Pack pack, int token, {bool estimated = false}) {
+  final saved = pack.layer('lemma')?.value(token) ?? '';
+  if (saved.isNotEmpty && saved != '_') {
+    final guess = estimated || (pack.layer('guess')?.value(token) ?? '').isNotEmpty;
+    return guess ? '~$saved' : saved;
+  }
+  if (familyOf(pack.info.language) != 'latin') return '';
+  final pos = pack.layer('pos')?.value(token) ?? '';
+  for (final r in latinStudyReadingsAt(pack, token)) {
+    if (pos.isEmpty || estimated || wordClassOf(pos) == r.pos) return '~${r.lemma}';
+  }
+  return '';
+}
+
+/// Offer a compact hint only when one sense fits the contextual reading.
+/// Preserve ambiguities and full-length entries for the word inspector.
+String inlineLatinGloss(Pack pack, int token, String language) {
+  if (familyOf(pack.info.language) != 'latin') return '';
+  final word = pack.layer('text')!.value(token);
+  final lemma = inlineLemma(pack, token).replaceFirst(RegExp('^~'), '');
+  if (lemma.isEmpty) return '';
+  final forms = latinStudyReadingsAt(pack, token);
+  final hints = latinWordHints(word, language, forms, lemma: lemma);
+  final hint = hints.where((h) => fold(h.lemma, 'la') == fold(lemma, 'la')).singleOrNull;
+  if (hint == null || hint.gloss.isEmpty || hint.gloss.length > 48) return '';
+  return '~${hint.gloss}';
 }

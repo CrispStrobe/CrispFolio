@@ -234,6 +234,30 @@ Future<CitationIndex> loadCitationIndex(Shelf shelf, Pack pack) async {
   return CitationIndex(outgoing: outgoing, incoming: incoming.edges);
 }
 
+/// Keep one result per citing passage across an overlapping target range.
+List<CitationEdge> distinctCitingPassages(
+  Iterable<CitationEdge> edges,
+  String sourceId,
+  String sourceRef,
+) {
+  final seen = <(String, String)>{(sourceId, sourceRef)};
+  return [
+    for (final edge in edges)
+      if (seen.add((edge.fromPack, edge.fromRef))) edge,
+  ];
+}
+
+Future<List<CitationEdge>> sharedCitationSources(
+  Shelf shelf,
+  Pack target,
+  Iterable<int> passages,
+  String sourceId,
+  String sourceRef,
+) async {
+  final index = await _incoming(shelf, target);
+  return distinctCitingPassages(passages.expand(index.forPassage), sourceId, sourceRef);
+}
+
 /// Incoming backlinks ("cited by") pointing to a single [passage] of [pack].
 Future<List<CitationEdge>> incomingCitationsForPassage(Shelf shelf, Pack pack, int passage) async =>
     (await _incoming(shelf, pack)).forPassage(passage);

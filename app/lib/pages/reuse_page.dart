@@ -38,6 +38,7 @@ class _ReusePageState extends State<ReusePage> {
   bool _unattributedOnly = false;
   bool _directed = false;
   ReuseRecipe? _completedRecipe;
+  TesseraeAnchorProfile? _anchorProfile;
   List<String> _missingVectorIndexes = const [];
   ReuseMode _mode = ReuseMode.hybrid;
   ReuseFeature _feature = ReuseFeature.auto;
@@ -276,7 +277,45 @@ class _ReusePageState extends State<ReusePage> {
     unattributedOnly: _unattributedOnly,
     commonSourceIds: _commonSourceIds.toList(),
     directed: _directed,
+    tesseraeAnchorProfile: _mode == ReuseMode.tesserae ? _anchorProfile : null,
   );
+
+  Future<void> _pasteAnchorProfile(Shelf shelf) async {
+    try {
+      final text = (await Clipboard.getData(Clipboard.kTextPlain))?.text;
+      final decoded = jsonDecode(text ?? '');
+      if (decoded is! Map<String, Object?>) {
+        throw const FormatException('Expected Tesserae anchor profile JSON');
+      }
+      final profile = TesseraeAnchorProfile.fromJson(decoded);
+      profile.check([widget.pack.info.language]);
+      if (!mounted) return;
+      setState(() {
+        _anchorProfile = profile;
+        _mode = ReuseMode.tesserae;
+      });
+    } on FormatException catch (error) {
+      if (mounted) shelf.notices.say(error.message);
+    }
+  }
+
+  void _copyAnchorProfile(Shelf shelf) {
+    final recipe = _completedRecipe;
+    final languages = _scannedPacks.values.map((p) => p.info.language).toSet();
+    if (recipe == null || recipe.mode != ReuseMode.tesserae || languages.length != 1) {
+      return;
+    }
+    final profile =
+        recipe.tesseraeAnchorProfile ??
+        TesseraeAnchorProfile(
+          language: languages.single,
+          stopwordCount: recipe.tesseraeStopwordCount,
+          excludeTerms: recipe.tesseraeExcludeTerms,
+          maxSourceDfRatio: recipe.tesseraeMaxSourceDfRatio,
+        );
+    unawaited(Clipboard.setData(ClipboardData(text: jsonEncode(profile.toJson()))));
+    shelf.notices.say(tr('Copied Tesserae anchor profile'));
+  }
 
   Future<void> _scan(Shelf shelf) async {
     _activeJob?.cancel();
@@ -315,6 +354,7 @@ class _ReusePageState extends State<ReusePage> {
       }
       if (!mounted) return;
       final recipe = _buildRecipe();
+      recipe.tesseraeAnchorProfile?.check(packs.map((p) => p.info.language));
       final combined = <ReuseMatch>[];
       var shingles = 0;
       List<ReuseCluster>? bgClusters;
@@ -577,6 +617,26 @@ class _ReusePageState extends State<ReusePage> {
                       onPressed: _completedRecipe!.directed ? () => _evaluateRanking(shelf) : null,
                       child: const Text('Evaluate test gold JSON'),
                     ),
+                    if (_completedRecipe!.mode == ReuseMode.tesserae &&
+                        _scannedPacks.values.map((p) => p.info.language).toSet().length == 1)
+                      OutlinedButton(
+                        onPressed: () => _copyAnchorProfile(shelf),
+                        child: Text(tr('Copy anchor profile')),
+                      ),
+                    OutlinedButton(
+                      onPressed: () {
+                        final receipt = {
+                          'recipe': _completedRecipe!.toJson(),
+                          'input_sha256': {
+                            for (final id in (_scannedPacks.keys.toList()..sort()))
+                              id: sha256Hex(_scannedPacks[id]!.bytes),
+                          },
+                        };
+                        unawaited(Clipboard.setData(ClipboardData(text: jsonEncode(receipt))));
+                        shelf.notices.say(tr('Copied reuse methods receipt'));
+                      },
+                      child: Text(tr('Copy methods receipt')),
+                    ),
                     if (_missingVectorIndexes.isNotEmpty)
                       Text('Missing vector indexes: ${_missingVectorIndexes.join(', ')}'),
                   ],
@@ -682,6 +742,17 @@ class _ReusePageState extends State<ReusePage> {
                           }
                         }),
                       ),
+                    if (_mode == ReuseMode.tesserae) ...[
+                      TextButton(
+                        onPressed: _working ? null : () => unawaited(_pasteAnchorProfile(shelf)),
+                        child: Text(tr('Paste anchor profile')),
+                      ),
+                      if (_anchorProfile != null)
+                        TextButton(
+                          onPressed: _working ? null : () => setState(() => _anchorProfile = null),
+                          child: Text(tr('Clear anchor profile')),
+                        ),
+                    ],
                     const SizedBox(width: 8),
                     for (final f in const [
                       ReuseFeature.auto,
