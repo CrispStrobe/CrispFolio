@@ -208,6 +208,35 @@ OCR_SPECS: dict[str, OcrLexiconSpec] = {
             "candidate extraction by CrispFolio, marked needs_review."
         ),
     ),
+    "alexandre-1861": OcrLexiconSpec(
+        kind="alexandre-1861",
+        pack_id="alexandre-1861-ocr",
+        title="Alexandre Dictionnaire grec-français · 1861 (3-column OCR candidates)",
+        lang="grc",
+        item_id="alexandre-dictionnaire-grec-francais-1861-11th-edition-ucla",
+        licence="LicenseRef-Public-Domain",
+        credit=(
+            "Charles Alexandre, Dictionnaire grec-français (11th ed., Paris: L. Hachette, 1861; "
+            "1,662 pp.). Internet Archive item "
+            "alexandre-dictionnaire-grec-francais-1861-11th-edition-ucla (Public Domain Mark 1.0). "
+            "3-column Tesseract grc+fra OCR candidate extraction by CrispFolio, marked needs_review."
+        ),
+    ),
+    "quicherat-1892": OcrLexiconSpec(
+        kind="quicherat-1892",
+        pack_id="quicherat-1892-ocr",
+        title="Quicherat & Daveluy Dictionnaire Latin-Français · 1892 (OCR candidates)",
+        lang="la",
+        item_id="quicherat-daveluy-dictionnaire-latin-francais-1892",
+        licence="LicenseRef-Public-Domain",
+        credit=(
+            "Louis Quicherat & Adolphe Daveluy, Dictionnaire Latin-Français (nouvelle éd., "
+            "Paris: Hachette, 1892; 1,562 pp.). Internet Archive item "
+            "quicherat-daveluy-dictionnaire-latin-francais-1892 (Public Domain Mark 1.0). "
+            "Heuristic Latin-French TEI candidate extraction from IA DjVu OCR by CrispFolio, "
+            "marked needs_review."
+        ),
+    ),
 }
 
 _BIDI_RE = re.compile(r"[\u200e\u200f\u202a-\u202e\u2066-\u2069]")
@@ -1236,6 +1265,218 @@ def parse_steingass_1882_en_ar_ocr(pages: list[dict]) -> list[dict]:
     return out
 
 
+_FR_SENSE_SPLIT_RE = re.compile(
+    r"\s*\|\|\s*|\s+\|\s+|\s+(?=[1-9]\s*[°º]\s)"
+)
+
+
+def _extract_french_senses(body: str) -> list[dict]:
+    chunks = [c.strip(" ;,|") for c in _FR_SENSE_SPLIT_RE.split(body) if c.strip(" ;,|")]
+    if len(chunks) <= 1 and ";" in body:
+        chunks = [c.strip(" ;,|") for c in body.split(";") if len(c.strip(" ;,|")) >= 4]
+    if not chunks:
+        return [{"n": "1", "text": body}]
+    out: list[dict] = []
+    for i, ch in enumerate(chunks[:12], 1):
+        if len(ch) < 3:
+            continue
+        m_num = re.match(r"^([1-9])\s*[°º]\s*(.*)$", ch)
+        if m_num and len(m_num.group(2).strip()) >= 3:
+            out.append({"n": m_num.group(1), "text": m_num.group(2).strip()})
+        else:
+            out.append({"n": str(len(out) + 1), "text": ch})
+    return out or [{"n": "1", "text": body}]
+
+
+_ALEXANDRE_HEAD_RE = re.compile(
+    r"^(?:[*†+#;:,.\"'«»“”’᾿᾽|¦\[\]()\-\s]{1,6})?"
+    r"(?:(?:ὁ|ἡ|τὸ|τό)\s+)?"
+    r"([\u0370-\u03FF\u1F00-\u1FFF][\u0370-\u03FF\u1F00-\u1FFF\-]{1,34})"
+    r"\s*(?:[,.\u00bb»]\s*|\()(.{3,})$"
+)
+_ALEXANDRE_GRAM_RE = re.compile(
+    r"^(?:οῦ|οὔ|οὐ|ῆς|ἧς|ης|ας|ᾶς|εως|εος|ος|ου|ον|α|η|ι|ιδος|ατος|ή|όν|ός|ό|ὁ|ἡ|τό|τὸ|"
+    r"\(ὁ\)|\(ἡ\)|\(τὸ\)|\(τό\)|f\.|fut\.|aor\.|p\.|pf\.|adv\.|prép\.|conj\.|interj\.|Poët\.|"
+    r"Voy\.|V\.|c\.|p\.|ov,|05,|α,|η,)"
+)
+
+
+def parse_alexandre_1861_ocr(pages: list[dict]) -> list[dict]:
+    entries: list[dict] = []
+    current: dict | None = None
+    for page, col, lno, s in _iter_column_lines(pages):
+        if page < 15:
+            continue
+        if lno <= 3 and "," not in s and "(" not in s and len(s) <= 22:
+            continue
+        s_clean = re.sub(r"^[|¦•·]+\s*", "", s).strip()
+        if not s_clean:
+            continue
+        m = _ALEXANDRE_HEAD_RE.match(s_clean)
+        if m:
+            raw_head = m.group(1).strip("-")
+            rest = m.group(2).strip()
+            norm_raw = _normalize_pape_greek(raw_head)
+            norm_lower = norm_raw.replace("-", "").lower()
+            if norm_lower.endswith("σ"):
+                norm_lower = norm_lower[:-1] + "ς"
+            greek_letters = re.findall(r"[\u0370-\u03FF\u1F00-\u1FFF]", norm_lower)
+            has_fr = len(re.findall(r"[A-Za-zÀ-ÿ]", rest)) >= 3
+            starts_upper_or_gram = (
+                bool(norm_raw) and norm_raw[0].isupper()
+            ) or bool(_ALEXANDRE_GRAM_RE.match(rest))
+            if (
+                len(greek_letters) >= 2
+                and norm_lower not in _PAPE_GREEK_STOPWORDS
+                and has_fr
+                and starts_upper_or_gram
+            ):
+                sep = " (" if f"{m.group(1)} (" in s_clean or f"{m.group(1)}(" in s_clean else ", "
+                current = {
+                    "id": f"alex-1861-p{page}-c{col}-l{lno}",
+                    "page": page,
+                    "column": col,
+                    "line": lno,
+                    "headword": norm_lower,
+                    "printed_headword": norm_raw,
+                    "parts": [f"{norm_raw}{sep}{rest}"],
+                }
+                entries.append(current)
+                continue
+        if current is not None and len(current["parts"]) < 55:
+            current["parts"].append(s_clean)
+
+    out: list[dict] = []
+    for e in entries:
+        body = _join_lines(e.pop("parts"))
+        if len(body) < 10 or len(re.findall(r"[A-Za-zÀ-ÿ]", body)) < 4:
+            continue
+        lead = body[:100]
+        hw_plain = re.sub(r"[\u0300-\u036f]", "", unicodedata.normalize("NFD", e["headword"])).lower()
+        if re.search(r"\((?:ὁ|ἡ|τὸ|τό|À)\)", lead):
+            e["pos"] = "noun"
+        elif re.search(r",\s*(?:ος,\s*ον|α,\s*ον|η,\s*ον|ης,\s*ες|05,\s*ον|α,\s*av)", lead):
+            e["pos"] = "adj"
+        elif re.search(r"\b(?:adv\.|Adv\.)\b", lead) or hw_plain.endswith(("ως", "δην", "δον")):
+            e["pos"] = "adv"
+        elif re.search(r"\bprép\.", lead, re.I):
+            e["pos"] = "prep"
+        elif re.search(r"\bconj\.", lead, re.I):
+            e["pos"] = "conj"
+        elif re.search(r"\bf\.\s|\baor\.\s", lead) or hw_plain.endswith(("ω", "μαι", "μι")):
+            e["pos"] = "verb"
+        e["body"] = body
+        e["senses"] = _extract_french_senses(body)
+        e["status"] = "needs_review"
+        out.append(e)
+    return out
+
+
+def _normalize_quicherat_latin(raw: str) -> str:
+    s = raw.strip().replace("æ", "ae").replace("Æ", "Ae").replace("œ", "oe").replace("Œ", "Oe")
+    s = unicodedata.normalize("NFD", s)
+    s = "".join(ch for ch in s if unicodedata.category(ch) != "Mn")
+    s = re.sub(r"[^A-Za-z\-]", "", s).lower().strip("-")
+    return s
+
+
+_QUICHERAT_RUNHEAD_RE = re.compile(r"^[A-ZÆŒ]{2,5}(?:\s+\d{1,4})?$")
+_QUICHERAT_HEAD_RE = re.compile(
+    r"^(?:[*†+•·.\-\"'|¦\s]{0,6})?(?:([1-9])\.\s+)?"
+    r"([A-Za-zæœÆŒÀ-ÿ][A-Za-zæœÆŒÀ-ÿ\-]{1,34})"
+    r"(?:,\s+|\.\s+(?=(?:Voy\.|V\.)\s*))(.{3,})$"
+)
+_QUICHERAT_GRAM_RE = re.compile(
+    r"^(?:[æaeious14?]{1,2},|is,|es,|us,|um,|a,|e,|i,|ii,|inis,|atis,|onis,|idis,|oris,|eris,|"
+    r"arum,|orum,|ium,|ium\b|m\.|f\.|n\.|pl\.|adj\.|adv\.|tr\.|intr\.|dép\.|pass\.|prép\.|conj\.|"
+    r"interj\.|pron\.|indécl\.|Voy\.|V\.|anci|gén\.|dat\.|abl\.|acc\.|p\.|part\.|comp\.|sup\.|"
+    r"éra,|érum,|ära,|ôrum,|ärum,|dtis,|ätis,|ônis,|18,|4,|1,|et\s|ou\s|\()"
+)
+_QUICHERAT_NON_HEAD_UPPER = frozenset(
+    {
+        "CIC", "PLIN", "LIV", "VIRG", "OV", "TAC", "PLAUT", "SEN", "HOR", "VARR",
+        "TER", "GLOSS", "STAT", "JUV", "MART", "LUC", "LUCR", "CAES", "SALL",
+        "QUINT", "SUET", "VAL", "PROP", "TIB", "CAT", "CATULL", "PERS", "SIL",
+        "SOLIN", "JUST", "VELL", "NEP", "GELL", "MACROB", "APUL", "ARN", "AUG",
+        "TERT", "HIER", "LACT", "ISID", "SERV", "FEST", "NON", "DIG", "COD",
+        "PETR", "COL", "CELS", "VITR", "FRONT", "FLOR", "EUTROP", "CURT", "CLAUD",
+        "AUS", "PRUD", "SID", "BOETH", "CASS", "AMMIAN", "HIST", "VOP", "LAMPR",
+        "LAT", "GR", "POET", "VOY",
+    }
+)
+
+
+def parse_quicherat_1892_ocr(pages: list[dict]) -> list[dict]:
+    entries: list[dict] = []
+    current: dict | None = None
+    multi_page = len(pages) > 25
+    for page, col, lno, s in _iter_column_lines(pages):
+        if multi_page and page < 18:
+            continue
+        s_clean = re.sub(r"^[|¦]+\s*", "", s).strip()
+        if not s_clean:
+            continue
+        if _QUICHERAT_RUNHEAD_RE.match(s_clean) or re.fullmatch(r"\d{1,4}", s_clean):
+            continue
+        m = _QUICHERAT_HEAD_RE.match(s_clean)
+        if m:
+            hom_num = m.group(1) or ""
+            raw_head = m.group(2).strip("-")
+            rest = m.group(3).strip()
+            norm = _normalize_quicherat_latin(raw_head)
+            if (
+                len(norm) >= 2
+                and norm.upper() not in _QUICHERAT_NON_HEAD_UPPER
+                and not raw_head.isupper()
+                and _QUICHERAT_GRAM_RE.match(rest)
+            ):
+                printed = f"{hom_num}. {raw_head}" if hom_num else raw_head
+                sep = ". " if f"{raw_head}. " in s_clean[: len(raw_head) + 10] else ", "
+                current = {
+                    "id": f"quich-1892-p{page}-c{col}-l{lno}",
+                    "page": page,
+                    "column": col,
+                    "line": lno,
+                    "headword": norm,
+                    "printed_headword": printed,
+                    "parts": [f"{printed}{sep}{rest}"],
+                }
+                entries.append(current)
+                continue
+        if current is not None and len(current["parts"]) < 60:
+            current["parts"].append(s_clean)
+
+    out: list[dict] = []
+    for e in entries:
+        body = _join_lines(e.pop("parts"))
+        if len(body) < 10 or len(re.findall(r"[A-Za-zÀ-ÿ]", body)) < 5:
+            continue
+        lead = body[:90]
+        if re.search(r"(?:^|[\s,])(?:tr\.|intr\.|dép\.|v\.)(?=\s|,|;|$)", lead) or re.search(
+            r",\s*(?:āre|are|ēre|ere|īre|ire|āvi|avi|ui|si)(?=\s|,|;|$)", lead
+        ):
+            e["pos"] = "verb"
+        elif re.search(r"(?:^|[\s,])(?:m\.|f\.|n\.|m\.\s*pl\.|f\.\s*pl\.|n\.\s*pl\.)(?=\s|,|;|$)", lead):
+            e["pos"] = "noun"
+        elif re.search(r"(?:^|[\s,])adj\.|,\s*(?:a,\s*um|is,\s*e|e,|éra,\s*érum|era,\s*erum)", lead):
+            e["pos"] = "adj"
+        elif re.search(r"(?:^|[\s,])adv\.(?=\s|,|;|$)", lead):
+            e["pos"] = "adv"
+        elif re.search(r"(?:^|[\s,])prép\.(?=\s|,|;|$)", lead):
+            e["pos"] = "prep"
+        elif re.search(r"(?:^|[\s,])conj\.(?=\s|,|;|$)", lead):
+            e["pos"] = "conj"
+        elif re.search(r"(?:^|[\s,])interj\.(?=\s|,|;|$)", lead):
+            e["pos"] = "interj"
+        elif re.search(r"(?:^|[\s,])pron\.(?=\s|,|;|$)", lead):
+            e["pos"] = "pron"
+        e["body"] = body
+        e["senses"] = _extract_french_senses(body)
+        e["status"] = "needs_review"
+        out.append(e)
+    return out
+
+
 OCR_PARSERS = {
     "sen-1841": parse_sen_1841_ocr,
     "barb-1886": parse_barb_1886_ocr,
@@ -1249,12 +1490,25 @@ OCR_PARSERS = {
     "bretschneider-1840": parse_bretschneider_1840_ocr,
     "steingass-1892-fa": parse_steingass_1892_fa_ocr,
     "steingass-1882-en-ar": parse_steingass_1882_en_ar_ocr,
+    "alexandre-1861": parse_alexandre_1861_ocr,
+    "quicherat-1892": parse_quicherat_1892_ocr,
 }
 
 
 def load_pages_jsonl(path: Path) -> list[dict]:
+    if path.name.endswith(".txt") or path.name.endswith(".txt.gz"):
+        opener = gzip.open if path.suffix == ".gz" else open
+        with opener(path, "rt", encoding="utf-8", errors="replace") as f:
+            raw = f.read()
+        chunks = raw.split("\f") if "\f" in raw else [raw]
+        pages: list[dict] = []
+        for idx, chunk in enumerate(chunks, 1):
+            lines = [ln for ln in chunk.splitlines() if ln.strip()]
+            if lines:
+                pages.append({"page": idx, "columns": [{"column": 1, "lines": lines}]})
+        return pages
     opener = gzip.open if path.suffix == ".gz" else open
-    pages: list[dict] = []
+    pages = []
     with opener(path, "rt", encoding="utf-8") as f:
         for line in f:
             s = line.strip()
@@ -1297,7 +1551,7 @@ def write_ocr_tei(
             )
             variant_orth = (
                 f'<orth type="printed" xml:lang="{escape(spec.lang)}">{escape(printed)}</orth>'
-                if printed != e["headword"] and spec.lang in ("fa", "ar", "syc", "grc")
+                if printed != e["headword"] and spec.lang in ("fa", "ar", "syc", "grc", "la")
                 else ""
             )
             romanized = e.get("romanized", "")
@@ -1327,7 +1581,7 @@ def write_ocr_tei(
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("kind", choices=sorted(OCR_PARSERS.keys()))
-    ap.add_argument("pages_jsonl", type=Path, help="Merged page OCR JSONL or JSONL.gz")
+    ap.add_argument("pages_jsonl", type=Path, help="Merged page OCR JSONL, JSONL.gz, or DjVu .txt")
     ap.add_argument("outdir", type=Path)
     args = ap.parse_args()
 

@@ -209,7 +209,9 @@ void main() {
         return null;
       });
       addTearDown(() => messenger.setMockMethodCallHandler(SystemChannels.platform, null));
-      final copy = tester.widget<TextButton>(find.widgetWithText(TextButton, 'Copy hit statistics JSON'));
+      final copy = tester.widget<TextButton>(
+        find.widgetWithText(TextButton, 'Copy hit statistics JSON'),
+      );
       copy.onPressed!();
       await tester.pumpAndSettle();
       final receipt = jsonDecode(copied!) as Map<String, dynamic>;
@@ -225,11 +227,19 @@ void main() {
       ]);
       expect(
         receipt['collocation_context'],
-        collocationContextJson(collocationContextFromHits(
-          {pack: selected}, tokenScope: {pack: allowed}, minFreq: 1, limit: 25,
-        )),
+        collocationContextJson(
+          collocationContextFromHits(
+            {pack: selected},
+            tokenScope: {pack: allowed},
+            minFreq: 1,
+            limit: 25,
+          ),
+        ),
       );
-      expect(receipt['dispersion'], dispersionJson(computeDispersion(pack, selected, allowedTokens: allowed)));
+      expect(
+        receipt['dispersion'],
+        dispersionJson(computeDispersion(pack, selected, allowedTokens: allowed)),
+      );
       await tester.tap(find.text('Association metrics'));
       await tester.pumpAndSettle();
       expect(find.text('Collocation association metrics'), findsOneWidget);
@@ -238,7 +248,10 @@ void main() {
       );
       partSelector.onSelected!(pack.parts.last);
       await tester.pumpAndSettle();
-      expect(find.textContaining('Scope: 0 of 2 supplied matches · 0 eligible tokens'), findsOneWidget);
+      expect(
+        find.textContaining('Scope: 0 of 2 supplied matches · 0 eligible tokens'),
+        findsOneWidget,
+      );
       expect(find.text('No candidates in the selected context.'), findsOneWidget);
 
       expect(tester.takeException(), isNull);

@@ -546,9 +546,7 @@ Future<Json> _textometry(Library library, Json a) async {
     } on FormatException catch (e) {
       throw UserError(e.message);
     }
-    final hitsByPack = opportunity == 'token-context'
-        ? {for (final p in packs) p: q.run(p)}
-        : null;
+    final hitsByPack = opportunity == 'token-context' ? {for (final p in packs) p: q.run(p)} : null;
     final context = hitsByPack != null
         ? collocationContextFromHits(
             hitsByPack,

@@ -10,10 +10,12 @@ from tool.batch_ocr_lexicon import run_merge
 from tool.multiscript_ocr_tei import (
     OCR_SPECS,
     load_pages_jsonl,
+    parse_alexandre_1861_ocr,
     parse_barb_1886_ocr,
     parse_bretschneider_1840_ocr,
     parse_freytag_1837_ocr,
     parse_pape_1864_ocr,
+    parse_quicherat_1892_ocr,
     parse_sen_1841_ocr,
     parse_steingass_1882_en_ar_ocr,
     parse_steingass_1892_fa_ocr,
@@ -440,6 +442,68 @@ class MultiscriptOcrTeiTest(unittest.TestCase):
         self.assertEqual(en[1]["pos"], "verb")
         self.assertEqual(len(en[1]["senses"]), 2)
         self.assertEqual(en[2]["pos"], "noun")
+
+    def test_alexandre_1861_and_quicherat_1892_parsers(self) -> None:
+        alex_pages = [
+            {
+                "page": 120,
+                "columns": [
+                    {
+                        "column": 1,
+                        "lines": [
+                            "98 ANA",
+                            "ἡ Ἀνακτορία, ας (ἡ), Poët. empire, souveraineté. R. ἀνάσσω.",
+                            "* Ἀνακτόριος, α, ον, Poët. royal, d'un maître || consacré aux Dioscures.",
+                            "Ἀνάκωλος, ος, ον, qui ne descend que jusqu'aux genoux.",
+                        ],
+                    }
+                ],
+            }
+        ]
+        alex = parse_alexandre_1861_ocr(alex_pages)
+        self.assertEqual([e["headword"] for e in alex], ["ἀνακτορία", "ἀνακτόριος", "ἀνάκωλος"])
+        self.assertEqual(alex[0]["printed_headword"], "Ἀνακτορία")
+        self.assertEqual(alex[0]["pos"], "noun")
+        self.assertEqual(alex[1]["pos"], "adj")
+        self.assertEqual(len(alex[1]["senses"]), 2)
+        self.assertEqual(alex[2]["pos"], "adj")
+
+        quich_txt = (
+            "ANI\n"
+            "æstifér, éra, érum, qui amène la chaleur : canis æstifer VIRG. | chaud : æstiferæ arva.\n"
+            "æstimätio, ônis, f. 1° estimation, appréciation; 2° prix, valeur.\n"
+            "1. cÿpärissus, i, f. VIRG. cyprès (arbre).\n"
+            "CYR\n"
+            "2. Cÿpärissus, i, m. OV. Cyparissus || STAT. ancien nom d'Anticyre.\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            txt_path = Path(tmp) / "quich.txt"
+            txt_path.write_text(quich_txt, encoding="utf-8")
+            quich_pages = load_pages_jsonl(txt_path)
+            quich = parse_quicherat_1892_ocr(quich_pages)
+            self.assertEqual(
+                [e["headword"] for e in quich],
+                ["aestifer", "aestimatio", "cyparissus", "cyparissus"],
+            )
+            self.assertEqual(quich[0]["pos"], "adj")
+            self.assertEqual(len(quich[0]["senses"]), 2)
+            self.assertEqual(quich[1]["pos"], "noun")
+            self.assertGreaterEqual(len(quich[1]["senses"]), 2)
+            self.assertEqual(quich[2]["pos"], "noun")
+            self.assertEqual(quich[2]["printed_headword"], "1. cÿpärissus")
+            self.assertEqual(quich[3]["pos"], "noun")
+            self.assertEqual(len(quich[3]["senses"]), 2)
+
+            _, tei_path = write_ocr_tei(
+                OCR_SPECS["quicherat-1892"],
+                quich,
+                Path(tmp) / "out",
+                source_sha256="d" * 64,
+            )
+            root = ET.fromstring(tei_path.read_text(encoding="utf-8"))
+            ns = {"tei": "http://www.tei-c.org/ns/1.0"}
+            orths = [el.text for el in root.findall(".//tei:entry[1]//tei:orth", ns)]
+            self.assertEqual(orths, ["aestifer", "æstifér"])
 
 
 if __name__ == "__main__":

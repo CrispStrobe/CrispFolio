@@ -218,7 +218,11 @@ class _StatisticsPageState extends State<StatisticsPage> {
       _effectiveHits = hitsInTokenScope(hits, allowed);
       _dispersion = computeDispersion(_pack, _effectiveHits, allowedTokens: allowed);
       _kwicBase = kwicFromHits(
-        _pack, _effectiveHits, allowedTokens: allowed, sortBy: KwicSortKey.document, limit: 120,
+        _pack,
+        _effectiveHits,
+        allowedTokens: allowed,
+        sortBy: KwicSortKey.document,
+        limit: 120,
       );
       final result = collocationContextFromHits(
         {_pack: _effectiveHits},
@@ -827,7 +831,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
     final others = _othersFor(ShelfScope.of(context).items);
     final suppliedMatches = hits?.fold<int>(0, (n, h) => n + h.spans.length);
     final dispersion = _dispersion;
-    final spreadRows = dispersion?.parts ?? const <({String part, int matches, int words, double per10k})>[];
+    final spreadRows =
+        dispersion?.parts ?? const <({String part, int matches, int words, double per10k})>[];
     final maxRate = spreadRows.fold<double>(0, (largest, p) => math.max(largest, p.per10k));
     return Scaffold(
       appBar: AppBar(
@@ -876,7 +881,9 @@ class _StatisticsPageState extends State<StatisticsPage> {
               } else if (!_showKeyness || _keynessRefId == null) {
                 if (_part != null) cmd += ' part=${jsonEncode(_part)}';
                 if (_structureTag != null) cmd += ' structure=${jsonEncode(_structureTag)}';
-                if (widget.query != null) cmd += ' min_freq=1 limit=25 metric=$_metricOption window=5';
+                if (widget.query != null) {
+                  cmd += ' min_freq=1 limit=25 metric=$_metricOption window=5';
+                }
                 if (_showCa) cmd += ' ca=yes ca_max_rows=24 ca_max_columns=60';
               }
               unawaited(
@@ -991,15 +998,25 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     key: const ValueKey('hit-scope-summary'),
                   ),
                 if (dispersion != null)
-                  Text('Juilland D ${dispersion.juillandD.toStringAsFixed(2)} · Gries DP ${dispersion.griesDP.toStringAsFixed(2)}'),
+                  Text(
+                    'Juilland D ${dispersion.juillandD.toStringAsFixed(2)} · Gries DP ${dispersion.griesDP.toStringAsFixed(2)}',
+                  ),
                 TextButton(
                   onPressed: () {
-                    unawaited(Clipboard.setData(ClipboardData(text: const JsonEncoder.withIndent('  ').convert(_hitStatisticsReceipt()))));
+                    unawaited(
+                      Clipboard.setData(
+                        ClipboardData(
+                          text: const JsonEncoder.withIndent('  ').convert(_hitStatisticsReceipt()),
+                        ),
+                      ),
+                    );
                     ShelfScope.of(context).notices.say('Copied hit statistics JSON');
                   },
                   child: const Text('Copy hit statistics JSON'),
                 ),
-                const Text('Uses supplied search hits. Console reruns the query; JSON preserves the exact selected offsets.'),
+                const Text(
+                  'Uses supplied search hits. Console reruns the query; JSON preserves the exact selected offsets.',
+                ),
                 if (_metricContext != null || _kwicBase != null) ...[
                   const SizedBox(height: 16),
                   Wrap(
@@ -1022,7 +1039,9 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   ),
                   if (_showKwic && _kwicBase != null) ...[
                     const SizedBox(height: 12),
-                    const Text('KWIC displays surrounding document context, including text outside the selected scope.'),
+                    const Text(
+                      'KWIC displays surrounding document context, including text outside the selected scope.',
+                    ),
                     _KwicDispersionCard(
                       pack: _pack,
                       baseResult: _kwicBase!,
@@ -1060,7 +1079,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
                       ],
                     ),
                     const SizedBox(height: 8),
-                    if (_metricCollocs.isEmpty) const Text('No candidates in the selected context.'),
+                    if (_metricCollocs.isEmpty)
+                      const Text('No candidates in the selected context.'),
                     for (final c in _metricCollocs)
                       InkWell(
                         onTap: () => _search(c.word),
@@ -1089,7 +1109,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     tr('Where it is found'),
                     '${dispersion.totalMatches} matches · ${dispersion.totalWords} eligible tokens',
                   ),
-                  if (spreadRows.length > 200) const Text('Showing the first 200 parts; JSON contains all parts.'),
+                  if (spreadRows.length > 200)
+                    const Text('Showing the first 200 parts; JSON contains all parts.'),
                   for (final p in spreadRows.take(200))
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,

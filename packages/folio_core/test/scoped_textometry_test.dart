@@ -75,7 +75,9 @@ void main() {
     final full = collocationContextFromHits({pack: hits}, minFreq: 1, tokenScope: scope);
     expect(
       collocationContextJson(full),
-      collocationContextJson(collocationContextAnalysis([pack], query, minFreq: 1, tokenScope: scope)),
+      collocationContextJson(
+        collocationContextAnalysis([pack], query, minFreq: 1, tokenScope: scope),
+      ),
     );
     final selected = <Hit>[
       (passage: hits.single.passage, spans: [hits.single.spans.first]),
@@ -87,13 +89,21 @@ void main() {
     expect(subset.contextTokens, 1);
     expect(subset.rows.single.score.word, 'left');
     expect(subset.rows.single.table.toJson(), {
-      'near_term': 1, 'near_other': 0, 'far_term': 0, 'far_other': 3,
+      'near_term': 1,
+      'near_other': 0,
+      'far_term': 0,
+      'far_other': 3,
     });
     final disp = dispersionJson(computeDispersion(pack, selected, allowedTokens: allowed));
     expect(disp['matches'], 1);
     expect(disp['eligible_tokens'], 5);
     expect(disp['part_rows'], [
-      {'part': pack.partOf(hits.single.passage), 'matches': 1, 'eligible_tokens': 5, 'per10k': 2000.0},
+      {
+        'part': pack.partOf(hits.single.passage),
+        'matches': 1,
+        'eligible_tokens': 5,
+        'per10k': 2000.0,
+      },
     ]);
     final none = hitsInTokenScope(selected, {3, 4, 5});
     expect(none, isEmpty);

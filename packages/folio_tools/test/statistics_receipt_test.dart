@@ -32,7 +32,10 @@ void main() {
       collocationContextFromHits({target: hits}, minFreq: 1, limit: 25),
     );
     final result = await run('textometry', {
-      'text': 'target', 'query': 'light', 'min_freq': 1, 'limit': 25,
+      'text': 'target',
+      'query': 'light',
+      'min_freq': 1,
+      'limit': 25,
     });
     final rows = expected.remove('rows');
     expect(result['collocations'], rows);
@@ -40,7 +43,10 @@ void main() {
     expect(result['dispersion'], dispersionJson(computeDispersion(target, hits)));
     expect((result['collocations'] as List).cast<Json>().map((r) => r['word']), contains('and'));
     final defaults = await run('textometry', {'text': 'target', 'query': 'light'});
-    expect((defaults['collocations'] as List).cast<Json>().map((r) => r['word']), isNot(contains('and')));
+    expect(
+      (defaults['collocations'] as List).cast<Json>().map((r) => r['word']),
+      isNot(contains('and')),
+    );
   });
 
   test(
