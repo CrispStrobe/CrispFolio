@@ -38,6 +38,62 @@ MeaningIndex fixture(
 
 void main() {
   final source = fixture('en');
+  test('context can reorder neighbours without changing their raw scores', () {
+    MeaningIndex make(String lang, List<List<double>> vectors) {
+      final b = PackBuilder(
+        PackInfo(
+          id: lang,
+          title: lang,
+          language: lang,
+          licence: Licence.parse('CC0-1.0'),
+          source: 'test',
+          attribution: 'test',
+        ),
+      );
+      for (final (i, word) in [
+        'forest',
+        'harbour',
+        'desert',
+        'river',
+        'winter',
+        'summer',
+      ].indexed) {
+        b.passage('p$i');
+        for (var n = 0; n < 5; n++) {
+          b.token(word);
+        }
+      }
+      final index = MeaningIndex(Pack.open(b.build()), finishedModel);
+      for (final v in vectors) {
+        index.add(Float32List.fromList(v));
+      }
+      return index;
+    }
+
+    final a = make('en', [
+      [1, 0],
+      [0, 1],
+      [-1, 0],
+      [0, -1],
+      [1, 1],
+      [-1, -1],
+    ]);
+    final b = make('de', [
+      [1, 0],
+      [0, -1],
+      [1, 0.1],
+      [0, 1],
+      [-1, 0],
+      [-1, -0.1],
+    ]);
+    final ranks = a.crossLanguageRankings(0, b, limit: 2);
+    expect(ranks.semantic.first.passage, 0);
+    expect(ranks.contextual.first.passage, 2);
+    expect(ranks.contextual.first.score, ranks.semantic.last.score);
+    expect(a.crossLanguageRankings(0, b, minimum: 1.1).contextual, isEmpty);
+    expect(a.crossLanguageRankings(0, b, limit: 0).semantic, isEmpty);
+    expect(a.crossLanguageRankings(0, fixture('fr', partial: true)).contextual, isEmpty);
+  });
   test('scores the passage vector even when reference labels disagree', () {
     final target = fixture('fr', swap: true);
     expect(source.crossLanguageHits(0, target).single.passage, 1);

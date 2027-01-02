@@ -1,5 +1,7 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  'Context and wording': 'Contexte et formulation',
+  'Similarity only': 'Similarité seule',
   'Play ayah': 'Écouter le verset',
   'Repeat ayah': 'Répéter le verset',
   'Playback speed': 'Vitesse de lecture',

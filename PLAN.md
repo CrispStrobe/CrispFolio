@@ -78,6 +78,19 @@ Compared [Codex Archives 1.0.6][ca-overview] with [CrispFolio at review time](ht
   | Total out of 60 | 40 | 57 | 14 | 36 |
 
   A 0.60 cutoff kept only 25 expected translations and 9 Luke parallels, including one translation and no Luke parallels in Latin. The reader shows ranked nonnegative candidates instead. These are selected retrieval probes, not precision estimates or evidence for dependence. [Two unit tests](packages/folio_tools/test/cross_language_test.dart) passed. The new reader test still needs execution.
+- [x] **CA-08 contextual ranking (2027-01-02).** In Menu → Across languages, switch between **Context and wording** (default) and **Similarity only** without rescanning. The [ranker](packages/folio_tools/lib/src/meaning.dart) takes 150 semantic candidates, uses the preceding and following passages to identify a likely counterpart, then boosts candidates sharing words with that counterpart in the target language. Raw similarity stays unchanged. Verse numbers are used for scoring the benchmark only.
+  - **Evaluation.** Reuse the digest-checked data above. Compile [benchmark_cross_language.dart](packages/folio_tools/tool/benchmark_cross_language.dart) and run with stems `kjv luther segond vulgata` and `segond kjv luther vulgata`. Compare [all 312 paired ranks](docs/cross_language_ranks.csv) with 0 indicating absence from the top five. Each row below aggregates three complete target editions. The English Gospel cases informed tuning. The 12 Old Testament → New Testament pairs were fixed before testing this ranking on them. French uses the same loci and is a language transfer check.
+
+  | Query and expected passage | First, similarity → context | Top five, similarity → context |
+  | --- | ---: | ---: |
+  | English, translated Matthew | 40 → 57 | 57 → 59 / 60 |
+  | English, related Luke passage | 14 → 1 | 36 → 49 / 60 |
+  | English, later biblical reuse | 2 → 0 | 9 → 14 / 36 |
+  | French, translated Matthew | 40 → 58 | 56 → 60 / 60 |
+  | French, related Luke passage | 8 → 1 | 36 → 44 / 60 |
+  | French, later biblical reuse | 1 → 0 | 7 → 18 / 36 |
+
+  Context gained 21 Gospel parallels and 16 later reuses without losing any previously retrieved top-five targets. Direct translations dominate first place. Use similarity only to compare alternative first results. These selected sets measure retrieval of known links, not precision, general thematic relevance or dependence. Three ranking tests and targeted static analysis passed. The updated ranking switch still needs device testing.
 - [ ] **CA-08 validation and performance.** Three Athanasius probes against 612 sampled paragraphs yielded 75/87/28 thematic candidates before tightening coverage and 2/11/8 after. No wording or paraphrase hits for those probes. Review matched and missed pairs blind across languages, including genuine paraphrases and recurring formulas. Measure precision at 10 and recall. Profile full shelves on web and mobile before automatic scanning. Consider a persistent index, semantic vector retrieval, language-specific stop lists and preview centering. Verify cancellation during large pack opens, translate labels and check the 60-result cap for category starvation.
 
 ### First steps in the reader

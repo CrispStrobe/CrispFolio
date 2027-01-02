@@ -1,5 +1,7 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'Context and wording': 'Kontext und Wortlaut',
+  'Similarity only': 'Nur Ähnlichkeit',
   'Play ayah': 'Vers abspielen',
   'Repeat ayah': 'Vers wiederholen',
   'Playback speed': 'Wiedergabegeschwindigkeit',
