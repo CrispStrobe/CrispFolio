@@ -123,8 +123,20 @@ class _AcrossLanguages extends StatefulWidget {
   State<_AcrossLanguages> createState() => _AcrossLanguagesState();
 }
 
+typedef _LanguageMatch = ({
+  String id,
+  String title,
+  String ref,
+  String preview,
+  String model,
+  int rank,
+});
+
 class _AcrossLanguagesState extends State<_AcrossLanguages> {
-  final hits = <({String id, String title, String ref, String preview, String model, int rank})>[];
+  final byContext = <_LanguageMatch>[];
+  final bySimilarity = <_LanguageMatch>[];
+  bool contextual = true;
+  List<_LanguageMatch> get hits => contextual ? byContext : bySimilarity;
   bool running = true;
   int skipped = 0;
   String status = 'Checking local meaning indexes…';
@@ -188,17 +200,22 @@ class _AcrossLanguagesState extends State<_AcrossLanguages> {
             continue;
           }
           if (!mounted || !running) return;
-          final matches = query.crossLanguageHits(widget.passage, index, minimum: 0);
-          if (matches.isEmpty) continue;
-          for (final (i, h) in matches.indexed) {
-            hits.add((
-              id: info.id,
-              title: info.shownTitle,
-              ref: target.refs[h.passage],
-              preview: String.fromCharCodes(target.text(h.start, h.end).runes.take(240)),
-              model: query.model,
-              rank: i + 1,
-            ));
+          final rankings = query.crossLanguageRankings(widget.passage, index);
+          if (rankings.semantic.isEmpty) continue;
+          for (final (matches, list) in [
+            (rankings.contextual, byContext),
+            (rankings.semantic, bySimilarity),
+          ]) {
+            for (final (i, h) in matches.indexed) {
+              list.add((
+                id: info.id,
+                title: info.shownTitle,
+                ref: target.refs[h.passage],
+                preview: String.fromCharCodes(target.text(h.start, h.end).runes.take(240)),
+                model: query.model,
+                rank: i + 1,
+              ));
+            }
           }
           setState(() {});
           break;
@@ -223,10 +240,25 @@ class _AcrossLanguagesState extends State<_AcrossLanguages> {
     body: Column(
       children: [
         if (running) const LinearProgressIndicator(),
+        Wrap(
+          spacing: 8,
+          children: [
+            ChoiceChip(
+              label: const Text('Context and wording'),
+              selected: contextual,
+              onSelected: (_) => setState(() => contextual = true),
+            ),
+            ChoiceChip(
+              label: const Text('Similarity only'),
+              selected: !contextual,
+              onSelected: (_) => setState(() => contextual = false),
+            ),
+          ],
+        ),
         ListTile(
           title: Text(status),
           subtitle: Text(
-            'Up to five nearest passages per edition. Similarity alone does not establish a quotation. Skipped indexes: $skipped',
+            'Up to five suggestions per edition. Similarity alone does not establish a quotation. Skipped indexes: $skipped',
           ),
           trailing: running
               ? TextButton(
