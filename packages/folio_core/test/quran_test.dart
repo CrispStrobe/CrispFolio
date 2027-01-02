@@ -25,6 +25,42 @@ Pack quran({String id = 'quran'}) {
 }
 
 void main() {
+  test('the Medina divisions partition the Quran without gaps or overlaps', () {
+    final pack = quran();
+    expect(hizbStarts, hasLength(60));
+    expect(medinaPageStarts, hasLength(604));
+    expect([for (var i = 0; i < 60; i += 2) hizbStarts[i]], juzStarts);
+    for (final division in QuranDivision.values) {
+      var cursor = 0;
+      for (final (index, start) in division.starts.indexed) {
+        final n = index + 1;
+        final name = '${division.name} $n';
+        expect(quranDestination(name), start);
+        expect(division.numberAt(start.$1, start.$2), n);
+        final verses = pack.resolve(name);
+        expect(verses.first, cursor);
+        expect(pack.refs[cursor], '${start.$1}.${start.$2}');
+        cursor = verses.last + 1;
+      }
+      expect(cursor, 6236);
+    }
+    expect(pack.refs[pack.resolve('حزب ٢').first], '2.75');
+    expect(pack.refs[pack.resolve('Page 42').first], '2.253');
+    expect(pack.refs[pack.resolve('صفحة ٦٠٤').last], '114.6');
+  });
+
+  test('offline destinations accept localized names and reject nonexistent ayahs', () {
+    expect(quranDestination('سورة البقرة ٢٥٥'), (2, 255));
+    expect(quranDestination('Al-Baqara 255'), (2, 255));
+    expect(quranDestination('۲:۲۵۵'), (2, 255));
+    expect(quranDestination('Seite 302'), (18, 75));
+    expect(quranDestination('الحزب ٦٠'), (87, 1));
+    expect(quranDestination('page 604'), (112, 1));
+    for (final ref in ['', '2:287', '115', '0', 'juz 0', 'حزب ٦١', 'page 605']) {
+      expect(quranDestination(ref), isNull, reason: ref);
+    }
+  });
+
   test('parallel ayahs require a full exact match, including across suras', () {
     final edition = quran();
     expect(matchingAyahs(edition, ['1.7', '2.1']), [6, 7]);
@@ -54,6 +90,9 @@ void main() {
     final p = Pack.open(b.build());
     expect(p.resolve('Al-Baqara 3'), [0]);
     expect(p.resolve('2:4'), [0, 1]);
+    expect(p.resolve('البقرة ٤'), [0, 1]);
+    expect(p.resolve('۲:۴'), [0, 1]);
+    expect(verseKeys('٢.٤-٥'), ['2.4', '2.5']);
     expect(p.resolve('2.2-5'), [0, 1]);
     expect(p.resolve('2.6'), isEmpty);
     expect(p.resolve('2.7'), [2]);

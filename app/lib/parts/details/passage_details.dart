@@ -569,6 +569,8 @@ class _PassageDetailsState extends State<_PassageDetails> {
                   ),
                 ),
               if (task == _StudyTask.words) ReadingAids.analysis(_pack),
+              if (task == _StudyTask.words && isQuran(_pack))
+                ..._quranStudyActions(context, _shelf, _pack, _wordPassage, inspect: _inspect),
               if (task == _StudyTask.words && scripture)
                 Later<List<Json>>(_editions, explain: explain, _wordSources),
               if (task == _StudyTask.words || (!_isRange && task == _StudyTask.all))
@@ -1484,6 +1486,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
       final refs = (row['refs'] as List<Object?>?)?.cast<String>();
       if (item == null || refs == null || refs.isEmpty) continue;
       final info = item.info;
+      if (isQuran(_pack) && info.edition == quranMorphologyEdition) continue;
       final model = _shelf.passageModel(info.language);
       final latin = familyOf(info.language) == 'latin';
       if (!latin &&

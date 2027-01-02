@@ -39,7 +39,7 @@ The [Latin Dux neutrorum witness release](DUX_WITNESS_PIPELINE.md#read-and-edit-
 | `pickthall`, `rodwell`, `yusuf-ali`, `palmer`, `sale` | Worldwide Public Domain editions mirrored in `cstr/crispfolio-sources` @ `65d952e7` | Public domain | Tier A store-safe (6,236 ayahs each); Yusuf Ali is the original 1934 PD edition; Rodwell/Palmer note Flügel original numbering |
 | `qac-standoff` | Quranic Arabic Corpus v0.4 (Kais Dukes) via `mustafa0x/quran-morphology`, mirrored in `cstr/crispfolio-sources` @ `65d952e7` | GPL-3.0-or-later | Tier B decoupled stand-off morphology (130,030 segments, surface Arabic stripped) + 1,651-root lexicon; excluded from store builds |
 | Sablukov, Krachkovsky, Kanzul Iman, Mahmud ul Hasan, Keyzer | [risan/quran-json](https://quran.datatins.com/translations/index.json) | Public domain | |
-| `bubenheim`, Rowwad (DE), Abu Rida (DE), Hamidullah (FR) (local files) | QuranEnc.com | Own terms | Unchanged, with credit and version |
+| 18 QuranEnc translations in DE, ES, FA, FR, HI, ID, PT, TR, UR and ZH (local files) | [QuranEnc](https://quranenc.com/en/home/about/publishing) | Publisher terms | Unchanged, with credit and version. See [Quran imports](#quran-imports) |
 | `latin-forms` | Universal Dependencies: ITTB, PROIEL | CC BY-NC-SA 3.0 | Only word forms with their counts |
 | `inflection-la`, `-grc`, `-ar`, `-fa`, `-de` | Inflection tables of the English Wiktionary, read out by Wiktextract | CC BY-SA 4.0 | Word forms for finding dictionary forms. Made beforehand, in `cstr/crispfolio-sources` |
 | `greek-forms` | Universal Dependencies: PROIEL, Perseus | CC BY-NC-SA 3.0, 2.5 | |
@@ -194,6 +194,36 @@ What can be had with an open licence:
 - **Greek and Latin classics**: only small samples made for testing (Ugarit, CC BY-SA 4.0).
   We measure our own aligner with them, and they are not part of the app.
 - **Rumi, Ghazali**: nothing found.
+
+## Quran imports
+
+CrispFolio recognises ten public-domain translations, four Tanzil text forms
+and eighteen QuranEnc translations. The latter two sets are private imports.
+For every local file the importer checks the SHA-256 of the original JSON
+and all 6,236 ayahs. It retains the source notice when present. The file,
+translator, version and digest are recorded together in `_quranEnc` in
+`packages/folio_import/lib/src/catalogue/corpora.dart`.
+
+Check new [mirror releases](https://quran.datatins.com/translations/index.json)
+against the [publisher’s version list](https://quranenc.com/api/v1/translations/list/).
+Four older local files remain recognisable for compatibility. German Bubenheim
+and German Rowwad have newer upstream releases. German Abu Rida and French
+Hamidullah were absent from the publisher list at review. None of the
+private files are published in the catalogue downloads.
+
+The [Quranic Arabic Corpus](https://corpus.quran.com/download/) morphology
+file requires attribution and carries restrictions on changes alongside
+its GPL notice. Import the original locally. The reader matches editions
+by ayah, since segmentation differs between editions. Links to the
+[syntax treebank](https://corpus.quran.com/treebank.jsp?chapter=2&verse=255)
+and individual word analyses open on request in online mode.
+
+[SinaLab](https://sina.birzeit.edu/resources/) lists QuranMorph as CC BY 4.0.
+The [download](https://sina.birzeit.edu/quran/) requires registration.
+Review the release and its Qabas links before adding this source.
+[UD Arabic PADT](https://universaldependencies.org/treebanks/ar_padt/)
+covers modern Arabic and carries a noncommercial share-alike licence.
+It supplies no ayah-level treebank here.
 
 ## Translation services
 

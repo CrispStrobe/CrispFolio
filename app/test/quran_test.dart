@@ -1,8 +1,10 @@
+import 'package:crispfolio/data/arabic_letters.dart';
 import 'package:crispfolio/data/mark.dart';
 import 'package:crispfolio/pages/import_page.dart';
 import 'package:crispfolio/pages/meaning_page.dart';
 import 'package:crispfolio/pages/search_page.dart';
 import 'package:crispfolio/parts/passage_text.dart';
+import 'package:crispfolio/parts/quran_audio.dart';
 import 'package:crispfolio/parts/details.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
@@ -32,6 +34,27 @@ ImportResult quran({bool translation = false, bool analyzed = false}) {
 }
 
 void main() {
+  testWidgets('Arabic Quran keeps edition marks despite prose preferences', (tester) async {
+    final shelf = await shelfWith([quran()]);
+    shelf.arabicLetters = ArabicLetters.vowels;
+    shelf.showCaseEndings = false;
+    await show(tester, shelf, desktop, route: '/read/quran/2.255');
+    final passage = tester.widget<PassageText>(find.byType(PassageText).first);
+    expect(passage.style.fontFamily, ArabicLetters.plain.family);
+    expect(passage.caseEndings, isTrue);
+    expect(shelf.arabicLetters, ArabicLetters.vowels);
+  });
+
+  test('recitation follows the exact ayah and stops at sura boundaries', () {
+    final pack = Pack.open(quran().pack.build());
+    expect(Reciter.husary.audio('2.255').path, '/data/Husary_128kbps/002255.mp3');
+    expect(() => Reciter.alafasy.audio('2.287'), throwsArgumentError);
+    expect(nextRecitation(pack, 5, repeat: false), 6);
+    expect(nextRecitation(pack, 6, repeat: false), isNull);
+    expect(nextRecitation(pack, 6, repeat: true), 6);
+    expect(nextRecitation(pack, pack.passageCount - 1, repeat: false), isNull);
+  });
+
   testWidgets('range study searches the full selection by meaning', (tester) async {
     final shelf = await shelfWith([greek()]);
     await show(tester, shelf, desktop, route: '/read/gnt/JHN.1.1-JHN.1.3');
@@ -51,7 +74,7 @@ void main() {
     final shelf = await shelfWith([quran()]);
     await show(tester, shelf, desktop, route: '/read/quran/2.255');
     Future<void> checkSearch() async {
-      await tapVisible(tester, find.text('Find editions (17)'));
+      await tapVisible(tester, find.text('Find editions (${quranEditions.length - 1})'));
       final dialog = find.byType(AlertDialog);
       await tester.enterText(
         find.descendant(of: dialog, matching: find.byType(TextField)),
@@ -100,6 +123,21 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Root · كلم'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Words offers morphology for the current ayah without selecting a word', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([quran(translation: true)]);
+    await show(tester, shelf, desktop, route: '/read/quran-en/2.255');
+    await tester.tap(find.byTooltip('Study current passage'));
+    await tester.pumpAndSettle();
+    await selectStudyTask(tester, 'Words');
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Import Quran morphology'));
+    final page = tester.widget<ImportPage>(find.byType(ImportPage));
+    expect(page.ayah, '2.255');
+    expect(page.parallel, 'quran-en');
   });
 
   testWidgets('translation offers local morphology for the current ayah on a phone', (

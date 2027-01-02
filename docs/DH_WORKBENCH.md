@@ -1,6 +1,6 @@
 # Digital Humanities & Corpus Linguistics Workbench
 
-CrispFolio combines four digital-humanities workflows in one offline tool — **corpus search & statistics**, **text reuse & citation networks**, **Universal Dependencies treebanking**, and **multi-witness collation, stemmatology & critical publishing** — with identical results in the **Reader App**, the **CLI (`folio`)**, the **Workbench Console (`folio run` / `folio shell`)**, and **MCP (`folio mcp`)**.
+This guide covers corpus statistics, text reuse, treebank annotation, collation and critical publishing. The reader, CLI, Workbench Console and MCP share many operations. Check the [command mapping](CLI_REFERENCE.md) for interface availability. When comparing results, record the edition, annotations, model versions and analysis settings.
 
 See [Reproducible corpus studies](RESEARCH.md) for shared GUI and CLI recipes, layer coverage, statistical export and directed reuse review.
 
@@ -355,6 +355,8 @@ folio arud < qasida.txt > arud.json
 folio prosody-overlay qasida --arud_json=@arud.json --attach=yes --materialize=yes
 folio graph-search qasida 'verse_line arud_meter=al-tawil'
 ```
+
+For Arabic news review, import one blank CoNLL-U pack per contributor partition and reviewer. The CrispEmbed token index maps Reader and CLI written POS edits to original UTF-8 byte ranges. Record clitic components in the matching review JSON. Export the edited pack as CoNLL-U and use the collector to recover written tags and component annotations for adjudication. This flow uses a CrispFolio build with `correct-token`. [Arabic review workflow and Colab verification](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/validation/nlp/arabic-joint-review/README.md#written-pos-review-in-crispfolio)
 
 ---
 

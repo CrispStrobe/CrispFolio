@@ -14,6 +14,9 @@ import 'pack.dart';
 import 'reception_links.dart';
 import 'scholarly_identity.dart';
 import 'unicode.dart';
+import 'term_concordance.dart';
+
+part 'passage_echoes.dart';
 
 /// Review provenance of a dictionary sense or citation record (`SCH-08`).
 enum DictionarySenseStatus {

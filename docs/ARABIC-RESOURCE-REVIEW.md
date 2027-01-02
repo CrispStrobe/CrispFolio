@@ -44,6 +44,8 @@ The [Arabic Gazetteer v0.1.0](https://huggingface.co/datasets/Bayanat-Labs/arabi
 
 The [NoorGhateh public XML sample](https://zenodo.org/records/18138582) by Behrouz Minaei-Bidgoli is CC BY 4.0. It contains 313 written forms from a jurisprudence excerpt with 510 parsed morphemes. CrispEmbed reserves the sample for independent evaluation. It scores 261 byte-aligned words, with 145 annotated split words. The public file is a small reference for reviewing bound clitics and coarse morphology. The reader already offers the same title as `openiti-sharai` in the [OpenITI catalogue](OPENITI_READINGS.md). An edition overlap check found 51 normalized five-word windows shared with NoorGhateh, covering 103 of its 313 words. Treat the two sources as overlapping evidence. The reader's OpenITI witness remains CC BY-NC-SA 4.0. [CrispEmbed NoorGhateh benchmark](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/validation/nlp/arabic-noorghateh/README.md)
 
+The [QCRI WikiNews reference](https://github.com/kdarwish/Farasa/tree/d1fa27050cee4af81b47b6f39ac671cefb22e049) supplies 18,300 manually segmented and tagged words. Its release specifies evaluation and allows copying and distribution. CrispEmbed reserves it for evaluation and retains 15,913 words after projection and overlap screening. The source noun tag covers both common and proper nouns. [CrispEmbed WikiNews benchmark](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/validation/nlp/arabic-wikinews/README.md)
+
 ## Next candidates for evaluation
 
 | Source | Terms and intended use |
@@ -152,3 +154,54 @@ python3 tool/arabic_contrasts.py /path/to/crisp-ar /path/to/ar_v3_continued-q8_0
 The audit records each target's selected lemma, document POS and morphology
 class in that order. Exact lemma scoring allows canonical Unicode equivalence.
 The pair count requires correct lemma and neural POS in both sentences.
+
+## Classical prose transfer check
+
+We fixed the [passages and provisional labels](../tool/data/arabic_prose.tsv)
+before native inference. The source is Andreas Hallberg, *The Arabic E-Book
+Corpus* v1 (2024), Hindawi Foundation, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+[dataset DOI](https://doi.org/10.5878/7rbh-gy93). Adaptations include stripping
+marks and tatweel, splitting into clauses, and adding target labels.
+
+The panel takes five unique 9–14 word clauses per work at the 10th, 30th,
+50th, 70th and 90th percentiles in edition order. The assistant selected
+and annotated 62 lexical targets. These include repeated words, some
+possessive suffixes and a chapter heading. Each label consists of the
+zero-based word index, N (noun), V (verb) or A (adjective), then the
+vocalized lemma. The labels lack a second reviewer. The passages share
+no normalized trigrams with the two earlier prose samples. Those samples
+cover the same works. Pretraining overlap is unknown.
+
+The table counts exact NFC lemma and document POS jointly, using the
+same pinned native binary sources and model digests as the paired check.
+
+| Work | Targets | Isolated | Sentence | Classical | Classical + Ichkil |
+|---|---:|---:|---:|---:|---:|
+| [al-Ghazālī](https://www.hindawi.org/books/51616319/) | 21 | 12 | 13 | 14 | 17 |
+| [Ibn Sīnā](https://www.hindawi.org/books/18403864/) | 25 | 14 | 17 | 17 | 20 |
+| [Ibn Shaddād](https://www.hindawi.org/books/20851796/) | 16 | 10 | 11 | 14 | 16 |
+| All | 62 | 36 | 41 | 45 | 53 |
+
+Adding Ichkil gained eight joint matches and lost none on this panel.
+It improved exact lemma matches from 47 to 56. Document POS remained
+56/62. The contrast pairs above still show two regressions.
+
+Five targets lack the exact requested lemma and CAMeL class combination.
+Two verbs use alif waṣla in the database and bare alif in the labels.
+The tags for آخَر and تَاسِع are adj_comp and adj_num respectively,
+where the strict morphology check expects adj. The analysis of مغايرة
+offers an adjective where the panel expects an abstract noun. This
+explains why strict candidate availability and document-level joint
+matches can diverge. No label was changed after prediction.
+
+In عن حقيقة الروح the chosen analysis gives حَقِيق. Another analysis gives
+حَقِيقَة with the same vocalization حَقِيقَةِ and identical remaining fields.
+The reader lists both lemmas, selected first. This leaves the native score
+and original text unchanged.
+
+Reproduce with the paired command above, adding `--prose` and changing
+the audit output path. To verify the sampling, also supply
+`--source-dir /path/to/texts` containing the UTF-8 files `51616319.txt`,
+`18403864.txt` and `20851796.txt` from the Hallberg editions. The
+[aggregate receipt](benchmarks/arabic-prose-jan2.json) separates token
+POS, selection, inventory and paired gains by work.

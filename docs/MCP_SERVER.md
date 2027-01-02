@@ -70,6 +70,14 @@ CrispFolio's MCP server is designed for scholarly accountability:
 
 ## 3. Recommended AI Research Workflow
 
+Local execution still returns results to the client. Check where the client sends excerpts and whether it requests approval for writes before working with restricted material.
+
+For a first read-only exercise, install `sblgnt` in the CLI library and ask the assistant:
+
+> In the installed SBL Greek New Testament, compare `lemma:λόγος` and `text=λόγος`. Check Matthew 5:32 and 5:37. Give the edition ID, query and annotation source. Distinguish passages from occurrences. If only a sample is available, say so. Do not edit the library or call a translation service.
+
+Use `list_texts`, `search_text` and `read_passage` to inspect the evidence. Compare the output with the [browser observations](TRY_IT.md#4-greek-exact-spelling) after checking that the editions match.
+
 When you ask an AI assistant a research question about an unfamiliar annotated corpus, the server's built-in instructions and prompts guide it through four verifiable steps:
 
 1. **Discover installed texts:** Call `list_texts` (or inspect `resources/list`).
@@ -240,7 +248,7 @@ The server exposes reusable workflow templates via `prompts/list` and `prompts/g
 
 ## 7. Other Tool Families
 
-Beyond Corpus Graph tools, `folio mcp` exposes the full **139-tool** CrispFolio registry via `tools/list` with JSON Schema input definitions and tool annotations (`readOnlyHint`, `openWorldHint`), including:
+Beyond Corpus Graph tools, `folio mcp` exposes the installed CrispFolio command registry via `tools/list` with JSON Schema input definitions and tool annotations (`readOnlyHint`, `openWorldHint`), including:
 
 - **Library & Reading:** `list_texts`, `text_quality`, `read_passage`, `compare_editions`, `read_interlinear`, `manage_standoff_alignments`, `read_commentary`, `find_works`, `browse_corpus`, `find_editions`, `author_edition_dossier`, `format_citation`
 - **Search, Concordances & Corpus Linguistics:** `search_text` (exact, lemma, morphology, `NEAR/n`, TEI scoping, CQP), `extract_tei_elements`, `tei_cooccurrence_network`, `corpus_concordance`, `corpus_kwic_concordance`, `word_sketch`, `word_sketch_diff`, `word_thesaurus`, `corpus_keyness`, `corpus_dfm`, `corpus_textometry`, `corpus_ngrams`, `corpus_stylometry`, `corpus_cluster`, `corpus_rolling_stylometry`, `corpus_topic_model`, `corpus_authorship`, `corpus_grammar_profile`, `word_trends`, `corpus_diachronic`, `corpus_text_reuse`, `evaluate_text_reuse`, `adjudicate_annotations`, `corpus_intertext_network`, `suggest_research_hypotheses`, `corpus_citation_graph`, `search_by_meaning`

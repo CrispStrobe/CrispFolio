@@ -26,6 +26,7 @@ class _Reader extends StatefulWidget {
 class _ReaderState extends State<_Reader> {
   Pack get _pack => _controller!.pack;
   PackInfo get _info => _pack.info;
+  bool _recitation = false;
   bool get _scripture => _info.references == 'bible' || isQuran(_pack);
 
   Daf? get _currentDaf => Daf.parse(
@@ -1854,7 +1855,16 @@ class _ReaderState extends State<_Reader> {
     );
     final asideShown = _wide && (!scanOpen || MediaQuery.sizeOf(context).width >= 1200);
     void toggleScan() => setState(() => _showScan = !(_showScan ?? _wide));
+    void recite() {
+      if (shelf.offlineOnly) {
+        shelf.notices.say(tr('Offline-only mode is enabled'));
+        return;
+      }
+      setState(() => _recitation = !_recitation);
+    }
+
     void listen() {
+      if (_recitation) setState(() => _recitation = false);
       final here = controller.current.value;
       final columns = [(_pack, here)];
       for (final book in compared) {
@@ -1868,6 +1878,7 @@ class _ReaderState extends State<_Reader> {
     final menu = _ReaderMenu(
       () => [
         [
+          if (isQuran(_pack) && !languageInBar) (Icons.headphones, tr('Quran recitation'), recite),
           if (supportsReading && !languageInBar)
             (Icons.volume_up_outlined, tr('Read aloud'), listen),
           if (_pack.passageCount > 0 && hasLatinLines(_pack))
@@ -1918,13 +1929,41 @@ class _ReaderState extends State<_Reader> {
             ),
           ],
           if (_info.references == 'bible' && _pack.passageCount > 0)
-            for (final ref
-                in athanasiusLinks[_pack.refs[controller.current.value]] ?? const <String>[])
+            if (athanasiusLinks[_pack.refs[controller.current.value]] case final links?)
               (
                 Icons.history_edu,
-                'Athanasius · ${ref.startsWith('xi.') ? 'On Luke 10:22' : 'Defence of Dionysius'}'
-                    '\nNPNF II.4 · $ref',
-                () => unawaited(openReader(context, 'church.npnf2-04', ref: ref)),
+                'Athanasius · NPNF II.4 (${links.length})',
+                () async {
+                  final pack = _pack;
+                  final verse = pack.refs[controller.current.value];
+                  final ref = await showDialog<String>(
+                    context: context,
+                    builder: (context) => AlertDialog(
+                      title: Text('Athanasius · $verse'),
+                      content: SingleChildScrollView(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            for (final (work, target, preview) in links)
+                              ListTile(
+                                title: Text('$work · $target'),
+                                subtitle: Text(preview),
+                                onTap: () => Navigator.pop(context, target),
+                              ),
+                          ],
+                        ),
+                      ),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(context),
+                          child: Text(tr('Close')),
+                        ),
+                      ],
+                    ),
+                  );
+                  if (!context.mounted || ref == null || !identical(pack, _pack)) return;
+                  await openReader(context, 'church.npnf2-04', ref: ref);
+                },
               ),
           if (_info.id == 'church.npnf2-14')
             (
@@ -2109,6 +2148,31 @@ class _ReaderState extends State<_Reader> {
           (Icons.hub_outlined, tr('Schema & graph'), openCorpusGraph),
           (Icons.fact_check_outlined, tr('Check text & expand edition'), openScreen),
           if (canCol) (Icons.compare_outlined, tr('Collate with witness'), openCollate),
+          if (_pack.passageCount > 0)
+            (
+              Icons.compare_arrows,
+              tr('Possible parallels'),
+              () {
+                final search = _EchoSearch(shelf, _pack, controller.current.value);
+                unawaited(Navigator.push(context, MaterialPageRoute<void>(builder: (_) => search)));
+              },
+            ),
+          if (_pack.passageCount > 0)
+            (
+              Icons.translate,
+              tr('Across languages'),
+              () {
+                final search = _AcrossLanguages(shelf, _pack, controller.current.value);
+                unawaited(Navigator.push(context, MaterialPageRoute<void>(builder: (_) => search)));
+              },
+            ),
+          if (canCite && _pack.passageCount > 0 && canBeCited(_info))
+            (
+              Icons.history_edu,
+              tr('Cited by'),
+              () =>
+                  unawaited(_showSharedCitations(context, shelf, _pack, controller.current.value)),
+            ),
           if (canCite) (Icons.format_quote_outlined, tr('Inline citations'), openCitations),
         ],
         [
@@ -2307,6 +2371,13 @@ class _ReaderState extends State<_Reader> {
                   icon: const Icon(Icons.search),
                   onPressed: _search,
                 ),
+                if (isQuran(_pack) && languageInBar)
+                  IconButton(
+                    tooltip: tr('Quran recitation'),
+                    icon: const Icon(Icons.headphones),
+                    isSelected: _recitation,
+                    onPressed: recite,
+                  ),
                 if (supportsReading && languageInBar)
                   IconButton(
                     tooltip: tr('Read aloud'),
@@ -2319,16 +2390,32 @@ class _ReaderState extends State<_Reader> {
               ],
             ),
             bottomNavigationBar: RepaintBoundary(
-              child: ReaderBar(
-                pack: _pack,
-                current: controller.current,
-                machine: translations.isNotEmpty,
-                onGoTo: _goTo,
-                onJump: _jump,
-                onBack: controller.canGoBack ? _goBack : null,
-                onForward: controller.canGoForward ? _goForward : null,
-                onWarn: () => _translationDetails(translations),
-                onStatistics: openStatistics,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (_recitation && !shelf.offlineOnly && isQuran(_pack))
+                    QuranAudio(
+                      key: ObjectKey(controller),
+                      pack: _pack,
+                      current: controller.current,
+                      onVerse: (at) {
+                        _jump(at);
+                        controller.followStudy();
+                      },
+                      close: () => setState(() => _recitation = false),
+                    ),
+                  ReaderBar(
+                    pack: _pack,
+                    current: controller.current,
+                    machine: translations.isNotEmpty,
+                    onGoTo: _goTo,
+                    onJump: _jump,
+                    onBack: controller.canGoBack ? _goBack : null,
+                    onForward: controller.canGoForward ? _goForward : null,
+                    onWarn: () => _translationDetails(translations),
+                    onStatistics: openStatistics,
+                  ),
+                ],
               ),
             ),
             body: () {

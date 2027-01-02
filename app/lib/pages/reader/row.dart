@@ -32,9 +32,19 @@ class _RowStyle {
     size = shelf.textSize * (narrow && columns ? 0.82 : 1);
     small = size * 0.92;
     showJudaeoArabicScript = shelf.showJudaeoArabicScript;
-    String scriptLanguage(String language) =>
-        showJudaeoArabicScript && isJudaeoArabic(language) ? 'ar' : language;
-    sourceStyle = readingStyle(context, scriptLanguage(pack.info.language), size);
+    TextStyle passageStyle(Pack book, double fontSize, {bool below = false}) {
+      final language = book.info.language;
+      // Preserve the edition's own vowel signs, including deliberately
+      // unvocalized editions. Prose and metre fonts can insert extra marks.
+      if (isArabic(language) && isQuran(book)) {
+        return readingStyle(context, language, fontSize, typed: true).copyWith(height: 1.95);
+      }
+      final script = showJudaeoArabicScript && isJudaeoArabic(language) ? 'ar' : language;
+      final style = readingStyle(context, script, fontSize);
+      return below ? style.copyWith(height: 1.35) : style;
+    }
+
+    sourceStyle = passageStyle(pack, size);
     // The number stands on the first line, however high the script makes it.
     line = textScaler.scale(sourceStyle.fontSize!) * sourceStyle.height!;
     rowConstraints = BoxConstraints(maxWidth: columns ? 1200 : 720);
@@ -64,9 +74,11 @@ class _RowStyle {
     showPlaces = shelf.showPlaces;
     showTerms = shelf.showTerms;
     showTransliteration = shelf.showTransliteration;
+    showLemmas =
+        shelf.showLemmas && (pack.hasLayer('lemma') || familyOf(pack.info.language) == 'latin');
     showMorphology = shelf.showMorphology && _hasForms(pack);
     showSyntax = shelf.showSyntax && pack.hasLayer('relation');
-    estimated = (showMorphology || showSyntax) && isGuessed(pack.info);
+    estimated = (showLemmas || showMorphology || showSyntax) && isGuessed(pack.info);
     showGlosses = shelf.glossEditions.contains(pack.info.id);
     scoreLimits = shelf.scoreLimits;
     scoreColors = shelf.scoreColors;
@@ -86,14 +98,14 @@ class _RowStyle {
         height: 1.35,
       );
       if (beside != null && besideLinked) {
-        final b = readingStyle(context, beside.info.language, size * 0.84).copyWith(height: 1.35);
+        final b = passageStyle(beside, size * 0.84, below: true);
         interlinearBelowStyle = b;
         interlinearMutedBelowStyle = b.copyWith(color: variant);
       }
     }
     final below = view != ReadingView.columns;
     for (final p in [?beside, ...extraColumns]) {
-      final base = readingStyle(context, scriptLanguage(p.info.language), small);
+      final base = passageStyle(p, small);
       otherStyles[p] = below ? base.copyWith(color: variant) : base;
       otherTitleStyles[p] = readingStyle(
         context,
@@ -147,6 +159,7 @@ class _RowStyle {
       showPlaces,
       showTerms,
       showTransliteration,
+      showLemmas,
       showMorphology,
       showSyntax,
       estimated,
@@ -537,10 +550,11 @@ class _RowState extends State<_Row> {
     // second line the word grid would still pad every word and wrapped run.
     final needsGrid =
         rs.besideLinked ||
+        rs.showLemmas ||
         rs.showMorphology ||
         rs.showSyntax ||
         rs.showTransliteration ||
-        (rs.showGlosses && pack.hasLayer('gloss'));
+        (rs.showGlosses && (pack.hasLayer('gloss') || familyOf(pack.info.language) == 'latin'));
     if (widget.view == ReadingView.words && needsGrid) {
       final beside = widget.beside;
       return Padding(
@@ -552,6 +566,7 @@ class _RowState extends State<_Row> {
           translation: rs.besideLinked ? beside : null,
           originals: _arranged.originals,
           transliteration: rs.showTransliteration,
+          lemmas: rs.showLemmas,
           morphology: rs.showMorphology,
           syntax: rs.showSyntax,
           estimated: rs.estimated,
@@ -560,7 +575,7 @@ class _RowState extends State<_Row> {
           scoreLabels: rs.scoreLabels,
           glosses: rs.showGlosses,
           points: rs.showPoints,
-          caseEndings: rs.showCaseEndings,
+          caseEndings: rs.showCaseEndings || isQuran(pack),
           marked: widget.marked,
           reveal: widget.reveal,
           selected: _selected(pack),
@@ -636,6 +651,7 @@ class _RowState extends State<_Row> {
     final verse =
         rs.arabicMetre &&
         rs.isArabicOf(pack, isSource) &&
+        !isQuran(pack) &&
         _stretchHasVowelSigns(pack, part.from, part.to, marks: rs.showPoints);
     final style = rs.styleOf(context, pack, isSource, verse: verse);
     return PassageText(
@@ -664,7 +680,7 @@ class _RowState extends State<_Row> {
       scoreLabels: rs.scoreLabels,
       learningProfile: isSource && rs.shelf.learningOverlay ? rs.shelf.learningProfile : null,
       scoreSource: isSource ? widget.beside?.info.id : widget.pack.info.id,
-      caseEndings: verse || rs.showCaseEndings,
+      caseEndings: verse || rs.showCaseEndings || isQuran(pack),
       edition: rs.hasEditionOf(pack, isSource),
       diplomatic: rs.isDiplomaticOf(pack, isSource),
       judaeoArabicScript: rs.showJudaeoArabicScript,
@@ -947,7 +963,12 @@ class _RowState extends State<_Row> {
           )
         : verseRow;
 
+    final shared = {
+      for (final c in widget.citations)
+        if (c.targetPassages.isNotEmpty) (c.targetPackId, c.targetRef, c.targetPassages.last): c,
+    };
     final hasExtras =
+        shared.isNotEmpty ||
         startsSection ||
         onlyPassages.before.isNotEmpty ||
         onlyPassages.after.isNotEmpty ||
@@ -985,6 +1006,22 @@ class _RowState extends State<_Row> {
                   ),
                 ),
               mainRow,
+              if (shared.isNotEmpty)
+                inset(
+                  SelectionContainer.disabled(
+                    child: Wrap(
+                      children: [
+                        for (final c in shared.values)
+                          TextButton(
+                            onPressed: () => unawaited(
+                              _showSharedCitations(context, shelf, pack, widget.passage, c),
+                            ),
+                            child: Text('${tr('Cited by')} · ${c.citation.display}'),
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
               for (final q in onlyPassages.after) inset(only(q)),
             ],
           );

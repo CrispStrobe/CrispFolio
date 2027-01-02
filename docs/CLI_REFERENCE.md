@@ -1,6 +1,6 @@
 # CrispFolio CLI & MCP Command Reference
 
-Every `folio` command below shares its implementation with the Reader app and the Model Context Protocol server (`folio mcp`).
+The CLI, reader and MCP server share a command registry. A dash in the MCP column means no direct tool is listed. Use `folio help` for the installed CLI and `tools/list` for the running server. Some operations need a native helper or local file access.
 
 ### Conventions
 - **Global flags:** Add `--json` to any command for formatted JSON output. Run `folio help <command>` for quick terminal help.

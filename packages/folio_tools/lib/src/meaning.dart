@@ -282,6 +282,34 @@ class MeaningIndex {
     _rowBias = bias;
   }
 
+  /// Compare prepared passages across languages using one multilingual
+  /// model. No reference labels or aligned passage numbers enter the score.
+  List<MeaningHit> crossLanguageHits(
+    int passage,
+    MeaningIndex target, {
+    int limit = 5,
+    double minimum = 0.60,
+  }) {
+    if (passage < 0 ||
+        passage >= pack.passageCount ||
+        limit <= 0 ||
+        model != target.model ||
+        _size == 0 ||
+        _size != target._size ||
+        !complete ||
+        !target.complete ||
+        pack.info.language == target.pack.info.language ||
+        !meaningModels.any((m) => m.id == model && m.languages.isEmpty)) {
+      return const [];
+    }
+    final query = direction(pack.start(passage), pack.end(passage));
+    if (query == null || !query.any((x) => x != 0)) return const [];
+    return target
+        .nearest(query, limit: limit)
+        .where((h) => h.score.isFinite && h.score >= minimum)
+        .toList();
+  }
+
   /// The passages closest to [direction], each at most once.
   List<MeaningHit> nearest(Float32List direction, {int limit = 20, bool Function(int)? where}) {
     _prepareRowNorms();

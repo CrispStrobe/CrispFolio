@@ -720,6 +720,10 @@ class Shelf extends ChangeNotifier
 
   /// The text shown beside another one.
   Map<String, String> beside = {};
+
+  /// Quran home preferences. A null parallel follows language and study
+  /// preferences. An empty string explicitly selects single-edition reading.
+  String? quranReading, quranParallel;
   final parallelHistory = ParallelHistory();
 
   Future<ParallelSuggestions> comparePassages(Pack a, int passage, Pack b) async {
@@ -1018,7 +1022,7 @@ class Shelf extends ChangeNotifier
 
   /// What stands below each word there, besides the translation.
   bool showTransliteration = true;
-  bool showMorphology = false, showSyntax = false;
+  bool showLemmas = false, showMorphology = false, showSyntax = false;
   bool showJudaeoArabicScript = false;
   final glossEditions = <String>{};
 
@@ -1447,6 +1451,10 @@ class Shelf extends ChangeNotifier
       };
       places = {...?(settings['places'] as Json?)?.cast()};
       beside = {...?(settings['beside'] as Json?)?.cast()};
+      if (settings['quranReading'] case final String id when has(id)) quranReading = id;
+      if (settings['quranParallel'] case final String id when id.isEmpty || has(id)) {
+        quranParallel = id;
+      }
       parallelHistory.restore(settings['parallelHistory']);
       workspaces.clear();
       if (settings['workspaces'] case final List<Object?> saved) {
@@ -1477,6 +1485,7 @@ class Shelf extends ChangeNotifier
       };
       bySentence = settings['bySentence'] as bool? ?? true;
       linkAlone = settings['linkAlone'] as bool? ?? true;
+      showLemmas = settings['inlineLemmas'] == true;
       showMorphology = settings['inlineMorphology'] == true;
       showSyntax = settings['inlineSyntax'] == true;
       showTransliteration = settings['transliteration'] as bool? ?? true;
@@ -2077,6 +2086,8 @@ class Shelf extends ChangeNotifier
       'studyLayouts': studyLayouts,
       'nlpSelections': _nlpSelections,
       'beside': beside,
+      'quranReading': ?quranReading,
+      'quranParallel': ?quranParallel,
       'parallelHistory': parallelHistory.toJson(),
       'workspaces': [for (final item in workspaces) item.toJson()],
       'alignmentCache': [
@@ -2087,6 +2098,7 @@ class Shelf extends ChangeNotifier
       'bySentence': bySentence,
       'linkAlone': linkAlone,
       'transliteration': showTransliteration,
+      'inlineLemmas': showLemmas,
       'inlineMorphology': showMorphology,
       'inlineSyntax': showSyntax,
       'judaeoArabicScript': showJudaeoArabicScript,
@@ -3043,6 +3055,8 @@ class Shelf extends ChangeNotifier
     preferredSources.remove(id);
     studyTasks.remove(id);
     views.remove(id);
+    if (quranReading == id) quranReading = null;
+    if (quranParallel == id) quranParallel = null;
     beside.removeWhere((a, b) => a == id || b == id || stateOfId(b)?.$1 == id);
     for (final partner in parallelHistory.partners(id)) {
       await forgetComparison(id, partner);

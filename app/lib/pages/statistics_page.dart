@@ -114,6 +114,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
   bool _topicDefaults = true;
   final _topicStopsController = TextEditingController();
   Set<String> _topicStops = const {};
+  TopicVocabularyProfile? _topicVocabularyProfile;
   bool _showAuthorship = false;
   String _authorshipMode = 'zeta'; // 'zeta' | 'impostors' | 'consensus'
   AuthorshipMetric _authorshipMetric = AuthorshipMetric.cosineDelta;
@@ -528,6 +529,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
         unit: _topicUnit,
         removeStopwords: _topicDefaults,
         stopwords: _topicStops,
+        vocabularyProfile: _topicVocabularyProfile,
         iterations: 60,
         seed: 42,
       );
@@ -1435,7 +1437,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
 
   Future<void> _openLexicalFilter() async {
     _lexicalFilterController.text = _lexicalTerms.join(', ');
-    final preset = commonFunctionWordsV1(_pack.info.language);
+    final preset = commonFunctionWordsV2(_pack.info.language);
     final apply = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -2442,6 +2444,14 @@ class _StatisticsPageState extends State<StatisticsPage> {
   Future<void> _openTopicStops(Shelf shelf, List<PackInfo> others) async {
     _topicStopsController.text = _topicStops.join(', ');
     var defaults = _topicDefaults;
+    // The expanded preset is an explicit editable list only for one language.
+    // Avoid applying words from the displayed pack to multilingual models.
+    final language = _pack.info.language;
+    final expanded =
+        others.take(16).every((p) => p.language == language) &&
+            commonFunctionWordsV1(language).isEmpty
+        ? commonFunctionWordsV2(language)
+        : const <String>[];
     final apply = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => StatefulBuilder(
@@ -2462,6 +2472,14 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   decoration: const InputDecoration(labelText: 'Additional topic stopwords'),
                   onSubmitted: (_) => Navigator.pop(dialogContext, true),
                 ),
+                if (expanded.isNotEmpty)
+                  TextButton(
+                    onPressed: () {
+                      _topicStopsController.text = expanded.join(', ');
+                      update(() => defaults = false);
+                    },
+                    child: Text(tr('Use expanded language preset (editable)')),
+                  ),
               ],
             ),
           ),
@@ -2481,10 +2499,33 @@ class _StatisticsPageState extends State<StatisticsPage> {
       setState(() {
         _topicStops = terms;
         _topicDefaults = defaults;
+        _topicVocabularyProfile = null;
       });
       unawaited(_computeTopics(shelf, others));
     } on FormatException catch (e) {
       shelf.notices.say(e.message);
+    }
+  }
+
+  Future<void> _pasteTopicProfile(Shelf shelf, List<PackInfo> others) async {
+    try {
+      final text = (await Clipboard.getData(Clipboard.kTextPlain))?.text;
+      final decoded = jsonDecode(text ?? '');
+      if (decoded is! Map<String, Object?>) {
+        throw const FormatException('Expected topic vocabulary profile JSON');
+      }
+      final profile = TopicVocabularyProfile.fromJson(decoded);
+      profile.check([_pack.info.language, for (final p in others.take(16)) p.language]);
+      if (!mounted) return;
+      setState(() {
+        _topicVocabularyProfile = profile;
+        _topicUnit = TopicUnit.values.byName(profile.documentUnit);
+        _topicStops = profile.excludeTerms.toSet();
+        _topicDefaults = profile.presetTerms.isNotEmpty;
+      });
+      unawaited(_computeTopics(shelf, others));
+    } on FormatException catch (error) {
+      if (mounted) shelf.notices.say(error.message);
     }
   }
 
@@ -2545,6 +2586,34 @@ class _StatisticsPageState extends State<StatisticsPage> {
                 ],
               ],
             ),
+            Wrap(
+              spacing: 8,
+              children: [
+                TextButton(
+                  onPressed: _topicsLoading
+                      ? null
+                      : () => unawaited(_pasteTopicProfile(shelf, others)),
+                  child: Text(tr('Paste vocabulary profile')),
+                ),
+                if (res?.preprocessing['vocabulary_profile']
+                    case final Map<String, Object?> profile)
+                  TextButton(
+                    onPressed: () {
+                      unawaited(Clipboard.setData(ClipboardData(text: jsonEncode(profile))));
+                      shelf.notices.say(tr('Copied topic vocabulary profile'));
+                    },
+                    child: Text(tr('Copy vocabulary profile')),
+                  ),
+                if (_topicVocabularyProfile != null)
+                  TextButton(
+                    onPressed: () {
+                      setState(() => _topicVocabularyProfile = null);
+                      unawaited(_computeTopics(shelf, others));
+                    },
+                    child: Text(tr('Clear imported profile')),
+                  ),
+              ],
+            ),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -2578,7 +2647,10 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     label: Text(u.name),
                     selected: _topicUnit == u,
                     onSelected: (_) {
-                      setState(() => _topicUnit = u);
+                      setState(() {
+                        _topicUnit = u;
+                        _topicVocabularyProfile = null;
+                      });
                       unawaited(_computeTopics(shelf, others));
                     },
                   ),

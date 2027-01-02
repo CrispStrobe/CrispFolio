@@ -62,3 +62,29 @@ List<String> parseLexicalExclusionTerms(String text) {
   }
   return terms;
 }
+
+/// Expanded, opt-in function-word starter lists. Existing v1 languages retain
+/// their exact terms; topic-model defaults using v1 are deliberately unchanged.
+/// These are conservative surface/lemma candidates, not POS rules, stemming,
+/// authoritative linguistic stoplists or a reason to remove corpus tokens.
+List<String> commonFunctionWordsV2(String language) {
+  final prior = commonFunctionWordsV1(language);
+  if (prior.isNotEmpty) return prior;
+  final lang = language.toLowerCase().split('-').first;
+  final words = switch (lang) {
+    'it' ||
+    'ita' => 'il lo la i gli le un uno una di del della dei delle a da in con per su e o che',
+    'es' || 'spa' => 'el la los las un una unos unas de del al a en por para con y e o u que',
+    'pt' ||
+    'por' => 'o a os as um uma uns umas de do da dos das em no na nos nas por para com e ou que',
+    'nl' || 'nld' || 'dut' => 'de het een en of van in op te met voor door dat die',
+    'fa' || 'fas' || 'per' => 'و از به در با برای که را',
+    'sa' || 'san' => 'च वा एव अपि तु अथ',
+    'pi' || 'pli' => 'ca vā eva api pana atha',
+    'pl' || 'pol' => 'i oraz lub albo w we z ze do od na po przy przez dla o',
+    'ru' || 'rus' => 'и или в во на с со к ко из от до по для о об',
+    'tr' || 'tur' => 've veya ile bir için de da ki',
+    _ => '',
+  };
+  return words.isEmpty ? const [] : words.split(' ');
+}

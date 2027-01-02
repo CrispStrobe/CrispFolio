@@ -22,6 +22,7 @@ class InterlinearText extends StatefulWidget {
     this.translation,
     this.originals,
     this.transliteration = true,
+    this.lemmas = false,
     this.morphology = false,
     this.syntax = false,
     this.estimated = false,
@@ -59,7 +60,7 @@ class InterlinearText extends StatefulWidget {
   /// interlinear text.
   final OriginalWords? originals;
   final double size;
-  final bool transliteration, glosses, morphology, syntax, estimated;
+  final bool transliteration, glosses, lemmas, morphology, syntax, estimated;
 
   /// Whether words stand with the points or accents that a program added.
   final ScoreLimits scoreLimits;
@@ -110,6 +111,7 @@ class InterlinearText extends StatefulWidget {
 typedef _CachedUnit = ({
   String sourceWord,
   String? latin,
+  String? lemma,
   String? form,
   String? syntax,
   String? gloss,
@@ -153,7 +155,7 @@ class _InterlinearTextState extends State<InterlinearText> {
   List<InterlinearUnit>? _cachedUnitsInput;
   Pack? _cachedTranslation;
   OriginalWords? _cachedOriginals;
-  (bool, bool, bool)? _grammar;
+  (bool, bool, bool, bool, String)? _grammar;
   bool _cachedTransliteration = false,
       _cachedGlosses = false,
       _cachedPoints = false,
@@ -182,7 +184,13 @@ class _InterlinearTextState extends State<InterlinearText> {
     final units = widget.units;
     final other = widget.translation;
     final originals = widget.originals;
-    final grammar = (widget.morphology, widget.syntax, widget.estimated);
+    final grammar = (
+      widget.lemmas,
+      widget.morphology,
+      widget.syntax,
+      widget.estimated,
+      widget.glosses ? appLanguage : '',
+    );
     if (_grammar == grammar &&
         identical(_cachedPack, pack) &&
         _sameUnits(_cachedUnitsInput, units) &&
@@ -275,13 +283,20 @@ class _InterlinearTextState extends State<InterlinearText> {
         built.add((
           sourceWord: sourceWord,
           latin: latin,
+          lemma: widget.lemmas
+              ? line((i) => inlineLemma(pack, i, estimated: widget.estimated))
+              : null,
           form: widget.morphology
               ? line((i) => inlineForm(pack, i, estimated: widget.estimated))
               : null,
           syntax: widget.syntax
               ? line((i) => inlineSyntax(pack, i, estimated: widget.estimated))
               : null,
-          gloss: gloss,
+          gloss:
+              gloss ??
+              (widget.glosses && !pack.hasLayer('gloss') && familyOf(pack.info.language) == 'latin'
+                  ? line((i) => inlineLatinGloss(pack, i, appLanguage))
+                  : null),
           rendered: rendered,
           sounds: sounds,
           doubtfulMarks: doubtfulMarks,
@@ -350,10 +365,14 @@ class _InterlinearTextState extends State<InterlinearText> {
     final hasMarked = widget.marked.isNotEmpty;
     final markedBg = hasMarked ? (widget.markedColor ?? markColor(context)) : null;
     final sel = widget.selected;
+    final dependency = widget.syntax && sel != null && sel.$2 == sel.$1 + 1
+        ? inlineHead(pack, sel.$1)
+        : null;
     _ensureCachedUnits(hasSourceScores);
 
     bool isChosen(InterlinearUnit u) {
       if (sel != null && u.from < sel.$2 && u.to > sel.$1) return true;
+      if (dependency != null && dependency >= u.from && dependency < u.to) return true;
       if (hasCounterparts) {
         for (var t = u.from; t < u.to; t++) {
           if (widget.counterparts.contains(t)) return true;
@@ -397,6 +416,9 @@ class _InterlinearTextState extends State<InterlinearText> {
         target.add(
           Text(cached.latin!, style: small, textDirection: TextDirection.ltr, textScaler: scaler),
         );
+      }
+      if (cached.lemma case final lemma?) {
+        target.add(Text(lemma, style: small, textDirection: direction, textScaler: scaler));
       }
       for (final tag in [?cached.form, ?cached.syntax]) {
         target.add(Text(tag, style: small, textDirection: TextDirection.ltr, textScaler: scaler));
@@ -1068,6 +1090,7 @@ class _RenderInterlinearGrid extends RenderBox {
       if (cached.latin case final latin?) {
         addLine(latin, _smallStyle, TextDirection.ltr, null);
       }
+      if (cached.lemma case final lemma?) addLine(lemma, _smallStyle, _direction, null);
       if (cached.form case final form?) addLine(form, _smallStyle, TextDirection.ltr, null);
       if (cached.syntax case final syntax?) addLine(syntax, _smallStyle, TextDirection.ltr, null);
       if (cached.gloss case final gloss?) {

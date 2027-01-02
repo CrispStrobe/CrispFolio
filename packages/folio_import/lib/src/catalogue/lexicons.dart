@@ -36,6 +36,12 @@ Title to copyright in this software, database and any associated
 documentation shall at all times remain with University of Haifa and
 LICENSEE agrees to preserve same.''';
 
+const _wiktionaryPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/6bfb7f25d7852e341220b57376fa36ffdf01be46/packs';
+
+const _sedraPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/4731337372d91b04b891721489c12ff02657a477/packs';
+
 /// Read from raw GitHub because its archive domain limits cross-origin requests.
 Stream<String> _laneTei(Loader fetch) async* {
   const files = <String>[
@@ -202,6 +208,8 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   ),
   _hebrewStrong,
   _jastrow,
+  _radakShorashim,
+  _seferHeArukh,
   _fuerstEn,
   _bdbUnabridged,
   _geseniusBuhlIndexDe,
@@ -276,7 +284,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
     'Charlton T. Lewis and Charles Short, A Latin Dictionary, Oxford 1879',
   ),
   CatalogueEntry(
-    4,
+    4.9,
     () => PackInfo(
       id: 'elementary-lewis',
       title: 'An Elementary Latin Dictionary',
@@ -348,15 +356,16 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   ],
   _handbooks('ubs-things-greek', 'grc', 'Greek'),
   _handbooks('ubs-things-hebrew', 'hbo', 'Hebrew'),
-  _wiktionary(5, 'wikt-grc', 'grc', 'Ancient Greek'),
-  _wiktionary(1, 'wikt-grc-de', 'grc', 'Ancient Greek', german: true),
+  _wiktionary(10, 'wikt-grc', 'grc', 'Ancient Greek', madeAt: _wiktionaryPacks),
+  _wiktionary(1, 'wikt-grc-de', 'grc', 'Ancient Greek', german: true, madeAt: _wiktionaryPacks),
   _pape1864Ocr,
   _bretschneider1840Ocr,
   _wiktionary(9, 'wikt-la', 'la', 'Latin'),
-  _wiktionary(3, 'wikt-la-de', 'la', 'Latin', german: true),
+  _wiktionary(5, 'wikt-la-de', 'la', 'Latin', german: true, madeAt: _wiktionaryPacks),
   _freeDictLatDeu,
   _freeDictLatEng,
   _ingerslevDe,
+  _georges1843,
   _doederleinSynonymes,
   _doederleinSynonymesFr,
   _latinWordNet,
@@ -401,12 +410,12 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _smithHall1871Ocr,
   _smithHallEnLa,
   _forcellini1828,
-  _wiktionary(3, 'wikt-he', 'he', 'Hebrew'),
-  _wiktionary(1, 'wikt-arc', 'arc', 'Aramaic'),
-  _wiktionary(1, 'wikt-syc', 'syc', 'Classical Syriac'),
+  _wiktionary(5, 'wikt-he', 'he', 'Hebrew', madeAt: _wiktionaryPacks),
+  _wiktionary(1, 'wikt-arc', 'arc', 'Aramaic', madeAt: _wiktionaryPacks),
+  _wiktionary(1, 'wikt-syc', 'syc', 'Classical Syriac', madeAt: _wiktionaryPacks),
   _payneSmith1903Ocr,
   CatalogueEntry(
-    12.2,
+    14.6,
     () => PackInfo(
       id: 'sedra-syriac',
       title: 'Sedra Syriac Lexicon',
@@ -463,8 +472,8 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
       }
       return result;
     },
-    madeAt: _classicalLexicaPacks,
-    madeSha256: 'a4c6cf540e98dad0014eaf0c1377fec1f7e4fe99a6440dc12fb697e34dd1c135',
+    madeAt: _sedraPacks,
+    madeSha256: '639c65ceccfa2de972082236151f9c1f8ffdb632e0e76e65a3ed416a81ad72d8',
     alsoMade: true,
   ),
   CatalogueEntry(
@@ -612,14 +621,15 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   ),
   _qamus,
   _freeDictAraEng,
-  _wiktionary(5, 'wikt-ar', 'ar', 'Arabic'),
+  _wiktionary(10, 'wikt-ar', 'ar', 'Arabic', madeAt: _wiktionaryPacks),
   _steingass1884Ocr,
   _kazimirski1860Ocr,
   _wahrmundArDe,
   _freytag1837Ocr,
   _wahrmund1887ArDeOcr,
-  _wiktionary(3, 'wikt-fa', 'fa', 'Persian'),
+  _wiktionary(6, 'wikt-fa', 'fa', 'Persian', madeAt: _wiktionaryPacks),
   _dehkhodaFaEn,
+  _dehkhodaFa,
   _steingass1892Ocr,
   _sen1841Ocr,
   _barb1886Ocr,
@@ -629,15 +639,15 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _vullers1864Vol2Ocr,
   _freeDictTurEng,
   _freeDictTurDeu,
-  _wiktionary(2, 'wikt-ota', 'ota', 'Ottoman Turkish'),
+  _wiktionary(4, 'wikt-ota', 'ota', 'Ottoman Turkish', madeAt: _wiktionaryPacks),
   _redhouseOtaEn,
-  _wiktionary(8, 'wikt-tr', 'tr', 'Turkish', madeAt: _turkishPacks),
+  _wiktionary(10, 'wikt-tr', 'tr', 'Turkish', madeAt: _wiktionaryPacks),
   _wiktionary(1, 'wikt-tr-de', 'tr', 'Turkish', german: true, madeAt: _turkishPacks),
   _wiktionary(1, 'wikt-ar-de', 'ar', 'Arabic', german: true, madeAt: _turkishPacks),
   _wiktionary(6, 'wikt-sa', 'sa', 'Sanskrit', madeAt: _sanskritPacks),
-  _wiktionary(1, 'wikt-enm', 'enm', 'Middle English', madeAt: _middleEnglishPacks),
+  _wiktionary(4, 'wikt-enm', 'enm', 'Middle English', madeAt: _middleEnglishPacks),
   _wiktionary(1, 'wikt-dum', 'dum', 'Middle Dutch', madeAt: _middleEnglishPacks),
-  _wiktionary(9, 'wikt-el', 'el', 'Greek', madeAt: _modernGreekPacks),
+  _wiktionary(10, 'wikt-el', 'el', 'Greek', madeAt: _modernGreekPacks),
   _wiktionary(1, 'wikt-el-de', 'el', 'Greek', german: true, madeAt: _modernGreekPacks),
   _freeDictEllLat,
   _freeDictEllDeu,
@@ -646,13 +656,13 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _freeDictEngLat,
   _wiktionary(1, 'wikt-pi', 'pi', 'Pali', madeAt: _paliPacks),
   _wiktionary(1, 'wikt-got', 'got', 'Gothic', madeAt: _ancientPacks),
-  _wiktionary(1, 'wikt-non', 'non', 'Old Norse', madeAt: _ancientPacks),
-  _wiktionary(1, 'wikt-fro', 'fro', 'Old French', madeAt: _ancientPacks),
+  _wiktionary(2, 'wikt-non', 'non', 'Old Norse', madeAt: _ancientPacks),
+  _wiktionary(2, 'wikt-fro', 'fro', 'Old French', madeAt: _ancientPacks),
   _wiktionary(1, 'wikt-frm', 'frm', 'Middle French', madeAt: _ancientPacks),
   _wiktionary(1, 'wikt-akk', 'akk', 'Akkadian', madeAt: _ancientPacks),
   _wiktionary(1, 'wikt-sux', 'sux', 'Sumerian', madeAt: _ancientPacks),
   _wiktionary(1, 'wikt-uga', 'uga', 'Ugaritic', madeAt: _ancientPacks),
-  _wiktionary(1, 'wikt-ang', 'ang', 'Old English', madeAt: _ancientPacks),
+  _wiktionary(5, 'wikt-ang', 'ang', 'Old English', madeAt: _ancientPacks),
   _wiktionary(1, 'wikt-egy', 'egy', 'Egyptian', madeAt: _ancientPacks),
   _wiktionary(1, 'wikt-peo', 'peo', 'Old Persian', madeAt: _ancientPacks),
   _wiktionary(1, 'wikt-hit', 'hit', 'Hittite', madeAt: _ancientPacks),
@@ -664,9 +674,9 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _wiktionary(1, 'wikt-mga', 'mga', 'Middle Irish', madeAt: _ancientPacks),
   _wiktionary(1, 'wikt-wlm', 'wlm', 'Middle Welsh', madeAt: _ancientPacks),
   _wiktionary(1, 'wikt-nci', 'nci', 'Classical Nahuatl', madeAt: _ancientPacks),
-  _wiktionary(1, 'wikt-cop', 'cop', 'Coptic'),
-  _wiktionary(1, 'wikt-gmh', 'gmh', 'Middle High German'),
-  _wiktionary(1, 'wikt-goh', 'goh', 'Old High German'),
+  _wiktionary(1, 'wikt-cop', 'cop', 'Coptic', madeAt: _wiktionaryPacks),
+  _wiktionary(1, 'wikt-gmh', 'gmh', 'Middle High German', madeAt: _wiktionaryPacks),
+  _wiktionary(1, 'wikt-goh', 'goh', 'Old High German', madeAt: _wiktionaryPacks),
   _wiktionary(34, 'wikt-de', 'de', 'German', german: true),
   CatalogueEntry.made(
     25,
@@ -928,19 +938,19 @@ CatalogueEntry _perseusLexicon(
 const _perseusPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b50996a73ef3451db3fa59fe619ed6ab05d25beb/packs';
 const _elementaryLewisPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8861e76040cf889538339bcda318fb93ed56313c/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/443344e24bcd844c3385c53c80ffa0c16099b994/packs';
 const _turkishPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/31f83ebec7f959656216eeb7b14fe757b373f994/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/bb8c70692e325b0396517d2f18b19879a1e98b92/packs';
 const _sanskritPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/5e409fb493a72bdc6d8edce1dea3ca29c50fd7cc/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/bb8c70692e325b0396517d2f18b19879a1e98b92/packs';
 const _middleEnglishPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c5e7491905d3d4a9678f50dbef803775514912aa/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/bb8c70692e325b0396517d2f18b19879a1e98b92/packs';
 const _modernGreekPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f5e1c9974067329c0d8cc9fdcb8244fcb24332fe/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/bb8c70692e325b0396517d2f18b19879a1e98b92/packs';
 const _paliPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8b9bc02a6ac5f99d6dd4a46478b3a68c3d11394a/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/bb8c70692e325b0396517d2f18b19879a1e98b92/packs';
 const _ancientPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/483c084bc5817e09b434f6fc62d54d456f287e0d/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/bb8c70692e325b0396517d2f18b19879a1e98b92/packs';
 
 CatalogueEntry _wiktionary(
   int megabytes,

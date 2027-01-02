@@ -9,7 +9,7 @@ final _verseKey = RegExp(r'^(\d+)[.:,](\d+)(?:[-–](\d+))?$');
 
 /// Expand only the range explicitly printed in a witness. Missing verses stay missing.
 List<String> verseKeys(String ref) {
-  final m = _verseKey.firstMatch(ref.trim());
+  final m = _verseKey.firstMatch(quranDigits(ref).trim());
   if (m == null) return const [];
   final s = int.tryParse(m[1]!) ?? 0;
   final a = int.tryParse(m[2]!) ?? 0;
@@ -32,6 +32,7 @@ Map<String, List<int>> _indexTafsir(Pack pack) {
 
 /// Preserve overlapping source groups, showing each matching passage once.
 List<int>? resolveTafsir(Pack pack, String ref) {
+  ref = quranDigits(ref);
   final named = _named.firstMatch(ref.trim());
   if (named != null) {
     final name = named[1]!.trim(), numbers = named[2];

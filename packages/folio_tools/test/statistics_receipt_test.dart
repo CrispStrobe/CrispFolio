@@ -1,0 +1,91 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_tools/folio_tools.dart';
+import 'package:test/test.dart';
+
+Pack _pack(String id, String text) {
+  final b = PackBuilder(
+    PackInfo(
+      id: id,
+      title: id,
+      language: 'en',
+      licence: Licence.parse('CC0-1.0'),
+      attribution: 'Constructed example',
+      source: 'test',
+    ),
+  )..passage('1');
+  for (final word in text.split(' ')) {
+    b.token(word);
+  }
+  return Pack.open(b.build());
+}
+
+void main() {
+  final target = _pack('target', 'the light and truth the light');
+  final reference = _pack('reference', 'the night and truth');
+  final library = MemoryLibrary([target, reference]);
+  Future<Json> run(String name, Json args, [MemoryLibrary? lib]) =>
+      commands.singleWhere((c) => c.name == name).call(lib ?? library, args);
+  test(
+    'keyness automatic reference excludes target; exact input digests and terms recorded',
+    () async {
+      final result = await run('keyness', {
+        'text': 'target',
+        'reference': 'all',
+        'unit': 'word',
+        'exclude_terms': 'the,and',
+      });
+      final receipt = result['methods_receipt'] as Json;
+      expect(receipt['schema'], 'folio.statistics-receipt');
+      expect(receipt['exclude_terms'], ['and', 'the']);
+      final inputs = receipt['inputs'] as Json;
+      final targets = (inputs['target'] as List).cast<Json>();
+      final refs = (inputs['reference'] as List).cast<Json>();
+      expect(targets.single['sha256'], sha256Hex(target.bytes));
+      expect(refs.single['sha256'], sha256Hex(reference.bytes));
+      expect((receipt['effective_selection'] as Json)['overlapping_pack_ids'], isEmpty);
+      await expectLater(
+        run('keyness', {'text': 'target', 'reference': 'all'}, MemoryLibrary([target])),
+        throwsA(isA<UserError>()),
+      );
+    },
+  );
+
+  test('matrix CSV stays machine-readable and JSON retains its methods receipt', () async {
+    final result = await run('matrix', {
+      'text': 'target,reference',
+      'unit': 'word',
+      'format': 'csv',
+      'exclude_terms': 'the',
+      'max_docs': 1,
+    });
+    final receipt = result['methods_receipt'] as Json;
+    expect(receipt['exclude_terms'], ['the']);
+    expect((receipt['settings'] as Json)['max_docs'], 1);
+    expect(receipt['effective_selection'], result['feature_selection']);
+    expect((result['output'] as String).split('\n').first, startsWith('doc_id,tokens,'));
+  });
+
+  test('scoped textometry does not return falsely scoped full-pack query/CA statistics', () async {
+    await expectLater(
+      run('textometry', {'text': 'target', 'structure': 'quote', 'query': 'light'}),
+      throwsA(isA<UserError>()),
+    );
+    await expectLater(
+      run('textometry', {'text': 'target', 'structure': 'quote', 'ca': 'yes'}),
+      throwsA(isA<UserError>()),
+    );
+    final result = await run('textometry', {
+      'text': 'target',
+      'query': 'light',
+      'exclude_terms': 'the',
+    });
+    expect((result['methods_receipt'] as Json)['exclude_terms'], ['the']);
+  });
+
+  test('unfiltered stylometry and concordance explicitly retain unfiltered policy', () async {
+    final concordance = await run('concordance', {'text': 'target', 'query': 'light'});
+    expect((concordance['methods_receipt'] as Json)['selection'], 'unfiltered');
+    final ngrams = await run('ngrams', {'text': 'target', 'n': 2, 'min_freq': 1});
+    expect((ngrams['methods_receipt'] as Json)['exclude_terms'], isEmpty);
+  });
+}

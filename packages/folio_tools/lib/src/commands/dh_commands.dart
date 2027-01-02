@@ -109,6 +109,11 @@ Future<Json> _sketch(Library library, Json a) async {
   if (!const {'no', 'yes', 'dot', 'graphml'}.contains(netMode)) {
     throw UserError('Unknown network "$netMode": use no, yes, dot, or graphml');
   }
+  if (netMode != 'no' && (structure.isNotEmpty || graphNode.isNotEmpty)) {
+    throw UserError(
+      'Collocation networks do not support structural scope; use a scoped word sketch without network',
+    );
+  }
   final useGdex = gdexRaw != 'no' && gdexRaw != 'false';
   final overTime = overTimeRaw == 'yes' || overTimeRaw == 'true';
 
@@ -216,6 +221,13 @@ Future<Json> _sketch(Library library, Json a) async {
     'diachronic': ?diachronicJson,
     'network': ?netJson,
     'network_export': ?netExport,
+    'methods_receipt': _statisticsReceipt(
+      'sketch',
+      a,
+      {'text': packs},
+      normalization: 'sketch-layer-specific-v1',
+      selection: 'unfiltered',
+    ),
     'sources': [for (final p in packs) _source(p.info)],
   };
 }
@@ -320,6 +332,13 @@ Future<Json> _sketchDiff(Library library, Json a) async {
             },
         ],
     },
+    'methods_receipt': _statisticsReceipt(
+      'sketch-diff',
+      a,
+      {'a': packsA, 'b': packsB ?? packsA},
+      normalization: 'sketch-layer-specific-v1',
+      selection: 'unfiltered',
+    ),
     'sources': [
       for (final p in {...packsA, ...?packsB}) _source(p.info),
     ],
@@ -345,6 +364,46 @@ String _showSketchDiff(Json r) {
   }
   return lines.join('\n');
 }
+
+/// Machine-readable companion for direct statistical commands. Keep raw CSV,
+/// TSV and script formats unchanged; the JSON envelope retains the receipt.
+Json _statisticsReceipt(
+  String operation,
+  Json args,
+  Map<String, List<Pack>> roles, {
+  required String normalization,
+  required String selection,
+  List<String> excludeTerms = const [],
+  Object? effectiveSelection,
+  String? output,
+}) => {
+  'schema': 'folio.statistics-receipt',
+  'version': 1,
+  'engine': folioVersionLabel,
+  'operation': operation,
+  'normalization': normalization,
+  'selection': selection,
+  'exclude_terms': excludeTerms,
+  'effective_selection': ?effectiveSelection,
+  if (output != null) 'output_sha256': sha256.convert(utf8.encode(output)).toString(),
+  'settings': {
+    for (final entry in args.entries)
+      if (entry.key != 'format' && entry.key != 'exclude_terms') entry.key: entry.value,
+  },
+  'inputs': {
+    for (final role in roles.entries)
+      role.key: [
+        for (final pack in role.value)
+          {
+            ..._source(pack.info),
+            'sha256': sha256.convert(pack.bytes).toString(),
+            'tokens': pack.tokenCount,
+            'passages': pack.passageCount,
+            'layers': pack.layerNames.toList()..sort(),
+          },
+      ],
+  },
+};
 
 List<String> _lexicalExcludeTerms(Json a) {
   try {
@@ -405,6 +464,14 @@ Future<Json> _textometry(Library library, Json a) async {
     if (structure != null && structure.trim().isNotEmpty) structure.trim(),
     if (graphNode != null && graphNode.trim().isNotEmpty) graphNode.trim(),
   ].join(' & ');
+  final rawQuery = (a['query'] as String?)?.trim();
+  final excludeTerms = _lexicalExcludeTerms(a);
+  if (subName.isNotEmpty && (runCa || (rawQuery != null && rawQuery.isNotEmpty))) {
+    throw UserError(
+      'Structural textometry currently supports scoped richness only; '
+      'remove structure/graph_node for collocations, dispersion or CA',
+    );
+  }
   final sub = Subcorpus.ofPacks(
     subName.isEmpty ? 'corpus' : subName,
     packs,
@@ -428,8 +495,14 @@ Future<Json> _textometry(Library library, Json a) async {
     'sources': [for (final p in packs) _source(p.info)],
   };
 
-  final rawQuery = (a['query'] as String?)?.trim();
-  final excludeTerms = _lexicalExcludeTerms(a);
+  out['methods_receipt'] = _statisticsReceipt(
+    'textometry',
+    a,
+    {'text': packs},
+    normalization: 'pack-search-fold-v1',
+    selection: 'collocation-candidates-only; richness/dispersion/CA unfiltered',
+    excludeTerms: excludeTerms,
+  );
   if (excludeTerms.isNotEmpty && (rawQuery == null || rawQuery.isEmpty)) {
     throw UserError('exclude_terms in textometry requires a collocation query');
   }
@@ -597,6 +670,11 @@ const _reuseCommand = Command(
     ),
     Param('tesserae_exclude_terms', 'Optional comma-separated Tesserae lexical anchors to exclude'),
     Param(
+      'anchor_profile',
+      'Versioned Tesserae anchor profile JSON; overrides anchor settings',
+      table: true,
+    ),
+    Param(
       'tesserae_max_source_df_ratio',
       'Optional maximum source-passage incidence fraction in (0,1]',
     ),
@@ -678,6 +756,17 @@ Future<Json> _reuse(Library library, Json a) async {
       'Unknown feature "${a['feature']}": use auto, char, surface, spelling, lemma, or domain',
     );
   }
+  TesseraeAnchorProfile? anchorProfile;
+  if (a['anchor_profile'] case final String raw) {
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is! Json) throw const FormatException('Expected profile JSON object');
+      anchorProfile = TesseraeAnchorProfile.fromJson(decoded);
+    } on FormatException catch (error) {
+      throw UserError(error.message);
+    }
+    if (mode != ReuseMode.tesserae) throw UserError('anchor_profile requires mode=tesserae');
+  }
   final tesseraeStops = a['tesserae_stopword_count'] as int;
   final tesseraeExclusions = _lexicalExcludeTerms({'exclude_terms': a['tesserae_exclude_terms']});
   final rawTesseraeDf = a['tesserae_max_source_df_ratio'] as String?;
@@ -727,6 +816,13 @@ Future<Json> _reuse(Library library, Json a) async {
     if (againstPacks != null)
       for (final p in againstPacks) p.info.id: p,
   };
+  if (anchorProfile != null) {
+    try {
+      anchorProfile.check(packById.values.map((p) => p.info.language));
+    } on FormatException catch (error) {
+      throw UserError(error.message);
+    }
+  }
   final recipe = ReuseRecipe(
     mode: mode,
     feature: feature,
@@ -736,6 +832,7 @@ Future<Json> _reuse(Library library, Json a) async {
     minCosine: minCosine,
     commonSourceIds: commonSourceIds,
     directed: a['directed'] == 'yes',
+    tesseraeAnchorProfile: anchorProfile,
     tesseraeStopwordCount: tesseraeStops,
     tesseraeExcludeTerms: tesseraeExclusions,
     tesseraeMaxSourceDfRatio: tesseraeDf,
@@ -868,6 +965,15 @@ Future<Json> _reuse(Library library, Json a) async {
 
   return {
     'recipe': recipe.toJson(),
+    'input_roles': {
+      'text': [for (final p in primaryPacks) p.info.id],
+      'against': againstPacks == null ? null : [for (final p in againstPacks) p.info.id],
+    },
+    'input_sha256': {
+      for (final id in (packById.keys.toList()..sort()))
+        id: sha256.convert(packById[id]!.bytes).toString(),
+    },
+    if (mode == ReuseMode.tesserae) 'anchor_algorithm_version': 'tesserae-rare-anchors-v1',
     if (runSemantic) 'missing_vector_indexes': missingVectors.toList()..sort(),
     if (a['ranking'] == 'yes')
       'ranking': SavedReuseRanking.capture(
@@ -1318,7 +1424,10 @@ Future<Json> _keyness(Library library, Json a) async {
             if (!targetIds.contains(p.info.id)) p,
         ]
       : refPacksAll;
-  final effectiveRef = refPacks.isEmpty ? refPacksAll : refPacks;
+  if (refPacks.isEmpty) {
+    throw UserError('No independent reference texts remain after excluding the target corpus');
+  }
+  final effectiveRef = refPacks;
 
   final targetSc = Subcorpus.ofPacks(
     targetSpec,
@@ -1338,6 +1447,22 @@ Future<Json> _keyness(Library library, Json a) async {
   );
   return {
     ...res.toJson(),
+    'methods_receipt': _statisticsReceipt(
+      'keyness',
+      a,
+      {'target': targetPacks, 'reference': effectiveRef},
+      normalization: 'feature-layer-values-v1',
+      selection: 'candidate-only-v1',
+      excludeTerms: excludeTerms,
+      effectiveSelection: {
+        'target_tokens': res.toJson()['target_tokens'],
+        'reference_tokens': res.toJson()['reference_tokens'],
+        'overlapping_pack_ids': effectiveRef
+            .where((p) => targetIds.contains(p.info.id))
+            .map((p) => p.info.id)
+            .toList(),
+      },
+    ),
     if (excludeTerms.isNotEmpty) 'exclude_terms': excludeTerms,
     'structure': ?(structure != null && structure.isNotEmpty ? structure : null),
     'graph_node': ?(graphNode != null && graphNode.isNotEmpty ? graphNode : null),
@@ -1456,6 +1581,7 @@ Future<Json> _matrix(Library library, Json a) async {
         ];
 
   final packs = await _resolveTextPacks(library, a['text'] as String);
+  final excludeTerms = _lexicalExcludeTerms(a);
   final dfm = buildDocumentFeatureMatrix(
     packs,
     unit: unit,
@@ -1466,7 +1592,7 @@ Future<Json> _matrix(Library library, Json a) async {
     structure: (a['structure'] as String?)?.trim(),
     graphNode: (a['graph_node'] as String?)?.trim(),
     customQueries: customQueries,
-    excludeTerms: _lexicalExcludeTerms(a),
+    excludeTerms: excludeTerms,
     minDocs: a['min_docs'] as int,
     maxDocs: a['max_docs'] as int?,
   );
@@ -1482,9 +1608,20 @@ Future<Json> _matrix(Library library, Json a) async {
   };
 
   final ocrWarn = assessCorpusOcrShare(packs);
+  final matrixJson = dfm.toJson();
   return {
     'format': format,
-    ...dfm.toJson(),
+    ...matrixJson,
+    'methods_receipt': _statisticsReceipt(
+      'matrix',
+      a,
+      {'text': packs},
+      normalization: 'feature-layer-values-v1',
+      selection: 'candidate-only-v1/document-frequency-v1',
+      excludeTerms: excludeTerms,
+      effectiveSelection: matrixJson['feature_selection'],
+      output: output,
+    ),
     if (ocrWarn.hasWarning) 'ocr_warning': ocrWarn.toJson(),
     'output': ?output,
     'sources': [for (final p in packs) _source(p.info)],
@@ -1605,6 +1742,13 @@ Future<Json> _trends(Library library, Json a) async {
   }
   return {
     ...rawJson,
+    'methods_receipt': _statisticsReceipt(
+      'trends',
+      a,
+      {'text': packs},
+      normalization: 'query-layer-specific-v1',
+      selection: 'unfiltered',
+    ),
     'series': enrichedSeries,
     'by_part': byPart,
     'sources': [for (final p in packs) _source(p.info)],
@@ -1786,6 +1930,15 @@ Future<Json> _ngrams(Library library, Json a) async {
   );
   return {
     ...res.toJson(),
+    'methods_receipt': _statisticsReceipt(
+      'ngrams',
+      a,
+      {'text': packs},
+      normalization: 'pack-search-fold-v1',
+      selection: 'hide-all-excluded-bundles-v1',
+      excludeTerms: excludeTerms,
+      output: format == 'csv' ? res.toCsv() : null,
+    ),
     if (excludeTerms.isNotEmpty) 'exclude_terms': excludeTerms,
     'format': format,
     'output': ?(format == 'csv' ? res.toCsv() : null),
@@ -1859,6 +2012,14 @@ Future<Json> _stylometry(Library library, Json a) async {
   };
   return {
     ...res.toJson(),
+    'methods_receipt': _statisticsReceipt(
+      'stylometry',
+      a,
+      {'text': packs},
+      normalization: 'burrows-delta-feature-layers-v1',
+      selection: 'unfiltered',
+      output: output,
+    ),
     'format': format,
     'target': ?focus,
     'nearest': [
@@ -2065,6 +2226,14 @@ Future<Json> _concordance(Library library, Json a) async {
   };
   return {
     ...res.toJson(),
+    'methods_receipt': _statisticsReceipt(
+      'concordance',
+      a,
+      {'text': packs},
+      normalization: 'query-layer-specific-v1',
+      selection: 'unfiltered',
+      output: output,
+    ),
     if (breakdown != null) 'breakdown': breakdown.toJson(),
     'query': rawQuery,
     'format': format,
@@ -2145,6 +2314,14 @@ Future<Json> _vocabGrowth(Library library, Json a) async {
   final res = vocabularyGrowth(sub, steps: steps);
   return {
     ...res.toJson(),
+    'methods_receipt': _statisticsReceipt(
+      'vocab-growth',
+      a,
+      {'text': packs},
+      normalization: 'pack-search-fold-v1',
+      selection: 'unfiltered',
+      output: format == 'csv' ? res.toCsv() : null,
+    ),
     'format': format,
     'output': ?(format == 'csv' ? res.toCsv() : null),
     'sources': [for (final p in packs) _source(p.info)],
@@ -4141,6 +4318,11 @@ const _topicModelCommand = Command(
     Param('min_length', 'Minimum character length for lexical terms', type: 'integer', fallback: 3),
     Param('stopwords', 'Remove language-specific default stopwords: yes or no', fallback: 'yes'),
     Param('extra_stopwords', 'Optional comma-separated custom stopwords to exclude'),
+    Param(
+      'vocabulary_profile',
+      'Versioned topic vocabulary profile JSON; overrides preprocessing settings',
+      table: true,
+    ),
     Param('pos', 'Optional comma-separated UPOS filter (e.g. NOUN,VERB,ADJ)'),
     Param(
       'iterations',
@@ -4221,8 +4403,30 @@ Future<Json> _topicModel(Library library, Json a) async {
       if (p.trim().isNotEmpty) p.trim().toUpperCase(),
   ];
 
+  TopicVocabularyProfile? vocabularyProfile;
+  if (a['vocabulary_profile'] case final String raw) {
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is! Json) throw const FormatException('Expected profile JSON object');
+      vocabularyProfile = TopicVocabularyProfile.fromJson(decoded);
+      vocabularyProfile.check(packList.map((p) => p.info.language));
+      for (final pack in packList) {
+        if (vocabularyProfile.feature == 'lemma' && !pack.hasLayer('lemma~')) {
+          throw FormatException('${pack.info.id} lacks the requested lemma layer');
+        }
+        if (vocabularyProfile.allowedPos.isNotEmpty &&
+            pack.layer('pos') == null &&
+            pack.layer('upos') == null) {
+          throw FormatException('${pack.info.id} lacks the requested POS layer');
+        }
+      }
+    } on FormatException catch (error) {
+      throw UserError(error.message);
+    }
+  }
   final res = fitTopicModel(
     packMap,
+    vocabularyProfile: vocabularyProfile,
     algorithm: alg,
     topicCount: topicCount,
     unit: unit,

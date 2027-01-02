@@ -106,6 +106,53 @@ def dataset_rows(revision, table):
     return rows
 
 
+def catalogue_review(authors, works, sources, variants, reader):
+    """Report ambiguous keys and incomplete joins without merging similar titles."""
+    issues = []
+    def report(reason, key):
+        issues.append({"reason": reason, "key": key})
+
+    def keys(table, rows, field="id"):
+        counts = Counter(row.get(field) for row in rows)
+        for key, n in counts.items():
+            if not key:
+                report("missing-" + table, None)
+            elif n > 1:
+                report("duplicate-" + table, key)
+        return counts
+
+    author_ids = keys("author", authors)
+    work_ids = keys("work", works)
+    source_ids = keys("source", sources)
+    keys("variant", variants)
+    paths = keys("path", variants, "path")
+    for work in works:
+        aid = work["id"].split("/", 1)[0]
+        if aid not in author_ids or work.get("author", aid) != aid:
+            report("work-author-mismatch", work["id"])
+    for sid in source_ids:
+        if sid and sid.rpartition("/")[0] not in work_ids:
+            report("source-without-work", sid)
+    for v in variants:
+        wid = f'{v["author"]}/{v["work"]}'
+        if wid not in work_ids:
+            report("variant-without-work", v["id"])
+        if f'{wid}/{v["source"]}' not in source_ids:
+            report("variant-without-source", v["id"])
+    seen = {}
+    for _, row in reader:
+        cells = row.split("\t")
+        if len(cells) < 7:
+            continue
+        rid, path = cells[0], cells[6].split("|", 1)[0]
+        if path.startswith("authors/") and path not in paths:
+            report("reader-path-outside-index", rid)
+        if rid in seen and seen[rid] != path:
+            report("conflicting-reader-paths", rid)
+        seen[rid] = path
+    return issues
+
+
 def compact_catalog(authors, works, variants, reader, revision, sources=(), ledger=None):
     """Build an author/work/variant metadata snapshot without inventing readers."""
     names = {a["id"]: a.get("name") or a["id"] for a in authors}
@@ -502,6 +549,10 @@ def build(site, commit, revision):
     (assets / "reader-index.tsv.gz").write_bytes(gzip.compress(reader_data, compresslevel=6, mtime=0))
     target = site / "dataset-index"
     target.mkdir(parents=True, exist_ok=True)
+    issues = catalogue_review(authors, works, sources, variants, reader)
+    catalog["counts"]["reviewCounts"] = dict(Counter(i["reason"] for i in issues))
+    (target / "review.json").write_text(json.dumps({
+        "revision": revision, "issues": issues}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     index_data = json.dumps(catalog, ensure_ascii=False, separators=(",", ":")).encode()
     (target / "catalog.json").write_bytes(index_data)
     (target / "reader-gaps.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n" for r in ledger if r["status"] != "reader-mapped"), encoding="utf-8")

@@ -197,21 +197,38 @@ final CatalogueEntry _edh = CatalogueEntry(
   alsoMade: true,
 );
 
+// File, translator, display title, publisher key, source version, SHA-256 and
+// original byte count. Preserve the existing Bubenheim ticket on all devices.
+// dart format off
+const _quranEnc = [
+  ('de-aburida', 'Abu Rida', 'Der Koran', 'german_aburida', '1.0.0', 'd611d46874b6702e87bcf481fdb37e63e56b4822830b221ffc095f3e5b0b6de8', 1097704),
+  ('de-bubenheim', 'Frank Bubenheim, Nadeem Elyas', 'Der edle Qur’an', 'german_bubenheim', '1.1.4', 'd7c09e9aa42fe1d8b579c419972add2c0a368995f6ab3120d1eceaf86a4c6368', 1110364),
+  ('de-rwwad', 'Rowwad Translation Center', 'Der Koran', 'german_rwwad', '1.0.15', '9e2908f65a488f32a009e321c7624747e5fa39d4a1121c80b43880ad7b93fed5', 1167459),
+  ('es-montada-eu', 'Noor International Center (España)', 'El Corán', 'spanish_montada_eu', '1.0.1', '76d07569d69dbdf679eabeeb191474841b886130cb93ed0ae703070128577990', 1539110),
+  ('es-montada-latin', 'Noor International (América Latina)', 'El Corán', 'spanish_montada_latin', '1.0.1', '87d50b940a323c7fbc9944b89e977e1edaacb601894d1a44841f6ae555b84513', 1561733),
+  ('fa-ih', 'Rowwad Translation Center', 'قرآن کریم', 'persian_ih', '1.1.3', 'b0fe5c88deb7707739a3756a7ba35de03f8298c52a0b95b6eaa8688367ca48ed', 1738352),
+  ('fr-hameedullah', 'Muhammad Hamidullah', 'Le Coran', 'french_hameedullah', '1.0.2', 'e7e7879cefd2981d1c7befa1c21f6221809943b4698bf8472322735bb5d23e11', 1264121),
+  ('fr-montada', 'Noor International Center', 'Le Coran', 'french_montada', '1.0.0', '945f6496c323a4246e54c3b76a196edf20d6b9a6178bd1aeab7ec3bc0ca41bf1', 1272380),
+  ('hi-omari', 'Azizul Haq Al-Omari', 'क़ुरआन', 'hindi_omari', '1.1.5', 'd77693d564b4485228990dede7fcb2f0a908ac730d1f1260ac024bf73415af8d', 3363749),
+  ('id-affairs', 'Ministry of Religious Affairs', 'Al-Qur’an', 'indonesian_affairs', '1.0.1', '0e637f5115f4dde6bf5fa8a4bf5652982a3c98e0cdc90e5f177b0c281a72f340', 1412052),
+  ('id-complex', 'The Complex', 'Al-Qur’an', 'indonesian_complex', '1.0.1', '37f1ba131664f84572adacd7e7217b63c41d57fec440a1061e644ff7e0c2878f', 1586412),
+  ('id-sabiq', 'Sabiq Company', 'Al-Qur’an', 'indonesian_sabiq', '1.1.3', '3efc4b194d173a8e01d22c49d68eef886e35d3b88ca5c46ba2f1fc40a96f35eb', 1444072),
+  ('pt-nasr', 'Helmi Nasr', 'O Alcorão', 'portuguese_nasr', '1.4.1', 'f8874922575b824b072be743bdb84489e568c3f28fea43f95488febabd11933c', 1331689),
+  ('tr-rwwad', 'Rowwad Translation Center', 'Kur’an-ı Kerim', 'turkish_rwwad', '1.0.4', '8b0c96d473eeeb83b845a9674a5bc0be6d5b69dee5d8e53c45ce1c00bab103fa', 1048011),
+  ('tr-shaban', 'Shaaban British', 'Kur’an-ı Kerim', 'turkish_shaban', '1.1.0', 'e197a7fb32b195325bb2562451c03ce79f068fa0e221372ec148fbeb94eecd12', 988984),
+  ('ur-junagarhi', 'Muhammad Junagarhi', 'قرآن مجید', 'urdu_junagarhi', '1.1.3', '7d809efe8850f45c1893ff7dc25e2de3ad7a9352a08f5c705648ad110d677284', 6037562),
+  ('zh-makin', 'Muhammad Makeen', '古兰经', 'chinese_makin', '1.0.2', '8a2ed98d8f8053ac7ff41a8aef51fa2996d85572462ed4d52f02e7d0a011a5b7', 905732),
+  ('zh-suliman', 'Muhammad Suleiman', '古兰经', 'chinese_suliman', '1.0.8', 'ae85c5a8442bab4c1614849c1790875b2b268979592f13f494674e81b9e90a11', 914307),
+];
+// dart format on
+
+String _quranId(String file) => file == 'de-bubenheim' ? 'bubenheim' : 'quran-$file';
+
 /// Restricted editions stay outside corpus downloads. A reader can open a
 /// matching local file with the publisher's credits and numbering intact.
 final _localQuranFiles = {
-  'quran-fr-hameedullah': (
-    _quran('translations/fr-hameedullah'),
-    'e7e7879cefd2981d1c7befa1c21f6221809943b4698bf8472322735bb5d23e11',
-  ),
-  'quran-de-aburida': (
-    _quran('translations/de-aburida'),
-    'd611d46874b6702e87bcf481fdb37e63e56b4822830b221ffc095f3e5b0b6de8',
-  ),
-  'quran-de-rwwad': (
-    _quran('translations/de-rwwad'),
-    '9e2908f65a488f32a009e321c7624747e5fa39d4a1121c80b43880ad7b93fed5',
-  ),
+  for (final (file, _, _, _, _, digest, _) in _quranEnc)
+    _quranId(file): (_quran('translations/$file'), digest),
   'quran-uthmani-min': (
     _quran('text/uthmani-min'),
     '1583f28b4e484ad21655bf3349e0e822bb0f27e49574b5aca1957daaec84a077',
@@ -227,10 +244,6 @@ final _localQuranFiles = {
   'quran': (
     _quran('text/simple'),
     '077f4c7deca5ddc07d93981a97ace763c2548025a1cab1284ddd6055d9e886cf',
-  ),
-  'bubenheim': (
-    _quran('translations/de-bubenheim'),
-    'd7c09e9aa42fe1d8b579c419972add2c0a368995f6ab3120d1eceaf86a4c6368',
   ),
 };
 
@@ -272,7 +285,7 @@ CatalogueEntry _tanzil(String id, String file, String style) => CatalogueEntry(
     references: 'plain',
     notes: const ['The text may be passed on only unchanged and with a link to tanzil.net.'],
   ),
-  (info, fetch) async => _completeQuran(await fetch(_quran('text/$file')), info),
+  (info, fetch) async => importLocalQuran(info.id, await fetch.bytes(localQuranSource(info.id)!)),
 );
 
 const _quranHfRevision = '65d952e7b152198e5d6c92500a4ae48bc09086ef';
@@ -312,34 +325,25 @@ final List<CatalogueEntry> _quranTranslations = [
   _tanzil('quran-uthmani', 'uthmani', 'Uthmani'),
   _tanzil('quran-simple-clean', 'simple-clean', 'Simple clean'),
   _tanzil('quran-uthmani-min', 'uthmani-min', 'Uthmani minimal'),
-  CatalogueEntry(
-    2,
-    () => PackInfo(
-      id: 'quran-de-rwwad',
-      title: 'Der Koran',
-      author: 'Rowwad Translation Center',
-      language: 'de',
-      licence: Licence.parse('LicenseRef-QuranEnc'),
-      attribution: 'QuranEnc.com, German Translation - Rowwad Translation Center, version 1.0.15',
-      source: 'https://quranenc.com/en/browse/german_rwwad/',
-      notes: const ['May be passed on only unchanged and with credit to QuranEnc.com.'],
+  for (final (file, author, title, source, version, _, bytes) in _quranEnc)
+    CatalogueEntry(
+      bytes / 1e6,
+      () => PackInfo(
+        id: _quranId(file),
+        title: title,
+        author: author,
+        translator: author,
+        language: file.split('-').first,
+        licence: Licence.parse('LicenseRef-QuranEnc'),
+        attribution: 'QuranEnc.com, $author, version $version',
+        source: 'https://quranenc.com/en/browse/$source/',
+        notes: const [
+          'Keep the translation, version and publisher credits unchanged. See https://quranenc.com/en/home/about/publishing',
+        ],
+      ),
+      (info, fetch) async =>
+          importLocalQuran(info.id, await fetch.bytes(localQuranSource(info.id)!)),
     ),
-    (info, fetch) async => _completeQuran(await fetch(_quran('translations/de-rwwad')), info),
-  ),
-  CatalogueEntry(
-    2,
-    () => PackInfo(
-      id: 'quran-de-aburida',
-      title: 'Der Koran',
-      author: 'Abu Rida',
-      language: 'de',
-      licence: Licence.parse('LicenseRef-QuranEnc'),
-      attribution: 'QuranEnc.com, German Translation - Abu Rida, version 1.0.0',
-      source: 'https://quranenc.com/en/browse/german_aburida/',
-      notes: const ['May be passed on only unchanged and with credit to QuranEnc.com.'],
-    ),
-    (info, fetch) async => _completeQuran(await fetch(_quran('translations/de-aburida')), info),
-  ),
   _koran('quran-en-palmer', 'en-palmer', 'The Koran', 'E. H. Palmer'),
   _koran('quran-en-sale', 'en-sale', 'The Koran', 'George Sale'),
   _koran('quran-en-yusuf-ali', 'en-yusuf-ali', 'The Holy Qur’an', 'Abdullah Yusuf Ali'),

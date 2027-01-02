@@ -41,7 +41,11 @@ class _TafsirState extends State<_TafsirPage> {
     final available = shelf.packs.where(
       (p) => p.licence.availableInCorpus(forStore: shelf.forStore || storeBuild),
     );
-    final books = available.where(isTafsirInfo).toList(growable: false);
+    // A privately imported commentary may only exist on this shelf.
+    // Keep store restrictions and the corpus filter for Bible links.
+    final books = (shelf.forStore || storeBuild ? available : shelf.packs)
+        .where(isTafsirInfo)
+        .toList(growable: false);
     final facets = {for (final b in books) b.id: parseTafsirFacet(b)};
     final traditions = {for (final f in facets.values) f.tradition}.toList()..sort();
     final loci = comparativeLociFor(verse);
@@ -74,7 +78,6 @@ class _TafsirState extends State<_TafsirPage> {
                 entry,
           ]
         : const <SemiticCognateEntry>[];
-
     return Scaffold(
       appBar: AppBar(
         title: Text('${tr('Compare tafsīr')} · $verse'),
@@ -513,7 +516,14 @@ class _TafsirState extends State<_TafsirPage> {
                                                   ),
                                               ],
                                             ),
-                                            textDirection: TextDirection.rtl,
+                                            textDirection: pack.info.rightToLeft
+                                                ? TextDirection.rtl
+                                                : TextDirection.ltr,
+                                          ),
+                                          QuickTranslation.note(
+                                            pack.info,
+                                            body,
+                                            key: ValueKey((pack.info.id, pack.refs[i], verse)),
                                           ),
                                         ],
                                       );
