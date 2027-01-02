@@ -1,33 +1,39 @@
-# Getting Started with CrispFolio
+# Getting started with CrispFolio
 
-CrispFolio lets you read, search, compare, annotate, translate, and analyze historical texts **offline on your own device**. The same engine powers three interfaces:
-
-1. **The Reader App** — Web PWA ([crispstrobe.github.io/CrispFolio](https://crispstrobe.github.io/CrispFolio/)), desktop (Linux, macOS, Windows), and mobile (Android, iOS). Interface available in English, German, and French.
-2. **The Command-Line Tool (`folio`)** — Scriptable terminal interface with plain-text, CSV/TSV, Markdown, GraphML, TEI, and `--json` output.
-3. **The MCP Server (`folio mcp`)** — Connects local AI assistants directly to your installed library without exposing API keys or modifying texts silently.
-
----
+[Open the reader](https://crispstrobe.github.io/CrispFolio/) for a first reading. No command-line installation is required. The [four browser exercises](TRY_IT.md) give exact steps and observations for Arabic and Greek. The labels here follow the English interface.
 
 ## 1. Quick Start in the Reader App
 
+### Read a passage before installing a dictionary
+
+In **Texts**, look under **Downloaded and recent** for *Al-Siyāsa (attributed)*. Open it and select **الرحمن** in passage 1. Check the word shown at the top of the study pane. A suggested dictionary or model with a download button is an optional resource.
+
+- To investigate the spelling, try [switching the Arabic prose font](TRY_IT.md#1-arabic-vowel-signs).
+- To examine the proposed governor, follow [the syntax exercise](TRY_IT.md#2-arabic-syntax).
+- If the example is absent from your library, begin with the Greek edition below.
+
 ### Install texts and dictionaries
-1. Open **Texts** from the home screen or sidebar.
-2. Filter by **Language**, **Author**, **Collection**, or **Licence tier** (see [Licence Tiers](CORPUS_LICENCE_TIERS.md)).
-3. Select an edition (for example, `sblgnt` for the Greek New Testament, `wlc` for the Hebrew Bible, or a classical work from Perseus/First1KGreek) and tap **Install**.
-4. For instant offline definitions, also install a matching dictionary (such as **LSJ** for Greek, **Lewis & Short** or **Georges** for Latin, **BDB**/**Jastrow** for Hebrew, or **Lane** for Arabic).
+
+1. In **Texts → Filter library or search sources**, enter `sblgnt`. Check the title, annotation source, licence and download size. Select the download arrow beside **Novum Testamentum Graece**.
+2. Wait until the entry displays the opening words of Matthew. **Search** queries installed material. The library filter finds resources by title or identifier.
+3. Compare [a lemma with a written form](TRY_IT.md#3-greek-lemma-search). Use the same edition for both. The MACULA annotations are included in this download.
+4. For a dictionary article, install a suitable lexicon separately. Examples include LSJ for Greek, Lewis & Short or Georges for Latin, BDB or Jastrow for Hebrew and Lane for Arabic. Availability varies by [licence tier](CORPUS_LICENCE_TIERS.md).
+
+The web library belongs to this browser profile. A desktop CLI or MCP client does not inherit these downloads. Keep copies of private texts and export your work before changing devices or clearing site data.
 
 ### Read and inspect words
-- **Single-column reading:** Tap any word to open the **Study Pane** showing its lemma, morphological analysis, dictionary definitions, parallel renderings, grammatical notes, and matching philosophical concepts.
-- **Customize the study pane:** Open **Customize study pane** to reorder sections, collapse or hide automatic suggestions, or restore hidden sections.
-- **Word-by-word & interlinear view:** Switch the view mode to **Word by word** to inspect glosses, transliterations, and aligned translation words directly beneath each original token.
-- **Opt-in highlights:** In the reader view menu, toggle **Philosophical terms** (dotted underline on concepts from the 11-language registry) or **Vocabulary** (learning readiness shading).
+
+Select a word and check which information comes from the edition. Lemmas, glosses, grammatical analyses and alignments depend on its coverage and your installed resources. **Customize study pane** lets you hide predictions during a first reading. In **Word by word**, choose a translation and check whether links are supplied or estimated. The reader also offers **Philosophical terms** and **Vocabulary** highlights.
 
 ### Parallel reading and saved sessions
-1. Open a text, tap **Compare** (or the `+` column button), and add one or more parallel editions (for example, `vulgata`, `luther`, and `sblgnt`).
-2. Choose **Synchronized scrolling** (follow during drag or after scroll stops) or **Independent parallel panes** from either column heading.
-3. Open **Save or share both panes** to bookmark a multi-column reading session or copy a deep link such as `#/read/vulgata,luther/GEN.1.3`.
 
----
+Install editions covering the same passage before comparing them. Use **Compare** or the add-column control. For independent passages, choose **Independent parallel panes** from a column heading. Use **Scroll options** to adjust synchronisation. **Save or share both panes** preserves the references. A shared link does not include your private packs.
+
+### Translation and context
+
+Select a verse and open **Translate** in the study pane to check the edition, passage and target language. Expand a commentary such as the *Glossa ordinaria* and choose **Translate this note** to translate just that note. Opening either control sends no request.
+
+Choose a compatible on-device model, Lingva or MyMemory, or use **Set up a service** for LibreTranslate, Ollama or a provider with your own key. Online services receive the requested text. Language models may also receive preceding passages for context. Results appear in the same pane. A new translation of a verse replaces its saved machine translation for that language. Individual study note results stay in the pane.
 
 ## 2. Quick Start on the Command Line (`folio`)
 
@@ -45,7 +51,21 @@ By default, your local library is stored in `~/.crispfolio`. Override the locati
 export FOLIO_HOME=/path/to/my-library
 ```
 
+### Repeat the Greek comparison
+
+Use `./folio` in place of `folio` if you compiled the executable in the current directory and it is not on your path.
+
+```sh
+folio get sblgnt
+folio search sblgnt 'lemma:λόγος'
+folio search sblgnt 'text=λόγος'
+```
+
+Check whether the output limits the examples shown before comparing totals. Record the edition and query. [The browser observations](TRY_IT.md#4-greek-exact-spelling) distinguish matching passages from occurrences.
+
 ### Everyday CLI workflow
+
+The following commands are independent examples. Install both editions for a comparison, and use an edition with preserved quotation markup for `in:quote`.
 
 ```sh
 # 1. Browse downloadable texts, dictionaries, and models
@@ -54,7 +74,7 @@ folio works "aristotle metaphysics"
 folio corpus "plato republic"
 
 # 2. Download editions and dictionaries
-folio get sblgnt lsj wlc bdb
+folio get sblgnt lsj wlc bdb vulgata
 
 # 3. List everything installed locally
 folio texts
@@ -80,6 +100,30 @@ folio read sblgnt "JHN.1.1" --json
 Tip: Run `folio help` to list every command, or `folio help <command>` for its exact flags and defaults. Multi-word flags accept both underscores and hyphens (e.g., `--min_tokens=5` and `--min-tokens=5`).
 
 ---
+
+<details>
+<summary>Further CLI examples for an installed research library</summary>
+
+These are independent recipes. Use your own edition IDs in place of `apparatus` (a text with witnesses) and `n1904` (a corpus graph). For `all`, check the coverage of the selected layers before interpreting results.
+
+```sh
+folio kwic all θεος --language=grc --limit=3
+folio aggregate all --tag=cit --group-by=bibl/@corresp
+folio sketch sblgnt λόγος
+folio matrix all --unit=pos --weighting=tfidf --format=csv
+folio reuse all --mode=all --feature=char --unattributed=yes --cluster=yes
+folio run --expr '$r = reuse all mode=verbatim feature=char; $r | count by=tier'
+folio shell                           # interactive offline workbench REPL
+folio stemma apparatus --method=splits
+folio terms "active intellect"        # 11-language philosophical terminology lookup & attestations
+folio reception "work:aristotle/de-anima" --trace=yes --terms="active intellect"
+folio profile n1904 --format=markdown # offline corpus graph schema & verified query recipes
+folio graph-search n1904 'clause <> verse' --count_only=yes
+```
+
+See the [workbench](DH_WORKBENCH.md) for methods and the [command reference](CLI_REFERENCE.md) for parameters.
+
+</details>
 
 ## 3. Search Query Syntax Cheat Sheet
 
@@ -131,6 +175,8 @@ folio import syntax-layer.folio-layer
 **Supported import formats:** `docx`, `epub`, `html`, `markdown`, `table` (CSV/TSV/JSONL), `collation` (witness tables / CollateX), `tmx`, `tei` (texts & TEI Lex-0 dictionaries), `alto`, `page`, `witness-ocr`, `lector`, `stardict`, `dictan`, `dictunifier`, `sword`, `tustep`, `qac` (Quranic Arabic Corpus), `tafsir` (JSON), `usfm`, `openiti`, `conllu`, `tf` (Text-Fabric folder or ZIP), and `text`.
 
 ### Export texts, parallel editions, and critical editions
+
+Install both `sblgnt` and `kjv` for the first two examples. Substitute your own installed IDs and filenames in the others.
 
 ```sh
 # Parallel side-by-side Word document (source + translation)
@@ -203,7 +249,7 @@ Add `folio mcp` to your MCP client configuration:
 }
 ```
 
-MCP exposes all 139 library, search, terminology, corpus-linguistics, topic-modeling, authorship-verification, grammar-profiling, graph, benchmark, background-study, notebook, hypothesis, and learning tools over stdin/stdout, along with corpus-graph resources (`folio://corpus/{id}/schema`, `folio://corpus/{id}/docs`, `folio://corpus/{id}/features/{feature}`) and guided prompts (`explore_corpus`, `graph_query_guide`). Assistants can only call translation services you explicitly registered via `folio services` and cannot read your API keys.
+Use `tools/list` to discover the installed server’s operations. A remote assistant may receive retrieved text. See the [MCP guide](MCP_SERVER.md) for permissions, corpus-graph resources (`folio://corpus/{id}/schema`, `folio://corpus/{id}/docs`, `folio://corpus/{id}/features/{feature}`) and guided prompts (`explore_corpus`, `graph_query_guide`). Assistants can only call translation services you explicitly registered via `folio services` and cannot read your API keys.
 
 ---
 

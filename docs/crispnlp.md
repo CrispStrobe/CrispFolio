@@ -7,10 +7,12 @@ CrispFolio provides offline morphological analysis, dependency syntax, named-ent
 ## 1. Predicting Word Classes & Syntax with CrispNLP
 
 ### In the Reader App (Web & Desktop)
-1. Open any passage and select **Predict word classes with CrispNLP** in the study pane (or open **Dictionaries → On this device → Analyse text without a book** to paste arbitrary text).
+See the [tested Arabic example](TRY_IT.md#2-arabic-syntax) and [browser checkpoint list](MODELS.md#passage-analysis). The browser supports selected Arabic, Greek and Latin models. Hebrew, Persian and specialist tafsīr checkpoints in the table below require desktop support. For display-only suggestions see [Fonts](FONTS.md).
+
+1. Open a supported passage and select **Predict word classes with CrispNLP** in the study pane (or open **Dictionaries → On this device → Analyse text without a book** to paste arbitrary text).
 2. Choose the language and specialized model variant if applicable (for example, **Classical/General Arabic**, **Qurʾanic Arabic**, **General Hebrew**, or **Biblical Hebrew**).
 3. Approve the one-time checksum-verified model download. Subsequent analyses run completely offline on your device.
-4. Expand **Syntax** to inspect dependency arrows pointing to each word’s governor, or **CAMeL Morph readings** (for Arabic) to compare classical vs. modern vocalization, lemma, and root candidates.
+4. Expand **Syntax** to inspect dependency arrows pointing to each word’s governor, or **CAMeL Morph readings** (when configured on desktop for Arabic) to compare classical vs. modern vocalization, lemma, and root candidates.
 
 ### On the Command Line (`folio nlp`)
 Build or install the optional `crisp-ar` desktop helper (`native/build.sh nlp <linux|macos|windows>`) and set `CRISPNLP_EXECUTABLE` if it is not bundled beside `folio`.
