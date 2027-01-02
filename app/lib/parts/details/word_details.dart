@@ -1663,7 +1663,7 @@ class _WordDetailsState extends State<_WordDetails> {
     final grammar = _editionGrammar(part);
     final raw = part['analysis'];
     final relation = _pack.layer('relation')?.value(token) ?? '';
-    final head = relation.isEmpty ? null : int.tryParse(_pack.layer('head')?.value(token) ?? '');
+    final head = inlineHead(_pack, token);
     final query = silent
         ? null
         : byForm
@@ -1802,15 +1802,16 @@ class _WordDetailsState extends State<_WordDetails> {
               Text(grammar, style: theme.textTheme.bodyMedium)
             else
               _grammarLine(context, part, grammar),
-          if (relation.isNotEmpty)
-            Text(
-              [
-                trGrammar(explainRelation(relation)),
-                if (head != null && head >= 0 && head < _pack.tokenCount && head != token)
-                  '→ ${_pack.layer('text')!.value(head)}',
-              ].join(' '),
-              style: theme.textTheme.bodySmall,
-            ),
+          if (relation.isNotEmpty && relation != '_')
+            if (head != null)
+              TextButton(
+                onPressed: () => widget.onWord(head),
+                child: Text(
+                  '${trGrammar(explainRelation(relation))} → ${_pack.layer('text')!.value(head)}',
+                ),
+              )
+            else
+              Text(trGrammar(explainRelation(relation)), style: theme.textTheme.bodySmall),
           if (_arabic && _particle == null) ...[
             if (entry?.headword ?? (byForm ? null : part['lemma']) case final headword?)
               arabic(headword),

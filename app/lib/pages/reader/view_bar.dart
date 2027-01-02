@@ -283,7 +283,7 @@ class _ViewBar extends StatelessWidget {
             primary != null && rendersWordsOf(pack, primary) ||
             (pack.tokenCount > 0 &&
                 transliterate(pack.layer('text')!.value(first), pack.info.language) != null));
-    final glosses = byWord && pack.hasLayer('gloss');
+    final glosses = byWord && (pack.hasLayer('gloss') || familyOf(pack.info.language) == 'latin');
     final isLinked = primary != null && linked(pack, primary);
     final fittingLinkModels = primary == null
         ? const <WordLinkModel>[]
@@ -519,6 +519,9 @@ class _ViewBar extends StatelessWidget {
                         unawaited(shelf.saveSettings());
                       case 'analysisOptions':
                         unawaited(_analysisOptions(context, pack));
+                      case 'inlineLemmas':
+                        shelf.showLemmas = !shelf.showLemmas;
+                        unawaited(shelf.saveSettings());
                       case 'inlineMorphology':
                         shelf.showMorphology = !shelf.showMorphology;
                         unawaited(shelf.saveSettings());
@@ -666,6 +669,8 @@ class _ViewBar extends StatelessWidget {
                       if (latin)
                         _checkItem('latin', tr('Transliteration'), shelf.showTransliteration),
                       if (byWord) ...[
+                        if (pack.hasLayer('lemma') || familyOf(pack.info.language) == 'latin')
+                          _checkItem('inlineLemmas', tr('Lemma'), shelf.showLemmas),
                         if (_hasForms(pack))
                           _checkItem('inlineMorphology', tr('Morphology'), shelf.showMorphology),
                         if (pack.hasLayer('relation'))
