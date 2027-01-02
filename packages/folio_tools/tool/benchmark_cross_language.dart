@@ -51,33 +51,58 @@ const reception = [
   ('HAB.2.4', 'ROM.1.17'),
 ];
 
+const transfer = [
+  ('GEN.1.27', 'MAT.19.4'),
+  ('GEN.12.3', 'GAL.3.8'),
+  ('GEN.21.12', 'ROM.9.7'),
+  ('EXO.3.6', 'MAT.22.32'),
+  ('EXO.16.18', '2CO.8.15'),
+  ('LEV.18.5', 'ROM.10.5'),
+  ('DEU.6.16', 'MAT.4.7'),
+  ('DEU.32.35', 'ROM.12.19'),
+  ('ISA.6.9', 'MAT.13.14'),
+  ('ISA.53.4', 'MAT.8.17'),
+  ('JOL.2.28', 'ACT.2.17'),
+  ('MAL.3.1', 'MAT.11.10'),
+];
+
 Future<void> main(List<String> args) async {
   final source = await read(args.first);
+  print(
+    'source,target,group,query,expected,similarity_rank,context_rank,without_counterpart_rank,related_rank',
+  );
   for (final path in args.skip(1)) {
     final target = await read(path);
-    for (final contextual in [false, true]) {
-      for (final group in ['translation', 'parallel', 'reception']) {
-        var first = 0, top5 = 0;
-        final probes = group == 'reception'
-            ? reception
-            : [
-                for (final (mt, lk) in pairs)
-                  ('MAT.$mt', group == 'translation' ? 'MAT.$mt' : 'LUK.$lk'),
-              ];
-        for (final (ref, expected) in probes) {
-          final from = source.pack.find(ref).single;
-          if (target.pack.find(expected).isEmpty) throw StateError('Missing $expected in $path');
-          final rankings = source.crossLanguageRankings(from, target);
-          final results = contextual ? rankings.contextual : rankings.semantic;
-          final rank = results.indexWhere((h) => target.pack.refs[h.passage] == expected);
-          if (rank == 0) first++;
-          if (rank >= 0) top5++;
-          print('$ref -> $expected rank=${rank + 1}');
+    for (final (name, probes) in [
+      ('translation', [for (final (mt, _) in pairs) ('MAT.$mt', 'MAT.$mt')]),
+      ('parallel', [for (final (mt, lk) in pairs) ('MAT.$mt', 'LUK.$lk')]),
+      ('reception', reception),
+      ('transfer', transfer),
+    ]) {
+      final counts = List.filled(8, 0);
+      for (final (ref, expected) in probes) {
+        final from = source.pack.find(ref).single;
+        if (target.pack.find(expected).isEmpty) throw StateError('Missing $expected in $path');
+        final rankings = source.crossLanguageRankings(from, target, limit: 6);
+        final ranks = <int>[];
+        for (final (i, results) in [
+          rankings.semantic,
+          rankings.contextual,
+          rankings.contextual.where((h) => h.passage != rankings.counterpart).toList(),
+          rankings.related,
+        ].indexed) {
+          final rank =
+              results.take(5).toList().indexWhere((h) => target.pack.refs[h.passage] == expected) +
+              1;
+          if (rank == 1) counts[i * 2]++;
+          if (rank > 0) counts[i * 2 + 1]++;
+          ranks.add(rank);
         }
         print(
-          '${target.pack.info.id} contextual=$contextual $group first=$first top5=$top5 n=${probes.length}',
+          '${source.pack.info.id},${target.pack.info.id},$name,$ref,$expected,${ranks.join(",")}',
         );
       }
+      stderr.writeln('$path $name $counts');
     }
   }
 }

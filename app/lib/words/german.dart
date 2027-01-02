@@ -1,5 +1,10 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'Each suggestion excludes the likely counterpart. Skipped indexes: {0}':
+      'Die wahrscheinliche Entsprechung ist ausgeblendet. Übersprungene Indizes: {0}',
+  'No additional passages found. Try Context and wording.':
+      'Keine weiteren Stellen gefunden. Versuchen Sie „Kontext und Wortlaut“.',
+  'via {0}': 'über {0}',
   'OpenITI AOCP / MAKHZAN classical Arabic & Persian print/lithograph HTR; use baseline line crops and verify CER against held-out tafsir/print pages.': 'OpenITI AOCP / MAKHZAN für klassische arabische und persische Drucke und Lithografien. Zeilen entlang der Grundlinie ausschneiden und die Zeichenfehlerrate auf separaten Tafsīr- und Druckseiten prüfen.',
   'OpenITI MAKHZAN manuscript HTR benchmark & Kraken baseline pipeline (Naskh/Maghribi; early Hijazi/Kufic rasm transcription remains experimental/needs_review).': 'OpenITI MAKHZAN für Handschriftenerkennung und Kraken-Grundlinien (Naschī und Maghrebinisch). Die Transkription des frühen Hidschazi- und Kufi-Rasm ist experimentell und muss geprüft werden.',
   "Reception workbench": "Rezeptionsgeschichte",

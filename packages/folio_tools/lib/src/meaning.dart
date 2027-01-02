@@ -310,18 +310,28 @@ class MeaningIndex {
         .toList();
   }
 
-  /// Two views of one retrieval. Raw scores are preserved in both so that
-  /// evidence from neighbouring passages never changes the similarity cutoff.
-  ({List<MeaningHit> semantic, List<MeaningHit> contextual}) crossLanguageRankings(
-    int passage,
-    MeaningIndex target, {
-    int limit = 5,
-    double minimum = 0,
-  }) {
-    if (limit <= 0) return (semantic: const [], contextual: const []);
+  /// Related passages omit the inferred counterpart. All three rankings
+  /// use the original similarity score for the cutoff.
+  ({
+    List<MeaningHit> semantic,
+    List<MeaningHit> contextual,
+    List<MeaningHit> related,
+    int? counterpart,
+  })
+  crossLanguageRankings(int passage, MeaningIndex target, {int limit = 5, double minimum = 0}) {
+    if (limit <= 0) {
+      return (semantic: const [], contextual: const [], related: const [], counterpart: null);
+    }
     final candidates = crossLanguageHits(passage, target, limit: max(150, limit), minimum: minimum);
     final semantic = candidates.take(limit).toList();
-    if (candidates.length < 2) return (semantic: semantic, contextual: semantic);
+    if (candidates.length < 2) {
+      return (
+        semantic: semantic,
+        contextual: semantic,
+        related: const [],
+        counterpart: semantic.firstOrNull?.passage,
+      );
+    }
 
     // Find a likely counterpart without assuming aligned editions. Allow a
     // one-passage shift on either side for differing paragraph boundaries.
@@ -354,18 +364,62 @@ class MeaningIndex {
       target.pack.info.language,
     ).split(_echoBreaks).where((w) => w.length >= 4).toSet();
     final base = terms(anchor);
-    if (base.isEmpty) return (semantic: semantic, contextual: semantic);
-    final ranks = <int, double>{};
-    for (final h in candidates) {
+    if (base.isEmpty) {
+      return (
+        semantic: semantic,
+        contextual: semantic,
+        related: candidates.where((h) => h.passage != anchor.passage).take(limit).toList(),
+        counterpart: anchor.passage,
+      );
+    }
+    double rank(MeaningHit h) {
       final words = terms(h);
       final overlap = 2 * base.intersection(words).length / (1 + base.length + words.length);
-      ranks[h.passage] = h.score + 0.6 * overlap;
+      return h.score + 0.6 * overlap;
     }
+
+    final ranks = {for (final h in candidates) h.passage: rank(h)};
     candidates.sort((a, b) {
       final cmp = ranks[b.passage]!.compareTo(ranks[a.passage]!);
       return cmp == 0 ? a.passage.compareTo(b.passage) : cmp;
     });
-    return (semantic: semantic, contextual: candidates.take(limit).toList());
+    final contextual = candidates.take(limit).toList();
+    // Expand the shortlist in the target language, then retain only hits
+    // that also clear the original query's similarity floor.
+    final pivot = target.direction(anchor.start, anchor.end);
+    if (pivot == null) {
+      return (
+        semantic: semantic,
+        contextual: contextual,
+        related: candidates.where((h) => h.passage != anchor.passage).take(limit).toList(),
+        counterpart: anchor.passage,
+      );
+    }
+    final nearby = {for (final h in target.nearest(pivot, limit: 150)) h.passage: h.score};
+    final extra = nearby.keys.toSet()..removeAll(candidates.map((h) => h.passage));
+    if (extra.isNotEmpty) {
+      for (final h in target.nearest(
+        direction(pack.start(passage), pack.end(passage))!,
+        limit: extra.length,
+        where: extra.contains,
+      )) {
+        if (!h.score.isFinite || h.score < minimum) continue;
+        ranks[h.passage] = rank(h);
+        candidates.add(h);
+      }
+    }
+    double weight(MeaningHit h) => ranks[h.passage]! + 0.4 * (nearby[h.passage] ?? 0);
+    candidates.sort((a, b) {
+      final cmp = weight(b).compareTo(weight(a));
+      return cmp == 0 ? a.passage.compareTo(b.passage) : cmp;
+    });
+    final others = candidates.where((h) => h.passage != anchor.passage).take(limit).toList();
+    return (
+      semantic: semantic,
+      contextual: contextual,
+      related: others,
+      counterpart: anchor.passage,
+    );
   }
 
   static final _echoBreaks = RegExp(r'[^\p{L}]+', unicode: true);

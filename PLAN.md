@@ -107,6 +107,16 @@ Compared [Codex Archives 1.0.6][ca-overview] with [CrispFolio at review time](ht
   | French, later biblical reuse | 1 → 0 | 7 → 18 / 36 |
 
   Context gained 21 Gospel parallels and 16 later reuses without losing any previously retrieved top-five targets. Direct translations dominate first place. Use similarity only to compare alternative first results. These selected sets measure retrieval of known links, not precision, general thematic relevance or dependence. Three ranking tests and targeted static analysis passed. The updated ranking switch still needs device testing.
+- [x] **CA-08 related passages.** Under Menu → Across languages, select **Related passages**. This view sets aside the inferred counterpart, shows its reference next to each suggestion and adds up to 150 semantic neighbours of that counterpart to the initial shortlist. Original query similarity, shared wording and target-language similarity determine the order. The other views remain available for checking the inferred translation. A mistaken counterpart can steer this search away from the intended theme.
+  - **Evaluation.** Repeat the two commands above using the [updated benchmark](packages/folio_tools/tool/benchmark_cross_language.dart). The [384 comparisons](docs/related_passage_ranks.csv) include 120 translation checks, the prior Gospel and reception cases and 12 further Old Testament → New Testament pairs per language direction selected before scoring. Rank 0 means outside the first five. The control removes the same inferred counterpart from the contextual list and admits the next result, isolating what the expanded search adds. Each cell below gives first-place hits / top-five hits.
+
+  | Expected target | Probes | Context | Removal only | Related |
+  | --- | ---: | ---: | ---: | ---: |
+  | Luke parallel | 120 | 2 / 93 | 80 / 93 | 83 / 101 |
+  | Prior reception cases | 72 | 0 / 32 | 16 / 33 | 17 / 39 |
+  | Further reception cases | 72 | 0 / 16 | 9 / 17 | 10 / 19 |
+
+  Removing the inferred translation accounts for most first-place gains. Expansion added 19 top-five hits and lost 3 relative to removal alone. The extra reception cases remain difficult. For direct translation use Context and wording (119/120 top-five hits). Three targeted ranking tests passed and static analysis passed for the reader, engine, tests and benchmark. Runtime verification of the new switch is pending.
 - [ ] **CA-08 validation and performance.** Three Athanasius probes against 612 sampled paragraphs yielded 75/87/28 thematic candidates before tightening coverage and 2/11/8 after. No wording or paraphrase hits for those probes. Review matched and missed pairs blind across languages, including genuine paraphrases and recurring formulas. Measure precision at 10 and recall. Profile full shelves on web and mobile before automatic scanning. Consider a persistent index, semantic vector retrieval, language-specific stop lists and preview centering. Verify cancellation during large pack opens, translate labels and check the 60-result cap for category starvation.
 
 ### First steps in the reader
