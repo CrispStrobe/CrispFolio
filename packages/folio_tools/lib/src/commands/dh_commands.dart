@@ -443,6 +443,7 @@ const _textometryCommand = Command(
       fallback: 'logdice',
     ),
     Param('window', 'Collocation window radius in tokens (1-20)', type: 'integer', fallback: 5),
+    Param('min_freq', 'Minimum context occurrence count (1 or more)', type: 'integer', fallback: 2),
     Param(
       'opportunity',
       'Collocation population: token-context or legacy-window',
@@ -477,6 +478,8 @@ Future<Json> _textometry(Library library, Json a) async {
   }
   final window = a['window'] as int;
   if (window < 1 || window > 20) throw UserError('Window must be between 1 and 20');
+  final minFreq = a['min_freq'] as int;
+  if (minFreq < 1) throw UserError('Minimum context frequency must be at least one');
   final limit = a['limit'] as int;
   if (limit < 0 || limit > 100) throw UserError('Expected 0 to 100 collocates');
   final runCa = (a['ca'] as String).trim().toLowerCase() == 'yes';
@@ -543,12 +546,15 @@ Future<Json> _textometry(Library library, Json a) async {
     } on FormatException catch (e) {
       throw UserError(e.message);
     }
-    final context = opportunity == 'token-context'
-        ? collocationContextAnalysis(
-            packs,
-            q,
+    final hitsByPack = opportunity == 'token-context'
+        ? {for (final p in packs) p: q.run(p)}
+        : null;
+    final context = hitsByPack != null
+        ? collocationContextFromHits(
+            hitsByPack,
             window: window,
             sortBy: metric,
+            minFreq: minFreq,
             limit: limit,
             excludeTerms: excludeTerms,
             tokenScope: tokenScope,
@@ -561,6 +567,7 @@ Future<Json> _textometry(Library library, Json a) async {
           q,
           window: window,
           sortBy: metric,
+          minFreq: minFreq,
           limit: limit,
           excludeTerms: excludeTerms,
           tokenScope: tokenScope,
@@ -570,42 +577,31 @@ Future<Json> _textometry(Library library, Json a) async {
     out['metric'] = metricName;
     out['collocation_opportunity'] = opportunity;
     if (context != null) {
-      out['collocation_population'] = {
-        'query_matches': context.queryMatches,
-        'excluded_node_tokens': context.excludedNodeTokens,
-        'eligible_tokens': context.eligibleTokens,
-        'context_tokens': context.contextTokens,
-        'background_tokens': context.eligibleTokens - context.contextTokens,
-      };
+      final exact = collocationContextJson(context);
+      out['collocations'] = exact.remove('rows');
+      out['collocation_population'] = exact;
+    } else {
+      out['collocations'] = [
+        for (final c in colls)
+          {
+            'word': c.word,
+            'cooccurrence': c.cooccurrence,
+            'corpus_freq': c.corpusFreq,
+            'log_dice': double.parse(c.logDice.toStringAsFixed(2)),
+            'mi': double.parse(c.mi.toStringAsFixed(2)),
+            'mi3': double.parse(c.mi3.toStringAsFixed(2)),
+            't_score': double.parse(c.tScore.toStringAsFixed(2)),
+            'll': double.parse(c.logLikelihood.toStringAsFixed(2)),
+          },
+      ];
     }
-    out['collocations'] = [
-      for (var i = 0; i < colls.length; i++)
-        {
-          'word': colls[i].word,
-          'cooccurrence': colls[i].cooccurrence,
-          'corpus_freq': colls[i].corpusFreq,
-          'log_dice': double.parse(colls[i].logDice.toStringAsFixed(2)),
-          'mi': double.parse(colls[i].mi.toStringAsFixed(2)),
-          'mi3': double.parse(colls[i].mi3.toStringAsFixed(2)),
-          't_score': double.parse(colls[i].tScore.toStringAsFixed(2)),
-          'll': double.parse(colls[i].logLikelihood.toStringAsFixed(2)),
-          if (context != null) 'contingency': context.rows[i].table.toJson(),
-        },
-    ];
     if (packs.length == 1) {
       final disp = computeDispersion(
         packs.single,
-        q.run(packs.single),
+        hitsByPack?[packs.single] ?? q.run(packs.single),
         allowedTokens: tokenScope?[packs.single],
       );
-      out['dispersion'] = {
-        'matches': disp.totalMatches,
-        'eligible_tokens': disp.totalWords,
-        'parts': disp.partsCount,
-        'parts_with_hits': disp.partsWithHits,
-        'juilland_d': double.parse(disp.juillandD.toStringAsFixed(4)),
-        'gries_dp': double.parse(disp.griesDP.toStringAsFixed(4)),
-      };
+      out['dispersion'] = dispersionJson(disp);
     }
   }
 
@@ -646,7 +642,7 @@ String _showTextometry(Json r) {
   if (r['dispersion'] case final Json disp) {
     lines.add(
       'Dispersion: ${disp['matches']} matches in ${disp['parts_with_hits']}/${disp['parts']} parts · '
-      'Juilland D ${disp['juilland_d']} · Gries DP ${disp['gries_dp']}',
+      'Juilland D ${(disp['juilland_d'] as num).toStringAsFixed(4)} · Gries DP ${(disp['gries_dp'] as num).toStringAsFixed(4)}',
     );
   }
   final colls = _list(r, 'collocations');
@@ -662,7 +658,7 @@ String _showTextometry(Json r) {
     for (final c in colls) {
       lines.add(
         '  ${'${c['cooccurrence']}'.padLeft(5)}  ${c['word']}  '
-        '(LogDice ${c['log_dice']}, MI ${c['mi']}, t ${c['t_score']}, G² ${c['ll']})',
+        '(LogDice ${(c['log_dice'] as num).toStringAsFixed(2)}, MI ${(c['mi'] as num).toStringAsFixed(2)}, t ${(c['t_score'] as num).toStringAsFixed(2)}, G² ${(c['ll'] as num).toStringAsFixed(2)})',
       );
     }
   }

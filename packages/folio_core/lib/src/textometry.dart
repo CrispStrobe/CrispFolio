@@ -358,6 +358,56 @@ bool _spanInScope(Span span, Set<int>? allowed) {
   return span.start < span.end;
 }
 
+/// Keeps only complete original query spans inside the selected token set.
+/// Preserve passage IDs and original offsets. Null scope means all supplied hits.
+List<Hit> hitsInTokenScope(List<Hit> hits, Set<int>? allowedTokens) {
+  if (allowedTokens == null) return hits;
+  final out = <Hit>[];
+  for (final hit in hits) {
+    final spans = hit.spans.where((span) => _spanInScope(span, allowedTokens)).toList();
+    if (spans.isNotEmpty) out.add((passage: hit.passage, spans: spans));
+  }
+  return out;
+}
+
+/// Unrounded JSON-compatible population and per-candidate counts for exact
+/// replay, shared by Reader exports and the CLI.
+Map<String, Object?> collocationContextJson(CollocationContextResult result) => {
+  'query_matches': result.queryMatches,
+  'excluded_node_tokens': result.excludedNodeTokens,
+  'eligible_tokens': result.eligibleTokens,
+  'context_tokens': result.contextTokens,
+  'background_tokens': result.eligibleTokens - result.contextTokens,
+  'rows': [
+    for (final row in result.rows)
+      {
+        'word': row.score.word,
+        'cooccurrence': row.score.cooccurrence,
+        'corpus_freq': row.score.corpusFreq,
+        'log_dice': row.score.logDice,
+        'mi': row.score.mi,
+        'mi3': row.score.mi3,
+        't_score': row.score.tScore,
+        'll': row.score.logLikelihood,
+        'contingency': row.table.toJson(),
+      },
+  ],
+};
+
+/// Unrounded dispersion with each part's eligible denominator and rate.
+Map<String, Object?> dispersionJson(DispersionResult result) => {
+  'matches': result.totalMatches,
+  'eligible_tokens': result.totalWords,
+  'parts': result.partsCount,
+  'parts_with_hits': result.partsWithHits,
+  'juilland_d': result.juillandD,
+  'gries_dp': result.griesDP,
+  'part_rows': [
+    for (final p in result.parts)
+      {'part': p.part, 'matches': p.matches, 'eligible_tokens': p.words, 'per10k': p.per10k},
+  ],
+};
+
 /// One collocate scored with multiple corpus-linguistics association measures.
 typedef CollocationScore = ({
   String word,
@@ -482,6 +532,51 @@ CollocationContextResult collocationContextAnalysis(
   bool? lemmas,
   List<String> excludeTerms = const [],
   Map<Pack, Set<int>>? tokenScope,
+}) => _collocationContextAnalysis(
+  packs,
+  (pack) => query.run(pack),
+  window: window,
+  sortBy: sortBy,
+  minFreq: minFreq,
+  limit: limit,
+  lemmas: lemmas,
+  excludeTerms: excludeTerms,
+  tokenScope: tokenScope,
+);
+
+/// The same opportunity model over an explicitly supplied set of search hits.
+/// Empty hit lists retain the pack's eligible background. No query is rerun.
+CollocationContextResult collocationContextFromHits(
+  Map<Pack, List<Hit>> hitsByPack, {
+  int window = 5,
+  AssociationMetric sortBy = AssociationMetric.logDice,
+  int minFreq = 2,
+  int limit = 40,
+  bool? lemmas,
+  List<String> excludeTerms = const [],
+  Map<Pack, Set<int>>? tokenScope,
+}) => _collocationContextAnalysis(
+  hitsByPack.keys.toList(),
+  (pack) => hitsByPack[pack]!,
+  window: window,
+  sortBy: sortBy,
+  minFreq: minFreq,
+  limit: limit,
+  lemmas: lemmas,
+  excludeTerms: excludeTerms,
+  tokenScope: tokenScope,
+);
+
+CollocationContextResult _collocationContextAnalysis(
+  List<Pack> packs,
+  List<Hit> Function(Pack) hitsForPack, {
+  required int window,
+  required AssociationMetric sortBy,
+  required int minFreq,
+  required int limit,
+  required bool? lemmas,
+  required List<String> excludeTerms,
+  required Map<Pack, Set<int>>? tokenScope,
 }) {
   if (window < 0 || minFreq < 1 || limit < 0) {
     throw ArgumentError('Invalid collocation window, frequency or limit');
@@ -507,15 +602,18 @@ CollocationContextResult collocationContextAnalysis(
     final shown = pack.layer(useLemmas && pack.hasLayer('lemma') ? 'lemma' : 'text')!;
     // Bit 0 marks all node positions; bit 1 marks the union of windows.
     final flags = Uint8List(pack.tokenCount);
-    for (final hit in query.run(pack)) {
+    for (final hit in hitsForPack(pack)) {
       for (final span in hit.spans) {
+        if (span.start < 0 || span.end <= span.start || span.end > pack.tokenCount) {
+          throw ArgumentError('Invalid collocation hit span');
+        }
         if (!_spanInScope(span, allowed)) continue;
         queryMatches++;
         for (var t = span.start; t < span.end; t++) {
           flags[t] |= 1;
         }
-        final left = math.max(pack.start(hit.passage), span.start - window);
-        final right = math.min(pack.end(hit.passage), span.end + window);
+        final left = math.max(pack.start(pack.passageOf(span.start)), span.start - window);
+        final right = math.min(pack.end(pack.passageOf(span.end - 1)), span.end + window);
         for (var t = span.start - 1; t >= left; t--) {
           if (allowed != null && !allowed.contains(t)) break;
           flags[t] |= 2;

@@ -70,6 +70,40 @@ void main() {
     expect(collocationContextAnalysis([pack], query, tokenScope: {}).eligibleTokens, 0);
   });
 
+  test('supplied hits are not replaced with a fresh query', () {
+    final hits = query.run(pack);
+    final full = collocationContextFromHits({pack: hits}, minFreq: 1, tokenScope: scope);
+    expect(
+      collocationContextJson(full),
+      collocationContextJson(collocationContextAnalysis([pack], query, minFreq: 1, tokenScope: scope)),
+    );
+    final selected = <Hit>[
+      (passage: hits.single.passage, spans: [hits.single.spans.first]),
+    ];
+    final subset = collocationContextFromHits({pack: selected}, minFreq: 1, tokenScope: scope);
+    expect(subset.queryMatches, 1);
+    expect(subset.excludedNodeTokens, 1);
+    expect(subset.eligibleTokens, 4);
+    expect(subset.contextTokens, 1);
+    expect(subset.rows.single.score.word, 'left');
+    expect(subset.rows.single.table.toJson(), {
+      'near_term': 1, 'near_other': 0, 'far_term': 0, 'far_other': 3,
+    });
+    final disp = dispersionJson(computeDispersion(pack, selected, allowedTokens: allowed));
+    expect(disp['matches'], 1);
+    expect(disp['eligible_tokens'], 5);
+    expect(disp['part_rows'], [
+      {'part': pack.partOf(hits.single.passage), 'matches': 1, 'eligible_tokens': 5, 'per10k': 2000.0},
+    ]);
+    final none = hitsInTokenScope(selected, {3, 4, 5});
+    expect(none, isEmpty);
+    final empty = collocationContextFromHits({pack: none}, minFreq: 1, tokenScope: scope);
+    expect(empty.queryMatches, 0);
+    expect(empty.contextTokens, 0);
+    expect(empty.eligibleTokens, 5);
+    expect(empty.rows, isEmpty);
+  });
+
   test('overlapping windows count repeated occurrences and shared positions once', () {
     final builder = PackBuilder(pack.info)..passage('1');
     for (final word in ['anchor', 'x', 'anchor', 'x', 'the', 'z', 'z', 'z', 'x', 'x', 'x']) {

@@ -60,8 +60,8 @@ existing `collocationsFor` default preserves legacy replay; use
 `collocationContextAnalysis` for the table or explicitly select
 `CollocationOpportunity.uniqueTokenContext`. The undirected lexical network
 retains its legacy convention (labeled as such); grammatical word-sketch
-relations are separate. Reader collocation tables use the new context
-ranking, but full Reader scope/export provenance remains a follow-up.
+relations are separate. Reader collocation tables use the new context ranking and the supplied search
+hits rather than executing the query again.
 
 ### Correspondence analysis
 
@@ -84,3 +84,27 @@ collocations. No automatic stopword exclusions are applied.
 
 No global lexical filtering is added to stylometry, trends or concordance,
 and no existing raw export columns are changed.
+
+### Reader supplied-hit statistics
+
+The Reader's part and TEI selectors intersect the original token positions.
+Collocations, dispersion and KWIC use only the supplied spans fully inside
+that intersection; KWIC can still display surrounding document context.
+An incomplete search result remains incomplete. The scope summary shows
+retained and supplied match counts and the selected token denominator.
+
+**Copy hit statistics JSON** returns `folio.reader-hit-textometry` version 1:
+the pack identity and SHA-256, engine version, query label, source match
+count, scope, metric, window, minimum count, candidate limit and exclusions,
+exact retained passages and half-open original offsets, the unrounded
+context population/contingencies and the dispersion population and part
+rows. This represents the actual supplied hit subset, not a reconstruction
+of it from the query string. Offsets and the pack digest must be checked
+together. The console command reproduces the scope and settings but runs a
+fresh query and may therefore return a larger hit population.
+
+The CLI supports `min_freq` (default 2); the Reader uses 1 and a limit of 25.
+CLI token-context and dispersion JSON use unrounded numeric statistics;
+only human-readable output rounds them. `dispersion.part_rows` includes
+each part's eligible-token denominator, match count and per-10k rate.
+Candidate exclusions remain explicit and do not alter the denominators.

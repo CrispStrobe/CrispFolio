@@ -12,6 +12,7 @@ import 'package:crispfolio/pages/reuse_page.dart';
 import 'package:crispfolio/pages/statistics_page.dart';
 import 'package:crispfolio/pages/word_sketch_page.dart';
 import 'package:crispfolio/parts/details.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
@@ -181,8 +182,10 @@ void main() {
         findsOneWidget,
       );
 
-      // Hit dispersion + collocation metric switcher.
-      final hits = Query.parse('verbum').run(pack);
+      // Supply only a subset of the search results, not every query hit.
+      final allHits = Query.parse('verbum').run(pack);
+      expect(allHits.length, 3);
+      final hits = [allHits.first, allHits.last];
       await _pumpPage(
         tester,
         shelf,
@@ -190,9 +193,54 @@ void main() {
       );
       expect(find.textContaining('Juilland D'), findsOneWidget);
       expect(find.textContaining('Gries DP'), findsOneWidget);
+      expect(find.textContaining('Scope: 2 of 2 supplied matches'), findsOneWidget);
+      final hitSelector = tester.widget<DropdownMenu<String?>>(
+        find.byKey(const ValueKey('hit-tei null')),
+      );
+      hitSelector.onSelected!('quote');
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Scope: 1 of 2 supplied matches'), findsOneWidget);
+      final allowed = SubcorpusSlice(pack, structureSelector: 'quote').tokens().toSet();
+      final selected = hitsInTokenScope(hits, allowed);
+      String? copied;
+      final messenger = tester.binding.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.setData') copied = (call.arguments as Map)['text'] as String;
+        return null;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(SystemChannels.platform, null));
+      final copy = tester.widget<TextButton>(find.widgetWithText(TextButton, 'Copy hit statistics JSON'));
+      copy.onPressed!();
+      await tester.pumpAndSettle();
+      final receipt = jsonDecode(copied!) as Map<String, dynamic>;
+      expect(receipt['source_match_count'], 2);
+      expect(receipt['scope'], {'part': null, 'structure': 'quote'});
+      expect(receipt['selected_hits'], [
+        {
+          'passage': selected.single.passage,
+          'spans': [
+            for (final span in selected.single.spans) {'start': span.start, 'end': span.end},
+          ],
+        },
+      ]);
+      expect(
+        receipt['collocation_context'],
+        collocationContextJson(collocationContextFromHits(
+          {pack: selected}, tokenScope: {pack: allowed}, minFreq: 1, limit: 25,
+        )),
+      );
+      expect(receipt['dispersion'], dispersionJson(computeDispersion(pack, selected, allowedTokens: allowed)));
       await tester.tap(find.text('Association metrics'));
       await tester.pumpAndSettle();
       expect(find.text('Collocation association metrics'), findsOneWidget);
+      final partSelector = tester.widget<DropdownMenu<String?>>(
+        find.byKey(const ValueKey('hit-part null')),
+      );
+      partSelector.onSelected!(pack.parts.last);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Scope: 0 of 2 supplied matches · 0 eligible tokens'), findsOneWidget);
+      expect(find.text('No candidates in the selected context.'), findsOneWidget);
+
       expect(tester.takeException(), isNull);
     },
   );

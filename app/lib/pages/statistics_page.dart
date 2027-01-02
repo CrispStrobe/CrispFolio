@@ -2,8 +2,10 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_tools/folio_tools.dart' show folioVersionLabel;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
@@ -60,8 +62,9 @@ class _StatisticsPageState extends State<StatisticsPage> {
   bool _isLexical(FeatureUnit unit) =>
       const {FeatureUnit.auto, FeatureUnit.word, FeatureUnit.lemma}.contains(unit);
   List<String> _termsFor(FeatureUnit unit) => _isLexical(unit) ? _lexicalTerms : const [];
-  late final _spread = spread(_pack, widget.hits!);
-  late final _dispersion = widget.hits == null ? null : computeDispersion(_pack, widget.hits!);
+  DispersionResult? _dispersion;
+  List<Hit> _effectiveHits = const [];
+  CollocationContextResult? _metricContext;
   late final _teiTags = StructureIndex.of(_pack).tags;
   String? _structureTag;
   String _teiGroupBy = 'text';
@@ -132,9 +135,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
   GrammarProfileResult? _grammarResult;
   bool _showKwic = false;
   KwicSortKey _kwicSort = KwicSortKey.right1;
-  late final KwicConcordanceResult? _kwicBase = widget.hits == null
-      ? null
-      : kwicFromHits(_pack, widget.hits!, sortBy: KwicSortKey.document, limit: 120);
+  KwicConcordanceResult? _kwicBase;
   bool _showWordCloud = false;
   bool _showVocabGrowth = false;
   VocabGrowthResult? _vocabGrowth;
@@ -213,22 +214,33 @@ class _StatisticsPageState extends State<StatisticsPage> {
       _teiCrossTab = null;
     }
     if (widget.hits case final hits?) {
-      _telling = _statistics.near(hits, excludeTerms: _lexicalTerms);
-      if (widget.query case final q? when q.trim().isNotEmpty) {
-        try {
-          _metricCollocs = collocationsFor(
-            [_pack],
-            Query.parse(q),
-            sortBy: _collocMetric,
-            opportunity: CollocationOpportunity.uniqueTokenContext,
-            minFreq: 1,
-            limit: 25,
-            excludeTerms: _lexicalTerms,
-          );
-        } catch (_) {
-          _metricCollocs = const [];
-        }
-      }
+      final allowed = _activeTokenScope();
+      _effectiveHits = hitsInTokenScope(hits, allowed);
+      _dispersion = computeDispersion(_pack, _effectiveHits, allowedTokens: allowed);
+      _kwicBase = kwicFromHits(
+        _pack, _effectiveHits, allowedTokens: allowed, sortBy: KwicSortKey.document, limit: 120,
+      );
+      final result = collocationContextFromHits(
+        {_pack: _effectiveHits},
+        sortBy: _collocMetric,
+        minFreq: 1,
+        limit: 25,
+        excludeTerms: _lexicalTerms,
+        tokenScope: allowed == null ? null : {_pack: allowed},
+      );
+      _metricContext = result;
+      _metricCollocs = [for (final row in result.rows) row.score];
+      _telling = [
+        for (final c in _metricCollocs)
+          (
+            word: c.word,
+            count: c.cooccurrence,
+            expected: result.eligibleTokens == 0
+                ? 0.0
+                : result.contextTokens * c.corpusFreq / result.eligibleTokens,
+            weight: c.logLikelihood,
+          ),
+      ];
       return;
     }
     final passages = _part == null ? null : _passagesOf(_part!);
@@ -238,18 +250,57 @@ class _StatisticsPageState extends State<StatisticsPage> {
     _frequent = _statistics.frequent(passages: passages, limit: 40, excludeTerms: _lexicalTerms);
   }
 
+  Set<int>? _activeTokenScope() => _part == null && _structureTag == null
+      ? null
+      : SubcorpusSlice(_pack, part: _part, structureSelector: _structureTag).tokens().toSet();
+
+  String get _metricOption => switch (_collocMetric) {
+    AssociationMetric.logDice => 'logdice',
+    AssociationMetric.mi => 'mi',
+    AssociationMetric.mi3 => 'mi3',
+    AssociationMetric.tScore => 'tscore',
+    AssociationMetric.logLikelihood => 'll',
+  };
+
+  Map<String, Object?> _hitStatisticsReceipt() => {
+    'schema': 'folio.reader-hit-textometry',
+    'version': 1,
+    'engine': folioVersionLabel,
+    'input': {
+      'id': _pack.info.id,
+      'language': _pack.info.language,
+      'sha256': sha256.convert(_pack.bytes).toString(),
+    },
+    'query': widget.query,
+    'hit_source': 'supplied-search-hits',
+    'source_match_count': widget.hits!.fold<int>(0, (n, h) => n + h.spans.length),
+    'scope': {'part': _part, 'structure': _structureTag},
+    'settings': {
+      'opportunity': 'token-context',
+      'window': 5,
+      'min_freq': 1,
+      'limit': 25,
+      'metric': _metricOption,
+      'exclude_terms': _lexicalTerms,
+    },
+    'selected_hits': [
+      for (final hit in _effectiveHits)
+        {
+          'passage': hit.passage,
+          'spans': [
+            for (final span in hit.spans) {'start': span.start, 'end': span.end},
+          ],
+        },
+    ],
+    'collocation_context': collocationContextJson(_metricContext!),
+    'dispersion': dispersionJson(_dispersion!),
+  };
+
   void _computeCa() {
     final scope = (_part, _structureTag);
     if (_ca != null && _caScope == scope) return;
-    final tokenScope = _part == null && _structureTag == null
-        ? null
-        : {
-            _pack: SubcorpusSlice(
-              _pack,
-              part: _part,
-              structureSelector: _structureTag,
-            ).tokens().toSet(),
-          };
+    final allowed = _activeTokenScope();
+    final tokenScope = allowed == null ? null : {_pack: allowed};
     final input = correspondenceInput([_pack], tokenScope: tokenScope, maxRows: 24);
     _ca = correspondenceAnalysis(input.table, dims: 2, maxColumns: 60);
     _caSourceRows = input.sourceRows;
@@ -774,10 +825,10 @@ class _StatisticsPageState extends State<StatisticsPage> {
     }
 
     final others = _othersFor(ShelfScope.of(context).items);
-    final matches = hits?.fold<int>(0, (n, h) => n + h.spans.length);
-    final maxRate = hits != null && _spread.isNotEmpty
-        ? _spread.map((p) => p.rate).reduce((a, b) => a > b ? a : b)
-        : 0.0;
+    final suppliedMatches = hits?.fold<int>(0, (n, h) => n + h.spans.length);
+    final dispersion = _dispersion;
+    final spreadRows = dispersion?.parts ?? const <({String part, int matches, int words, double per10k})>[];
+    final maxRate = spreadRows.fold<double>(0, (largest, p) => math.max(largest, p.per10k));
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.query ?? info.shownTitle, overflow: TextOverflow.ellipsis),
@@ -809,7 +860,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   ? 'matrix ${_pack.info.id} unit=${_matrixUnit.name} weighting=${_matrixWeighting.name} format=csv'
                   : (_showKeyness && _keynessRefId != null)
                   ? 'keyness ${_pack.info.id} reference=$_keynessRefId unit=${_keynessUnit.name} sort=${_keynessSort == KeynessSort.welchT ? 'welcht' : 'll'}'
-                  : 'textometry ${_pack.info.id}${widget.query != null ? ' query="${widget.query}"' : ''}';
+                  : 'textometry ${_pack.info.id}${widget.query != null ? ' query=${jsonEncode(widget.query)}' : ''}';
               final terms = _showMatrix
                   ? _termsFor(_matrixUnit)
                   : (_showKeyness && _keynessRefId != null)
@@ -822,6 +873,11 @@ class _StatisticsPageState extends State<StatisticsPage> {
                 if (_matrixByPart) cmd += ' by_part=yes';
                 if (_matrixMinDocs != 1) cmd += ' min_docs=$_matrixMinDocs';
                 if (_matrixMaxDocs != null) cmd += ' max_docs=$_matrixMaxDocs';
+              } else if (!_showKeyness || _keynessRefId == null) {
+                if (_part != null) cmd += ' part=${jsonEncode(_part)}';
+                if (_structureTag != null) cmd += ' structure=${jsonEncode(_structureTag)}';
+                if (widget.query != null) cmd += ' min_freq=1 limit=25 metric=$_metricOption window=5';
+                if (_showCa) cmd += ' ca=yes ca_max_rows=24 ca_max_columns=60';
               }
               unawaited(
                 Navigator.of(context).push(
@@ -893,27 +949,70 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               if (hits != null) ...[
-                _Words(
-                  tr('Words that often stand near'),
-                  tr('Up to five words away, more often than chance would have it.'),
-                  _telling,
-                  info: info,
-                  onTap: _search,
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    if (_parts.isNotEmpty)
+                      DropdownMenu<String?>(
+                        key: ValueKey('hit-part $_part'),
+                        label: const Text('Part'),
+                        initialSelection: _part,
+                        requestFocusOnTap: false,
+                        dropdownMenuEntries: [
+                          const DropdownMenuEntry(value: null, label: 'All parts'),
+                          for (final p in _parts) DropdownMenuEntry(value: p, label: _name(p)),
+                        ],
+                        onSelected: (value) => setState(() {
+                          _part = value;
+                          _count();
+                        }),
+                      ),
+                    if (_teiTags.isNotEmpty)
+                      DropdownMenu<String?>(
+                        key: ValueKey('hit-tei $_structureTag'),
+                        label: const Text('TEI tag'),
+                        initialSelection: _structureTag,
+                        requestFocusOnTap: false,
+                        dropdownMenuEntries: [
+                          const DropdownMenuEntry(value: null, label: 'All text'),
+                          for (final t in _teiTags) DropdownMenuEntry(value: t, label: '<$t>'),
+                        ],
+                        onSelected: (value) => setState(() {
+                          _structureTag = value;
+                          _count();
+                        }),
+                      ),
+                  ],
                 ),
-                if (_metricCollocs.isNotEmpty ||
-                    (_kwicBase != null && _kwicBase.totalHits > 0)) ...[
+                if (dispersion != null)
+                  Text(
+                    'Scope: ${dispersion.totalMatches} of $suppliedMatches supplied matches · ${dispersion.totalWords} eligible tokens',
+                    key: const ValueKey('hit-scope-summary'),
+                  ),
+                if (dispersion != null)
+                  Text('Juilland D ${dispersion.juillandD.toStringAsFixed(2)} · Gries DP ${dispersion.griesDP.toStringAsFixed(2)}'),
+                TextButton(
+                  onPressed: () {
+                    unawaited(Clipboard.setData(ClipboardData(text: const JsonEncoder.withIndent('  ').convert(_hitStatisticsReceipt()))));
+                    ShelfScope.of(context).notices.say('Copied hit statistics JSON');
+                  },
+                  child: const Text('Copy hit statistics JSON'),
+                ),
+                const Text('Uses supplied search hits. Console reruns the query; JSON preserves the exact selected offsets.'),
+                if (_metricContext != null || _kwicBase != null) ...[
                   const SizedBox(height: 16),
                   Wrap(
                     spacing: 8,
                     runSpacing: 6,
                     children: [
-                      if (_metricCollocs.isNotEmpty)
+                      if (_metricContext != null)
                         FilterChip(
                           label: const Text('Association metrics'),
                           selected: _showMetricCollocs,
                           onSelected: (v) => setState(() => _showMetricCollocs = v),
                         ),
-                      if (_kwicBase != null && _kwicBase.totalHits > 0)
+                      if (_kwicBase != null)
                         FilterChip(
                           label: const Text('KWIC & dispersion'),
                           selected: _showKwic,
@@ -923,9 +1022,10 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   ),
                   if (_showKwic && _kwicBase != null) ...[
                     const SizedBox(height: 12),
+                    const Text('KWIC displays surrounding document context, including text outside the selected scope.'),
                     _KwicDispersionCard(
                       pack: _pack,
-                      baseResult: _kwicBase,
+                      baseResult: _kwicBase!,
                       sortKey: _kwicSort,
                       onSortChanged: (k) => setState(() => _kwicSort = k),
                       onCopyCsv: (csv) {
@@ -938,11 +1038,11 @@ class _StatisticsPageState extends State<StatisticsPage> {
                       },
                     ),
                   ],
-                  if (_showMetricCollocs && _metricCollocs.isNotEmpty) ...[
+                  if (_showMetricCollocs && _metricContext != null) ...[
                     const SizedBox(height: 12),
                     _Heading(
                       'Collocation association metrics',
-                      'Unique lexical tokens near the query versus the rest of the text; signed G² is descriptive.',
+                      'Unique eligible lexical tokens near the supplied hits versus the remaining selected text; signed G² is descriptive.',
                     ),
                     Wrap(
                       spacing: 8,
@@ -960,7 +1060,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
                       ],
                     ),
                     const SizedBox(height: 8),
-                    for (final c in _metricCollocs.take(15))
+                    if (_metricCollocs.isEmpty) const Text('No candidates in the selected context.'),
+                    for (final c in _metricCollocs)
                       InkWell(
                         onTap: () => _search(c.word),
                         child: _Row(
@@ -974,27 +1075,35 @@ class _StatisticsPageState extends State<StatisticsPage> {
                       ),
                   ],
                 ],
-                if (_spread.length > 1 && _parts.isNotEmpty) ...[
+                if (!_showMetricCollocs)
+                  _Words(
+                    tr('Words that often stand near'),
+                    'Unique positions within five tokens; expected counts use the selected background.',
+                    _telling,
+                    info: info,
+                    onTap: _search,
+                  ),
+                if (dispersion != null) ...[
                   const SizedBox(height: 28),
                   _Heading(
                     tr('Where it is found'),
-                    '${tr('{0} times in all', [grouped(matches!)])}'
-                    '${_dispersion == null ? '' : ' · Juilland D ${_dispersion.juillandD.toStringAsFixed(2)} · Gries DP ${_dispersion.griesDP.toStringAsFixed(2)}'}',
+                    '${dispersion.totalMatches} matches · ${dispersion.totalWords} eligible tokens',
                   ),
-                  for (final p in _spread)
+                  if (spreadRows.length > 200) const Text('Showing the first 200 parts; JSON contains all parts.'),
+                  for (final p in spreadRows.take(200))
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         _Row(
                           Text(_name(p.part)),
                           p.matches,
-                          tr('{0} in 10,000 words', [decimal(p.rate.toStringAsFixed(1))]),
+                          tr('{0} in 10,000 words', [decimal(p.per10k.toStringAsFixed(1))]),
                         ),
                         if (maxRate > 0)
                           Padding(
                             padding: const EdgeInsets.only(bottom: 4),
                             child: LinearProgressIndicator(
-                              value: (p.rate / maxRate).clamp(0.0, 1.0),
+                              value: (p.per10k / maxRate).clamp(0.0, 1.0),
                               minHeight: 4,
                             ),
                           ),
