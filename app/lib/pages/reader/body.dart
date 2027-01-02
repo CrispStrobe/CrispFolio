@@ -1942,7 +1942,8 @@ class _ReaderState extends State<_Reader> {
             ),
           ],
           if (_info.references == 'bible' && _pack.passageCount > 0)
-            if (athanasiusLinks[_pack.refs[controller.current.value]] case final links?)
+            if (patristic_links.athanasiusLinksTable[_pack.refs[controller.current.value]]
+                case final links?)
               (
                 Icons.history_edu,
                 'Athanasius · NPNF II.4 (${links.length})',

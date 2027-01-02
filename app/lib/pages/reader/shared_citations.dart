@@ -14,8 +14,12 @@ Future<void> _showSharedCitations(
   final sourceRef = source.refs[passage];
   final labels = {for (final info in shelf.packs) info.id: info.shownTitle};
   const edition = 'church.npnf2-04';
+  if (!patristic_links.patristicLinksLoaded) {
+    await patristic_links.ensurePatristicLinksLoaded();
+  }
+  final patristic = patristic_links.athanasiusLinksTable[ref] ?? const <(String, String, String)>[];
   final previews = {
-    for (final (work, target, text) in athanasiusLinks[ref] ?? const <(String, String, String)>[])
+    for (final (work, target, text) in patristic)
       if (source.info.id != edition || sourceRef != target) target: (work, text),
   };
 
