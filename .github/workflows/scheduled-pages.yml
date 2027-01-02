@@ -13,6 +13,11 @@ on:
     branches: [main]
     paths:
       - 'tool/build_dataset_index.py'
+      - 'tool/bkv_readers.sha256'
+      - 'tool/hf_clearance.json'
+      - 'tool/arabic_vocalized_works.json'
+      - 'tool/arabico_latin_round3.json'
+      - 'tool/arabico_latin_round4_openiti.json'
       - '.github/workflows/scheduled-pages.yml'
   schedule:
     - cron: '0 */8 * * *'
@@ -87,7 +92,8 @@ jobs:
                 echo "gh-pages ($published) is already ahead of HEAD; skipping rebuild."
               elif ! git diff --quiet "$published^{commit}..HEAD" -- \
                 app packages pubspec.yaml pubspec.lock \
-                tool/build_web.sh tool/deploy_web.sh tool/web_release.py tool/web_startup.py tool/model_inventory.dart tool/build_dataset_index.py; then
+                tool/build_web.sh tool/deploy_web.sh tool/web_release.py tool/web_startup.py tool/model_inventory.dart tool/build_dataset_index.py \
+                tool/bkv_readers.sha256 tool/hf_clearance.json tool/arabic_vocalized_works.json tool/arabico_latin_round3.json tool/arabico_latin_round4_openiti.json; then
                 need_build="true"
                 echo "Web app sources changed since $published; rebuilding."
               else

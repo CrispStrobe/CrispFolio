@@ -24,7 +24,7 @@ REQUIRED = NLP_RUNTIME | UI_LANGUAGES | RECOVERY | {
     'worker_bootstrap.js', 'worker.js', 'worker.wasm', 'worker.mjs', 'worker.support.js',
     'model-inventory.json', 'version.json', 'sw.js', 'manifest.json',
     'assets/reader-index.tsv.gz', 'dataset-index/catalog.json', 'dataset-index/summary.json',
-    'dataset-index/index.html',
+    'dataset-index/index.html', 'dataset-index/work-gaps.json',
 }
 
 

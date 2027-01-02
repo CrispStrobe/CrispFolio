@@ -489,6 +489,42 @@ def verified_scan(v):
                     for k in ("author", "work", "source", "variant")))
 
 
+BKV_LICENCE = "BKV site statement (no formal licence); underlying edition public domain"
+
+
+@lru_cache(maxsize=1)
+def bkv_review():
+    # Fingerprints bind both the complete edition audit and the payload hash.
+    pins = (ROOT / "tool/bkv_readers.sha256").read_text(encoding="ascii").splitlines()
+    registry = json.loads((ROOT / "tool/hf_clearance.json").read_text(encoding="utf-8"))
+    held = {r["source"].get("page_url") for r in registry["items"]
+            if r.get("status") != "cleared" and r.get("source")}
+    return set(pins), held
+
+
+def bkv_fingerprint(v, source):
+    data = json.dumps([v, source], ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(data.encode("utf-8")).hexdigest()
+
+
+def verified_bkv(v, source):
+    rights = source.get("rights")
+    url = source.get("url") or ""
+    pins, held = bkv_review()
+    # GND 13579658X confirms the name and birth, but the cited record
+    # lacks the death date claimed in the dataset. Keep all editions held.
+    return (isinstance(rights, dict) and url not in held
+            and "Stiefenhofer" not in str(source.get("translator", ""))
+            and "https://d-nb.info/gnd/13579658X" not in rights.get("evidence", [])
+            and url.startswith("https://bkv.unifr.ch/works/")
+            and url in rights.get("evidence", [])
+            and "https://bkv.unifr.ch/about/copyrights" in rights.get("evidence", [])
+            and rights.get("license") == source.get("licence") == v.get("licence") == BKV_LICENCE
+            and rights.get("us_public_domain") is True and rights.get("eu_uk_public_domain") is True
+            and rights.get("basis") == source.get("credit") == v.get("credit")
+            and bkv_fingerprint(v, source) in pins)
+
+
 def generic_reader_hold(v, author_names, work_map, source_map, variants_by_path, reviewed):
     """Return the exact primary hold and parser/licence, shared by build and ledger."""
     path = v.get("path") or ""
@@ -504,6 +540,8 @@ def generic_reader_hold(v, author_names, work_map, source_map, variants_by_path,
     special = v.get("licence")
     if special == "CC-BY-SA-3.0-US" and legacy_tei_source_matches(v, source):
         licence = special
+    elif special == BKV_LICENCE and parser == "plain" and verified_bkv(v, source):
+        licence, parser = "LicenseRef-Public-Domain", "bkv"
     elif special == "Public domain (worldwide)" and verified_scan(v):
         licence = "LicenseRef-Public-Domain"
     if not licence:
@@ -645,6 +683,8 @@ def additional_reader_rows(authors, works, sources, variants, reader, revision, 
         cells = [rid, v["language"], max(1, round(v["bytes"] / 1000)), names[aid], w["title"],
                  edition, f'{path}|{revision}|{v["sha256"]}', licence, v["credit"],
                  "plain", "", "", v["source"], description, source.get("url") or v.get("source_url") or "", parser]
+        if parser == "bkv":
+            cells[8] = f"Bibliothek der Kirchenväter · {source['url']} · {v['credit']}"
         if parser == "vpl":
             cells[9], cells[11] = "bible", "eng"
         rows.append(("dataset-etext", "\t".join(re.sub(r"\s+", " ", str(c)).strip() for c in cells)))

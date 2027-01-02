@@ -1,11 +1,13 @@
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from build_dataset_index import (additional_reader_rows, catalogue_review, compact_catalog, dataset_parser,
                                  reader_gap_ledger, reader_rows, reviewed_openiti, work_gaps, legacy_latin_matches,
-                                 verified_scan, cleared_scans, PERSEUS_US)
+                                 verified_scan, cleared_scans, PERSEUS_US,
+                                 BKV_LICENCE, bkv_fingerprint, bkv_review)
 
 
 class DatasetIndexTest(unittest.TestCase):
@@ -88,6 +90,31 @@ class DatasetIndexTest(unittest.TestCase):
         self.assertFalse(rows(licence="CC-BY-SA-3.0"))
         self.assertFalse(rows(download_url=url.replace(rev, "main")))
         self.assertFalse(rows(rights={"basis": basis, "pass": False}))
+
+    def test_bkv_needs_both_audited_metadata_and_exact_pins(self):
+        pins, _ = bkv_review()
+        self.assertEqual(len(pins), 299)
+        url = "https://bkv.unifr.ch/works/example/versions/demo"
+        v = dict(id="a/b/demo/de-txt", author="a", work="b", source="demo",
+                 path="authors/a/works/b/demo/de-txt.txt", language="de", format="txt",
+                 licence=BKV_LICENCE, bytes=900, sha256="d"*64, credit="Source", quality="BKV")
+        source = dict(id="a/b/demo", url=url, licence=BKV_LICENCE, credit="Source",
+                      rights=dict(basis="Source", us_public_domain=True, eu_uk_public_domain=True,
+                                  license=BKV_LICENCE, evidence=[url, "https://bkv.unifr.ch/about/copyrights"]))
+
+        def rows(s=source, held=False, **changes):
+            receipt = ({bkv_fingerprint(v, s)}, {url} if held else set())
+            with patch("build_dataset_index.bkv_review", return_value=receipt):
+                return additional_reader_rows([dict(id="a", name="Anon")], [dict(id="a/b", title="Text")],
+                                              [s], [dict(v, **changes)], [], "e"*40, reviewed={})
+
+        row = rows()[0][1].split("\t")
+        self.assertEqual(row[15], "bkv")
+        self.assertIn(url, row[8])
+        self.assertFalse(rows(sha256="b"*64))
+        self.assertFalse(rows(held=True))
+        self.assertFalse(rows(dict(source, translator="Dionys Stiefenhofer")))
+        self.assertFalse(rows(dict(source, rights=dict(source["rights"], eu_uk_public_domain=False))))
 
     def test_exact_dispatcher_shards_and_path_mapping(self):
         with tempfile.TemporaryDirectory() as folder:

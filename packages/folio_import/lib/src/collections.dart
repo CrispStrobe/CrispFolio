@@ -1666,6 +1666,7 @@ final datasetEtextCollection = Collection(
       'gutenberg',
       'openiti',
       'vpl',
+      'bkv',
     }.contains(parser)) {
       throw const FormatException('Unsupported dataset e-text');
     }
@@ -1689,6 +1690,7 @@ final datasetEtextCollection = Collection(
       'sefaria' => importSefaria(source, info),
       'gutenberg' => importGutenberg(source, info),
       'openiti' => importOpenIti(source, info),
+      'bkv' => importBkv(source, info),
       'vpl' => _vanDyckBook(source, path, info),
       _ => importOcr(source, info),
     };

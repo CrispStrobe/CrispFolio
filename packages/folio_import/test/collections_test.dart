@@ -123,6 +123,7 @@ void main() {
   test('dataset tickets reuse source-specific historical text importers', () async {
     const revision = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
     for (final (parser, name, text) in [
+      ('bkv', 'de-txt.txt', 'Source: Bibliothek der Kirchenväter\nI. Kapitel\nEin Text.'),
       (
         'tei-cited',
         'en-a12345.xml',
@@ -165,6 +166,9 @@ void main() {
       final entry = entryOf('dataset-etext\t${cells.join('\t')}');
       final imported = await entry.build(Files({path: bytes}).call);
       expect(imported.pack.tokenCount, greaterThan(0), reason: parser);
+      if (parser == 'bkv') {
+        expect(imported.pack.passageText(0), 'I. Kapitel');
+      }
       if (parser == 'openiti') {
         expect(entry.info().licence.availableInCorpus(forStore: true), isFalse);
         expect(entry.info().licence.availableInCorpus(forStore: false), isTrue);
