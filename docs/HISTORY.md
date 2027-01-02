@@ -2,6 +2,14 @@
 
 Completed plan items and lanes, newest first.
 
+## 2027-01-02 · Column numbers of the Patrologia Graeca
+
+- **Works of the Patrologia Graeca that were off by one column (2027-01-02).** The Latin beside them shows it: where the numbers are right, the words that a Greek column
+  is linked with stand in the Latin column next to it, else one further on or back, without exceptions over whole works. Measured for 1,878 works in 98 volumes; about 1,800 need nothing.
+  46 works have new numbers, each group compared with the scanned pages: those of volume 50 from column 628 on (so that *In Julianum* is 665–676, as it is cited), homilies 2–18 on
+  Hebrews in volume 63, all of volume 111 and the first half of the Menologium of Basil II in volume 117. In the last two, half of the columns had no Latin at all; of their words, 44 and
+  50 in 100 are now linked, before 29 and 33. In volumes 37 and 38 the Latin of both columns is printed in one, so they only seemed to be wrong.
+
 ## 2027-01-02 · Archived Roadmap Milestones & Receipts
 
 ### Codex Archives completed pilots & benchmarks (CA-01–03, CA-08)
