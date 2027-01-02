@@ -871,4 +871,11 @@ const germanTitles = {
       'Steingass Englisch-Arabisches Wörterbuch · 1882 (Spalten-OCR, ungeprüft)',
   'London 1882 (484 pp., en→ar) · IA Public Domain eng+ara column OCR, 10,983 candidate entries':
       'London 1882 (484 S., en→ar) · IA Gemeinfrei eng+ara Spalten-OCR, 10.983 Kandidateneinträge',
+  'Alexandre Dictionnaire grec–français · 1861 (3-column OCR, needs review)':
+      'Alexandre Griechisch-Französisches Wörterbuch · 1861 (3-Spalten-OCR, ungeprüft)',
+  'Paris 1861 (11th ed., 1,662 pp., grc→fr) · IA PDM 1.0 grc+fra 3-column OCR, 74,295 candidate entries': 'Paris 1861 (11. Aufl., 1.662 S., grc→fr) · IA PDM 1.0 grc+fra 3-Spalten-OCR, 74.295 Kandidateneinträge',
+  'Quicherat & Daveluy Dictionnaire Latin–Français · 1892 (OCR, needs review)':
+      'Quicherat & Daveluy Lateinisch-Französisches Wörterbuch · 1892 (OCR, ungeprüft)',
+  'Paris 1892 (1,562 pp., la→fr) · IA PDM 1.0 OCR, 39,864 candidate entries':
+      'Paris 1892 (1.562 S., la→fr) · IA PDM 1.0 OCR, 39.864 Kandidateneinträge',
 };

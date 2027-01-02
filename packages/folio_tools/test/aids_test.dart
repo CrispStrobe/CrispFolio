@@ -73,6 +73,7 @@ void main() {
       'georges-1843',
       'doederlein-synonymes',
       'doederlein-synonymes-fr',
+      'quicherat-1892-ocr',
       'latin-wordnet',
       'camena-gesner-1749',
       'camena-nolte-1744',
@@ -108,6 +109,7 @@ void main() {
       'georges-1843',
       'doederlein-synonymes',
       'doederlein-synonymes-fr',
+      'quicherat-1892-ocr',
       'latin-wordnet',
       'camena-gesner-1749',
       'camena-nolte-1744',
@@ -182,7 +184,12 @@ void main() {
     expect(ids(_info('grc'), AidKind.dictionary, ['fr', 'en']).first, 'ubs-greek-fr');
     expect(
       ids(_info('grc'), AidKind.dictionary),
-      containsAll(['strongs-greek', 'pape-1864-ocr', 'bretschneider-1840-ocr']),
+      containsAll([
+        'strongs-greek',
+        'pape-1864-ocr',
+        'bretschneider-1840-ocr',
+        'alexandre-1861-ocr',
+      ]),
     );
     expect(ids(_info('grc'), AidKind.dictionary), isNot(contains('ubs-greek-fr')));
     // The Bible needs fewer words than Homer.

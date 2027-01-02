@@ -671,6 +671,35 @@ const List<HistoricalDictionaryEdition> historicalDictionaryRegister = [
     aliases: ['Bretschneider', 'Bretschneider 1840'],
   ),
   HistoricalDictionaryEdition(
+    id: 'alexandre-1861-ocr',
+    title: 'Dictionnaire grec-français',
+    author: 'Charles Alexandre',
+    edition: '11th ed., Paris: L. Hachette, 1861 (IA PDM 1.0 3-column OCR)',
+    publicationYear: '1861',
+    sourceLanguage: 'grc',
+    targetLanguage: 'fr',
+    licence: 'LicenseRef-Public-Domain',
+    attribution:
+        'Charles Alexandre (1861), Internet Archive Public Domain Mark 1.0 scan/column OCR',
+    sourceUrl:
+        'https://archive.org/details/alexandre-dictionnaire-grec-francais-1861-11th-edition-ucla',
+    aliases: ['Alexandre', 'Alexandre 1861'],
+  ),
+  HistoricalDictionaryEdition(
+    id: 'quicherat-1892-ocr',
+    title: 'Dictionnaire Latin-Français',
+    author: 'Louis Quicherat & Adolphe Daveluy',
+    edition: 'Nouvelle éd., Paris: Hachette, 1892 (IA PDM 1.0 OCR)',
+    publicationYear: '1892',
+    sourceLanguage: 'la',
+    targetLanguage: 'fr',
+    licence: 'LicenseRef-Public-Domain',
+    attribution:
+        'Louis Quicherat & Adolphe Daveluy (1892), Internet Archive Public Domain Mark 1.0 OCR',
+    sourceUrl: 'https://archive.org/details/quicherat-daveluy-dictionnaire-latin-francais-1892',
+    aliases: ['Quicherat', 'Quicherat-Daveluy', 'Quicherat 1892'],
+  ),
+  HistoricalDictionaryEdition(
     id: 'payne-smith-syc',
     title: 'A Compendious Syriac Dictionary',
     author: 'Robert Payne Smith & Jessie Payne Margoliouth',

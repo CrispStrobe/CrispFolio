@@ -77,6 +77,8 @@ void main() {
     expect(lookupHistoricalDictionary('steingass-1882-en-ar-ocr')?.targetLanguage, 'ar');
     expect(lookupHistoricalDictionary('radak-shorashim')?.sourceLanguage, 'he');
     expect(lookupHistoricalDictionary('sefer-hearukh')?.sourceLanguage, 'he');
+    expect(lookupHistoricalDictionary('alexandre-1861-ocr')?.targetLanguage, 'fr');
+    expect(lookupHistoricalDictionary('quicherat-1892-ocr')?.targetLanguage, 'fr');
   });
 
   test(

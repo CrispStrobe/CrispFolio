@@ -81,6 +81,8 @@ const _multiscriptOcrBatch6Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/50ff616b0c91e101363d9662202386a406247ed6/packs';
 const _multiscriptOcrBatch7Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/296aef0dde2e4bafd563ae276ed99440327b605d/packs';
+const _multiscriptOcrBatch8Packs =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/52fb50be52ff218838f5a8920ae387a0c79dcdf1/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -2762,4 +2764,61 @@ final _steingass1882EnArOcr = CatalogueEntry.made(
   ),
   madeAt: _multiscriptOcrBatch7Packs,
   madeSha256: 'ff2836ee0365dcbd4d5efd09fb52da00b27cbcd3669c1bf65d6fceb0776c9e43',
+);
+
+final _alexandre1861Ocr = CatalogueEntry.made(
+  43.9,
+  () => PackInfo(
+    id: 'alexandre-1861-ocr',
+    title: 'Alexandre Dictionnaire grec–français · 1861 (3-column OCR, needs review)',
+    author: 'Charles Alexandre',
+    edition:
+        'Paris 1861 (11th ed., 1,662 pp., grc→fr) · IA PDM 1.0 grc+fra 3-column OCR, 74,295 candidate entries',
+    language: 'grc',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Charles Alexandre, Dictionnaire grec-français composé sur un nouveau plan (11th ed., '
+        'Paris: L. Hachette, 1861; 1,662 pp.). Internet Archive item bub_gb_X7v7gT-l4dAC '
+        '(Public Domain Mark 1.0). 3-column Tesseract grc+fra OCR candidate TEI extraction by '
+        'CrispFolio, marked needs_review.',
+    source: 'https://archive.org/details/bub_gb_X7v7gT-l4dAC',
+    revision:
+        'Paris 1861 11th ed 1662-pp IA PDM 1.0 3-col OCR TEI SHA-256 43fd42f2ba8c6c49fff9849aacde37ce6bcd72416467b0ffd1364ad197d05b85',
+    references: 'lexicon',
+    notes: const [
+      'Tier A PDM 1.0 complete Ancient Greek -> French classical lexicon (11th ed., 1,662/1,662 pages) recovered via sharded 3-column Tesseract grc+fra OCR (2,424,235 polytonic Greek + 5,079,589 French/Latin chars across 349,505 lines).',
+      '74,295 candidate entries with 109,051 segmented French senses (19,788 multi-sense articles, 46,167 with POS); compound-break hyphens are indexed alongside unhyphenated Greek lemmas.',
+      'Every entry is marked needs_review and retains exact PDF page, column, and line provenance; raw page OCR JSONL, TEI XML, candidate JSONL, and provenance metadata are mirrored under lexicons/a/alexandre-1861-ocr/.',
+    ],
+  ),
+  madeAt: _multiscriptOcrBatch8Packs,
+  madeSha256: 'ed5803836af3c50b2e4db07850305cc7356099ea6dba1dce4927819658e49c3d',
+);
+
+final _quicherat1892Ocr = CatalogueEntry.made(
+  31.6,
+  () => PackInfo(
+    id: 'quicherat-1892-ocr',
+    title: 'Quicherat & Daveluy Dictionnaire Latin–Français · 1892 (OCR, needs review)',
+    author: 'Louis Quicherat; Adolphe Daveluy',
+    edition: 'Paris 1892 (1,562 pp., la→fr) · IA PDM 1.0 OCR, 39,864 candidate entries',
+    language: 'la',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Louis Quicherat & Adolphe Daveluy, Dictionnaire Latin-Français (nouvelle éd. rev. '
+        'par Émile Chatelain, Paris: Hachette, 1892; 1,562 pp.). Internet Archive item '
+        'dictionnairelati00quic (Public Domain Mark 1.0). Structured TEI extraction from IA '
+        'DjVu OCR by CrispFolio, marked needs_review.',
+    source: 'https://archive.org/details/dictionnairelati00quic',
+    revision:
+        'Paris 1892 1562-pp IA PDM 1.0 DjVu OCR TEI SHA-256 31a8d351049fa667808bfb7953d2fe6b8d91539436e9eb0ed004a6796e3b2b6f',
+    references: 'lexicon',
+    notes: const [
+      'Tier A PDM 1.0 complete Classical Latin -> French dictionary (Paris 1892, 1,562 pages) extracted into structured TEI Lex-0 from Internet Archive DjVu OCR (12.2 MB, SHA-256 f205875e31b836ee4bdeee0ced9c7dd39505a90b4e72f2051be3122154ddd8cf).',
+      '39,864 candidate entries with 88,045 segmented French senses (19,795 multi-sense articles, 33,784 with POS); orthographic variants and æ/œ ligatures are indexed as searchable forms.',
+      'Every entry is marked needs_review and retains exact source line provenance; TEI XML, candidate JSONL, and provenance metadata are mirrored under lexicons/a/quicherat-1892-ocr/.',
+    ],
+  ),
+  madeAt: _multiscriptOcrBatch8Packs,
+  madeSha256: '96a3141cdb3e645224cf9bef584b59eb79030cdb0f2c075b083547cf6a0cd003',
 );

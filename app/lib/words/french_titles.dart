@@ -876,4 +876,11 @@ const frenchTitles = {
   'Steingass English–Arabic Dictionary · 1882 (column OCR, needs review)':
       'Dictionnaire anglais-arabe de Steingass · 1882 (OCR en colonnes, à réviser)',
   'London 1882 (484 pp., en→ar) · IA Public Domain eng+ara column OCR, 10,983 candidate entries': 'Londres 1882 (484 p., en→ar) · IA domaine public OCR eng+ara en colonnes, 10 983 entrées candidates',
+  'Alexandre Dictionnaire grec–français · 1861 (3-column OCR, needs review)':
+      'Dictionnaire grec-français d’Alexandre · 1861 (OCR 3 colonnes, à réviser)',
+  'Paris 1861 (11th ed., 1,662 pp., grc→fr) · IA PDM 1.0 grc+fra 3-column OCR, 74,295 candidate entries': 'Paris 1861 (11e éd., 1 662 p., grc→fr) · IA PDM 1.0 OCR grc+fra 3 colonnes, 74 295 entrées candidates',
+  'Quicherat & Daveluy Dictionnaire Latin–Français · 1892 (OCR, needs review)':
+      'Dictionnaire latin-français de Quicherat et Daveluy · 1892 (OCR, à réviser)',
+  'Paris 1892 (1,562 pp., la→fr) · IA PDM 1.0 OCR, 39,864 candidate entries':
+      'Paris 1892 (1 562 p., la→fr) · IA PDM 1.0 OCR, 39 864 entrées candidates',
 };

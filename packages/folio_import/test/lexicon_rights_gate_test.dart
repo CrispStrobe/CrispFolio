@@ -193,6 +193,8 @@ void main() {
       'georges-1843',
       'radak-shorashim',
       'sefer-hearukh',
+      'alexandre-1861-ocr',
+      'quicherat-1892-ocr',
     ]) {
       final info = byId[tierAId];
       expect(info, isNotNull, reason: 'Expected Tier A lexicon "$tierAId" in catalogue.');

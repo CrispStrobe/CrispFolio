@@ -1018,6 +1018,23 @@
           "sha256": "ff2836ee0365dcbd4d5efd09fb52da00b27cbcd3669c1bf65d6fceb0776c9e43"
         }
       ]
+    },
+    {
+      "revision": "52fb50be52ff218838f5a8920ae387a0c79dcdf1",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53299447197",
+      "note": "Column-OCR Batch 8 Tier A lexica: Alexandre 1861 grc->fr (74,295 articles / 109,051 French senses) and Quicherat & Daveluy 1892 la->fr (39,864 articles / 88,045 French senses).",
+      "files": [
+        {
+          "path": "packs/alexandre-1861-ocr.folio.gz",
+          "bytes": 43924772,
+          "sha256": "ed5803836af3c50b2e4db07850305cc7356099ea6dba1dce4927819658e49c3d"
+        },
+        {
+          "path": "packs/quicherat-1892-ocr.folio.gz",
+          "bytes": 31566246,
+          "sha256": "96a3141cdb3e645224cf9bef584b59eb79030cdb0f2c075b083547cf6a0cd003"
+        }
+      ]
     }
   ]
 }
