@@ -9,8 +9,6 @@ class LexiconPage extends StatelessWidget {
   const LexiconPage({super.key});
 
   @override
-  Widget build(BuildContext context) => DeferredPage(
-    load: lexicon_page.loadLibrary,
-    builder: (_) => const lexicon_page.LexiconPage(),
-  );
+  Widget build(BuildContext context) =>
+      DeferredPage(load: lexicon_page.loadLibrary, builder: (_) => lexicon_page.LexiconPage());
 }

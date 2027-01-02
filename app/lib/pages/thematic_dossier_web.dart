@@ -10,6 +10,6 @@ class ThematicDossierPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DeferredPage(
     load: thematic_dossier_page.loadLibrary,
-    builder: (_) => const thematic_dossier_page.ThematicDossierPage(),
+    builder: (_) => thematic_dossier_page.ThematicDossierPage(),
   );
 }

@@ -10,6 +10,6 @@ class QuranHomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DeferredPage(
     load: quran_home_page.loadLibrary,
-    builder: (_) => const quran_home_page.QuranHomePage(),
+    builder: (_) => quran_home_page.QuranHomePage(),
   );
 }

@@ -9,8 +9,6 @@ class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
   @override
-  Widget build(BuildContext context) => DeferredPage(
-    load: settings_page.loadLibrary,
-    builder: (_) => const settings_page.SettingsPage(),
-  );
+  Widget build(BuildContext context) =>
+      DeferredPage(load: settings_page.loadLibrary, builder: (_) => settings_page.SettingsPage());
 }
