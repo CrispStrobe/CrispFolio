@@ -1,7 +1,14 @@
 {
-  "revision": "80d8149533eed21cb5df6b82c841f7e6463dfb17",
-  "readerCommit": "822b59c1f8bd24bff30b2c068a91b2520ef073ca",
+  "revision": "2471cc7736d8b344288e6a6c1abf326a580ccca5",
+  "readerCommit": "30ede58fd770e9a219512369ea197d0e46adc751",
   "works": [
+    {
+      "id": "a-c-thompson/memorial-of-mrs-lucy-gilpatrick-marsh-delivered-june-22-1868",
+      "author": "A. C. Thompson",
+      "title": "Memorial of Mrs. Lucy Gilpatrick Marsh delivered June 22, 1868.",
+      "status": "no-variants",
+      "variants": []
+    },
     {
       "id": "a-cura-di-armando-carlini/as-yet-unedited-ddd-entry-aristotle-1913",
       "author": "A CURA DI ARMANDO CARLINI",
@@ -25,32 +32,6 @@
           "id": "abdalbaqi-al-zurqani/nataj-al-fikr/ia-mscodex1915/ar-facsimile",
           "path": "authors/abdalbaqi-al-zurqani/works/nataj-al-fikr/ia-mscodex1915/ar-facsimile.pdf",
           "status": "facsimile-needs-text"
-        }
-      ]
-    },
-    {
-      "id": "abu-ubayd/gharib-al-hadith",
-      "author": "Abū ʿUbayd al-Qāsim b. Sallām",
-      "title": "Ġarīb al-ḥadīṯ",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "abu-ubayd/gharib-al-hadith/eiw-openiti-3d3ddc5fdfd3/ar-original",
-          "path": "authors/abu-ubayd/works/gharib-al-hadith/eiw-openiti-3d3ddc5fdfd3/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "abu-ubayd/kitab-al-amthal-abu-ubayd",
-      "author": "Abū ʿUbayd al-Qāsim b. Sallām",
-      "title": "Kitāb al-amṯāl",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "abu-ubayd/kitab-al-amthal-abu-ubayd/eiw-openiti-f413feb4750a/ar-original",
-          "path": "authors/abu-ubayd/works/kitab-al-amthal-abu-ubayd/eiw-openiti-f413feb4750a/original.txt",
-          "status": "rights-not-admitted"
         }
       ]
     },
@@ -81,877 +62,6 @@
       ]
     },
     {
-      "id": "al-hadi-yahya/al-manzila-bayn-al-manzilatayn",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Kitāb al-Manzila bayna al-manzilatayn",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/al-manzila-bayn-al-manzilatayn/eiw-openiti-711855368bb3/ar-original",
-          "path": "authors/al-hadi-yahya/works/al-manzila-bayn-al-manzilatayn/eiw-openiti-711855368bb3/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/al-mustarshid-fi-al-tawhid",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Kitāb al-Mustaršid fī l-tawḥīd",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/al-mustarshid-fi-al-tawhid/eiw-openiti-cc963c2decf8/ar-original",
-          "path": "authors/al-hadi-yahya/works/al-mustarshid-fi-al-tawhid/eiw-openiti-cc963c2decf8/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/answer-to-a-man-of-qum",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Ǧawāb Masʾala li-raǧul min ahl Qumm",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/answer-to-a-man-of-qum/eiw-openiti-b5740e8b5397/ar-original",
-          "path": "authors/al-hadi-yahya/works/answer-to-a-man-of-qum/eiw-openiti-b5740e8b5397/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/answer-to-al-nibai",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Ǧawāb masʾala min masāʾil al-Nibāʿī",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/answer-to-al-nibai/eiw-openiti-40ef57c0b53a/ar-original",
-          "path": "authors/al-hadi-yahya/works/answer-to-al-nibai/eiw-openiti-40ef57c0b53a/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/answers-to-abu-al-qasim-al-razi",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Ǧawāb Masāʾil Abī al-Qāsim al-Rāzī",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/answers-to-abu-al-qasim-al-razi/eiw-openiti-ffc139c9c011/ar-original",
-          "path": "authors/al-hadi-yahya/works/answers-to-abu-al-qasim-al-razi/eiw-openiti-ffc139c9c011/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/answers-to-al-husayn-al-tabari",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Ǧawāb Masāʾil al-Ḥusayn b. ʿAbd Allāh al-Ṭabarī",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/answers-to-al-husayn-al-tabari/eiw-openiti-2a04557ea62c/ar-original",
-          "path": "authors/al-hadi-yahya/works/answers-to-al-husayn-al-tabari/eiw-openiti-2a04557ea62c/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/answers-to-the-questions-of-al-murtada",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Ǧawāb Masāʾil li-ibnihi al-Murtaḍā",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/answers-to-the-questions-of-al-murtada/eiw-openiti-6d4b06675560/ar-original",
-          "path": "authors/al-hadi-yahya/works/answers-to-the-questions-of-al-murtada/eiw-openiti-6d4b06675560/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/dawa-to-ahmad-ibn-yahya-ibn-zayd",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Kitāb Daʿwa wajaha bihā ilā Aḥmad b. Yaḥyā b. Zayd",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/dawa-to-ahmad-ibn-yahya-ibn-zayd/eiw-openiti-0f647808871d/ar-original",
-          "path": "authors/al-hadi-yahya/works/dawa-to-ahmad-ibn-yahya-ibn-zayd/eiw-openiti-0f647808871d/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/extracts-from-siyasat-al-nafs-al-hadi",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Muntazaʿ min siyāsat al-nafs (extracts)",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/extracts-from-siyasat-al-nafs-al-hadi/eiw-openiti-3b66c9f164cd/ar-original",
-          "path": "authors/al-hadi-yahya/works/extracts-from-siyasat-al-nafs-al-hadi/eiw-openiti-3b66c9f164cd/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/first-refutation-of-the-predestinarians",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Kitāb al-Radd ʿalā al-mujbira al-qadariyya al-awwal",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/first-refutation-of-the-predestinarians/eiw-openiti-78b4ba1fc2f9/ar-original",
-          "path": "authors/al-hadi-yahya/works/first-refutation-of-the-predestinarians/eiw-openiti-78b4ba1fc2f9/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/ithbat-al-nubuwwa",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Iṯbāt al-nubuwwa (chapter)",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/ithbat-al-nubuwwa/eiw-openiti-da5987f2abcd/ar-original",
-          "path": "authors/al-hadi-yahya/works/ithbat-al-nubuwwa/eiw-openiti-da5987f2abcd/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/kitab-al-adl-wa-l-tawhid",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Kitāb al-ʿadl wa-l-tawḥīd",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/kitab-al-adl-wa-l-tawhid/eiw-openiti-a2d999c505f9/ar-original",
-          "path": "authors/al-hadi-yahya/works/kitab-al-adl-wa-l-tawhid/eiw-openiti-a2d999c505f9/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/kitab-al-diyana",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Kitāb al-Diyāna",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/kitab-al-diyana/eiw-openiti-1265d2eb258b/ar-original",
-          "path": "authors/al-hadi-yahya/works/kitab-al-diyana/eiw-openiti-1265d2eb258b/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/kitab-al-jumla",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Kitāb al-Ǧumla",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/kitab-al-jumla/eiw-openiti-338d6e72982e/ar-original",
-          "path": "authors/al-hadi-yahya/works/kitab-al-jumla/eiw-openiti-338d6e72982e/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/kitab-al-khashya",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Kitāb al-Ḫašya",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/kitab-al-khashya/eiw-openiti-bcc3acd60751/ar-original",
-          "path": "authors/al-hadi-yahya/works/kitab-al-khashya/eiw-openiti-bcc3acd60751/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/kitab-al-qiyas",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Kitāb al-Qiyās",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/kitab-al-qiyas/eiw-openiti-9c463efc799e/ar-original",
-          "path": "authors/al-hadi-yahya/works/kitab-al-qiyas/eiw-openiti-9c463efc799e/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/kitab-usul-al-din",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Kitāb uṣūl al-dīn",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/kitab-usul-al-din/eiw-openiti-d1a562141bab/ar-original",
-          "path": "authors/al-hadi-yahya/works/kitab-usul-al-din/eiw-openiti-d1a562141bab/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/masala-on-slaughtered-animals",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Masʾala fī al-ḏabāʾiḥ",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/masala-on-slaughtered-animals/eiw-openiti-247f35eeccba/ar-original",
-          "path": "authors/al-hadi-yahya/works/masala-on-slaughtered-animals/eiw-openiti-247f35eeccba/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/masala-on-the-imamate",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Masʾala fī al-imāma",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/masala-on-the-imamate/eiw-openiti-c1f5cb47b50d/ar-original",
-          "path": "authors/al-hadi-yahya/works/masala-on-the-imamate/eiw-openiti-c1f5cb47b50d/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/on-gods-knowledge-power-and-will",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Masʾala fī al-ʿilm wa-al-qudra wa-al-irāda wa-al-mašīʾa",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/on-gods-knowledge-power-and-will/eiw-openiti-c7ce7831e0a3/ar-original",
-          "path": "authors/al-hadi-yahya/works/on-gods-knowledge-power-and-will/eiw-openiti-c7ce7831e0a3/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/on-prophethood-and-the-imamate",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Ǧawāb masʾala al-nubuwwa wa-al-imāma",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/on-prophethood-and-the-imamate/eiw-openiti-95d91053f61d/ar-original",
-          "path": "authors/al-hadi-yahya/works/on-prophethood-and-the-imamate/eiw-openiti-95d91053f61d/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/on-the-faults-of-the-prophets",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Ḏikr ḫaṭāyā al-anbiyāʾ",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/on-the-faults-of-the-prophets/eiw-openiti-343c4974e288/ar-original",
-          "path": "authors/al-hadi-yahya/works/on-the-faults-of-the-prophets/eiw-openiti-343c4974e288/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/on-the-throne-and-the-footstool-al-hadi",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Tafsīr al-ʿarš wa-al-kursī",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/on-the-throne-and-the-footstool-al-hadi/eiw-openiti-17b5be56c666/ar-original",
-          "path": "authors/al-hadi-yahya/works/on-the-throne-and-the-footstool-al-hadi/eiw-openiti-17b5be56c666/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/questions-of-abu-al-qasim-muhammad",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Masʾala li-Abī al-Qāsim Muḥammad b. Yaḥyā",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/questions-of-abu-al-qasim-muhammad/eiw-openiti-7bb80351419f/ar-original",
-          "path": "authors/al-hadi-yahya/works/questions-of-abu-al-qasim-muhammad/eiw-openiti-7bb80351419f/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/questions-of-ali-al-alawi",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Min masāʾil ʿAlī b. Muḥammad al-ʿAlawī (selection)",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/questions-of-ali-al-alawi/eiw-openiti-435d9a508cc9/ar-original",
-          "path": "authors/al-hadi-yahya/works/questions-of-ali-al-alawi/eiw-openiti-435d9a508cc9/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/questions-of-muhammad-ibn-ubayd-allah",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Min masāʾil Muḥammad b. ʿUbayd Allāh (selection)",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/questions-of-muhammad-ibn-ubayd-allah/eiw-openiti-83bc3e910b93/ar-original",
-          "path": "authors/al-hadi-yahya/works/questions-of-muhammad-ibn-ubayd-allah/eiw-openiti-83bc3e910b93/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/refutation-of-al-hasan-ibn-muhammad-ibn-al-hanafiyya",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Kitāb al-Radd wa-al-iḥtiǧāǧ ʿalā al-Ḥasan b. Muḥammad b. al-Ḥanafiyya",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/refutation-of-al-hasan-ibn-muhammad-ibn-al-hanafiyya/eiw-openiti-a4ee866cefa7/ar-original",
-          "path": "authors/al-hadi-yahya/works/refutation-of-al-hasan-ibn-muhammad-ibn-al-hanafiyya/eiw-openiti-a4ee866cefa7/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/refutation-of-sulayman-ibn-jarir",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Kitāb al-Radd ʿalā Sulaymān b. Jarīr",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/refutation-of-sulayman-ibn-jarir/eiw-openiti-1f32cba2b20c/ar-original",
-          "path": "authors/al-hadi-yahya/works/refutation-of-sulayman-ibn-jarir/eiw-openiti-1f32cba2b20c/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/reply-to-the-people-of-sanaa",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Ǧawāb li-ahl Ṣanʿāʾ ʿalā kitāb katabūhu ilayhi ʿinda qudūmihi al-balad",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/reply-to-the-people-of-sanaa/eiw-openiti-527ed98f1270/ar-original",
-          "path": "authors/al-hadi-yahya/works/reply-to-the-people-of-sanaa/eiw-openiti-527ed98f1270/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/second-refutation-of-the-predestinarians",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Kitāb al-Radd ʿalā al-mujbira al-qadariyya al-ṯānī",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/second-refutation-of-the-predestinarians/eiw-openiti-1c8dcabe8afe/ar-original",
-          "path": "authors/al-hadi-yahya/works/second-refutation-of-the-predestinarians/eiw-openiti-1c8dcabe8afe/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/tafsir-al-kursi",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Kitāb Tafsīr al-kursī",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/tafsir-al-kursi/eiw-openiti-980dc61ba4cc/ar-original",
-          "path": "authors/al-hadi-yahya/works/tafsir-al-kursi/eiw-openiti-980dc61ba4cc/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/tafsir-maani-al-sunna",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Kitāb Tafsīr maʿānī al-sunna",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/tafsir-maani-al-sunna/eiw-openiti-fd24560ff4ba/ar-original",
-          "path": "authors/al-hadi-yahya/works/tafsir-maani-al-sunna/eiw-openiti-fd24560ff4ba/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/tathbit-nubuwwat-muhammad",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "Taṯbīt nubuwwa Muḥammad",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/tathbit-nubuwwat-muhammad/eiw-openiti-fb5e50a1a9b4/ar-original",
-          "path": "authors/al-hadi-yahya/works/tathbit-nubuwwat-muhammad/eiw-openiti-fb5e50a1a9b4/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-hadi-yahya/the-ahd-of-al-hadi-to-his-governors",
-      "author": "al-Hādī ilā l-Ḥaqq Yaḥyā ibn al-Ḥusayn",
-      "title": "ʿAhd al-imām al-Hādī ʿalayhi al-salām li-ʿummālihi",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-hadi-yahya/the-ahd-of-al-hadi-to-his-governors/eiw-openiti-a5b861251631/ar-original",
-          "path": "authors/al-hadi-yahya/works/the-ahd-of-al-hadi-to-his-governors/eiw-openiti-a5b861251631/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-jahiz/fadl-hashim-ala-abd-shams",
-      "author": "al-Ǧāḥiẓ",
-      "title": "Faḍl Hāšim ʿalā ʿAbd Šams (surviving fragment)",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-jahiz/fadl-hashim-ala-abd-shams/eiw-openiti-88fa13345d4a/ar-original",
-          "path": "authors/al-jahiz/works/fadl-hashim-ala-abd-shams/eiw-openiti-88fa13345d4a/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-jahiz/risala-fi-al-hakamayn",
-      "author": "al-Ǧāḥiẓ",
-      "title": "Risāla fī l-ḥakamayn wa-taṣwīb ʿAlī",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-jahiz/risala-fi-al-hakamayn/eiw-openiti-67561804a59c/ar-original",
-          "path": "authors/al-jahiz/works/risala-fi-al-hakamayn/eiw-openiti-67561804a59c/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-jahiz/risalat-al-futya",
-      "author": "al-Ǧāḥiẓ",
-      "title": "Risālat al-futyā",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-jahiz/risalat-al-futya/eiw-openiti-71e8104b4842/ar-original",
-          "path": "authors/al-jahiz/works/risalat-al-futya/eiw-openiti-71e8104b4842/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-muhasibi/adab-al-nufus",
-      "author": "al-Ḥāriṯ al-Muḥāsibī",
-      "title": "Adab al-nufūs",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-muhasibi/adab-al-nufus/eiw-openiti-d53b757dc48f/ar-original",
-          "path": "authors/al-muhasibi/works/adab-al-nufus/eiw-openiti-d53b757dc48f/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-muhasibi/maiyyat-al-aql",
-      "author": "al-Ḥāriṯ al-Muḥāsibī",
-      "title": "Māʾiyyat al-ʿaql",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-muhasibi/maiyyat-al-aql/eiw-openiti-bf33b07f0d3e/ar-original",
-          "path": "authors/al-muhasibi/works/maiyyat-al-aql/eiw-openiti-bf33b07f0d3e/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-qasim-al-rassi/al-dalil-al-kabir",
-      "author": "al-Qāsim al-Rassī",
-      "title": "al-Dalīl al-kabīr",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-qasim-al-rassi/al-dalil-al-kabir/eiw-openiti-c2cfea171a98/ar-original",
-          "path": "authors/al-qasim-al-rassi/works/al-dalil-al-kabir/eiw-openiti-c2cfea171a98/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-qasim-al-rassi/al-dalil-al-saghir",
-      "author": "al-Qāsim al-Rassī",
-      "title": "al-Dalīl al-Ṣaġīr",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-qasim-al-rassi/al-dalil-al-saghir/eiw-openiti-347fb3af76d1/ar-original",
-          "path": "authors/al-qasim-al-rassi/works/al-dalil-al-saghir/eiw-openiti-347fb3af76d1/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-qasim-al-rassi/al-hijra-li-l-zalimin",
-      "author": "al-Qāsim al-Rassī",
-      "title": "al-Hiǧra li-al-Ẓālimīn",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-qasim-al-rassi/al-hijra-li-l-zalimin/eiw-openiti-d4adf175a904/ar-original",
-          "path": "authors/al-qasim-al-rassi/works/al-hijra-li-l-zalimin/eiw-openiti-d4adf175a904/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-qasim-al-rassi/al-imam-al-muftarad-al-taa",
-      "author": "al-Qāsim al-Rassī",
-      "title": "al-Imām al-muftariḍ al-ṭāʿa",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-qasim-al-rassi/al-imam-al-muftarad-al-taa/eiw-openiti-6ad20dc1d239/ar-original",
-          "path": "authors/al-qasim-al-rassi/works/al-imam-al-muftarad-al-taa/eiw-openiti-6ad20dc1d239/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-qasim-al-rassi/al-imama",
-      "author": "al-Qāsim al-Rassī",
-      "title": "Imāmat man taqaddama ʿalā ʿAlī",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-qasim-al-rassi/al-imama/eiw-openiti-05ea6a13bf55/ar-original",
-          "path": "authors/al-qasim-al-rassi/works/al-imama/eiw-openiti-05ea6a13bf55/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-qasim-al-rassi/al-izat-al-baligha",
-      "author": "al-Qāsim al-Rassī",
-      "title": "ʿIẓāt bāliġa",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-qasim-al-rassi/al-izat-al-baligha/eiw-openiti-e561920d4be9/ar-original",
-          "path": "authors/al-qasim-al-rassi/works/al-izat-al-baligha/eiw-openiti-e561920d4be9/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-qasim-al-rassi/al-maknun",
-      "author": "al-Qāsim al-Rassī",
-      "title": "al-Maknūn",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-qasim-al-rassi/al-maknun/eiw-openiti-175639712992/ar-original",
-          "path": "authors/al-qasim-al-rassi/works/al-maknun/eiw-openiti-175639712992/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-qasim-al-rassi/al-mustarshid",
-      "author": "al-Qāsim al-Rassī",
-      "title": "al-Mustaršid",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-qasim-al-rassi/al-mustarshid/eiw-openiti-09232d4c738b/ar-original",
-          "path": "authors/al-qasim-al-rassi/works/al-mustarshid/eiw-openiti-09232d4c738b/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-qasim-al-rassi/al-nasikh-wa-l-mansukh-al-qasim",
-      "author": "al-Qāsim al-Rassī",
-      "title": "al-Nāsiḫ wa-l-mansūḫ",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-qasim-al-rassi/al-nasikh-wa-l-mansukh-al-qasim/eiw-openiti-f25ac17707e8/ar-original",
-          "path": "authors/al-qasim-al-rassi/works/al-nasikh-wa-l-mansukh-al-qasim/eiw-openiti-f25ac17707e8/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-qasim-al-rassi/al-qatl-wa-l-qital",
-      "author": "al-Qāsim al-Rassī",
-      "title": "al-Qatl wa-al-qitāl",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-qasim-al-rassi/al-qatl-wa-l-qital/eiw-openiti-91afbd98b240/ar-original",
-          "path": "authors/al-qasim-al-rassi/works/al-qatl-wa-l-qital/eiw-openiti-91afbd98b240/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-qasim-al-rassi/al-radd-ala-al-nasara",
-      "author": "al-Qāsim al-Rassī",
-      "title": "al-Radd ʿalā l-Naṣārā",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-qasim-al-rassi/al-radd-ala-al-nasara/eiw-openiti-7deb8c71540e/ar-original",
-          "path": "authors/al-qasim-al-rassi/works/al-radd-ala-al-nasara/eiw-openiti-7deb8c71540e/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-qasim-al-rassi/al-tahara",
-      "author": "al-Qāsim al-Rassī",
-      "title": "al-Ṭahāra",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-qasim-al-rassi/al-tahara/eiw-openiti-ab757f75e187/ar-original",
-          "path": "authors/al-qasim-al-rassi/works/al-tahara/eiw-openiti-ab757f75e187/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-qasim-al-rassi/answer-to-two-men-of-tabaristan",
-      "author": "al-Qāsim al-Rassī",
-      "title": "Jawāb masʾala li-raǧulayn min ahl Ṭabaristān",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-qasim-al-rassi/answer-to-two-men-of-tabaristan/eiw-openiti-27e8edf0f8ca/ar-original",
-          "path": "authors/al-qasim-al-rassi/works/answer-to-two-men-of-tabaristan/eiw-openiti-27e8edf0f8ca/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-qasim-al-rassi/debate-with-an-unbeliever",
-      "author": "al-Qāsim al-Rassī",
-      "title": "Munāẓara Maʿa Mulḥid",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-qasim-al-rassi/debate-with-an-unbeliever/eiw-openiti-d1b9154eb636/ar-original",
-          "path": "authors/al-qasim-al-rassi/works/debate-with-an-unbeliever/eiw-openiti-d1b9154eb636/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-qasim-al-rassi/madih-al-quran-al-kabir",
-      "author": "al-Qāsim al-Rassī",
-      "title": "Madīḥ al-Qurʾān al-kabīr",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-qasim-al-rassi/madih-al-quran-al-kabir/eiw-openiti-69bb3b972339/ar-original",
-          "path": "authors/al-qasim-al-rassi/works/madih-al-quran-al-kabir/eiw-openiti-69bb3b972339/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-qasim-al-rassi/madih-al-quran-al-saghir",
-      "author": "al-Qāsim al-Rassī",
-      "title": "Madīḥ al-Qurʾān al-ṣaġīr",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-qasim-al-rassi/madih-al-quran-al-saghir/eiw-openiti-8e0293fae7e8/ar-original",
-          "path": "authors/al-qasim-al-rassi/works/madih-al-quran-al-saghir/eiw-openiti-8e0293fae7e8/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-qasim-al-rassi/masail-al-qasim",
-      "author": "al-Qāsim al-Rassī",
-      "title": "Masāʾil al-Qāsim al-Rassī",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-qasim-al-rassi/masail-al-qasim/eiw-openiti-e25474353138/ar-original",
-          "path": "authors/al-qasim-al-rassi/works/masail-al-qasim/eiw-openiti-e25474353138/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-qasim-al-rassi/on-the-throne-and-the-footstool-al-qasim",
-      "author": "al-Qāsim al-Rassī",
-      "title": "Tafsīr al-ʿarš wa-al-kursī",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-qasim-al-rassi/on-the-throne-and-the-footstool-al-qasim/eiw-openiti-37eada5b8ffe/ar-original",
-          "path": "authors/al-qasim-al-rassi/works/on-the-throne-and-the-footstool-al-qasim/eiw-openiti-37eada5b8ffe/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-qasim-al-rassi/refutation-of-ibn-al-muqaffa",
-      "author": "al-Qāsim al-Rassī",
-      "title": "al-Radd ʿalā Ibn al-Muqaffaʿ",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-qasim-al-rassi/refutation-of-ibn-al-muqaffa/eiw-openiti-e76ad016a628/ar-original",
-          "path": "authors/al-qasim-al-rassi/works/refutation-of-ibn-al-muqaffa/eiw-openiti-e76ad016a628/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-qasim-al-rassi/refutation-of-the-mujbira",
-      "author": "al-Qāsim al-Rassī",
-      "title": "al-Radd ʿalā al-Muǧabbira",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-qasim-al-rassi/refutation-of-the-mujbira/eiw-openiti-3d5b456b0711/ar-original",
-          "path": "authors/al-qasim-al-rassi/works/refutation-of-the-mujbira/eiw-openiti-3d5b456b0711/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-qasim-al-rassi/salat-al-yawm-wa-l-layla",
-      "author": "al-Qāsim al-Rassī",
-      "title": "Ṣalā al-yawm wa-al-layla",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-qasim-al-rassi/salat-al-yawm-wa-l-layla/eiw-openiti-2bf52561b35e/ar-original",
-          "path": "authors/al-qasim-al-rassi/works/salat-al-yawm-wa-l-layla/eiw-openiti-2bf52561b35e/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-qasim-al-rassi/siyasat-al-nafs",
-      "author": "al-Qāsim al-Rassī",
-      "title": "Siyāsat al-nafs",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-qasim-al-rassi/siyasat-al-nafs/eiw-openiti-080a8e7678c5/ar-original",
-          "path": "authors/al-qasim-al-rassi/works/siyasat-al-nafs/eiw-openiti-080a8e7678c5/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-qasim-al-rassi/tafsir-of-al-qasim",
-      "author": "al-Qāsim al-Rassī",
-      "title": "Tafsīr qiṣār al-suwar",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-qasim-al-rassi/tafsir-of-al-qasim/eiw-openiti-a3fe3711bf41/ar-original",
-          "path": "authors/al-qasim-al-rassi/works/tafsir-of-al-qasim/eiw-openiti-a3fe3711bf41/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-qasim-al-rassi/tathbit-al-imama",
-      "author": "al-Qāsim al-Rassī",
-      "title": "Taṯbīt al-Imāma",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-qasim-al-rassi/tathbit-al-imama/eiw-openiti-6f11c14ec320/ar-original",
-          "path": "authors/al-qasim-al-rassi/works/tathbit-al-imama/eiw-openiti-6f11c14ec320/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-qasim-al-rassi/usul-al-adl-wa-l-tawhid",
-      "author": "al-Qāsim al-Rassī",
-      "title": "Uṣūl al-ʿadl wa-al-tawḥīd",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-qasim-al-rassi/usul-al-adl-wa-l-tawhid/eiw-openiti-758de137d91c/ar-original",
-          "path": "authors/al-qasim-al-rassi/works/usul-al-adl-wa-l-tawhid/eiw-openiti-758de137d91c/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-shafii/al-sunan-al-mathura",
-      "author": "Muḥammad ibn Idrīs al-Šāfiʿī",
-      "title": "al-Sunan al-maʾṯūra",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-shafii/al-sunan-al-mathura/eiw-openiti-fc756c45abb3/ar-original",
-          "path": "authors/al-shafii/works/al-sunan-al-mathura/eiw-openiti-fc756c45abb3/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-shafii/jima-al-ilm",
-      "author": "Muḥammad ibn Idrīs al-Šāfiʿī",
-      "title": "Ǧimāʿ al-ʿilm",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-shafii/jima-al-ilm/eiw-openiti-1836840993df/ar-original",
-          "path": "authors/al-shafii/works/jima-al-ilm/eiw-openiti-1836840993df/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "al-shaybani/al-asl",
-      "author": "Muḥammad ibn al-Ḥasan al-Šaybānī",
-      "title": "Kitāb al-Aṣl",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "al-shaybani/al-asl/eiw-openiti-bb0f57311ee2/ar-original",
-          "path": "authors/al-shaybani/works/al-asl/eiw-openiti-bb0f57311ee2/original.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
       "id": "albrecht-christian-rotth/rotth-bedencken-francke-1692",
       "author": "Albrecht Christian Rotth",
       "title": "Eylfertiges Bedencken über M. August Hermann Franckens Schutz-Predigt",
@@ -978,30 +88,18 @@
       ]
     },
     {
-      "id": "ambrosius-mediolanensis340-397/stoa0022-stoa036-corpuscorporum-lat1",
-      "author": "Ambrosius Mediolanensis340-397",
-      "title": "De lapsu virginis consecratae",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "ambrosius-mediolanensis340-397/stoa0022-stoa036-corpuscorporum-lat1/lasciva-roma/stoa0022.stoa036.corpuscorporum-lat1",
-          "path": "lasciva-roma/data/stoa0022/stoa036/stoa0022.stoa036.corpuscorporum-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
+      "id": "amy-carmichael/lotus-buds",
+      "author": "Amy Carmichael",
+      "title": "Lotus Buds",
+      "status": "no-variants",
+      "variants": []
     },
     {
-      "id": "ambrosius-mediolanensis340-397/stoa0022-stoa054-corpuscorporum-lat1",
-      "author": "Ambrosius Mediolanensis340-397",
-      "title": "Hexaemeron",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "ambrosius-mediolanensis340-397/stoa0022-stoa054-corpuscorporum-lat1/lasciva-roma/stoa0022.stoa054.corpuscorporum-lat1",
-          "path": "lasciva-roma/data/stoa0022/stoa054/stoa0022.stoa054.corpuscorporum-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
+      "id": "amy-carmichael/things-as-they-are",
+      "author": "Amy Carmichael",
+      "title": "Things as they are",
+      "status": "no-variants",
+      "variants": []
     },
     {
       "id": "andrea-carlotti/as-yet-unedited-ddd-entry-dionysiushalicarnassus-1-1738",
@@ -1043,17 +141,11 @@
       ]
     },
     {
-      "id": "anonymous/antholat-antholat-musisquedeoque-lat1",
-      "author": "Anonymous",
-      "title": "Anthologia Latin",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/antholat-antholat-musisquedeoque-lat1/lasciva-roma/anthoLat.anthoLat.musisquedeoque-lat1",
-          "path": "lasciva-roma/data/anthoLat/anthoLat/anthoLat.anthoLat.musisquedeoque-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
+      "id": "annie-besant/my-path-to-atheism",
+      "author": "Annie Besant",
+      "title": "My Path to Atheism",
+      "status": "no-variants",
+      "variants": []
     },
     {
       "id": "anonymous/as-yet-unedited-ddd-entry-arrian-1802-2",
@@ -1134,1020 +226,6 @@
       ]
     },
     {
-      "id": "anonymous/dlt000006-001-csl-lat1",
-      "author": "Anonymous",
-      "title": "Anecdotum medicum",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/dlt000006-001-csl-lat1/lasciva-roma/dlt000006.001.csl-lat1",
-          "path": "lasciva-roma/data/dlt000006/001/dlt000006.001.csl-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/lasc0001-lasc001-musisquedeoque-lat1",
-      "author": "Anonymous",
-      "title": "Epigrammata Bobiensia",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/lasc0001-lasc001-musisquedeoque-lat1/lasciva-roma/lasc0001.lasc001.musisquedeoque-lat1",
-          "path": "lasciva-roma/data/lasc0001/lasc001/lasc0001.lasc001.musisquedeoque-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/phi0692-phi002-remacle-lat1",
-      "author": "Anonymous",
-      "title": "Appendix Vergiliana, Lydia - Dirae",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/phi0692-phi002-remacle-lat1/lasciva-roma/phi0692.phi002.remacle-lat1",
-          "path": "lasciva-roma/data/phi0692/phi002/phi0692.phi002.remacle-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/phi0911-phi001-thayer-lat1",
-      "author": "Anonymous",
-      "title": "Laus Pysonis",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/phi0911-phi001-thayer-lat1/lasciva-roma/phi0911.phi001.thayer-lat1",
-          "path": "lasciva-roma/data/phi0911/phi001/phi0911.phi001.thayer-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/stoa0297-stoa001-thayer-lat1",
-      "author": "Anonymous",
-      "title": "Aetna",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/stoa0297-stoa001-thayer-lat1/lasciva-roma/stoa0297.stoa001.thayer-lat1",
-          "path": "lasciva-roma/data/stoa0297/stoa001/stoa0297.stoa001.thayer-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg001-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Matthew",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg001-obi-lat1/lasciva-roma/tlg0031.tlg001.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg001/tlg0031.tlg001.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg002-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Mark",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg002-obi-lat1/lasciva-roma/tlg0031.tlg002.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg002/tlg0031.tlg002.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg003-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Luke",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg003-obi-lat1/lasciva-roma/tlg0031.tlg003.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg003/tlg0031.tlg003.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg004-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: John",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg004-obi-lat1/lasciva-roma/tlg0031.tlg004.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg004/tlg0031.tlg004.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg005-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Acts",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg005-obi-lat1/lasciva-roma/tlg0031.tlg005.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg005/tlg0031.tlg005.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg006-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Romans",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg006-obi-lat1/lasciva-roma/tlg0031.tlg006.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg006/tlg0031.tlg006.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg007-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: 1 Corinthians",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg007-obi-lat1/lasciva-roma/tlg0031.tlg007.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg007/tlg0031.tlg007.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg008-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: 2 Corinthians",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg008-obi-lat1/lasciva-roma/tlg0031.tlg008.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg008/tlg0031.tlg008.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg009-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Galatians",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg009-obi-lat1/lasciva-roma/tlg0031.tlg009.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg009/tlg0031.tlg009.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg010-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Ephesians",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg010-obi-lat1/lasciva-roma/tlg0031.tlg010.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg010/tlg0031.tlg010.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg011-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Philippians",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg011-obi-lat1/lasciva-roma/tlg0031.tlg011.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg011/tlg0031.tlg011.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg012-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Colossians",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg012-obi-lat1/lasciva-roma/tlg0031.tlg012.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg012/tlg0031.tlg012.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg013-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: 1 Thessalonians",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg013-obi-lat1/lasciva-roma/tlg0031.tlg013.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg013/tlg0031.tlg013.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg014-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: 2 Thessalonians",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg014-obi-lat1/lasciva-roma/tlg0031.tlg014.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg014/tlg0031.tlg014.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg015-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: 1 Timothy",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg015-obi-lat1/lasciva-roma/tlg0031.tlg015.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg015/tlg0031.tlg015.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg016-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: 2 Timothy",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg016-obi-lat1/lasciva-roma/tlg0031.tlg016.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg016/tlg0031.tlg016.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg017-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Titus",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg017-obi-lat1/lasciva-roma/tlg0031.tlg017.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg017/tlg0031.tlg017.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg018-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Philemon",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg018-obi-lat1/lasciva-roma/tlg0031.tlg018.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg018/tlg0031.tlg018.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg019-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Hebrews",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg019-obi-lat1/lasciva-roma/tlg0031.tlg019.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg019/tlg0031.tlg019.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg020-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: James",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg020-obi-lat1/lasciva-roma/tlg0031.tlg020.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg020/tlg0031.tlg020.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg021-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: 1 Peter",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg021-obi-lat1/lasciva-roma/tlg0031.tlg021.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg021/tlg0031.tlg021.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg022-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: 2 Peter",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg022-obi-lat1/lasciva-roma/tlg0031.tlg022.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg022/tlg0031.tlg022.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg023-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: 1 John",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg023-obi-lat1/lasciva-roma/tlg0031.tlg023.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg023/tlg0031.tlg023.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg024-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: 2 John",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg024-obi-lat1/lasciva-roma/tlg0031.tlg024.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg024/tlg0031.tlg024.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg025-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: 3 John",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg025-obi-lat1/lasciva-roma/tlg0031.tlg025.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg025/tlg0031.tlg025.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg026-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Jude",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg026-obi-lat1/lasciva-roma/tlg0031.tlg026.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg026/tlg0031.tlg026.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0031-tlg027-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Revelation",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0031-tlg027-obi-lat1/lasciva-roma/tlg0031.tlg027.obi-lat1",
-          "path": "lasciva-roma/data/tlg0031/tlg027/tlg0031.tlg027.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg001-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Genesis",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg001-obi-lat1/lasciva-roma/tlg0527.tlg001.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg001/tlg0527.tlg001.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg002-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Exodus",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg002-obi-lat1/lasciva-roma/tlg0527.tlg002.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg002/tlg0527.tlg002.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg003-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Leviticus",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg003-obi-lat1/lasciva-roma/tlg0527.tlg003.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg003/tlg0527.tlg003.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg004-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Numbers",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg004-obi-lat1/lasciva-roma/tlg0527.tlg004.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg004/tlg0527.tlg004.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg005-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Deuteronomy",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg005-obi-lat1/lasciva-roma/tlg0527.tlg005.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg005/tlg0527.tlg005.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg006-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Joshua",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg006-obi-lat1/lasciva-roma/tlg0527.tlg006.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg006/tlg0527.tlg006.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg008-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Judges",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg008-obi-lat1/lasciva-roma/tlg0527.tlg008.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg008/tlg0527.tlg008.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg010-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Ruth",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg010-obi-lat1/lasciva-roma/tlg0527.tlg010.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg010/tlg0527.tlg010.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg011-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: 1 Samuel",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg011-obi-lat1/lasciva-roma/tlg0527.tlg011.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg011/tlg0527.tlg011.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg012-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: 2 Samuel",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg012-obi-lat1/lasciva-roma/tlg0527.tlg012.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg012/tlg0527.tlg012.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg013-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: 1 Kings",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg013-obi-lat1/lasciva-roma/tlg0527.tlg013.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg013/tlg0527.tlg013.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg014-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: 2 Kings",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg014-obi-lat1/lasciva-roma/tlg0527.tlg014.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg014/tlg0527.tlg014.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg015-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: 1 Chronicles",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg015-obi-lat1/lasciva-roma/tlg0527.tlg015.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg015/tlg0527.tlg015.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg016-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: 2 Chronicles",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg016-obi-lat1/lasciva-roma/tlg0527.tlg016.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg016/tlg0527.tlg016.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg017-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: 1 Esdras",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg017-obi-lat1/lasciva-roma/tlg0527.tlg017.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg017/tlg0527.tlg017.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg018-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Nehemiah",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg018-obi-lat1/lasciva-roma/tlg0527.tlg018.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg018/tlg0527.tlg018.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg019-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Esther",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg019-obi-lat1/lasciva-roma/tlg0527.tlg019.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg019/tlg0527.tlg019.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg020-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Judith",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg020-obi-lat1/lasciva-roma/tlg0527.tlg020.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg020/tlg0527.tlg020.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg021-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Tobit",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg021-obi-lat1/lasciva-roma/tlg0527.tlg021.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg021/tlg0527.tlg021.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg023-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: 1 Maccabees",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg023-obi-lat1/lasciva-roma/tlg0527.tlg023.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg023/tlg0527.tlg023.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg024-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: 2 Maccabees",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg024-obi-lat1/lasciva-roma/tlg0527.tlg024.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg024/tlg0527.tlg024.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg027-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Psalms",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg027-obi-lat1/lasciva-roma/tlg0527.tlg027.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg027/tlg0527.tlg027.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg028-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Prayer of Manasses",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg028-obi-lat1/lasciva-roma/tlg0527.tlg028.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg028/tlg0527.tlg028.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg029-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Proverbs",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg029-obi-lat1/lasciva-roma/tlg0527.tlg029.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg029/tlg0527.tlg029.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg030-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Ecclesiastes",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg030-obi-lat1/lasciva-roma/tlg0527.tlg030.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg030/tlg0527.tlg030.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg032-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Job",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg032-obi-lat1/lasciva-roma/tlg0527.tlg032.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg032/tlg0527.tlg032.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg033-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Wisdom",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg033-obi-lat1/lasciva-roma/tlg0527.tlg033.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg033/tlg0527.tlg033.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg034-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Ecclesiasticus",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg034-obi-lat1/lasciva-roma/tlg0527.tlg034.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg034/tlg0527.tlg034.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg035-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Psalmi Salomonis",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg035-obi-lat1/lasciva-roma/tlg0527.tlg035.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg035/tlg0527.tlg035.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg036-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Hosea",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg036-obi-lat1/lasciva-roma/tlg0527.tlg036.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg036/tlg0527.tlg036.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg037-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Amos",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg037-obi-lat1/lasciva-roma/tlg0527.tlg037.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg037/tlg0527.tlg037.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg038-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Micah",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg038-obi-lat1/lasciva-roma/tlg0527.tlg038.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg038/tlg0527.tlg038.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg039-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Joel",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg039-obi-lat1/lasciva-roma/tlg0527.tlg039.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg039/tlg0527.tlg039.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg040-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Obadiah",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg040-obi-lat1/lasciva-roma/tlg0527.tlg040.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg040/tlg0527.tlg040.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg041-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Jonah",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg041-obi-lat1/lasciva-roma/tlg0527.tlg041.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg041/tlg0527.tlg041.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg042-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Nahum",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg042-obi-lat1/lasciva-roma/tlg0527.tlg042.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg042/tlg0527.tlg042.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg043-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Habakkuk",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg043-obi-lat1/lasciva-roma/tlg0527.tlg043.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg043/tlg0527.tlg043.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg044-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Zephaniah",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg044-obi-lat1/lasciva-roma/tlg0527.tlg044.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg044/tlg0527.tlg044.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg045-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Haggai",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg045-obi-lat1/lasciva-roma/tlg0527.tlg045.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg045/tlg0527.tlg045.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg046-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Zechariah",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg046-obi-lat1/lasciva-roma/tlg0527.tlg046.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg046/tlg0527.tlg046.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg047-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Malachi",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg047-obi-lat1/lasciva-roma/tlg0527.tlg047.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg047/tlg0527.tlg047.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg048-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Isaiah",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg048-obi-lat1/lasciva-roma/tlg0527.tlg048.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg048/tlg0527.tlg048.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg049-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Jeremiah",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg049-obi-lat1/lasciva-roma/tlg0527.tlg049.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg049/tlg0527.tlg049.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg051-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Lamentations",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg051-obi-lat1/lasciva-roma/tlg0527.tlg051.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg051/tlg0527.tlg051.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg053-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Ezekiel",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg053-obi-lat1/lasciva-roma/tlg0527.tlg053.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg053/tlg0527.tlg053.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "anonymous/tlg0527-tlg056-obi-lat1",
-      "author": "Anonymous",
-      "title": "Vulgate: Daniel",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "anonymous/tlg0527-tlg056-obi-lat1/lasciva-roma/tlg0527.tlg056.obi-lat1",
-          "path": "lasciva-roma/data/tlg0527/tlg056/tlg0527.tlg056.obi-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
       "id": "antonio-socci-e-giulio-tolomei/as-yet-unedited-ddd-entry-euclid-1-1899",
       "author": "ANTONIO SOCCI e GIULIO TOLOMEI",
       "title": "GLI ELEMENTI D’EUCLIDE",
@@ -2159,6 +237,20 @@
           "status": "unedited-metadata-review"
         }
       ]
+    },
+    {
+      "id": "archibald-alexander/a-day-at-a-time-and-other-talks-on-life-and-religion",
+      "author": "Archibald Alexander",
+      "title": "A Day at a Time, and Other Talks on Life and Religion",
+      "status": "no-variants",
+      "variants": []
+    },
+    {
+      "id": "arthur-edward-waite/devil-worship-in-france-or-the-question-of-lucifer",
+      "author": "Arthur Edward Waite",
+      "title": "Devil-Worship in France; or, The Question of Lucifer",
+      "status": "no-variants",
+      "variants": []
     },
     {
       "id": "asher-ben-jehiel/orchot-chaim-l-harosh",
@@ -2211,6 +303,13 @@
           "status": "rights-evidence-missing-or-held"
         }
       ]
+    },
+    {
+      "id": "augustus-hopkins-strong/a-tour-of-the-missions-observations-and-conclusions",
+      "author": "Augustus Hopkins Strong",
+      "title": "A Tour of the Missions: Observations and Conclusions",
+      "status": "no-variants",
+      "variants": []
     },
     {
       "id": "averroes/aristotle-animalia-commentaries",
@@ -2278,6 +377,13 @@
       ]
     },
     {
+      "id": "baba-premananda-bharati/sree-krishna-the-lord-of-love",
+      "author": "Baba Premananda Bharati",
+      "title": "Sree Krishna, the Lord of Love",
+      "status": "no-variants",
+      "variants": []
+    },
+    {
       "id": "bartolome-de-las-casas/scta-guqs8x",
       "author": "Bartolomé de Las Casas",
       "title": "De unico vocationis modo",
@@ -2304,6 +410,13 @@
       ]
     },
     {
+      "id": "benjamin-parsons/a-letter-to-the-right-honourable-the-earl-of-derby-on-the-cruelt",
+      "author": "Benjamin Parsons",
+      "title": "A Letter to the Right Honourable the Earl of Derby on the cruelty and injustice of opening the Crystal Palace on the Sabbath",
+      "status": "no-variants",
+      "variants": []
+    },
+    {
       "id": "bonaventure/wroot-opera-omnia",
       "author": "Bonaventure",
       "title": "Wroot Bonaventure admitted source archive",
@@ -2317,43 +430,18 @@
       ]
     },
     {
-      "id": "c-sallusti-crispi/phi0631-phi007-thayer-lat1",
-      "author": "C. Sallusti Crispi",
-      "title": "Ad Caesarem Senem de Re Publica Epistula",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "c-sallusti-crispi/phi0631-phi007-thayer-lat1/lasciva-roma/phi0631.phi007.thayer-lat1",
-          "path": "lasciva-roma/data/phi0631/phi007/phi0631.phi007.thayer-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
+      "id": "c-h-spurgeon/the-art-of-illustration",
+      "author": "C. H. Spurgeon",
+      "title": "The Art of Illustration",
+      "status": "no-variants",
+      "variants": []
     },
     {
-      "id": "c-sallusti-crispi/phi0631-phi008-thayer-lat1",
-      "author": "C. Sallusti Crispi",
-      "title": "Invectiva in Ciceronem",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "c-sallusti-crispi/phi0631-phi008-thayer-lat1/lasciva-roma/phi0631.phi008.thayer-lat1",
-          "path": "lasciva-roma/data/phi0631/phi008/phi0631.phi008.thayer-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "calpurnius-siculus/phi0830-phi001-thayer-lat1",
-      "author": "Calpurnius Siculus",
-      "title": "Eclogues",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "calpurnius-siculus/phi0830-phi001-thayer-lat1/lasciva-roma/phi0830.phi001.thayer-lat1",
-          "path": "lasciva-roma/data/phi0830/phi001/phi0830.phi001.thayer-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
+      "id": "c-staniland-wake/serpent-worship-and-other-essays-with-a-chapter-on-totemism",
+      "author": "C. Staniland Wake",
+      "title": "Serpent-Worship, and Other Essays, with a Chapter on Totemism",
+      "status": "no-variants",
+      "variants": []
     },
     {
       "id": "carlo-castellani/as-yet-unedited-ddd-entry-aristophanes-1872",
@@ -2369,17 +457,18 @@
       ]
     },
     {
-      "id": "caton/phi0022-phi001-thayer-lat1",
-      "author": "Caton",
-      "title": "De Re Rustica",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "caton/phi0022-phi001-thayer-lat1/lasciva-roma/phi0022.phi001.thayer-lat1",
-          "path": "lasciva-roma/data/phi0022/phi001/phi0022.phi001.thayer-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
+      "id": "chapman-cohen/a-grammar-of-freethought",
+      "author": "Chapman Cohen",
+      "title": "A Grammar of Freethought",
+      "status": "no-variants",
+      "variants": []
+    },
+    {
+      "id": "charles-a-shriner/history-of-the-catholic-church-in-paterson-n-j-with-an-account",
+      "author": "Charles A. Shriner",
+      "title": "History of the Catholic Church in Paterson, N.J. with an Account of the Celebration of the Fiftieth Anniversary of the Establishment of St. John's Church",
+      "status": "no-variants",
+      "variants": []
     },
     {
       "id": "charles-barbier/as-yet-unedited-ddd-entry-theocritus-1899",
@@ -2395,498 +484,25 @@
       ]
     },
     {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-1778",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-1778/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-1778/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
+      "id": "charles-ebert-orr/food-for-the-lambs-or-helps-for-young-christians",
+      "author": "Charles Ebert Orr",
+      "title": "Food for the Lambs; or, Helps for Young Christians",
+      "status": "no-variants",
+      "variants": []
     },
     {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-2210",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-2210/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2210/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
+      "id": "charles-octavius-boothe/the-cyclopedia-of-the-colored-baptists-of-alabama-their-leaders",
+      "author": "Charles Octavius Boothe",
+      "title": "The Cyclopedia of the Colored Baptists of Alabama: Their Leaders and Their Work",
+      "status": "no-variants",
+      "variants": []
     },
     {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-2375",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-2375/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2375/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-2423",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-2423/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2423/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-2425",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-2425/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2425/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-2477",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-2477/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2477/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-2479",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-2479/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2479/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-2682",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-2682/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2682/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-2723",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-2723/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2723/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-2882",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-2882/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2882/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-2967",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-2967/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2967/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-3065",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-3065/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3065/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-3109",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-3109/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3109/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-3186",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-3186/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3186/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-3285",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-3285/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3285/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-3312",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-3312/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3312/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-3374",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-3374/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3374/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-3406",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-3406/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3406/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-3464",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-3464/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3464/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-3515",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-3515/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3515/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-3542",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-3542/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3542/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-3585",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-3585/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3585/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-3683",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-3683/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3683/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-3699",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-3699/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3699/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-4047",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-4047/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-4047/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-4171",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-4171/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-4171/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-4339",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-4339/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-4339/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-4419",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-4419/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-4419/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-4486",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-4486/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-4486/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-4838",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-4838/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-4838/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-4903",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-4903/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-4903/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-4984",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-4984/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-4984/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-5054",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-5054/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-5054/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-5203",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-5203/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-5203/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-5242",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-5242/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-5242/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-5444",
-      "author": "Christian Martin Frähn",
-      "title": "Christian Martin Frähn an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "christian-martin-fraehn/hammer-purgstall-correspondence-letter-5444/gams-hpe/de-tei",
-          "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-5444/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "cicero/phi0474-phi073-corpcorp-lat1",
-      "author": "Cicero",
-      "title": "Rhetorica ad Herennium",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "cicero/phi0474-phi073-corpcorp-lat1/lasciva-roma/phi0474.phi073.corpcorp-lat1",
-          "path": "lasciva-roma/data/phi0474/phi073/phi0474.phi073.corpcorp-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "claudianus-claudiusc-370-c-404/stoa0089-stoa001a-mgh-lat1",
-      "author": "Claudianus, Claudiusc.370-c.404",
-      "title": "Fragmenta, spuria vel suspecta",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "claudianus-claudiusc-370-c-404/stoa0089-stoa001a-mgh-lat1/lasciva-roma/stoa0089.stoa001a.mgh-lat1",
-          "path": "lasciva-roma/data/stoa0089/stoa001a/stoa0089.stoa001a.mgh-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
+      "id": "charles-sainte-foi/serious-hours-of-a-young-lady",
+      "author": "Charles Sainte-Foi",
+      "title": "Serious Hours of a Young Lady",
+      "status": "no-variants",
+      "variants": []
     },
     {
       "id": "colin-faustin/as-yet-unedited-ddd-entry-pindar-1841",
@@ -2911,19 +527,6 @@
           "id": "con-privilegio/as-yet-unedited-ddd-entry-diodorussiculus-1547/italian_trans-dev/diodorusSiculus_1547",
           "path": "ogl-translations/italian_trans-dev/unedited/diodorusSiculus_1547.xml",
           "status": "unedited-metadata-review"
-        }
-      ]
-    },
-    {
-      "id": "cornelius-tacitus/phi1351-phi005-lascivaroma-lat1",
-      "author": "Cornelius Tacitus",
-      "title": "Annales",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "cornelius-tacitus/phi1351-phi005-lascivaroma-lat1/lasciva-roma/phi1351.phi005.lascivaroma-lat1",
-          "path": "lasciva-roma/data/phi1351/phi005/phi1351.phi005.lascivaroma-lat1.xml",
-          "status": "rights-not-admitted"
         }
       ]
     },
@@ -3030,6 +633,20 @@
           "status": "unedited-metadata-review"
         }
       ]
+    },
+    {
+      "id": "david-francis-bacon/lives-of-the-apostles-of-jesus-christ",
+      "author": "David Francis Bacon",
+      "title": "Lives of the apostles of Jesus Christ",
+      "status": "no-variants",
+      "variants": []
+    },
+    {
+      "id": "david-oswald-sir-hunter-blair/a-new-medley-of-memories",
+      "author": "David Oswald, Sir Hunter Blair",
+      "title": "A New Medley of Memories",
+      "status": "no-variants",
+      "variants": []
     },
     {
       "id": "de-m-nisakd/as-yet-unedited-ddd-entry-lucretius-virgil-valeriusflaccus-1857",
@@ -3227,6 +844,27 @@
       ]
     },
     {
+      "id": "edward-w-tullidge/the-women-of-mormondom",
+      "author": "Edward W. Tullidge",
+      "title": "The Women of Mormondom",
+      "status": "no-variants",
+      "variants": []
+    },
+    {
+      "id": "elias-hicks/journal-of-the-life-and-religious-labours-of-elias-hicks",
+      "author": "Elias Hicks",
+      "title": "Journal of the Life and Religious Labours of Elias Hicks",
+      "status": "no-variants",
+      "variants": []
+    },
+    {
+      "id": "emanuel-swedenborg/earths-in-our-solar-system-which-are-called-planets-and-earths",
+      "author": "Emanuel Swedenborg",
+      "title": "Earths In Our Solar System Which Are Called Planets, and Earths In The Starry Heaven Their Inhabitants, And The Spirits And Angels There",
+      "status": "no-variants",
+      "variants": []
+    },
+    {
       "id": "ennio-quirino-visconti/as-yet-unedited-ddd-entry-xenophon-1863",
       "author": "ENNIO QUIRINO VISCONTI",
       "title": "DEGLI AMORI DI ABROCOME ED ANZIA",
@@ -3279,19 +917,6 @@
       ]
     },
     {
-      "id": "firmicus-maternus-julius/stoa0123a-stoa002-thayer-lat1",
-      "author": "Firmicus Maternus, Julius",
-      "title": "Matheseos",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "firmicus-maternus-julius/stoa0123a-stoa002-thayer-lat1/lasciva-roma/stoa0123a.stoa002.thayer-lat1",
-          "path": "lasciva-roma/data/stoa0123a/stoa002/stoa0123a.stoa002.thayer-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
       "id": "fr-creuzeri/as-yet-unedited-ddd-entry-herodotus-1-1830",
       "author": "FR. CREUZERI",
       "title": "HERODOTI MUSAE.",
@@ -3303,6 +928,13 @@
           "status": "unedited-metadata-review"
         }
       ]
+    },
+    {
+      "id": "francis-bernard-cassilly/what-shall-i-be-a-chat-with-young-people",
+      "author": "Francis Bernard Cassilly",
+      "title": "What Shall I Be? A Chat With Young People",
+      "status": "no-variants",
+      "variants": []
     },
     {
       "id": "franciscus-turrettinus/scta-turrettinusinstitutio",
@@ -3318,17 +950,60 @@
       ]
     },
     {
-      "id": "gaiusfl-160/phi1251-phi001-corpuscorporum-lat1",
-      "author": "Gaiusfl.160",
-      "title": "Institutiones",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "gaiusfl-160/phi1251-phi001-corpuscorporum-lat1/lasciva-roma/phi1251.phi001.corpuscorporum-lat1",
-          "path": "lasciva-roma/data/phi1251/phi001/phi1251.phi001.corpuscorporum-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
+      "id": "frederic-w-macdonald/fletcher-of-madeley",
+      "author": "Frederic W. Macdonald",
+      "title": "Fletcher of Madeley",
+      "status": "no-variants",
+      "variants": []
+    },
+    {
+      "id": "g-w-foote/arrows-of-freethought",
+      "author": "G. W. Foote",
+      "title": "Arrows of Freethought",
+      "status": "no-variants",
+      "variants": []
+    },
+    {
+      "id": "g-w-foote/flowers-of-freethought-first-series",
+      "author": "G. W. Foote",
+      "title": "Flowers of Freethought (First Series)",
+      "status": "no-variants",
+      "variants": []
+    },
+    {
+      "id": "g-w-foote/flowers-of-freethought-second-series",
+      "author": "G. W. Foote",
+      "title": "Flowers of Freethought (Second Series)",
+      "status": "no-variants",
+      "variants": []
+    },
+    {
+      "id": "g-w-foote/prisoner-for-blasphemy",
+      "author": "G. W. Foote",
+      "title": "Prisoner for Blasphemy",
+      "status": "no-variants",
+      "variants": []
+    },
+    {
+      "id": "george-bryce/john-black-the-apostle-of-the-red-river-or-how-the-blue-banner",
+      "author": "George Bryce",
+      "title": "John Black, the Apostle of the Red River Or, How the Blue Banner Was Unfurled on Manitoba Prairies",
+      "status": "no-variants",
+      "variants": []
+    },
+    {
+      "id": "george-wharton-james/living-the-radiant-life-a-personal-narrative",
+      "author": "George Wharton James",
+      "title": "Living the Radiant Life: A Personal Narrative",
+      "status": "no-variants",
+      "variants": []
+    },
+    {
+      "id": "giacinto-achilli/dealings-with-the-inquisition-or-papal-rome-her-priests-and",
+      "author": "Giacinto Achilli",
+      "title": "Dealings with the Inquisition; Or, Papal Rome, Her Priests, and Her Jesuits",
+      "status": "no-variants",
+      "variants": []
     },
     {
       "id": "giambattista-barco/as-yet-unedited-ddd-entry-aristotle-1879",
@@ -3396,17 +1071,11 @@
       ]
     },
     {
-      "id": "grattius-faliscus/phi0887-phi001-thayer-lat1",
-      "author": "Grattius Faliscus",
-      "title": "Cynegeticon",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "grattius-faliscus/phi0887-phi001-thayer-lat1/lasciva-roma/phi0887.phi001.thayer-lat1",
-          "path": "lasciva-roma/data/phi0887/phi001/phi0887.phi001.thayer-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
+      "id": "gross-alexander/steve-p-holcombe-the-converted-gambler-his-life-and-work",
+      "author": "Gross Alexander",
+      "title": "Steve P. Holcombe, the Converted Gambler: His Life and Work",
+      "status": "no-variants",
+      "variants": []
     },
     {
       "id": "h-mortesi-e-n-festa/as-yet-unedited-ddd-entry-sophocles-1919",
@@ -3433,6 +1102,27 @@
           "status": "unedited-metadata-review"
         }
       ]
+    },
+    {
+      "id": "h-s-osborn/a-class-book-of-biblical-history-and-geography-with-numerous-map",
+      "author": "H. S. Osborn",
+      "title": "A Class-Book of Biblical History and Geography with numerous maps",
+      "status": "no-variants",
+      "variants": []
+    },
+    {
+      "id": "hargrave-jennings/phallic-worship-a-description-of-the-mysteries-of-the-sex-worshi",
+      "author": "Hargrave Jennings",
+      "title": "Phallic Worship A description of the mysteries of the sex worship of the ancients, with the history of the masculine cross. An account of primitive symbolism, Hebrew phallicism, bacchic festivals, sexual rites, and the mysteries of the ancient faiths.",
+      "status": "no-variants",
+      "variants": []
+    },
+    {
+      "id": "harriet-beecher-stowe/he-s-coming-to-morrow",
+      "author": "Harriet Beecher Stowe",
+      "title": "He's Coming To-Morrow",
+      "status": "no-variants",
+      "variants": []
     },
     {
       "id": "hedwig-dohm/erziehung-zum-stimmrecht-der-frau-1910",
@@ -3474,69 +1164,18 @@
       ]
     },
     {
-      "id": "hieronymus-stridonensis340-420/stoa0162-stoa007-corpuscorporum-lat1",
-      "author": "Hieronymus Stridonensis340-420",
-      "title": "Adversus Jovinianum",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "hieronymus-stridonensis340-420/stoa0162-stoa007-corpuscorporum-lat1/lasciva-roma/stoa0162.stoa007.corpuscorporum-lat1",
-          "path": "lasciva-roma/data/stoa0162/stoa007/stoa0162.stoa007.corpuscorporum-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
+      "id": "henry-frederick-cope/religious-education-in-the-family",
+      "author": "Henry Frederick Cope",
+      "title": "Religious Education in the Family",
+      "status": "no-variants",
+      "variants": []
     },
     {
-      "id": "hieronymus-stridonensis340-420/stoa0162-stoa023-corpuscorporum-lat1",
-      "author": "Hieronymus Stridonensis340-420",
-      "title": "Commentaria in Isaiam",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "hieronymus-stridonensis340-420/stoa0162-stoa023-corpuscorporum-lat1/lasciva-roma/stoa0162.stoa023.corpuscorporum-lat1",
-          "path": "lasciva-roma/data/stoa0162/stoa023/stoa0162.stoa023.corpuscorporum-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "hieronymus-stridonensis340-420/stoa0162-stoa038-corpuscorporum-lat1",
-      "author": "Hieronymus Stridonensis340-420",
-      "title": "Contra Vigilantium",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "hieronymus-stridonensis340-420/stoa0162-stoa038-corpuscorporum-lat1/lasciva-roma/stoa0162.stoa038.corpuscorporum-lat1",
-          "path": "lasciva-roma/data/stoa0162/stoa038/stoa0162.stoa038.corpuscorporum-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "hieronymus-stridonensis340-420/stoa0162-stoa062-corpuscorporum-lat1",
-      "author": "Hieronymus Stridonensis340-420",
-      "title": "Vita Malchi monachi captivi",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "hieronymus-stridonensis340-420/stoa0162-stoa062-corpuscorporum-lat1/lasciva-roma/stoa0162.stoa062.corpuscorporum-lat1",
-          "path": "lasciva-roma/data/stoa0162/stoa062/stoa0162.stoa062.corpuscorporum-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "hilarius-pictaviensis315-367/stoa0149b-stoa023-corpuscorporum-lat1",
-      "author": "Hilarius Pictaviensis315-367",
-      "title": "Epistola seu libellus",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "hilarius-pictaviensis315-367/stoa0149b-stoa023-corpuscorporum-lat1/lasciva-roma/stoa0149b.stoa023.corpuscorporum-lat1",
-          "path": "lasciva-roma/data/stoa0149b/stoa023/stoa0149b.stoa023.corpuscorporum-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
+      "id": "henry-ware/hints-on-extemporaneous-preaching",
+      "author": "Henry Ware",
+      "title": "Hints on extemporaneous preaching",
+      "status": "no-variants",
+      "variants": []
     },
     {
       "id": "horace-art-po-tique/as-yet-unedited-ddd-entry-horace-1858",
@@ -3565,17 +1204,11 @@
       ]
     },
     {
-      "id": "hyginus/phi1263-phi001-corpuscorporum-lat1",
-      "author": "Hyginus",
-      "title": "Fabulae",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "hyginus/phi1263-phi001-corpuscorporum-lat1/lasciva-roma/phi1263.phi001.corpuscorporum-lat1",
-          "path": "lasciva-roma/data/phi1263/phi001/phi1263.phi001.corpuscorporum-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
+      "id": "i-lilias-trotter/parables-of-the-cross",
+      "author": "I. Lilias Trotter",
+      "title": "Parables of the Cross",
+      "status": "no-variants",
+      "variants": []
     },
     {
       "id": "ibn-daud/exalted-faith",
@@ -3749,6 +1382,13 @@
       ]
     },
     {
+      "id": "ieuan-glan-geirionydd/a-letter-addressed-to-the-right-honourable-lord-robert-grosvenor",
+      "author": "Ieuan Glan Geirionydd",
+      "title": "A letter addressed to the Right Honourable Lord Robert Grosvenor, M.P. explanatory of the object and design of the Chester Cambrian Society",
+      "status": "no-variants",
+      "variants": []
+    },
+    {
       "id": "immanuel-kant/bbaw-b01p01-wahre-schaetzung",
       "author": "Immanuel Kant",
       "title": "Gedanken von der wahren Schätzung der lebendigen Kräfte",
@@ -3879,17 +1519,18 @@
       ]
     },
     {
-      "id": "isidore-de-s-ville/stoa0159-stoa004-thayer-lat1",
-      "author": "Isidore de Séville",
-      "title": "Etymologies",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "isidore-de-s-ville/stoa0159-stoa004-thayer-lat1/lasciva-roma/stoa0159.stoa004.thayer-lat1",
-          "path": "lasciva-roma/data/stoa0159/stoa004/stoa0159.stoa004.thayer-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
+      "id": "isaac-massey-haldeman/why-i-preach-the-second-coming",
+      "author": "Isaac Massey Haldeman",
+      "title": "Why I Preach the Second Coming",
+      "status": "no-variants",
+      "variants": []
+    },
+    {
+      "id": "isabel-c-byrum/the-value-of-a-praying-mother",
+      "author": "Isabel C. Byrum",
+      "title": "The value of a praying mother",
+      "status": "no-variants",
+      "variants": []
     },
     {
       "id": "israel-meir-kagan/ahavat-chesed",
@@ -3905,30 +1546,53 @@
       ]
     },
     {
-      "id": "iustinianus/stoa0168-stoa001c-droitromain-lat1",
-      "author": "Iustinianus",
-      "title": "Codex Iustinianus",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "iustinianus/stoa0168-stoa001c-droitromain-lat1/lasciva-roma/stoa0168.stoa001c.droitromain-lat1",
-          "path": "lasciva-roma/data/stoa0168/stoa001c/stoa0168.stoa001c.droitromain-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
+      "id": "j-b-mrs-dale/indian-palmistry",
+      "author": "J. B., Mrs. Dale",
+      "title": "Indian Palmistry",
+      "status": "no-variants",
+      "variants": []
     },
     {
-      "id": "iustinianusc-482-565/stoa0168-stoa001b-corpuscorporum-lat1",
-      "author": "Iustinianusc.482-565",
-      "title": "Digesta Iustiniani Augusti",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "iustinianusc-482-565/stoa0168-stoa001b-corpuscorporum-lat1/lasciva-roma/stoa0168.stoa001b.corpuscorporum-lat1",
-          "path": "lasciva-roma/data/stoa0168/stoa001b/stoa0168.stoa001b.corpuscorporum-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
+      "id": "j-c-ryle/the-cross-a-tract-for-the-times",
+      "author": "J. C. Ryle",
+      "title": "The Cross: A Tract for the Times",
+      "status": "no-variants",
+      "variants": []
+    },
+    {
+      "id": "j-dodd-jackson/the-message-and-the-man-some-essentials-of-effective-preaching",
+      "author": "J. Dodd Jackson",
+      "title": "The Message and the Man: Some Essentials of Effective Preaching",
+      "status": "no-variants",
+      "variants": []
+    },
+    {
+      "id": "j-g-h-barry/our-lady-saint-mary",
+      "author": "J. G. H. Barry",
+      "title": "Our Lady Saint Mary",
+      "status": "no-variants",
+      "variants": []
+    },
+    {
+      "id": "j-lyth/religion-in-earnest-a-memorial-of-mrs-mary-lyth-of-york",
+      "author": "J. Lyth",
+      "title": "Religion in Earnest: A Memorial of Mrs. Mary Lyth, of York",
+      "status": "no-variants",
+      "variants": []
+    },
+    {
+      "id": "j-r-miller/personal-friendships-of-jesus",
+      "author": "J. R. Miller",
+      "title": "Personal Friendships of Jesus",
+      "status": "no-variants",
+      "variants": []
+    },
+    {
+      "id": "j-rendel-harris/memoranda-sacra",
+      "author": "J. Rendel Harris",
+      "title": "Memoranda Sacra",
+      "status": "no-variants",
+      "variants": []
     },
     {
       "id": "johannes-kepler/antwort-auf-roeslini-discurs-1609",
@@ -3979,279 +1643,6 @@
           "id": "joseph-karo/maggid-meisharim/sefaria-otz-c7f1d13d3869/he-json",
           "path": "authors/joseph-karo/works/maggid-meisharim/sefaria-otz-c7f1d13d3869/he-json.json",
           "status": "rights-evidence-missing-or-held"
-        }
-      ]
-    },
-    {
-      "id": "joseph-von-hammer-purgstall/hammer-purgstall-correspondence-letter-6561",
-      "author": "Joseph von Hammer-Purgstall",
-      "title": "Joseph von Hammer-Purgstall an Julius Mohl",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "joseph-von-hammer-purgstall/hammer-purgstall-correspondence-letter-6561/gams-hpe/de-tei",
-          "path": "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-6561/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "joseph-von-hammer-purgstall/hammer-purgstall-correspondence-letter-7380",
-      "author": "Joseph von Hammer-Purgstall",
-      "title": "Joseph von Hammer-Purgstall an Julius Mohl",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "joseph-von-hammer-purgstall/hammer-purgstall-correspondence-letter-7380/gams-hpe/de-tei",
-          "path": "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-7380/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "joseph-von-hammer-purgstall/hammer-purgstall-correspondence-letter-7948",
-      "author": "Joseph von Hammer-Purgstall",
-      "title": "Joseph von Hammer-Purgstall an Julius Mohl",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "joseph-von-hammer-purgstall/hammer-purgstall-correspondence-letter-7948/gams-hpe/fr-tei",
-          "path": "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-7948/gams-hpe/fr-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "julius-mohl/hammer-purgstall-correspondence-letter-6223",
-      "author": "Julius Mohl",
-      "title": "Julius Mohl an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "julius-mohl/hammer-purgstall-correspondence-letter-6223/gams-hpe/de-tei",
-          "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6223/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "julius-mohl/hammer-purgstall-correspondence-letter-6225",
-      "author": "Julius Mohl",
-      "title": "Julius Mohl an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "julius-mohl/hammer-purgstall-correspondence-letter-6225/gams-hpe/de-tei",
-          "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6225/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "julius-mohl/hammer-purgstall-correspondence-letter-6282",
-      "author": "Julius Mohl",
-      "title": "Julius Mohl an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "julius-mohl/hammer-purgstall-correspondence-letter-6282/gams-hpe/de-tei",
-          "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6282/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "julius-mohl/hammer-purgstall-correspondence-letter-6311",
-      "author": "Julius Mohl",
-      "title": "Julius Mohl an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "julius-mohl/hammer-purgstall-correspondence-letter-6311/gams-hpe/de-tei",
-          "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6311/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "julius-mohl/hammer-purgstall-correspondence-letter-6332",
-      "author": "Julius Mohl",
-      "title": "Julius Mohl an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "julius-mohl/hammer-purgstall-correspondence-letter-6332/gams-hpe/de-tei",
-          "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6332/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "julius-mohl/hammer-purgstall-correspondence-letter-6373",
-      "author": "Julius Mohl",
-      "title": "Julius Mohl an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "julius-mohl/hammer-purgstall-correspondence-letter-6373/gams-hpe/de-tei",
-          "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6373/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "julius-mohl/hammer-purgstall-correspondence-letter-6417",
-      "author": "Julius Mohl",
-      "title": "Julius Mohl an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "julius-mohl/hammer-purgstall-correspondence-letter-6417/gams-hpe/de-tei",
-          "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6417/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "julius-mohl/hammer-purgstall-correspondence-letter-6499",
-      "author": "Julius Mohl",
-      "title": "Julius Mohl an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "julius-mohl/hammer-purgstall-correspondence-letter-6499/gams-hpe/de-tei",
-          "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6499/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "julius-mohl/hammer-purgstall-correspondence-letter-6664",
-      "author": "Julius Mohl",
-      "title": "Julius Mohl an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "julius-mohl/hammer-purgstall-correspondence-letter-6664/gams-hpe/de-tei",
-          "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6664/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "julius-mohl/hammer-purgstall-correspondence-letter-6778",
-      "author": "Julius Mohl",
-      "title": "Julius Mohl an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "julius-mohl/hammer-purgstall-correspondence-letter-6778/gams-hpe/de-tei",
-          "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6778/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "julius-mohl/hammer-purgstall-correspondence-letter-6943",
-      "author": "Julius Mohl",
-      "title": "Julius Mohl an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "julius-mohl/hammer-purgstall-correspondence-letter-6943/gams-hpe/de-tei",
-          "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6943/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "julius-mohl/hammer-purgstall-correspondence-letter-7120",
-      "author": "Julius Mohl",
-      "title": "Julius Mohl an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "julius-mohl/hammer-purgstall-correspondence-letter-7120/gams-hpe/de-tei",
-          "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-7120/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "julius-mohl/hammer-purgstall-correspondence-letter-7483",
-      "author": "Julius Mohl",
-      "title": "Julius Mohl an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "julius-mohl/hammer-purgstall-correspondence-letter-7483/gams-hpe/de-tei",
-          "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-7483/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "julius-mohl/hammer-purgstall-correspondence-letter-7539",
-      "author": "Julius Mohl",
-      "title": "Julius Mohl an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "julius-mohl/hammer-purgstall-correspondence-letter-7539/gams-hpe/de-tei",
-          "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-7539/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "julius-mohl/hammer-purgstall-correspondence-letter-7821",
-      "author": "Julius Mohl",
-      "title": "Julius Mohl an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "julius-mohl/hammer-purgstall-correspondence-letter-7821/gams-hpe/de-tei",
-          "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-7821/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "julius-mohl/hammer-purgstall-correspondence-letter-7844",
-      "author": "Julius Mohl",
-      "title": "Julius Mohl an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "julius-mohl/hammer-purgstall-correspondence-letter-7844/gams-hpe/de-tei",
-          "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-7844/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "julius-mohl/hammer-purgstall-correspondence-letter-7929",
-      "author": "Julius Mohl",
-      "title": "Julius Mohl an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "julius-mohl/hammer-purgstall-correspondence-letter-7929/gams-hpe/de-tei",
-          "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-7929/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "julius-mohl/hammer-purgstall-correspondence-letter-7931",
-      "author": "Julius Mohl",
-      "title": "Julius Mohl an Joseph von Hammer-Purgstall",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "julius-mohl/hammer-purgstall-correspondence-letter-7931/gams-hpe/de-tei",
-          "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-7931/gams-hpe/de-tei.xml",
-          "status": "rights-not-admitted"
         }
       ]
     },
@@ -4339,19 +1730,6 @@
       ]
     },
     {
-      "id": "macrobe/stoa0186-stoa001-thayer-lat1",
-      "author": "Macrobe",
-      "title": "Saturnalia",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "macrobe/stoa0186-stoa001-thayer-lat1/lasciva-roma/stoa0186.stoa001.thayer-lat1",
-          "path": "lasciva-roma/data/stoa0186/stoa001/stoa0186.stoa001.thayer-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
       "id": "makarios-der-agypter-ps-symeon-von-mesopotamien-400/einleitung-zu-makarius",
       "author": "Makarios der Ägypter, ps./Symeon von Mesopotamien 400",
       "title": "Einleitung zu Makarius",
@@ -4386,19 +1764,6 @@
         {
           "id": "makarios-der-agypter-ps-symeon-von-mesopotamien-400/homiliae-spiritales/funfzig-geistliche-homilien-bkv/de-txt",
           "path": "authors/makarios-der-agypter-ps-symeon-von-mesopotamien-400/works/homiliae-spiritales/funfzig-geistliche-homilien-bkv/de-txt.txt",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "maximien/stoa0196-stoa001-latinlibrary-lat1",
-      "author": "Maximien",
-      "title": "Elegiarum Liber",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "maximien/stoa0196-stoa001-latinlibrary-lat1/lasciva-roma/stoa0196.stoa001.latinlibrary-lat1",
-          "path": "lasciva-roma/data/stoa0196/stoa001/stoa0196.stoa001.latinlibrary-lat1.xml",
           "status": "rights-not-admitted"
         }
       ]
@@ -4521,45 +1886,6 @@
       ]
     },
     {
-      "id": "muscio/stoa0205b-stoa001-bolton-lat1",
-      "author": "Muscio",
-      "title": "Gynaecia",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "muscio/stoa0205b-stoa001-bolton-lat1/lasciva-roma/stoa0205b.stoa001.bolton-lat1",
-          "path": "lasciva-roma/data/stoa0205b/stoa001/stoa0205b.stoa001.bolton-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "n-m-sien/stoa0209-stoa001-thayer-lat1",
-      "author": "Némésien",
-      "title": "Eclogues",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "n-m-sien/stoa0209-stoa001-thayer-lat1/lasciva-roma/stoa0209.stoa001.thayer-lat1",
-          "path": "lasciva-roma/data/stoa0209/stoa001/stoa0209.stoa001.thayer-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "n-m-sien/stoa0209-stoa002-thayer-lat1",
-      "author": "Némésien",
-      "title": "Cynegetica",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "n-m-sien/stoa0209-stoa002-thayer-lat1/lasciva-roma/stoa0209.stoa002.thayer-lat1",
-          "path": "lasciva-roma/data/stoa0209/stoa002/stoa0209.stoa002.thayer-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
       "id": "nahw-ai/arabic-tashkeel-speech",
       "author": "Nahw.ai",
       "title": "Nahw Arabic Tashkeel Speech Dataset, text only",
@@ -4582,19 +1908,6 @@
           "id": "nicola-terzaghi/as-yet-unedited-ddd-entry-euripides-1913-sandron/italian_trans-dev/euripides_1913_sandron",
           "path": "ogl-translations/italian_trans-dev/unedited/euripides_1913_sandron.xml",
           "status": "unedited-metadata-review"
-        }
-      ]
-    },
-    {
-      "id": "novatien/stoa0213c-stoa001-latinlibrary-lat1",
-      "author": "Novatien",
-      "title": "De Trinitate",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "novatien/stoa0213c-stoa001-latinlibrary-lat1/lasciva-roma/stoa0213c.stoa001.latinlibrary-lat1",
-          "path": "lasciva-roma/data/stoa0213c/stoa001/stoa0213c.stoa001.latinlibrary-lat1.xml",
-          "status": "rights-not-admitted"
         }
       ]
     },
@@ -5236,19 +2549,6 @@
       ]
     },
     {
-      "id": "paulus-diaconus720-799/stoa0224-stoa004-alim-lat1",
-      "author": "Paulus Diaconus720-799",
-      "title": "Excerpta ex libris Pompei Festi de verborum significatu",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "paulus-diaconus720-799/stoa0224-stoa004-alim-lat1/lasciva-roma/stoa0224.stoa004.alim-lat1",
-          "path": "lasciva-roma/data/stoa0224/stoa004/stoa0224.stoa004.alim-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
       "id": "pietro-bartoletti/as-yet-unedited-ddd-entry-sophocles-1913",
       "author": "PIETRO BARTOLETTI",
       "title": "ANTIGONE",
@@ -5275,97 +2575,6 @@
       ]
     },
     {
-      "id": "pomponius-mela/stoa0200-stoa001-latinlibrary-lat1",
-      "author": "Pomponius Mela",
-      "title": "De Chorographia",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "pomponius-mela/stoa0200-stoa001-latinlibrary-lat1/lasciva-roma/stoa0200.stoa001.latinlibrary-lat1",
-          "path": "lasciva-roma/data/stoa0200/stoa001/stoa0200.stoa001.latinlibrary-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "porphyrio-pomponius/phi1512-phi001-horatiusnet-lat1",
-      "author": "Porphyrio, Pomponius",
-      "title": "Commentum in Horati Carmina",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "porphyrio-pomponius/phi1512-phi001-horatiusnet-lat1/lasciva-roma/phi1512.phi001.horatiusNet-lat1",
-          "path": "lasciva-roma/data/phi1512/phi001/phi1512.phi001.horatiusNet-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "porphyrio-pomponius/phi1512-phi002-horatiusnet-lat1",
-      "author": "Porphyrio, Pomponius",
-      "title": "Commentum in Horati Artem Poeticam",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "porphyrio-pomponius/phi1512-phi002-horatiusnet-lat1/lasciva-roma/phi1512.phi002.horatiusNet-lat1",
-          "path": "lasciva-roma/data/phi1512/phi002/phi1512.phi002.horatiusNet-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "porphyrio-pomponius/phi1512-phi003-horatiusnet-lat1",
-      "author": "Porphyrio, Pomponius",
-      "title": "Commentem in Horati Carmen Saeculare",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "porphyrio-pomponius/phi1512-phi003-horatiusnet-lat1/lasciva-roma/phi1512.phi003.horatiusNet-lat1",
-          "path": "lasciva-roma/data/phi1512/phi003/phi1512.phi003.horatiusNet-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "porphyrio-pomponius/phi1512-phi004-horatiusnet-lat1",
-      "author": "Porphyrio, Pomponius",
-      "title": "Commentum in Horati Epodos",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "porphyrio-pomponius/phi1512-phi004-horatiusnet-lat1/lasciva-roma/phi1512.phi004.horatiusNet-lat1",
-          "path": "lasciva-roma/data/phi1512/phi004/phi1512.phi004.horatiusNet-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "porphyrio-pomponius/phi1512-phi005-horatiusnet-lat1",
-      "author": "Porphyrio, Pomponius",
-      "title": "Commentum in Horati Sermones",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "porphyrio-pomponius/phi1512-phi005-horatiusnet-lat1/lasciva-roma/phi1512.phi005.horatiusNet-lat1",
-          "path": "lasciva-roma/data/phi1512/phi005/phi1512.phi005.horatiusNet-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "porphyrio-pomponius/phi1512-phi006-horatiusnet-lat1",
-      "author": "Porphyrio, Pomponius",
-      "title": "Commentum in Horati Epistulas",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "porphyrio-pomponius/phi1512-phi006-horatiusnet-lat1/lasciva-roma/phi1512.phi006.horatiusNet-lat1",
-          "path": "lasciva-roma/data/phi1512/phi006/phi1512.phi006.horatiusNet-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
       "id": "prof-luigi-cisorio/as-yet-unedited-ddd-entry-homer-7-1914",
       "author": "Prof. LUIGI CISORIO",
       "title": "IL LIBRO VII DELL’ODISSEA",
@@ -5388,97 +2597,6 @@
           "id": "prof-p-sisto/as-yet-unedited-ddd-entry-euripides-1921/italian_trans-dev/euripides_1921",
           "path": "ogl-translations/italian_trans-dev/unedited/euripides_1921.xml",
           "status": "unedited-metadata-review"
-        }
-      ]
-    },
-    {
-      "id": "pseudo-acro/stoa0004a-stoa001-horatiusnet-lat1",
-      "author": "Pseudo-Acro",
-      "title": "Commentum in Horati Carmina",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "pseudo-acro/stoa0004a-stoa001-horatiusnet-lat1/lasciva-roma/stoa0004a.stoa001.horatiusNet-lat1",
-          "path": "lasciva-roma/data/stoa0004a/stoa001/stoa0004a.stoa001.horatiusNet-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "pseudo-acro/stoa0004a-stoa002-horatiusnet-lat1",
-      "author": "Pseudo-Acro",
-      "title": "Commentem in Horati Carmen Saeculare",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "pseudo-acro/stoa0004a-stoa002-horatiusnet-lat1/lasciva-roma/stoa0004a.stoa002.horatiusNet-lat1",
-          "path": "lasciva-roma/data/stoa0004a/stoa002/stoa0004a.stoa002.horatiusNet-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "pseudo-acro/stoa0004a-stoa003-horatiusnet-lat1",
-      "author": "Pseudo-Acro",
-      "title": "Commentum in Horati Epodos",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "pseudo-acro/stoa0004a-stoa003-horatiusnet-lat1/lasciva-roma/stoa0004a.stoa003.horatiusNet-lat1",
-          "path": "lasciva-roma/data/stoa0004a/stoa003/stoa0004a.stoa003.horatiusNet-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "pseudo-acro/stoa0004a-stoa004-horatiusnet-lat1",
-      "author": "Pseudo-Acro",
-      "title": "Commentum in Horati Sermones",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "pseudo-acro/stoa0004a-stoa004-horatiusnet-lat1/lasciva-roma/stoa0004a.stoa004.horatiusNet-lat1",
-          "path": "lasciva-roma/data/stoa0004a/stoa004/stoa0004a.stoa004.horatiusNet-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "pseudo-acro/stoa0004a-stoa005-horatiusnet-lat1",
-      "author": "Pseudo-Acro",
-      "title": "Commentum in Horati Epistulas",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "pseudo-acro/stoa0004a-stoa005-horatiusnet-lat1/lasciva-roma/stoa0004a.stoa005.horatiusNet-lat1",
-          "path": "lasciva-roma/data/stoa0004a/stoa005/stoa0004a.stoa005.horatiusNet-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "pseudo-acro/stoa0004a-stoa006-horatiusnet-lat1",
-      "author": "Pseudo-Acro",
-      "title": "Commentum in Horati Artem Poeticam",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "pseudo-acro/stoa0004a-stoa006-horatiusnet-lat1/lasciva-roma/stoa0004a.stoa006.horatiusNet-lat1",
-          "path": "lasciva-roma/data/stoa0004a/stoa006/stoa0004a.stoa006.horatiusNet-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "pseudo-qiintilien/phi1002-phi003-latinlibrary-lat1",
-      "author": "Pseudo-Qiintilien",
-      "title": "Declamationes Maiores",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "pseudo-qiintilien/phi1002-phi003-latinlibrary-lat1/lasciva-roma/phi1002.phi003.latinlibrary-lat1",
-          "path": "lasciva-roma/data/phi1002/phi003/phi1002.phi003.latinlibrary-lat1.xml",
-          "status": "rights-not-admitted"
         }
       ]
     },
@@ -5548,19 +2666,6 @@
       ]
     },
     {
-      "id": "rutilius-namatianus/stoa0247-stoa001-thayer-lat1",
-      "author": "Rutilius Namatianus",
-      "title": "De Reditu suo",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "rutilius-namatianus/stoa0247-stoa001-thayer-lat1/lasciva-roma/stoa0247.stoa001.thayer-lat1",
-          "path": "lasciva-roma/data/stoa0247/stoa001/stoa0247.stoa001.thayer-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
       "id": "salluste-catilina/as-yet-unedited-ddd-entry-sallust-catilina-1858",
       "author": "SALLUSTE CATILINA",
       "title": "LES AUTEURS LATINS",
@@ -5574,17 +2679,11 @@
       ]
     },
     {
-      "id": "scribonus-largus/phi1011-phi001-lascivaroma-lat1",
-      "author": "Scribonus Largus",
-      "title": "Compositiones",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "scribonus-largus/phi1011-phi001-lascivaroma-lat1/lasciva-roma/phi1011.phi001.lascivaroma-lat1",
-          "path": "lasciva-roma/data/phi1011/phi001/phi1011.phi001.lascivaroma-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
+      "id": "sampson-vryling-stoddard-wilder/the-village-in-the-mountains-conversion-of-peter-bayssiere-and",
+      "author": "Sampson Vryling Stoddard Wilder",
+      "title": "The Village in the Mountains; Conversion of Peter Bayssière; and History of a Bible",
+      "status": "no-variants",
+      "variants": []
     },
     {
       "id": "second/as-yet-unedited-ddd-entry-pausanias-2-nd",
@@ -5596,71 +2695,6 @@
           "id": "second/as-yet-unedited-ddd-entry-pausanias-2-nd/french_trans-dev/pausanias_2_nd",
           "path": "ogl-translations/french_trans-dev/unedited/pausanias_2_nd.xml",
           "status": "unedited-metadata-review"
-        }
-      ]
-    },
-    {
-      "id": "seneca/antholat-phi1017-musisquedeoque-lat1",
-      "author": "Seneca",
-      "title": "Anthologia Vossiana",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "seneca/antholat-phi1017-musisquedeoque-lat1/lasciva-roma/anthoLat.phi1017.musisquedeoque-lat1",
-          "path": "lasciva-roma/data/anthoLat/phi1017/anthoLat.phi1017.musisquedeoque-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "senecac-4bc-65/phi1017-phi016-corpuscorporum-lat1",
-      "author": "Senecac.4BC–65",
-      "title": "Naturales quaestiones",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "senecac-4bc-65/phi1017-phi016-corpuscorporum-lat1/lasciva-roma/phi1017.phi016.corpuscorporum-lat1",
-          "path": "lasciva-roma/data/phi1017/phi016/phi1017.phi016.corpuscorporum-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "serviusfl-c-400/phi2349-phi005-perseus-lat1",
-      "author": "Serviusfl.c.400",
-      "title": "In Vergilii Aeneide comentarii",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "serviusfl-c-400/phi2349-phi005-perseus-lat1/lasciva-roma/phi2349.phi005.perseus-lat1",
-          "path": "lasciva-roma/data/phi2349/phi005/phi2349.phi005.perseus-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "serviusfl-c-400/phi2349-phi006-perseus-lat1",
-      "author": "Serviusfl.c.400",
-      "title": "In Vergilii Eclogarum comentarii",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "serviusfl-c-400/phi2349-phi006-perseus-lat1/lasciva-roma/phi2349.phi006.perseus-lat1",
-          "path": "lasciva-roma/data/phi2349/phi006/phi2349.phi006.perseus-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "serviusfl-c-400/phi2349-phi007-perseus-lat1",
-      "author": "Serviusfl.c.400",
-      "title": "In Vergilii Georgicis comentarii",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "serviusfl-c-400/phi2349-phi007-perseus-lat1/lasciva-roma/phi2349.phi007.perseus-lat1",
-          "path": "lasciva-roma/data/phi2349/phi007/phi2349.phi007.perseus-lat1.xml",
-          "status": "rights-not-admitted"
         }
       ]
     },
@@ -5686,45 +2720,6 @@
         {
           "id": "stefan-yavorskyi/scta-x53goz/scta-reading/la-tei",
           "path": "authors/stefan-yavorskyi/works/scta-x53goz/scta-reading/la-tei.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "suetonius/phi1348-phi002-thayer-lat1",
-      "author": "Suetonius",
-      "title": "De Poetis",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "suetonius/phi1348-phi002-thayer-lat1/lasciva-roma/phi1348.phi002.thayer-lat1",
-          "path": "lasciva-roma/data/phi1348/phi002/phi1348.phi002.thayer-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "suetonius/phi1348-phi005a-thayer-lat1",
-      "author": "Suetonius",
-      "title": "De Grammaticis",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "suetonius/phi1348-phi005a-thayer-lat1/lasciva-roma/phi1348.phi005a.thayer-lat1",
-          "path": "lasciva-roma/data/phi1348/phi005a/phi1348.phi005a.thayer-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "suetonius/phi1348-phi005b-thayer-lat1",
-      "author": "Suetonius",
-      "title": "De Rhetoribus",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "suetonius/phi1348-phi005b-thayer-lat1/lasciva-roma/phi1348.phi005b.thayer-lat1",
-          "path": "lasciva-roma/data/phi1348/phi005b/phi1348.phi005b.thayer-lat1.xml",
           "status": "rights-not-admitted"
         }
       ]
@@ -5964,45 +2959,6 @@
       ]
     },
     {
-      "id": "valerius-paterculus/stoa0289-stoa001-thayer-lat1",
-      "author": "Valerius Paterculus",
-      "title": "Historiae Romanae",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "valerius-paterculus/stoa0289-stoa001-thayer-lat1/lasciva-roma/stoa0289.stoa001.thayer-lat1",
-          "path": "lasciva-roma/data/stoa0289/stoa001/stoa0289.stoa001.thayer-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "varron/phi0684-phi001-remacle-lat1",
-      "author": "Varron",
-      "title": "De Lingua Latin",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "varron/phi0684-phi001-remacle-lat1/lasciva-roma/phi0684.phi001.remacle-lat1",
-          "path": "lasciva-roma/data/phi0684/phi001/phi0684.phi001.remacle-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
-      "id": "varron/phi0684-phi002-thayer-lat1",
-      "author": "Varron",
-      "title": "De Re Rustica",
-      "status": "rights-not-admitted",
-      "variants": [
-        {
-          "id": "varron/phi0684-phi002-thayer-lat1/lasciva-roma/phi0684.phi002.thayer-lat1",
-          "path": "lasciva-roma/data/phi0684/phi002/phi0684.phi002.thayer-lat1.xml",
-          "status": "rights-not-admitted"
-        }
-      ]
-    },
-    {
       "id": "victor-b-tolaud/as-yet-unedited-ddd-entry-terence-1863",
       "author": "VICTOR BÉTOLAUD",
       "title": "LES COMÉDIES DE TÉRENCE",
@@ -6053,6 +3009,20 @@
           "status": "unedited-metadata-review"
         }
       ]
+    },
+    {
+      "id": "wilford-woodruff/leaves-from-my-journal-third-book-of-the-faith-promoting-series",
+      "author": "Wilford Woodruff",
+      "title": "Leaves from My Journal: Third Book of the Faith-Promoting Series Designed for the Instruction and Encouragement of Young Latter-Day Saints",
+      "status": "no-variants",
+      "variants": []
+    },
+    {
+      "id": "william-walker-atkinson/genuine-mediumship-or-the-invisible-powers",
+      "author": "William Walker Atkinson",
+      "title": "Genuine Mediumship; or, The Invisible Powers",
+      "status": "no-variants",
+      "variants": []
     }
   ]
 }

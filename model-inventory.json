@@ -4375,6 +4375,45 @@
       "notes": "Passage matching is offered for editions with different divisions."
     },
     {
+      "id": "meaning-semitic",
+      "title": "CrispEmbed Semitic Reception (Q8_0, 768-d, anti-parallelomania E5-base)",
+      "tasks": [
+        "semanticSearch",
+        "passageAlignment"
+      ],
+      "delivery": "managed",
+      "languages": [],
+      "multilingual": true,
+      "pairs": [
+        [
+          "*",
+          "*"
+        ]
+      ],
+      "alignment": "neural",
+      "platforms": {
+        "desktop": {
+          "supported": true
+        },
+        "mobile": {
+          "supported": true
+        },
+        "web": {
+          "supported": false,
+          "requirement": "modelTooLarge"
+        }
+      },
+      "storeSafe": true,
+      "downloadMegabytes": 289,
+      "storedMegabytes": 289,
+      "credit": "Fine-tuned from multilingual-e5-base (MIT) on Tier A public-domain and CC-BY-4.0 corpora by CrispFolio",
+      "source": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f9e7e423e1ca0d334b0a0d8a18fc4cab081417c5/models/semitic-aligner/crispembed-semitic-e5-base-q8_0.gguf",
+      "licence": "MIT",
+      "revision": "f9e7e423e1ca0d334b0a0d8a18fc4cab081417c5",
+      "sha256": "bfa197a0020aad4284ce3492df0e9783672e2aa1be9f764d0e2961390a840f94",
+      "notes": "Passage matching is offered for editions with different divisions."
+    },
+    {
       "id": "meaning",
       "title": "multilingual-e5-small (Q8_0, 384-d, ~100 languages)",
       "tasks": [

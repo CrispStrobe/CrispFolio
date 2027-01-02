@@ -1,5 +1,5 @@
 // tool/web_startup.py fills in the revision and the shell assets at build time.
-const CACHE_VERSION = '0.3.0+3-822b59c1f-80d8149533eed21cb5df6b82c841f7e6463dfb17-2027-01-02T10:55:59Z';
+const CACHE_VERSION = '0.3.0+3-30ede58fd-2471cc7736d8b344288e6a6c1abf326a580ccca5-2027-01-02T11:37:37Z';
 const SCOPE = self.registration.scope;
 const SCOPE_PATH_LEN = new URL(SCOPE).pathname.length;
 const PREFIX = 'crispfolio-' + SCOPE + '|';
@@ -9,7 +9,7 @@ const RELOAD = self.location?.search;
 const RESET = /^\?reset=\d+-\d+$/.test(RELOAD);
 const HARD_RELOAD = RESET || RELOAD === '?reload=1' || RELOAD === '?reload=0';
 const CACHE_NAME = PREFIX + CACHE_VERSION + (RESET ? '|' + RELOAD : RELOAD === '?reload=1' ? '|fresh' : '');
-const INTEGRITY = {"./index.html": "sha256-uxYOetISFUg6X7pUlBbjgFu+PhF+vkRj6VC0nIkOTWQ=", "./version.json": "sha256-dUm+OHXHqdWmMr+SxIWFjdcxUY12OlKEzPr7z6Qu26E=", "./flutter_bootstrap.js": "sha256-R9eDL1ncsc4TSUJqKOXXZbzi5kKcdfucX7/rBze94RA=", "./main.dart.mjs": "sha256-43p821YWCWOzOAtTiMv6YwBiWm4GSTLhXCFurkl6MK0=", "./main.dart.js": "sha256-lVNIIG2VwRCUtBgbiqcQxtAMkJl3FzXz5Cs/l2RC9Fo=", "./main.dart.wasm": "sha256-aAnqcd4l3ak2S8cDHyQbDSLF5gx5JPE2OW1BNuYBtLQ=", "./worker_bootstrap.js": "sha256-6BTtXJgDjwUD6glhX4SIHcgakpinpA+y06s8CThVqBY=", "./worker.js": "sha256-5IxAEW/TgvCg4s7IRc63MA3vYRDvCalRv8cY/fWFpM0=", "./worker.wasm": "sha256-p+arazJR9dX1OrdeM2zLsCQnwDY65//lHJX5g0T3ETQ=", "./worker.mjs": "sha256-ZDBP7+iG0CJs2JfpKbFfsn/7z3zn54nNDljq6TPmKVg=", "./worker.support.js": "sha256-KC2YqPn8QYmQG2DlyrFjoBE22HdlbdmqSllNPQ310q4=", "./assets/ui-de.json": "sha256-JjJA6K99gws8YhBHFsfFoubOC1xXM/RQcN13KrKDYnw=", "./assets/ui-fr.json": "sha256-O9chu2d1HG6oVe1WVul0vcEHQ237BkjedOVFkzFCxEE=", "./": "sha256-uxYOetISFUg6X7pUlBbjgFu+PhF+vkRj6VC0nIkOTWQ="};
+const INTEGRITY = {"./index.html": "sha256-ExkJU0IvbBwMaxp9Ucn6eeb6ire7R/jvDy4zPhJ6Vaw=", "./version.json": "sha256-7cu+iIT1/sQulquJRqb5SaTu0TNsuGwch7xMHxI1Lyo=", "./flutter_bootstrap.js": "sha256-+2WqWa8E8/bUpzUqB8hC0WCJ3Xt/QhYIahw+yN+GuAc=", "./main.dart.mjs": "sha256-yy+ZoGxbQgz1C2VLCbHmxXHbBMNbu/Ksjv67rucBfCk=", "./main.dart.js": "sha256-MXMQxI0M4g4A6i1mSyLx9k2ofs12Xi9dpHt/v9zui8U=", "./main.dart.wasm": "sha256-kPv2rwUfIvE2KmO2P6c4apn0CvOoGBiknfmy0GF6JVo=", "./worker_bootstrap.js": "sha256-6BTtXJgDjwUD6glhX4SIHcgakpinpA+y06s8CThVqBY=", "./worker.js": "sha256-fj7S9K5ST2R/t/ns/F3sE8Hvs8Ga7nKLpgqbRIBnnVY=", "./worker.wasm": "sha256-+YcUftZcYLEKl54dBwc8vPqACMiGnxC7x2qbJMb/o3k=", "./worker.mjs": "sha256-ZDBP7+iG0CJs2JfpKbFfsn/7z3zn54nNDljq6TPmKVg=", "./worker.support.js": "sha256-KC2YqPn8QYmQG2DlyrFjoBE22HdlbdmqSllNPQ310q4=", "./assets/ui-de.json": "sha256-CFyXYfzo48SxZtaNsHmaPj5gxDdadsft7Vm4LWEhKLo=", "./assets/ui-fr.json": "sha256-W7J8fe7ES4NuhwX5S/pGymhGcpHFqLGvcxh+cupuS1M=", "./": "sha256-ExkJU0IvbBwMaxp9Ucn6eeb6ire7R/jvDy4zPhJ6Vaw="};
 const PRECACHE_URLS = [
   "./",
   "./assets/AssetManifest.bin",
@@ -98,6 +98,46 @@ const WORKER_PATH = /^worker(_bootstrap)?\.(m?js|wasm)$/;
 
 const DOCUMENT_LOADERS = new Set(['scan_document.mjs', 'ocr_browser.mjs']);
 
+// Detect WasmGC support (same minimal struct module Flutter checks) so install
+// only precaches the executable runtime this browser will actually run. The
+// alternate runtime remains online and caches on demand via fetch if ever used.
+function supportsWasmGc() {
+  try {
+    return typeof WebAssembly === 'object' &&
+      typeof WebAssembly.validate === 'function' &&
+      WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 95, 1, 120, 0]));
+  } catch {
+    return false;
+  }
+}
+
+function selectPrecacheUrls(urls, wasmGc) {
+  const hasWasmApp = urls.includes('./main.dart.wasm') && urls.includes('./main.dart.mjs');
+  const hasJsApp = urls.includes('./main.dart.js');
+  const hasWasmWorker = urls.includes('./worker.wasm') && urls.includes('./worker.mjs');
+  const hasJsWorker = urls.includes('./worker.js');
+  const skip = new Set();
+  if (wasmGc) {
+    if (hasWasmApp) skip.add('./main.dart.js');
+    if (hasWasmWorker) skip.add('./worker.js');
+  } else {
+    if (hasJsApp) {
+      skip.add('./main.dart.wasm');
+      skip.add('./main.dart.mjs');
+    }
+    if (hasJsWorker) {
+      skip.add('./worker.wasm');
+      skip.add('./worker.mjs');
+      skip.add('./worker.support.js');
+    }
+  }
+  return urls.filter(path => {
+    if (skip.has(path)) return false;
+    if (!wasmGc && hasJsApp && /^\.\/canvaskit\/skwasm/.test(path)) return false;
+    return true;
+  });
+}
+
 let cachePromise;
 function openCache() {
   return cachePromise || (cachePromise = caches.open(CACHE_NAME).catch(error => {
@@ -115,9 +155,10 @@ self.addEventListener('install', event => {
     // Fetch the large, integrity-checked executables one at a time so the
     // browser need only buffer one for verification. Revalidate on normal
     // upgrades, bypass HTTP cache entirely on a manual refresh.
+    const installUrls = selectPrecacheUrls(PRECACHE_URLS, supportsWasmGc());
     const large = /^\.\/(main\.dart|worker)\.(js|wasm)$/;
-    const queue = PRECACHE_URLS.filter(path => !large.test(path));
-    const executables = PRECACHE_URLS.filter(path => large.test(path));
+    const queue = installUrls.filter(path => !large.test(path));
+    const executables = installUrls.filter(path => large.test(path));
     let failure;
     async function fill(paths) {
       while (paths.length && !failure) {
