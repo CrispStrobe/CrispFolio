@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from scientific_validation_report import LANES, build, markdown, panel_stats, strict_json
+from scientific_validation_report import Evidence, LANES, build, inspect_lane, markdown, panel_stats, strict_json
 
 
 class ReportTest(unittest.TestCase):
@@ -78,6 +78,27 @@ class ReportTest(unittest.TestCase):
     def test_extended_not_green_with_weekly_evidence(self):
         self.assertFalse(self.report("monthly")["passed"])
         self.assertFalse(self.report("release")["passed"])
+
+    def test_historical_complete_sentence_overshoot_and_provenance(self):
+        for requested, actual in ((100000, 100019), (1000000, 1000030)):
+            self.put(f"study14-historical-scale/{requested}/receipt.json", {
+                "report_kind": "study_scale", "suite_id": "crispfolio-study14-historical-ud",
+                "evidence_kind": "realEvaluation", "all_checks_passed": True,
+                "independent_hit_count_matches": True,
+                "dataset_provenance": {"requested_tokens": requested, "actual_tokens": actual,
+                                       "passages": 10, "expected_hits": 4},
+                "tiers": [{"target_tokens": requested, "actual_tokens": actual,
+                           "passage_count": 10, "hit_count": 4}]
+            })
+        result = inspect_lane("historical_scale", Evidence(self.root), self.commit, "monthly")
+        self.assertEqual(result["historical_tokens"], [
+            {"requested": 100000, "actual": 100019}, {"requested": 1000000, "actual": 1000030}])
+        path = self.root / "study14-historical-scale/100000/receipt.json"
+        altered = json.loads(path.read_text())
+        altered["tiers"][0]["actual_tokens"] = 100000
+        self.put("study14-historical-scale/100000/receipt.json", altered)
+        with self.assertRaises(ValueError):
+            inspect_lane("historical_scale", Evidence(self.root), self.commit, "monthly")
 
     def test_strict_json(self):
         for bad in ('{"key":1,"key":2}', '{"x":NaN}'):

@@ -143,14 +143,27 @@ def inspect_lane(lane, evidence, commit, suite):
             for name, method in sorted(r["methods"].items())}}
     if lane == "historical_scale":
         paths = evidence.file("study14-historical-scale", "receipt.json", count=2)
-        sizes = []
+        sizes = {}
         for path in paths:
             r = strict_json(path.read_bytes())
             check_true(r, "all_checks_passed")
             check_true(r, "independent_hit_count_matches")
-            sizes += [t["actual_tokens"] for t in r["tiers"]]
-        require(sorted(sizes) == [100000, 1000000], "unexpected historical scale")
-        return {"historical_tokens": sorted(sizes), "independent_counts_match": True}
+            require(r["report_kind"] == "study_scale" and
+                    r["suite_id"] == "crispfolio-study14-historical-ud" and
+                    r["evidence_kind"] == "realEvaluation" and len(r["tiers"]) == 1,
+                    "unexpected historical receipt protocol")
+            source, tier = r["dataset_provenance"], r["tiers"][0]
+            requested, actual = source["requested_tokens"], source["actual_tokens"]
+            require(type(requested) is int and type(actual) is int and actual >= requested and
+                    requested not in sizes and tier["target_tokens"] == requested and
+                    tier["actual_tokens"] == actual and tier["passage_count"] == source["passages"] and
+                    tier["hit_count"] == source["expected_hits"], "historical provenance differs")
+            # Complete sentences can overshoot the requested number by the
+            # final sentence. Keep both denominators; do not pad or truncate.
+            sizes[requested] = actual
+        require(sorted(sizes) == [100000, 1000000], "unexpected requested historical scale")
+        return {"historical_tokens": [{"requested": k, "actual": sizes[k]} for k in sorted(sizes)],
+                "independent_counts_match": True}
     raise ValueError("unknown lane")
 
 
