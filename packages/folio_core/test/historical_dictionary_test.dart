@@ -73,6 +73,10 @@ void main() {
     expect(lookupHistoricalDictionary('vullers-1864-vol2-ocr')?.licence, 'LicenseRef-NoC-NC-1.0');
     expect(lookupHistoricalDictionary('pape-1864-ocr')?.targetLanguage, 'de');
     expect(lookupHistoricalDictionary('bretschneider-1840-ocr')?.targetLanguage, 'la');
+    expect(lookupHistoricalDictionary('steingass-1892-fa-ocr')?.id, 'steingass-fa');
+    expect(lookupHistoricalDictionary('steingass-1882-en-ar-ocr')?.targetLanguage, 'ar');
+    expect(lookupHistoricalDictionary('radak-shorashim')?.sourceLanguage, 'he');
+    expect(lookupHistoricalDictionary('sefer-hearukh')?.sourceLanguage, 'he');
   });
 
   test(
