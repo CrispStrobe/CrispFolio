@@ -147,14 +147,24 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--base-model", default="intfloat/multilingual-e5-base", help="MIT base encoder (e.g. intfloat/multilingual-e5-base or BAAI/bge-m3)")
     ap.add_argument("--extra-triplets", type=Path, default=None, help="Optional Tier A JSONL triplets mined from Oxford-BYU Syriac / PD corpora")
+    ap.add_argument("--mine-hf", action="store_true", help="Automatically mine cleared Tier A Quran PD & Oxford-BYU Syriac CC-BY-4.0 triplets from cstr/crispfolio-sources")
     ap.add_argument("--output-dir", type=Path, default=ROOT / "build" / "semitic-aligner")
     ap.add_argument("--epochs", type=int, default=3)
     ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument("--dry-run", action="store_true", help="Only build & validate Tier A triplet JSONL without GPU training")
     args = ap.parse_args()
 
+    extra = args.extra_triplets
+    if args.mine_hf:
+        from mine_tier_a_triplets import mine_all_tier_a_from_hf
+
+        mined_path = args.output_dir / "mined_tier_a.jsonl"
+        summary = mine_all_tier_a_from_hf(mined_path)
+        print(f"Mined {summary['totalTriplets']} Tier A HF triplets (excluding held-out suras {summary['heldOutSurasExcluded']})")
+        extra = mined_path
+
     train_jsonl = args.output_dir / "tier_a_triplets.jsonl"
-    n = build_training_dataset(train_jsonl, args.extra_triplets)
+    n = build_training_dataset(train_jsonl, extra)
     print(f"Prepared {n} Tier A anti-parallelomania contrastive triplets in {train_jsonl}")
     if args.dry_run:
         return 0

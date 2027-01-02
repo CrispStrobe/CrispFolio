@@ -456,8 +456,8 @@ List<int> _passagesWithAnnotation(Pack pack, String kind, String value) {
 
 final _manzil = RegExp(r'^(manzil|منزل|المنزل)$', caseSensitive: false);
 final _sajdah = RegExp(r'^(sajdah?|prostration|سجدة|السجدة)$', caseSensitive: false);
-final _page = RegExp(r'^(page|mushaf|p\.|صفحة|ص)$', caseSensitive: false);
-final _hizb = RegExp(r'^(hizb|ḥizb|حزب|الحزب)$', caseSensitive: false);
+final _pageAnnot = RegExp(r'^(page|mushaf|p\.|صفحة|ص)$', caseSensitive: false);
+final _hizbAnnot = RegExp(r'^(hizb|ḥizb|حزب|الحزب)$', caseSensitive: false);
 final _ruku = RegExp(r"^(ruku['ʿ]?|rukūʿ?|ركوع|الركوع)$", caseSensitive: false);
 final _fluegel = RegExp(r'^(fl[uü]e?gel)$', caseSensitive: false);
 
@@ -482,13 +482,13 @@ List<int> _resolveExtendedQuranDivision(Pack pack, String word, String? numbers)
     return pack.find(sajdahLoci[n - 1].ref);
   }
 
-  if (_page.hasMatch(word) && numbers != null) {
+  if (_pageAnnot.hasMatch(word) && numbers != null) {
     final n = int.tryParse(numbers);
     if (n == null || n < 1 || n > 604) return const [];
     return _passagesWithAnnotation(pack, 'page', '$n');
   }
 
-  if (_hizb.hasMatch(word) && numbers != null) {
+  if (_hizbAnnot.hasMatch(word) && numbers != null) {
     final n = int.tryParse(numbers);
     if (n == null || n < 1 || n > 60) return const [];
     final annotated = _passagesWithAnnotation(pack, 'hizb', '$n');

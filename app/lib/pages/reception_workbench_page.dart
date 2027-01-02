@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:file_selector/file_selector.dart';
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
@@ -84,18 +85,27 @@ class _ReceptionWorkbenchState extends State<ReceptionWorkbenchPage> {
     );
   }
 
+  IntertextGraph _parseIncoming(String raw, String kind) {
+    if (kind == 'auto') {
+      if (isCorpusCoranicumTukTei(raw)) {
+        return parseCorpusCoranicumTukTei(raw).toIntertextGraph();
+      }
+      final trimmed = raw.trim();
+      if (trimmed.startsWith('[') || trimmed.toLowerCase().contains('citation 1')) {
+        return parseSefariaLinks(raw);
+      }
+      return parseBiblindexCsv(raw);
+    }
+    if (kind == 'tuk') return parseCorpusCoranicumTukTei(raw).toIntertextGraph();
+    if (kind == 'sefaria') return parseSefariaLinks(raw);
+    return parseBiblindexCsv(raw);
+  }
+
   void _mergeImport() {
     final raw = _importController.text.trim();
     if (raw.isEmpty) return;
     try {
-      final IntertextGraph incoming;
-      if (_importKind == 'tuk') {
-        incoming = parseCorpusCoranicumTukTei(raw).toIntertextGraph();
-      } else if (_importKind == 'sefaria') {
-        incoming = parseSefariaLinks(raw);
-      } else {
-        incoming = parseBiblindexCsv(raw);
-      }
+      final incoming = _parseIncoming(raw, _importKind);
       setState(() {
         _graph = _graph.merge(incoming);
         _importStatus =
@@ -103,6 +113,39 @@ class _ReceptionWorkbenchState extends State<ReceptionWorkbenchPage> {
       });
     } on Object catch (e) {
       setState(() => _importStatus = 'Import error: $e');
+    }
+  }
+
+  Future<void> _pickAndMergeFiles() async {
+    try {
+      final files = await openFiles(
+        acceptedTypeGroups: const [
+          XTypeGroup(
+            label: 'Intertext files (TUK TEI XML, Sefaria CSV/JSON, BIBLINDEX CSV/TSV)',
+            extensions: ['xml', 'tei', 'csv', 'tsv', 'json'],
+          ),
+        ],
+      );
+      if (files.isEmpty || !mounted) return;
+      var totalNodes = 0;
+      var totalEdges = 0;
+      var merged = _graph;
+      for (final file in files) {
+        final content = await file.readAsString();
+        final incoming = _parseIncoming(content, 'auto');
+        merged = merged.merge(incoming);
+        totalNodes += incoming.nodes.length;
+        totalEdges += incoming.edges.length;
+      }
+      if (!mounted) return;
+      setState(() {
+        _graph = merged;
+        _importStatus =
+            'Merged ${files.length} file(s): +$totalNodes nodes & +$totalEdges edges.';
+      });
+    } on Object catch (e) {
+      if (!mounted) return;
+      setState(() => _importStatus = 'File import error: $e');
     }
   }
 
@@ -384,15 +427,22 @@ class _ReceptionWorkbenchState extends State<ReceptionWorkbenchPage> {
                 ),
               ),
               const SizedBox(height: 8),
-              Row(
+              Wrap(
+                spacing: 12,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   FilledButton.icon(
                     onPressed: _mergeImport,
                     icon: const Icon(Icons.merge_type),
                     label: Text(tr('Merge into live graph')),
                   ),
-                  const SizedBox(width: 12),
-                  if (_importStatus.isNotEmpty) Expanded(child: Text(_importStatus)),
+                  OutlinedButton.icon(
+                    onPressed: () => unawaited(_pickAndMergeFiles()),
+                    icon: const Icon(Icons.folder_open),
+                    label: Text(tr('Open TUK / Sefaria / BIBLINDEX files…')),
+                  ),
+                  if (_importStatus.isNotEmpty) Text(_importStatus),
                 ],
               ),
             ],
