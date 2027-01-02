@@ -903,6 +903,7 @@ const german = {
   'Download classical Arabic rankings': 'Klassische arabische Lesarten herunterladen',
   'Download CAMeL Morph readings': 'Lesarten von CAMeL Morph herunterladen',
   'CAMeLBERT-CA suggestion (experimental)': 'CAMeLBERT-CA-Vorschlag (experimentell)',
+  'Possible lemmas (CAMeL Morph, selected first)': 'Mögliche Lemmata (CAMeL Morph, Auswahl zuerst)',
   'Possible lemma (CAMeL Morph)': 'Mögliches Lemma (CAMeL Morph)',
   'CAMeL Morph readings': 'Lesarten von CAMeL Morph',
   'Classical spelling and case cues with modern context scores':

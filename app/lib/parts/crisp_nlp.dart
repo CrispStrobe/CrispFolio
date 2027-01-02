@@ -536,19 +536,12 @@ class _PredictionState extends State<_Prediction> {
   // different class for its stem, especially when clitics are attached.
   String? _arabicMorphology(Json token) {
     if (widget.model.language != 'ar') return null;
-    final selected = token['selected'];
-    final analyses = token['analyses'];
-    if (selected is! int || analyses is! List || selected < 0 || selected >= analyses.length) {
-      return null;
-    }
-    if (analyses[selected]
-        case {'diac': final String form, 'lex': final String lemma, 'pos': final String pos}
-        when lemma.isNotEmpty &&
-            pos.isNotEmpty &&
-            compatibleArabicReading(token['text'] as String, form)) {
-      return "${tr('Possible lemma (CAMeL Morph)')} · $lemma · $pos · $form";
-    }
-    return null;
+    final reading = arabicNlpMorphology(token);
+    if (reading == null) return null;
+    final title = reading.lemmas.length == 1
+        ? tr('Possible lemma (CAMeL Morph)')
+        : tr('Possible lemmas (CAMeL Morph, selected first)');
+    return "$title · ${reading.lemmas.join('، ')} · ${reading.pos} · ${reading.form}";
   }
 
   String _describe(int index, Json token, List<Json> tokens) {

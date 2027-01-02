@@ -897,6 +897,8 @@ const french = {
   'Download classical Arabic rankings': 'Télécharger le classement des lectures en arabe classique',
   'Download CAMeL Morph readings': 'Télécharger les lectures de CAMeL Morph',
   'CAMeLBERT-CA suggestion (experimental)': 'Suggestion de CAMeLBERT-CA (expérimental)',
+  'Possible lemmas (CAMeL Morph, selected first)':
+      'Lemmes possibles (CAMeL Morph, sélection en premier)',
   'Possible lemma (CAMeL Morph)': 'Lemme possible (CAMeL Morph)',
   'CAMeL Morph readings': 'Lectures de CAMeL Morph',
   'Classical spelling and case cues with modern context scores':

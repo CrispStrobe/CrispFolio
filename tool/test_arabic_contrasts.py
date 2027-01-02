@@ -1,6 +1,8 @@
+import re
 import unittest
+from pathlib import Path
 
-from arabic_contrasts import panel, score
+from arabic_contrasts import aligned_tokens, expand_prose, identity, nfc, panel, prose_panel, score
 
 
 class ContrastTest(unittest.TestCase):
@@ -48,3 +50,40 @@ class ContrastTest(unittest.TestCase):
             self.assertNotEqual((a["lemma"], a["pos"]), (b["lemma"], b["pos"]))
             for row in (a, b):
                 self.assertEqual(row["sentence"].split()[int(row["index"])], row["word"])
+
+
+class ProseTest(unittest.TestCase):
+    def test_repeat_and_alignment(self):
+        rows = expand_prose([dict(work="a", clause="0", sentence="علم علم",
+                                  targets="0Nعِلْم 1Vعَلِم")])
+        tokens = [dict(text="علم", start=offset, end=offset+6, pos=r["pos"], selected=0,
+                       lemma=r["lemma"], analyses=[dict(lex=r["lemma"], pos=r["pos"].lower())])
+                  for offset, r in zip((0, 7), rows)]
+        predictions = [(identity(r), "base", t) for r, t in zip(rows, tokens)]
+        report, audit = score(rows, reversed(predictions), ("base",))
+        self.assertEqual(report["works"]["a"]["base"]["joint"], 2)
+        self.assertEqual([r["index"] for r in audit], [0, 1])
+        with self.assertRaises(ValueError):
+            score(rows, predictions[:1], ("base",))
+        with self.assertRaises(ValueError):
+            aligned_tokens(dict(text="علم علم", tokens=tokens[:1]), "علم علم")
+
+    def test_invalid_labels(self):
+        for labels in ("", "1Vفَعَل", "0Qشَيء", "0Vفَعَل 0Vفَعَل", "0N"):
+            with self.subTest(labels=labels), self.assertRaises(ValueError):
+                expand_prose([dict(work="a", clause="0", sentence="فعل", targets=labels)])
+
+    def test_no_trigram_shared_with_earlier_prose(self):
+        def triples(text):
+            words = re.findall("[ء-غف-ي]+", re.sub("[ـً-ْٰ]", "", nfc(text)))
+            return set(zip(words, words[1:], words[2:]))
+
+        rows = prose_panel()
+        self.assertEqual(len(rows), 62)
+        self.assertEqual(len({r["sentence"] for r in rows}), 15)
+        self.assertEqual(len({identity(r) for r in rows}), len(rows))
+        sample = set.union(*(triples(r["sentence"]) for r in rows))
+        for filename in ("prose.tsv", "prose_check.tsv"):
+            path = Path(__file__).with_name("arabic_camelbert") / filename
+            for line in path.read_text(encoding="utf-8").splitlines():
+                self.assertFalse(sample & triples(line.split("\t")[1]))
