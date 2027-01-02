@@ -7,6 +7,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
+import '../parts/deferred_page.dart';
 import '../parts/hits.dart';
 import '../parts/status_bar.dart';
 import '../theme.dart';
@@ -16,9 +17,9 @@ import 'console_page.dart';
 import 'phrases_page.dart';
 import 'reader_page.dart';
 import 'research_page.dart';
-import 'reuse_page.dart';
+import 'reuse_page.dart' deferred as _reuse_page;
 import 'search_page.dart';
-import 'word_sketch_page.dart';
+import 'word_sketch_page.dart' deferred as _word_sketch_page;
 
 /// Counts the words of a text, or what stands near the matches of [hits].
 class StatisticsPage extends StatefulWidget {
@@ -837,7 +838,11 @@ class _StatisticsPageState extends State<StatisticsPage> {
             onPressed: () => unawaited(
               Navigator.of(context).push(
                 MaterialPageRoute<void>(
-                  builder: (_) => WordSketchPage(pack: _pack, initialWord: widget.query),
+                  builder: (_) => DeferredPage(
+                    load: _word_sketch_page.loadLibrary,
+                    builder: (_) =>
+                        _word_sketch_page.WordSketchPage(pack: _pack, initialWord: widget.query),
+                  ),
                 ),
               ),
             ),
@@ -846,8 +851,14 @@ class _StatisticsPageState extends State<StatisticsPage> {
             tooltip: 'Text reuse',
             icon: const Icon(Icons.compare_arrows),
             onPressed: () => unawaited(
-              Navigator.of(context)
-                  .push(MaterialPageRoute<void>(builder: (_) => ReusePage(pack: _pack))),
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => DeferredPage(
+                    load: _reuse_page.loadLibrary,
+                    builder: (_) => _reuse_page.ReusePage(pack: _pack),
+                  ),
+                ),
+              ),
             ),
           ),
           IconButton(
@@ -1520,7 +1531,11 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   onPressed: () => unawaited(
                     Navigator.of(context).push(
                       MaterialPageRoute<void>(
-                        builder: (_) => WordSketchPage(pack: _pack, initialWord: term),
+                        builder: (_) => DeferredPage(
+                          load: _word_sketch_page.loadLibrary,
+                          builder: (_) =>
+                              _word_sketch_page.WordSketchPage(pack: _pack, initialWord: term),
+                        ),
                       ),
                     ),
                   ),

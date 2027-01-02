@@ -13,7 +13,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/catalogue_cache.dart';
 import '../data/notices.dart';
 import '../data/shelf.dart';
-import '../pages/corpus_graph_page.dart';
+import '../pages/corpus_graph_page.dart' deferred as _corpus_graph_page;
 import '../pages/meaning_page.dart';
 import '../pages/names_page.dart';
 import '../pages/reader_page.dart';
@@ -21,6 +21,7 @@ import '../words/words.dart';
 import 'catalogue_facets.dart';
 import 'catalogue_chronology.dart';
 import 'common.dart';
+import 'deferred_page.dart';
 import 'model_offer.dart';
 import 'paderborn_reading.dart';
 import 'study_sections.dart';
@@ -551,20 +552,23 @@ Future<void> showAbout(
                 navigator.pop();
                 navigator.push(
                   MaterialPageRoute<void>(
-                    builder: (_) => CorpusGraphPage(
-                      forStore: forStore,
-                      pack: pack,
-                      library: shelf?.has(pack.info.id) == true ? shelf : null,
-                      service: !(shelf?.offlineOnly ?? false) && shelf?.service?.missing == null
-                          ? shelf?.service
-                          : null,
-                      initialRef: currentRef,
-                      onOpenRef: onOpenRef == null
-                          ? null
-                          : (ref) {
-                              navigator.pop();
-                              onOpenRef(ref);
-                            },
+                    builder: (_) => DeferredPage(
+                      load: _corpus_graph_page.loadLibrary,
+                      builder: (_) => _corpus_graph_page.CorpusGraphPage(
+                        forStore: forStore,
+                        pack: pack,
+                        library: shelf?.has(pack.info.id) == true ? shelf : null,
+                        service: !(shelf?.offlineOnly ?? false) && shelf?.service?.missing == null
+                            ? shelf?.service
+                            : null,
+                        initialRef: currentRef,
+                        onOpenRef: onOpenRef == null
+                            ? null
+                            : (ref) {
+                                navigator.pop();
+                                onOpenRef(ref);
+                              },
+                      ),
                     ),
                   ),
                 );

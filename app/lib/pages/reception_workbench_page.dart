@@ -41,6 +41,11 @@ class _ReceptionWorkbenchState extends State<ReceptionWorkbenchPage> {
   final _textBController = TextEditingController(text: 'ܩܪܝܢܐ ܘܦܘܪܩܢܐ ܘܨܠܘܬܐ ܘܡܠܟܘܬܐ');
   SemiticLanguage _langA = SemiticLanguage.arabic;
   SemiticLanguage _langB = SemiticLanguage.syriac;
+  bool _edgesExpanded = true;
+  bool _chainsExpanded = false;
+  bool _cognatesExpanded = false;
+  bool _importExpanded = false;
+
   String _importKind = 'tuk';
   String _importStatus = '';
 
@@ -195,277 +200,334 @@ class _ReceptionWorkbenchState extends State<ReceptionWorkbenchPage> {
           ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          Text(
-            trMessage(
-              'Nodes: ${active.nodes.length} · Typed edges: ${active.edges.length} · '
-              'Chains: ${chains.length} · Guardrail alerts: ${guardrails.length}',
-            ),
-            style: Theme.of(context).textTheme.titleSmall,
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: _refController,
-            decoration: InputDecoration(
-              labelText: tr('Filter by Quran verse (e.g. 112:1, 5:32, 18:10; empty = all)'),
-              suffixIcon: IconButton(
-                icon: const Icon(Icons.clear),
-                onPressed: () {
-                  _refController.clear();
-                  setState(() {});
-                },
-              ),
-            ),
-            onChanged: (_) => setState(() {}),
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 6,
-            runSpacing: 4,
-            children: [
-              ChoiceChip(
-                label: Text(tr('All relations')),
-                selected: _edgeFilter == null,
-                onSelected: (_) => setState(() => _edgeFilter = null),
-              ),
-              for (final kind in IntertextEdgeKind.values)
-                ChoiceChip(
-                  label: Text(trMessage(kind.label)),
-                  selected: _edgeFilter == kind,
-                  onSelected: (_) => setState(() => _edgeFilter = kind),
+      body: CustomScrollView(
+        slivers: [
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            sliver: SliverList.list(
+              children: [
+                Text(
+                  trMessage(
+                    'Nodes: ${active.nodes.length} · Typed edges: ${active.edges.length} · '
+                    'Chains: ${chains.length} · Guardrail alerts: ${guardrails.length}',
+                  ),
+                  style: Theme.of(context).textTheme.titleSmall,
                 ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 6,
-            runSpacing: 4,
-            children: [
-              ChoiceChip(
-                label: Text(tr('All strata')),
-                selected: _stratumFilter == null,
-                onSelected: (_) => setState(() => _stratumFilter = null),
-              ),
-              for (final stratum in DatingStratum.values)
-                ChoiceChip(
-                  label: Text(trMessage(stratum.id)),
-                  selected: _stratumFilter == stratum,
-                  onSelected: (_) => setState(() => _stratumFilter = stratum),
-                ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          if (guardrails.isNotEmpty)
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '${tr('Methodological guardrails')} (${guardrails.length})',
-                      style: Theme.of(context).textTheme.titleMedium,
+                const SizedBox(height: 12),
+                TextField(
+                  controller: _refController,
+                  decoration: InputDecoration(
+                    labelText: tr('Filter by Quran verse (e.g. 112:1, 5:32, 18:10; empty = all)'),
+                    suffixIcon: IconButton(
+                      icon: const Icon(Icons.clear),
+                      onPressed: () {
+                        _refController.clear();
+                        setState(() {});
+                      },
                     ),
-                    for (final g in guardrails)
-                      ListTile(
-                        dense: true,
-                        leading: Icon(
-                          g.severity == GuardrailSeverity.critical
-                              ? Icons.warning_amber_rounded
-                              : Icons.info_outline,
-                        ),
-                        title: Text('${trMessage(g.kind.name)} · ${trMessage(g.severity.name)}'),
-                        subtitle: Text(trMessage(g.message)),
+                  ),
+                  onChanged: (_) => setState(() {}),
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 4,
+                  children: [
+                    ChoiceChip(
+                      label: Text(tr('All relations')),
+                      selected: _edgeFilter == null,
+                      onSelected: (_) => setState(() => _edgeFilter = null),
+                    ),
+                    for (final kind in IntertextEdgeKind.values)
+                      ChoiceChip(
+                        label: Text(trMessage(kind.label)),
+                        selected: _edgeFilter == kind,
+                        onSelected: (_) => setState(() => _edgeFilter = kind),
                       ),
                   ],
                 ),
-              ),
-            ),
-          ExpansionTile(
-            initiallyExpanded: true,
-            tilePadding: EdgeInsets.zero,
-            title: Text('${tr('Typed intertextual edges')} (${active.edges.length})'),
-            children: [
-              for (final edge in active.edges)
-                Builder(
-                  builder: (context) {
-                    final src = active.nodes[edge.sourceId];
-                    final dst = active.nodes[edge.targetId];
-                    return ListTile(
-                      dense: true,
-                      title: Text(
-                        '${src?.label ?? edge.sourceId} → ${dst?.label ?? edge.targetId}',
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 4,
+                  children: [
+                    ChoiceChip(
+                      label: Text(tr('All strata')),
+                      selected: _stratumFilter == null,
+                      onSelected: (_) => setState(() => _stratumFilter = null),
+                    ),
+                    for (final stratum in DatingStratum.values)
+                      ChoiceChip(
+                        label: Text(trMessage(stratum.id)),
+                        selected: _stratumFilter == stratum,
+                        onSelected: (_) => setState(() => _stratumFilter = stratum),
                       ),
-                      subtitle: Column(
+                  ],
+                ),
+                const SizedBox(height: 12),
+                if (guardrails.isNotEmpty)
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(edge.motif),
-                          Wrap(
-                            spacing: 6,
-                            runSpacing: 4,
-                            children: [
-                              Chip(label: Text(trMessage(edge.kind.label))),
+                          Text(
+                            '${tr('Methodological guardrails')} (${guardrails.length})',
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          for (final g in guardrails)
+                            ListTile(
+                              dense: true,
+                              leading: Icon(
+                                g.severity == GuardrailSeverity.critical
+                                    ? Icons.warning_amber_rounded
+                                    : Icons.info_outline,
+                              ),
+                              title: Text(
+                                '${trMessage(g.kind.name)} · ${trMessage(g.severity.name)}',
+                              ),
+                              subtitle: Text(trMessage(g.message)),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text('${tr('Typed intertextual edges')} (${active.edges.length})'),
+                  trailing: Icon(_edgesExpanded ? Icons.expand_less : Icons.expand_more),
+                  onTap: () => setState(() => _edgesExpanded = !_edgesExpanded),
+                ),
+              ],
+            ),
+          ),
+          if (_edgesExpanded)
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              sliver: SliverList.builder(
+                itemCount: active.edges.length,
+                itemBuilder: (context, index) {
+                  final edge = active.edges[index];
+                  final src = active.nodes[edge.sourceId];
+                  final dst = active.nodes[edge.targetId];
+                  return ListTile(
+                    dense: true,
+                    title: Text('${src?.label ?? edge.sourceId} → ${dst?.label ?? edge.targetId}'),
+                    subtitle: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(edge.motif),
+                        Wrap(
+                          spacing: 6,
+                          runSpacing: 4,
+                          children: [
+                            Chip(label: Text(trMessage(edge.kind.label))),
+                            Chip(
+                              label: Text(
+                                trMessage('rarity ${edge.rarityScore.toStringAsFixed(2)}'),
+                              ),
+                            ),
+                            if (src != null)
                               Chip(
                                 label: Text(
-                                  trMessage('rarity ${edge.rarityScore.toStringAsFixed(2)}'),
+                                  '${src.dateRangeLabel} · ${trMessage(src.datingStratum.id)}',
                                 ),
                               ),
-                              if (src != null)
-                                Chip(
-                                  label: Text(
-                                    '${src.dateRangeLabel} · ${trMessage(src.datingStratum.id)}',
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ],
+                          ],
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ),
+          if (chains.isNotEmpty) ...[
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              sliver: SliverToBoxAdapter(
+                child: ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text('${tr('Multi-hop reception chains')} (${chains.length})'),
+                  trailing: Icon(_chainsExpanded ? Icons.expand_less : Icons.expand_more),
+                  onTap: () => setState(() => _chainsExpanded = !_chainsExpanded),
+                ),
+              ),
+            ),
+            if (_chainsExpanded)
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                sliver: SliverList.builder(
+                  itemCount: chains.length,
+                  itemBuilder: (context, index) {
+                    final c = chains[index];
+                    return ListTile(
+                      dense: true,
+                      title: Text(c.nodeIds.map((id) => active.nodes[id]?.label ?? id).join(' → ')),
+                      subtitle: Text(
+                        '${trMessage('${c.edges.length} hops')} · '
+                        '${c.edges.map((e) => trMessage(e.kind.label)).join(' → ')}',
                       ),
                     );
                   },
                 ),
-            ],
+              ),
+          ],
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            sliver: SliverToBoxAdapter(
+              child: ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(tr('Layer 2: Comparative Semitic Cognate Aligner')),
+                subtitle: Text(
+                  trMessage(
+                    'Distinctive: ${cognates.distinctiveCount} · Common tropes: ${cognates.commonTropeCount} · '
+                    'Parallelomania risk: ${cognates.parallelomaniaRisk}',
+                  ),
+                ),
+                trailing: Icon(_cognatesExpanded ? Icons.expand_less : Icons.expand_more),
+                onTap: () => setState(() => _cognatesExpanded = !_cognatesExpanded),
+              ),
+            ),
           ),
-          if (chains.isNotEmpty)
-            ExpansionTile(
-              tilePadding: EdgeInsets.zero,
-              title: Text('${tr('Multi-hop reception chains')} (${chains.length})'),
-              children: [
-                for (final c in chains)
-                  ListTile(
-                    dense: true,
-                    title: Text(c.nodeIds.map((id) => active.nodes[id]?.label ?? id).join(' → ')),
-                    subtitle: Text(
-                      '${trMessage('${c.edges.length} hops')} · ${c.edges.map((e) => trMessage(e.kind.label)).join(' → ')}',
+          if (_cognatesExpanded) ...[
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              sliver: SliverList.list(
+                children: [
+                  Row(
+                    children: [
+                      DropdownButton<SemiticLanguage>(
+                        value: _langA,
+                        items: [
+                          for (final l in SemiticLanguage.values)
+                            DropdownMenuItem(value: l, child: Text(trMessage(l.label))),
+                        ],
+                        onChanged: (v) {
+                          if (v != null) setState(() => _langA = v);
+                        },
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: TextField(
+                          controller: _textAController,
+                          decoration: InputDecoration(labelText: tr('Passage A')),
+                          onChanged: (_) => setState(() {}),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      DropdownButton<SemiticLanguage>(
+                        value: _langB,
+                        items: [
+                          for (final l in SemiticLanguage.values)
+                            DropdownMenuItem(value: l, child: Text(trMessage(l.label))),
+                        ],
+                        onChanged: (v) {
+                          if (v != null) setState(() => _langB = v);
+                        },
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: TextField(
+                          controller: _textBController,
+                          decoration: InputDecoration(labelText: tr('Passage B')),
+                          onChanged: (_) => setState(() {}),
+                        ),
+                      ),
+                    ],
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: Text(
+                      trMessage(cognates.caution),
+                      style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ),
+                ],
+              ),
+            ),
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              sliver: SliverList.builder(
+                itemCount: cognates.matches.length,
+                itemBuilder: (context, index) {
+                  final m = cognates.matches[index];
+                  return ListTile(
+                    dense: true,
+                    title: Text('${m.wordA} ↔ ${m.wordB} [${m.skeleton}]'),
+                    subtitle: Text(m.lexiconEntry?.phonologicalNote ?? trMessage(m.matchKind)),
+                    trailing: Text('w=${m.rarityWeight.toStringAsFixed(2)}'),
+                  );
+                },
+              ),
+            ),
+          ],
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            sliver: SliverList.list(
+              children: [
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(tr('Import local TUK TEI / Sefaria / BIBLINDEX links')),
+                  trailing: Icon(_importExpanded ? Icons.expand_less : Icons.expand_more),
+                  onTap: () => setState(() => _importExpanded = !_importExpanded),
+                ),
+                if (_importExpanded) ...[
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      ChoiceChip(
+                        label: const Text('Corpus Coranicum TUK TEI'),
+                        selected: _importKind == 'tuk',
+                        onSelected: (_) => setState(() => _importKind = 'tuk'),
+                      ),
+                      ChoiceChip(
+                        label: const Text('Sefaria CSV / JSON'),
+                        selected: _importKind == 'sefaria',
+                        onSelected: (_) => setState(() => _importKind = 'sefaria'),
+                      ),
+                      ChoiceChip(
+                        label: const Text('BIBLINDEX CSV'),
+                        selected: _importKind == 'biblindex',
+                        onSelected: (_) => setState(() => _importKind = 'biblindex'),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  TextField(
+                    controller: _importController,
+                    maxLines: 4,
+                    decoration: InputDecoration(
+                      labelText: tr('Paste TEI-XML, CSV, or JSON payload'),
+                      border: const OutlineInputBorder(),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      FilledButton.icon(
+                        onPressed: _mergeImport,
+                        icon: const Icon(Icons.merge_type),
+                        label: Text(tr('Merge into live graph')),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: () => unawaited(_pickAndMergeFiles()),
+                        icon: const Icon(Icons.folder_open),
+                        label: Text(tr('Open TUK / Sefaria / BIBLINDEX files…')),
+                      ),
+                      if (_importStatus.isNotEmpty) Text(_importStatus),
+                    ],
+                  ),
+                ],
               ],
             ),
-          ExpansionTile(
-            tilePadding: EdgeInsets.zero,
-            title: Text(tr('Layer 2: Comparative Semitic Cognate Aligner')),
-            subtitle: Text(
-              trMessage(
-                'Distinctive: ${cognates.distinctiveCount} · Common tropes: ${cognates.commonTropeCount} · '
-                'Parallelomania risk: ${cognates.parallelomaniaRisk}',
-              ),
-            ),
-            children: [
-              Row(
-                children: [
-                  DropdownButton<SemiticLanguage>(
-                    value: _langA,
-                    items: [
-                      for (final l in SemiticLanguage.values)
-                        DropdownMenuItem(value: l, child: Text(trMessage(l.label))),
-                    ],
-                    onChanged: (v) {
-                      if (v != null) setState(() => _langA = v);
-                    },
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: TextField(
-                      controller: _textAController,
-                      decoration: InputDecoration(labelText: tr('Passage A')),
-                      onChanged: (_) => setState(() {}),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  DropdownButton<SemiticLanguage>(
-                    value: _langB,
-                    items: [
-                      for (final l in SemiticLanguage.values)
-                        DropdownMenuItem(value: l, child: Text(trMessage(l.label))),
-                    ],
-                    onChanged: (v) {
-                      if (v != null) setState(() => _langB = v);
-                    },
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: TextField(
-                      controller: _textBController,
-                      decoration: InputDecoration(labelText: tr('Passage B')),
-                      onChanged: (_) => setState(() {}),
-                    ),
-                  ),
-                ],
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                child: Text(
-                  trMessage(cognates.caution),
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-              ),
-              for (final m in cognates.matches)
-                ListTile(
-                  dense: true,
-                  title: Text('${m.wordA} ↔ ${m.wordB} [${m.skeleton}]'),
-                  subtitle: Text(m.lexiconEntry?.phonologicalNote ?? trMessage(m.matchKind)),
-                  trailing: Text('w=${m.rarityWeight.toStringAsFixed(2)}'),
-                ),
-            ],
-          ),
-          ExpansionTile(
-            tilePadding: EdgeInsets.zero,
-            title: Text(tr('Import local TUK TEI / Sefaria / BIBLINDEX links')),
-            children: [
-              Wrap(
-                spacing: 8,
-                children: [
-                  ChoiceChip(
-                    label: const Text('Corpus Coranicum TUK TEI'),
-                    selected: _importKind == 'tuk',
-                    onSelected: (_) => setState(() => _importKind = 'tuk'),
-                  ),
-                  ChoiceChip(
-                    label: const Text('Sefaria CSV / JSON'),
-                    selected: _importKind == 'sefaria',
-                    onSelected: (_) => setState(() => _importKind = 'sefaria'),
-                  ),
-                  ChoiceChip(
-                    label: const Text('BIBLINDEX CSV'),
-                    selected: _importKind == 'biblindex',
-                    onSelected: (_) => setState(() => _importKind = 'biblindex'),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              TextField(
-                controller: _importController,
-                maxLines: 4,
-                decoration: InputDecoration(
-                  labelText: tr('Paste TEI-XML, CSV, or JSON payload'),
-                  border: const OutlineInputBorder(),
-                ),
-              ),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 12,
-                runSpacing: 8,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  FilledButton.icon(
-                    onPressed: _mergeImport,
-                    icon: const Icon(Icons.merge_type),
-                    label: Text(tr('Merge into live graph')),
-                  ),
-                  OutlinedButton.icon(
-                    onPressed: () => unawaited(_pickAndMergeFiles()),
-                    icon: const Icon(Icons.folder_open),
-                    label: Text(tr('Open TUK / Sefaria / BIBLINDEX files…')),
-                  ),
-                  if (_importStatus.isNotEmpty) Text(_importStatus),
-                ],
-              ),
-            ],
           ),
         ],
       ),

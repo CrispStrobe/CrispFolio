@@ -659,8 +659,11 @@ class IntertextGraph {
   };
 }
 
+final _quranRefPattern = RegExp(r'(?:quran:)?(\d{1,3})[:.](\d{1,3})');
+final _quranNodeRangePattern = RegExp(r'^quran:(\d{1,3}):(\d{1,3})(?:-(\d{1,3}))?$');
+
 (int, int)? _normalizeQuranRef(String raw) {
-  final m = RegExp(r'(?:quran:)?(\d{1,3})[:.](\d{1,3})').firstMatch(raw.trim());
+  final m = _quranRefPattern.firstMatch(raw.trim());
   if (m == null) return null;
   final s = int.tryParse(m[1]!);
   final a = int.tryParse(m[2]!);
@@ -669,7 +672,7 @@ class IntertextGraph {
 }
 
 bool _quranNodeCovers(String nodeId, int sura, int ayah) {
-  final m = RegExp(r'^quran:(\d{1,3}):(\d{1,3})(?:-(\d{1,3}))?$').firstMatch(nodeId);
+  final m = _quranNodeRangePattern.firstMatch(nodeId);
   if (m == null) return false;
   final ns = int.parse(m[1]!);
   final start = int.parse(m[2]!);

@@ -912,10 +912,13 @@ class _ParallelPaneState extends State<_ParallelPane> {
                 MaterialPageRoute<void>(
                   builder: (_) => choice == 'citations'
                       ? CitationsPage(pack: widget.pack, onJump: widget.onJump)
-                      : CollationPage(
-                          pack: widget.pack,
-                          initialWitnessId: widget.witness.info.id,
-                          onJump: widget.onJump,
+                      : DeferredPage(
+                          load: _collation_page.loadLibrary,
+                          builder: (_) => _collation_page.CollationPage(
+                            pack: widget.pack,
+                            initialWitnessId: widget.witness.info.id,
+                            onJump: widget.onJump,
+                          ),
                         ),
                 ),
               ),

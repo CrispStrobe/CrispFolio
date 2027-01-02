@@ -1,11 +1,19 @@
 part of '../commands.dart';
 
+const _ciliSource =
+    'https://raw.githubusercontent.com/globalwordnet/cili/a895d7ecb18019dda3443f98901e59d81ce8722b/ili-map-pwn30.tab';
+
+final _pwn30SynsetPattern = RegExp(r'^[0-9]{8}-[anrsv]$');
+
+Future<void>? _wordnetIliLoad;
+Uint32List? _pwn30OffsetsCache;
+
 // Keys use one 200M block per POS file, one bit for adjective satellites.
 // Row 1 denotes i1. The generator verifies the complete monotonic sequence.
-final _pwn30Offsets = () {
-  final offsets = Uint32List(_ciliCount);
+Uint32List _decodePwn30Offsets(int count, String delta) {
+  final offsets = Uint32List(count);
   var offset = 0, shift = 0, row = 0;
-  for (final byte in base64Decode(_ciliDelta)) {
+  for (final byte in base64Decode(delta)) {
     offset += (byte & 127) << shift;
     if (byte < 128) {
       offsets[row++] = offset;
@@ -15,29 +23,36 @@ final _pwn30Offsets = () {
     }
   }
   return offsets;
-}();
+}
+
+Future<void> _ensureWordnetIli() async {
+  if (_pwn30OffsetsCache != null) return;
+  await (_wordnetIliLoad ??= _wordnetIliLib.loadLibrary());
+  _pwn30OffsetsCache ??= _decodePwn30Offsets(_wordnetIliLib.ciliCount, _wordnetIliLib.ciliDelta);
+}
 
 const _ciliCredit =
     'Collaborative Interlingual Index © 2015–2016 Francis Bond · '
     'CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · PWN30, delta encoding';
 
 String? _pwn30Ili(String synset) {
-  if (!RegExp(r'^[0-9]{8}-[anrsv]$').hasMatch(synset)) return null;
+  final offsets = _pwn30OffsetsCache;
+  if (offsets == null || !_pwn30SynsetPattern.hasMatch(synset)) return null;
   final pos = synset[9];
   final key =
       'arvn'.indexOf(pos == 's' ? 'a' : pos) * 200000000 +
       int.parse(synset.substring(0, 8)) * 2 +
       (pos == 's' ? 1 : 0);
-  var lo = 0, hi = _pwn30Offsets.length;
+  var lo = 0, hi = offsets.length;
   while (lo < hi) {
     final mid = (lo + hi) >> 1;
-    if (_pwn30Offsets[mid] < key) {
+    if (offsets[mid] < key) {
       lo = mid + 1;
     } else {
       hi = mid;
     }
   }
-  return lo < _pwn30Offsets.length && _pwn30Offsets[lo] == key ? 'i${lo + 1}' : null;
+  return lo < offsets.length && offsets[lo] == key ? 'i${lo + 1}' : null;
 }
 
 String? _omwSynset(Pack pack, int start, String text) {

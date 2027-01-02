@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from web_release import REQUIRED, SPEECH_RUNTIME, check, make
+from web_release import REQUIRED, SPEECH_RUNTIME, check, check_bundle_sizes, make
 
 
 class WebReleaseTest(unittest.TestCase):
@@ -44,3 +44,13 @@ class WebReleaseTest(unittest.TestCase):
             self.inventory.write_text(json.dumps(dict(models=rows)))
             with self.assertRaises(ValueError):
                 make(self.site)
+
+    def test_bundle_size_budget(self):
+        info = check_bundle_sizes(self.site, max_js_bytes=1024, max_wasm_bytes=1024)
+        self.assertEqual(info['main.dart.js'], 5)
+        self.assertEqual(info['main.dart.wasm'], 5)
+        self.assertEqual(info['js_parts'], 1)
+        with self.assertRaisesRegex(ValueError, 'main.dart.js'):
+            check_bundle_sizes(self.site, max_js_bytes=4, max_wasm_bytes=1024)
+        with self.assertRaisesRegex(ValueError, 'main.dart.wasm'):
+            check_bundle_sizes(self.site, max_js_bytes=1024, max_wasm_bytes=4)

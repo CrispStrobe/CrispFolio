@@ -1,5 +1,7 @@
 part of '../reader_page.dart';
 
+final _readingVersionPattern = RegExp(r'-reading-v[12]-');
+
 class _Reader extends StatefulWidget {
   const _Reader({
     required this.pack,
@@ -1685,7 +1687,15 @@ class _ReaderState extends State<_Reader> {
     }
 
     void openStatistics() => unawaited(
-      Navigator.push(context, MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: _pack))),
+      Navigator.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (_) => DeferredPage(
+            load: _statistics_page.loadLibrary,
+            builder: (_) => _statistics_page.StatisticsPage(pack: _pack),
+          ),
+        ),
+      ),
     );
     void openCorpusGraph() {
       final navigator = Navigator.of(context);
@@ -1693,17 +1703,22 @@ class _ReaderState extends State<_Reader> {
       unawaited(
         navigator.push(
           MaterialPageRoute<void>(
-            builder: (_) => CorpusGraphPage(
-              forStore: forStore,
-              pack: _pack,
-              library: shelf.has(_pack.info.id) ? shelf : null,
-              service: !shelf.offlineOnly && shelf.service?.missing == null ? shelf.service : null,
-              initialRef: currentRef(),
-              onOpenRef: (ref) {
-                navigator.pop();
-                final target = _pack.findExact(ref) ?? _pack.find(ref).firstOrNull;
-                if (target != null) _jump(target);
-              },
+            builder: (_) => DeferredPage(
+              load: _corpus_graph_page.loadLibrary,
+              builder: (_) => _corpus_graph_page.CorpusGraphPage(
+                forStore: forStore,
+                pack: _pack,
+                library: shelf.has(_pack.info.id) ? shelf : null,
+                service: !shelf.offlineOnly && shelf.service?.missing == null
+                    ? shelf.service
+                    : null,
+                initialRef: currentRef(),
+                onOpenRef: (ref) {
+                  navigator.pop();
+                  final target = _pack.findExact(ref) ?? _pack.find(ref).firstOrNull;
+                  if (target != null) _jump(target);
+                },
+              ),
             ),
           ),
         ),
@@ -1722,8 +1737,14 @@ class _ReaderState extends State<_Reader> {
       Navigator.push(
         context,
         MaterialPageRoute<void>(
-          builder: (_) =>
-              CollationPage(pack: _pack, initialWitnessId: beside?.info.id, onJump: _jump),
+          builder: (_) => DeferredPage(
+            load: _collation_page.loadLibrary,
+            builder: (_) => _collation_page.CollationPage(
+              pack: _pack,
+              initialWitnessId: beside?.info.id,
+              onJump: _jump,
+            ),
+          ),
         ),
       ),
     );
@@ -1742,8 +1763,14 @@ class _ReaderState extends State<_Reader> {
       Navigator.push(
         context,
         MaterialPageRoute<void>(
-          builder: (_) =>
-              ProofreadPage(pack: _pack, initialPassage: controller.current.value, onJump: _jump),
+          builder: (_) => DeferredPage(
+            load: _proofread_page.loadLibrary,
+            builder: (_) => _proofread_page.ProofreadPage(
+              pack: _pack,
+              initialPassage: controller.current.value,
+              onJump: _jump,
+            ),
+          ),
         ),
       ),
     );
@@ -1887,7 +1914,7 @@ class _ReaderState extends State<_Reader> {
               tr('Open continuous OCR (local copy)'),
               () => unawaited(_openContinuous()),
             ),
-          if (_info.id.contains(RegExp(r'-reading-v[12]-')) && _pack.annotations.isNotEmpty)
+          if (_readingVersionPattern.hasMatch(_info.id) && _pack.annotations.isNotEmpty)
             if (_pack.annotations.first.data['source'] case final id? when shelf.has(id))
               (
                 Icons.view_list,
@@ -2002,8 +2029,14 @@ class _ReaderState extends State<_Reader> {
             Icons.translate,
             tr('Terminology concordance'),
             () => unawaited(
-              Navigator.of(context)
-                  .push(MaterialPageRoute<void>(builder: (_) => const TerminologyPage())),
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => DeferredPage(
+                    load: _terminology_page.loadLibrary,
+                    builder: (_) => _terminology_page.TerminologyPage(),
+                  ),
+                ),
+              ),
             ),
           ),
           (
@@ -2011,7 +2044,12 @@ class _ReaderState extends State<_Reader> {
             tr('Concepts in this text'),
             () => unawaited(
               Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => TerminologyPage(initialWorkId: _info.id)),
+                MaterialPageRoute<void>(
+                  builder: (_) => DeferredPage(
+                    load: _terminology_page.loadLibrary,
+                    builder: (_) => _terminology_page.TerminologyPage(initialWorkId: _info.id),
+                  ),
+                ),
               ),
             ),
           ),
@@ -2080,8 +2118,11 @@ class _ReaderState extends State<_Reader> {
                   Navigator.push(
                     context,
                     MaterialPageRoute<void>(
-                      builder: (_) => ReceptionWorkbenchPage(
-                        initialQuranRef: keys.isEmpty ? '' : keys.first.replaceAll('.', ':'),
+                      builder: (_) => DeferredPage(
+                        load: _reception_workbench_page.loadLibrary,
+                        builder: (_) => _reception_workbench_page.ReceptionWorkbenchPage(
+                          initialQuranRef: keys.isEmpty ? '' : keys.first.replaceAll('.', ':'),
+                        ),
                       ),
                     ),
                   ),

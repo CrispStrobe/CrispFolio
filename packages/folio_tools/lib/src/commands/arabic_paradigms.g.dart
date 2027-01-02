@@ -2,11 +2,10 @@
 // Inflected forms derived from Camel Morph MSA v1.0 © 2024 New York University Abu Dhabi
 // https://github.com/CAMeL-Lab/camel_morph · https://creativecommons.org/licenses/by/4.0/
 // dart format off
-part of '../commands.dart';
 
-const _arabicMorphRevision = 'd5364e04af7a40b0c9044ed127606e585be15272';
-const _arabicMorphDigest = 'fc9d9109ddb5430da94def715df05b563cb37ffaec508f3514668ded19438909';
-const _arabicParadigms = <String, Map<String, String>>{
+const arabicMorphRevision = 'd5364e04af7a40b0c9044ed127606e585be15272';
+const arabicMorphDigest = 'fc9d9109ddb5430da94def715df05b563cb37ffaec508f3514668ded19438909';
+const arabicParadigms = <String, Map<String, String>>{
   'أبب|أَبّ|verb': {
     'c2f': 'أُبِّي، إِبِّي|أُبَّا، إِبَّا|اُؤْبُبْنَ، اِأْبِبْنَ',
     'c2m': 'أُبَّ، إِبَّ|أُبَّا، إِبَّا|أُبُّواْ، إِبُّواْ',

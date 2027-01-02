@@ -6,10 +6,11 @@ import 'package:material_ui/material_ui.dart';
 import '../data/notices.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/deferred_page.dart';
 import '../parts/status_bar.dart';
 import '../theme.dart';
 import '../words/words.dart';
-import 'proofread_page.dart';
+import 'proofread_page.dart' deferred as _proofread_page;
 import 'search_page.dart';
 
 enum _ScreenTab { issues, variants, doubts }
@@ -212,7 +213,11 @@ class _ScreenPageState extends State<ScreenPage> {
               Navigator.push(
                 context,
                 MaterialPageRoute<void>(
-                  builder: (_) => ProofreadPage(pack: _pack, onJump: widget.onJump),
+                  builder: (_) => DeferredPage(
+                    load: _proofread_page.loadLibrary,
+                    builder: (_) =>
+                        _proofread_page.ProofreadPage(pack: _pack, onJump: widget.onJump),
+                  ),
                 ),
               ),
             ),

@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/corpus.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/deferred_page.dart';
 import '../parts/hits.dart';
 import '../parts/save_file.dart';
 import '../parts/script_keys.dart';
@@ -16,7 +17,7 @@ import '../words/words.dart';
 import 'names_page.dart';
 import 'phrases_page.dart';
 import 'search_all_page.dart';
-import 'statistics_page.dart';
+import 'statistics_page.dart' deferred as _statistics_page;
 import '../parts/typed.dart';
 
 /// Searches one text.
@@ -139,7 +140,11 @@ class _SearchPageState extends State<SearchPage> {
 
   void _showStatistics(List<Hit> shown) => Navigator.of(context).push(
     MaterialPageRoute<void>(
-      builder: (_) => StatisticsPage(pack: widget.pack, query: _field.text, hits: shown),
+      builder: (_) => DeferredPage(
+        load: _statistics_page.loadLibrary,
+        builder: (_) =>
+            _statistics_page.StatisticsPage(pack: widget.pack, query: _field.text, hits: shown),
+      ),
     ),
   );
 
@@ -445,9 +450,14 @@ class _Help extends StatelessWidget {
           leading: const Icon(Icons.format_list_numbered),
           title: Text(tr('Word statistics')),
           subtitle: Text(tr('Frequent and characteristic words of this text.')),
-          onTap: () =>
-              Navigator.of(context)
-                  .push(MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: pack))),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => DeferredPage(
+                load: _statistics_page.loadLibrary,
+                builder: (_) => _statistics_page.StatisticsPage(pack: pack),
+              ),
+            ),
+          ),
         ),
         ListTile(
           contentPadding: EdgeInsets.zero,

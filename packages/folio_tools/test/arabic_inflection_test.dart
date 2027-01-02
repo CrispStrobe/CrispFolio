@@ -31,6 +31,8 @@ Pack _phrase(List<(String, List<Json>)> words, {String after = ' ', String? fina
 }
 
 void main() {
+  setUpAll(loadArabicParadigms);
+
   test('saved mark order survives ranking, translation and inflection lookup', () async {
     const stored = 'يُعَلِّمُ', chosen = 'يُعَل\u0650\u0651مُ';
     final rows = <Json>[

@@ -51,3 +51,5 @@ printf '{\n  "name": "CrispFolio",\n  "version": "%s",\n  "gitHash": "%s",\n  "c
   "$version" "$hash" "$full" "$built" "$dataset" "$cache" > "$site/version.json"
 # Stamp the offline PWA service worker with this build's cache key and shell files.
 python3 tool/web_startup.py --sw "$cache"
+# Verify initial JS/Wasm shell bundles stay within size budgets.
+python3 tool/web_release.py --check-sizes "$site"

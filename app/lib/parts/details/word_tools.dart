@@ -207,8 +207,8 @@ Future<void> _inflectionDialog(
     ];
   }
 
-  final reference = arabicReference(root, lemma, pos);
-  final parts = reference == null ? principal() : null;
+  final reference = loadArabicReference(root, lemma, pos);
+  final parts = reference.then((r) => r == null ? principal() : const <ArabicReading>[]);
   final matches = arabicFormMatches(pack, root: root, lemma: lemma, pos: pos);
   return showDialog<void>(
     context: context,
@@ -220,7 +220,14 @@ Future<void> _inflectionDialog(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (reference != null) _referenceTable(reference, example),
+            FutureBuilder<ArabicReference?>(
+              future: reference,
+              builder: (context, refSnap) {
+                if (refSnap.hasError) return Message(explain(refSnap.error!));
+                if (!refSnap.hasData) return const SizedBox.shrink();
+                return _referenceTable(refSnap.requireData!, example);
+              },
+            ),
             FutureBuilder(
               future: matches,
               builder: (context, result) {
@@ -241,58 +248,57 @@ Future<void> _inflectionDialog(
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (parts != null)
-                      FutureBuilder(
-                        future: parts,
-                        builder: (context, snapshot) {
-                          if (snapshot.hasError) return Message(explain(snapshot.error!));
-                          if (!snapshot.hasData) return const LinearProgressIndicator();
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              for (final reading in snapshot.requireData) ...[
-                                Row(
-                                  children: [
-                                    const Flexible(child: Text('ChainBank · CAMeL Morph')),
-                                    analysisInfo(
-                                      context,
-                                      [
-                                        'Arabic ChainBank 1.3 · CAMeL Morph 1.0 · CrispEmbed · CC BY 4.0',
-                                        reading.entry['reference'],
-                                        reading.entry['id'],
-                                        for (final d
-                                            in (reading.entry['definitions'] as List)
-                                                .whereType<CompactLexicalJson>())
-                                          d['text'],
-                                      ].whereType<String>().join('\n'),
-                                      title: tr('Source evidence'),
-                                    ),
-                                  ],
-                                ),
-                                for (final (key, label) in [
-                                  ('past', tr('Past')),
-                                  ('present', tr('Present')),
-                                  ('imperative', tr('Imperative')),
-                                  ('plural', tr('Plural')),
-                                ])
-                                  if (reading.forms[key] case final forms? when forms.isNotEmpty)
-                                    Row(
-                                      children: [
-                                        Expanded(child: Text(label)),
-                                        Expanded(
-                                          child: SelectableText(
-                                            forms.join('، '),
-                                            textDirection: TextDirection.rtl,
-                                            style: readingStyle(context, 'ar', 17, typed: true),
-                                          ),
+                    FutureBuilder<List<ArabicReading>>(
+                      future: parts,
+                      builder: (context, snapshot) {
+                        if (snapshot.hasError) return Message(explain(snapshot.error!));
+                        if (!snapshot.hasData) return const LinearProgressIndicator();
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            for (final reading in snapshot.requireData) ...[
+                              Row(
+                                children: [
+                                  const Flexible(child: Text('ChainBank · CAMeL Morph')),
+                                  analysisInfo(
+                                    context,
+                                    [
+                                      'Arabic ChainBank 1.3 · CAMeL Morph 1.0 · CrispEmbed · CC BY 4.0',
+                                      reading.entry['reference'],
+                                      reading.entry['id'],
+                                      for (final d
+                                          in (reading.entry['definitions'] as List)
+                                              .whereType<CompactLexicalJson>())
+                                        d['text'],
+                                    ].whereType<String>().join('\n'),
+                                    title: tr('Source evidence'),
+                                  ),
+                                ],
+                              ),
+                              for (final (key, label) in [
+                                ('past', tr('Past')),
+                                ('present', tr('Present')),
+                                ('imperative', tr('Imperative')),
+                                ('plural', tr('Plural')),
+                              ])
+                                if (reading.forms[key] case final forms? when forms.isNotEmpty)
+                                  Row(
+                                    children: [
+                                      Expanded(child: Text(label)),
+                                      Expanded(
+                                        child: SelectableText(
+                                          forms.join('، '),
+                                          textDirection: TextDirection.rtl,
+                                          style: readingStyle(context, 'ar', 17, typed: true),
                                         ),
-                                      ],
-                                    ),
-                              ],
+                                      ),
+                                    ],
+                                  ),
                             ],
-                          );
-                        },
-                      ),
+                          ],
+                        );
+                      },
+                    ),
                     Row(
                       children: [
                         Flexible(child: Text(tr('CAMeL Morph · forms in this edition'))),

@@ -17,13 +17,14 @@ import '../data/notices.dart';
 import '../data/scan_proof.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/deferred_page.dart';
 import '../parts/folio_scan.dart';
 import '../parts/ocr_exports.dart';
 import '../parts/offers.dart' show getEntry;
 import '../parts/status_bar.dart';
 import '../theme.dart';
 import '../words/words.dart';
-import 'batch_ocr_page.dart';
+import 'batch_ocr_page.dart' deferred as _batch_ocr_page;
 import 'contribute_page.dart';
 
 part 'proofread_editions.dart';
@@ -1092,9 +1093,12 @@ class _ProofreadPageState extends State<ProofreadPage> {
                       ? null
                       : () => Navigator.of(context).push(
                           MaterialPageRoute<void>(
-                            builder: (_) => BatchOcrPage(
-                              language: _pack.info.language,
-                              httpClient: widget.httpClient,
+                            builder: (_) => DeferredPage(
+                              load: _batch_ocr_page.loadLibrary,
+                              builder: (_) => _batch_ocr_page.BatchOcrPage(
+                                language: _pack.info.language,
+                                httpClient: widget.httpClient,
+                              ),
                             ),
                           ),
                         ),

@@ -97,14 +97,38 @@ List<String> _singularForms(Map<String, String> cells, String slot) {
   return values == null || values.isEmpty ? const [] : values.split('، ');
 }
 
+final _arabicWhitespace = RegExp(r'\s');
+
+Future<void>? _arabicParadigmsLoad;
+bool _arabicParadigmsLoaded = false;
+
+/// Loads the deferred Arabic inflection reference table on first use.
+Future<void> loadArabicParadigms() async {
+  if (_arabicParadigmsLoaded) return;
+  await (_arabicParadigmsLoad ??= _arabicParadigmsLib.loadLibrary());
+  _arabicParadigmsLoaded = true;
+}
+
+/// Async counterpart to [arabicReference] that ensures the deferred paradigm
+/// table is loaded before lookup.
+Future<ArabicReference?> loadArabicReference(String root, String lemma, String? pos) async {
+  if (pos != 'noun' && pos != 'verb') return null;
+  if (pos == 'noun' && root == 'حول' && lemma == 'حِيلَة') {
+    return arabicReference(root, lemma, pos);
+  }
+  await loadArabicParadigms();
+  return arabicReference(root, lemma, pos);
+}
+
 // Lazily index just three principal cells per verb, retaining the original
 // keys. Yield while building on web and share one build across lookups.
 final _verbParents = _indexPrincipalVerbs();
 
 Future<Map<String, Set<String>>> _indexPrincipalVerbs() async {
+  await loadArabicParadigms();
   final result = <String, Set<String>>{};
   var count = 0;
-  for (final entry in _arabicParadigms.entries) {
+  for (final entry in _arabicParadigmsLib.arabicParadigms.entries) {
     if (!entry.key.endsWith('|verb')) continue;
     for (final slot in const ['p3m', 'i3m', 'c2m']) {
       for (final form in _singularForms(entry.value, slot)) {
@@ -117,14 +141,14 @@ Future<Map<String, Set<String>>> _indexPrincipalVerbs() async {
 }
 
 Future<List<ArabicVerbCandidate>> arabicVerbCandidates(String word, {bool exact = false}) async {
-  if (!isArabicWord(word) || RegExp(r'\s').hasMatch(word)) return const [];
+  if (!isArabicWord(word) || _arabicWhitespace.hasMatch(word)) return const [];
   final query = compose(word);
   final keys = (await _verbParents)[compactLexicalFold('ar', query)];
   if (keys == null) return const [];
   final matches = <ArabicVerbCandidate>[], partial = <ArabicVerbCandidate>[];
   for (final key in keys) {
     final parts = key.split('|');
-    final cells = _arabicParadigms[key]!;
+    final cells = _arabicParadigmsLib.arabicParadigms[key]!;
     final past = _singularForms(cells, 'p3m');
     final present = _singularForms(cells, 'i3m');
     final imperative = _singularForms(cells, 'c2m');
@@ -181,7 +205,8 @@ ArabicReference? arabicReference(String root, String lemma, String? pos) {
       ],
     );
   }
-  final index = _arabicParadigms['$root|$lemma|$pos'];
+  if (!_arabicParadigmsLoaded) return null;
+  final index = _arabicParadigmsLib.arabicParadigms['$root|$lemma|$pos'];
   if (index == null) return null;
   final tables = <ArabicReferenceTable>[];
   void section(String prefix, String label, Map<String, String> labels) {
@@ -211,8 +236,8 @@ ArabicReference? arabicReference(String root, String lemma, String? pos) {
         'https://github.com/crispstrobe/CrispEmbed/tree/f0173394c52fe3aaac7a300f7ad9f0e0c7c03214\n'
         'lex=$lemma · root=$root · pos=$pos · prc*=0 · enc*=0\n'
         '${pos == 'noun' ? 'stt=i · cas=n,a,g' : 'vox=a · asp=p,i,c · i,c: mod=i'} · num=s,d,p\n'
-        'https://huggingface.co/cstr/camel-morph-msa-v1.0/tree/$_arabicMorphRevision/proofing-bin\n'
-        'SHA-256 $_arabicMorphDigest',
+        'https://huggingface.co/cstr/camel-morph-msa-v1.0/tree/${_arabicParadigmsLib.arabicMorphRevision}/proofing-bin\n'
+        'SHA-256 ${_arabicParadigmsLib.arabicMorphDigest}',
     tables: tables,
   );
 }

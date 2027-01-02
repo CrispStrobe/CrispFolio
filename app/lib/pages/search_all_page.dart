@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/routes.dart';
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/deferred_page.dart';
 import '../parts/passage_text.dart';
 import '../parts/script_keys.dart';
 import '../parts/hits.dart';
@@ -17,7 +18,7 @@ import 'bilingual_concordance_page.dart';
 import 'meaning_page.dart';
 import 'reader_page.dart';
 import 'search_page.dart';
-import 'terminology_page.dart';
+import 'terminology_page.dart' deferred as _terminology_page;
 import '../parts/typed.dart';
 
 /// What a search in all texts found.
@@ -514,9 +515,14 @@ class _SearchAllPageState extends State<SearchAllPage> {
           leading: const Icon(Icons.translate_outlined),
           title: Text(tr('Terminology concordance')),
           subtitle: Text(tr('Browse multilingual concepts and attributed passage matches.')),
-          onTap: () =>
-              Navigator.of(context)
-                  .push(MaterialPageRoute<void>(builder: (_) => const TerminologyPage())),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => DeferredPage(
+                load: _terminology_page.loadLibrary,
+                builder: (_) => _terminology_page.TerminologyPage(),
+              ),
+            ),
+          ),
         ),
         ListTile(
           contentPadding: EdgeInsets.zero,

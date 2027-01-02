@@ -518,7 +518,10 @@ class _PhilosophicalTerms extends StatelessWidget {
             key: ValueKey('passage-term-${hit.concept.id}'),
             onTap: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
-                builder: (_) => TerminologyPage(initialQuery: hit.concept.id),
+                builder: (_) => DeferredPage(
+                  load: _terminology_page.loadLibrary,
+                  builder: (_) => _terminology_page.TerminologyPage(initialQuery: hit.concept.id),
+                ),
               ),
             ),
             child: Padding(
@@ -599,7 +602,12 @@ class _WordPhilosophicalTerms extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                   onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(builder: (_) => TerminologyPage(initialQuery: c.id)),
+                    MaterialPageRoute<void>(
+                      builder: (_) => DeferredPage(
+                        load: _terminology_page.loadLibrary,
+                        builder: (_) => _terminology_page.TerminologyPage(initialQuery: c.id),
+                      ),
+                    ),
                   ),
                 ),
             ],

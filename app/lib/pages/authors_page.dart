@@ -10,12 +10,13 @@ import '../data/shelf.dart';
 import '../parts/catalogue_facets.dart';
 import '../parts/catalogue_chronology.dart';
 import '../parts/common.dart';
+import '../parts/deferred_page.dart';
 import '../parts/offers.dart';
 import '../parts/status_bar.dart';
 import '../parts/work_texts.dart';
 import '../words/words.dart';
 import 'search_all_page.dart';
-import 'terminology_page.dart';
+import 'terminology_page.dart' deferred as _terminology_page;
 import 'commentary_map_page.dart';
 
 /// Opens the page of the work that [info] is a text of.
@@ -775,7 +776,12 @@ class _ReceptionLinksSection extends StatelessWidget {
                             onPressed: () => unawaited(
                               Navigator.of(context).push(
                                 MaterialPageRoute<void>(
-                                  builder: (_) => TerminologyPage(initialQuery: item.concept.label),
+                                  builder: (_) => DeferredPage(
+                                    load: _terminology_page.loadLibrary,
+                                    builder: (_) => _terminology_page.TerminologyPage(
+                                      initialQuery: item.concept.label,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
