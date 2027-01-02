@@ -1,0 +1,382 @@
+[
+  {
+    "scan": 4,
+    "text": "REcentiores hebręi Stephane præſul humaniſſime duos in",
+    "unclear": false,
+    "notes": "The decorated initial is R. The following E is capital in the print.",
+    "sourceLine": "bsb10140241-00004-005-running-head",
+    "originalOcr": "Ecentiores hebręi Stephane præ ſul humaniſſime duos in",
+    "classificationImageSha256": "e5296f0e99eee08ab000644b5455baf13e45a067a873c2e22dd44e745bb0da0f",
+    "cropSha256": "192233ed2ea9bb8b25d7134f58c53bcd43b6b27ba8c83bd3f5a0c643955db51b"
+  },
+  {
+    "scan": 6,
+    "text": "vel ambiguorum:& remanſit in magna ambiguitate & corde dubio:& ignorat,vtrum ſequa¬",
+    "unclear": false,
+    "notes": "Handwritten marginalia falls within the OCR bbox. The printed prose ends with a division mark after ſequa.",
+    "sourceLine": "bsb10140241-00006-006-running-head",
+    "originalOcr": "\" ne ſ vel ambiguorum: & remanſit in magna ambiguitate & corde dubio:& ignorat, vtrum ſequa",
+    "classificationImageSha256": "8b595544e7bd60a505624f7913e66359519c7120ae87b1ffb5cd78ae68cac50b",
+    "cropSha256": "1bff9cf7a87454fc27e9c059975e919fe45c2b134e90773fd5a80a15085a6877"
+  },
+  {
+    "scan": 17,
+    "text": "ſecundum ſubſtantiam neqꝫ alio modo.neqꝫ mutatur eius compoſitio ad aliud extra ſe: quia",
+    "unclear": false,
+    "notes": "Both neqꝫ forms carry the attached abbreviation sign.",
+    "sourceLine": "bsb10140241-00017-002-running-head",
+    "originalOcr": "ſecundum ſubſtantiam neq alio modo. neq mutatur eius compoſitio ad aliud extra ſe: quia",
+    "classificationImageSha256": "596d265c8d57d949af0c52694ec359df51d5a4ee08c97725111461fc82d77e53",
+    "cropSha256": "627e693dfda1df165e6fca9f7f943f595fbcfa99b93cd314bce83d3aad8acc03"
+  },
+  {
+    "scan": 18,
+    "text": "neceſſario naturā rei de qua deciſa eſt.Et ſecundū hunc modum vltimū Creator vocatur Pe¬",
+    "unclear": false,
+    "notes": "The target bbox matches the second physical prose line after the running head. Pe has a printed division mark. A preceding printed prose line is also absent from the source pack.",
+    "sourceLine": "bsb10140241-00018-004-running-head",
+    "originalOcr": "neceſſario naturã rei de qua decifa eſt. Et ſecundũ hunc modum vltimũ Creator vocatur Pe",
+    "classificationImageSha256": "df332ca8eda3a7abaacb21ee25154ac28e9ad772f97be182742418ea666ae0b9",
+    "cropSha256": "66ae73a337b09c579f493df13c36b69a74c0d9d07ef6a4625d25bcdf48bc64f6"
+  },
+  {
+    "scan": 27,
+    "text": "ciunt in eis alia iuuamēta,in rebus q̄ ducunt hoīem ad illam ſapientiā. Quicūqꝫ vero voluerit",
+    "unclear": false,
+    "notes": "The bbox includes the separate right-margin note beginning Nota de ne. The opening ciunt is a carried-over fragment.",
+    "sourceLine": "bsb10140241-00027-003-running-head",
+    "originalOcr": "ciunt in eis alia iuuamēta, in rebus q̄ ducunt hoīem ad illam ſapientiā. Quicūqꝫ vero voluerit Nota de ne",
+    "classificationImageSha256": "6c03a659240da57f52019d07953de49049dfb2efc874070b728d2b64a567c26d",
+    "cropSha256": "f737948e126efd23d6873dfc68ace8ecc6b407a59ff317b42857e519d4b65e48"
+  },
+  {
+    "scan": 35,
+    "text": "ſunt creatę quas deus creauit:quoniam omnis figura quæ aſcendit in cogitatione eſt creata.",
+    "unclear": true,
+    "notes": "The terminal point is visible. The small marks above the end of creata may be stray ink.",
+    "sourceLine": "bsb10140241-00035-002-running-head",
+    "originalOcr": "ſunt creatę quas deus creauit: quoniam omnis figura quæ aſcendit in cogitatione eſt creata.",
+    "classificationImageSha256": "c8fa42b9ed8709f0fb9d23dcb045a4b6e99825424ee3fdada1937d6588ddb943",
+    "cropSha256": "38fdd26a65c9419fb2a94170d8db1ce1c012b75c83d4584c21c87785305ccc0a"
+  },
+  {
+    "scan": 36,
+    "text": "Nā alicubi exponit ſic,Vidit dominus,id eſt vidit. alicubi ſic,vidit dominus,id eſt reuelatū eſt",
+    "unclear": false,
+    "notes": "The print repeats the clause with lower-case vidit in its second occurrence.",
+    "sourceLine": "bsb10140241-00036-001-running-head",
+    "originalOcr": "Nā alicubi exponit ſic, Vidit dominus, id eſt vidit. alicubi ſic, vidit dominus, id eſt reuelatũ eſt",
+    "classificationImageSha256": "6bac82eac52cd42b6eb617412a6807e617cf84decd8f1ea9ed610e52c369edea",
+    "cropSha256": "e4ff310e54d98713a69fb4e71c4a866d7be1a1c518dd26869147d2458ca41cf5"
+  },
+  {
+    "scan": 37,
+    "text": "letur ſine alis:ſicut nec aſcēdit ambulare ſine pedibus:quia eſſentia talium rerum non aſcendit",
+    "unclear": false,
+    "notes": "The word eſſentia has two joined long-s sorts. The opening letur is a carried-over fragment.",
+    "sourceLine": "bsb10140241-00037-002-running-head",
+    "originalOcr": "letur ſine alis: ſicut nec aſcēdit ambulare ſine pedibus: quia efſentia talium rerum non aſcendit",
+    "classificationImageSha256": "dfb518017e03648ba1afbabc9cc4ffa68c66d1ecbb8595e0492135930cbe782e",
+    "cropSha256": "f202fdffaa0650b993b1f993687308e80e33ef43d3c60f1543ee012c933f2980"
+  },
+  {
+    "scan": 38,
+    "text": "quę manifeſta erant:& ad deſtruēdū illas vanas cogitatiōes,ſicut inuenimus Ariſtot. ꝙ probat",
+    "unclear": false,
+    "notes": "Ariſtot. is abbreviated in print.",
+    "sourceLine": "bsb10140241-00038-003-running-head",
+    "originalOcr": "quę manifeſta erant: & ad deſtruēdū illas vanas cogitatiōes, ſicut inuenimus Ariſtot. ꝙ probat",
+    "classificationImageSha256": "2754efce93aa059ab6a58e08cd5c341611a009929815cc4abbb7cb329711d59f",
+    "cropSha256": "46626451f156583b19cb172aaa15405bf5e419c408fce9700fd141ee0ac539e5"
+  },
+  {
+    "scan": 48,
+    "text": "illorū,vt intelligeres in eis defectū.Sed ſunt verba cōtinētia defectū manifeſte quantū ad intel",
+    "unclear": false,
+    "notes": "The final intel continues with ligentem on the next line without a visible division mark.",
+    "sourceLine": "bsb10140241-00048-001-running-head",
+    "originalOcr": "illorū, vt intelligeres in eis defectū. Sed ſunt verba cōtinētia defectū manifeſte quantū ad intel",
+    "classificationImageSha256": "6dfdf40266b2bd3ac5d3e1b52558e781809df1f989bd422bc42b2ba685309ea2",
+    "cropSha256": "116aa76a472af9e816beaedb6ecc010ecef8edd1989217dc778c2766732f96f8"
+  },
+  {
+    "scan": 49,
+    "text": "et quæ non multiplicat̕:& ſcit variabilia quæ ſemper renouantur ſine renouatione ſcientię:&",
+    "unclear": false,
+    "notes": "An attached terminal hook is visible on the t of multiplicat̕.",
+    "sourceLine": "bsb10140241-00049-002-running-head",
+    "originalOcr": "et quæ non multiplicat̉: & ſcit variabilia quæ ſemper renouantur ſine renouatione ſcientię: &",
+    "classificationImageSha256": "b7188e16f5e182271b65c9a90f4d5545501e91f6ee7588e85b2c3bdc172196ea",
+    "cropSha256": "8048b5a3a820bb6cccaa19258b5cf67672a3176a005a78585e36932614ced81e"
+  },
+  {
+    "scan": 50,
+    "text": "participatio.Alia vero nomina ipſius glorioſa ſignificant cum participatiōe:quia ſumpta ſunt",
+    "unclear": false,
+    "notes": "The printed first participatio is open. The second occurrence has a bar over o.",
+    "sourceLine": "bsb10140241-00050-001-running-head",
+    "originalOcr": "participatio. Alia vero nomina ipſius glorioſa ſignificant cum participatiōe: quia ſumpta ſunt",
+    "classificationImageSha256": "6733277a68a379846b7fb7c931c9d84c5f6bb8ad54810c20d4207ccaed5533cf",
+    "cropSha256": "cc2e028719546b2572401af282d17cd9113e9fbc43e8e7d8a9c35625537f4e95"
+  },
+  {
+    "scan": 78,
+    "text": "ſicut cætera corpora,tibiipſi contradicis:quoniam omne corpus ſimile eſt cuilibet corpori ex",
+    "unclear": false,
+    "notes": "tibiipſi has no distinct printed word space.",
+    "sourceLine": "bsb10140241-00078-001-running-head",
+    "originalOcr": "ſi cut cætera corpora, tibiipſi contradicis: quoniam omne corpus ſimile eſt cuilibet corpori ex",
+    "classificationImageSha256": "ec4c2d77e338f78121b674e2f8f9cccc8ed60005efea01cc0ca13f0a483dbd47",
+    "cropSha256": "40b6e1876563ca4df433476b1d0737032ac4bfbb41bb4d66fcca8842ef11a6a0"
+  },
+  {
+    "scan": 81,
+    "text": "nibus.Poſtꝗͣ ergo p̄miſi p̄dictas ꝓpoſitiōes & cōueni in illas:incipiā exponere qđ ſeꝗt̕ ex illis.",
+    "unclear": true,
+    "notes": "The inventory bbox identifies the second physical prose line under the running head, beginning nibus. The small raised mark over ꝗ in Poſtꝗͣ is difficult to resolve. A preceding printed prose line is also absent from the source pack.",
+    "sourceLine": "bsb10140241-00081-004-running-head",
+    "originalOcr": "nibus. Poſtꝗͣ ergo p̄miſi p̄dictas ꝓpoſitiōes & cōueni in illas: incipiā exponere qd ſeꝗt̉ ex illis.",
+    "classificationImageSha256": "6615c5ff44a911e8feec4e42afea5afd0303805210362a4b4781faaf20f719cf",
+    "cropSha256": "d1674b2908a7c63a150fa44aeca041798eacc469ec816055638ccb07f0f0d518"
+  },
+  {
+    "scan": 82,
+    "text": "quinta & ſeptima.Hic aūt motor eſt Creator benedictus.ſ. cauſa prima motus cœli. Ex hoc",
+    "unclear": false,
+    "notes": "The independent marginal note begins below this line.",
+    "sourceLine": "bsb10140241-00082-001-running-head",
+    "originalOcr": "quinta & ſeptima. Hic aūt motor eſt Creator benedictus. ſ. cauſa prima motus cœli. Ex hoc",
+    "classificationImageSha256": "1686c04db446a08f83759d3274dfb8285ac3258a56e90c5cc451e9efe2ece31f",
+    "cropSha256": "9b00a1732c2fcaaad9c736070e055551cb3111958cdead4dd2037fb97c97a3dc"
+  },
+  {
+    "scan": 89,
+    "text": "iſtam & dixit.Audi vocem eius & nō reſiſtas ei:quia nō parcet errori noſtro:qm̄ nomen meū",
+    "unclear": false,
+    "notes": "The mark after noſtro is a bar over m in qm̄.",
+    "sourceLine": "bsb10140241-00089-002-running-head",
+    "originalOcr": "iſtam & dixit. Audi vocem eius & nō reſiſtas ei: quia nō parcet errori noſtro: qm̄ nomen meū",
+    "classificationImageSha256": "73e8f5c2da23485c0803fdac72682700ed6ffaa364f83e8f5bdcbe07b470b1b6",
+    "cropSha256": "4244d97d332ce46316f937cced247382679bcb73dd20ee0ec889fdee1a70d39e"
+  },
+  {
+    "scan": 91,
+    "text": "cauſæ vitæ ipſorum,& curę tēpore definito.Conuenit autē ꝙ ſit mens ſpiritualis ex qua pro",
+    "unclear": false,
+    "notes": "The final word continues with ueniunt on the next line without a visible division mark.",
+    "sourceLine": "bsb10140241-00091-002-running-head",
+    "originalOcr": "cauſæ vitæ ipſorum, & curę tēpore definito. Conuenit autē ꝙ ſit mens ſpiritualis ex qua pro",
+    "classificationImageSha256": "dc6d5c6efa0cb03ae4412ef11139032cb3ef71f84a5f44a1dea84d97c8e7189c",
+    "cropSha256": "ed643bf728c47f8f1c88e912fa98b5a1401d357368718620f0137d35ee9306ac"
+  },
+  {
+    "scan": 92,
+    "text": "Sed tota intentio eſt ꝙ omnia entia præter creatorem tripertite diuiduntur. Prima pars,",
+    "unclear": false,
+    "notes": "",
+    "sourceLine": "bsb10140241-00092-001-running-head",
+    "originalOcr": "Sed tota intentio eſt ꝙ omnia entia praster creatorem tripertite diuiduntur. Prima pars,",
+    "classificationImageSha256": "967d47836f3643becffe9c708f33b7da45565833e0372219998f40c62fa9b1f9",
+    "cropSha256": "c7522dff179a461d62fcbd2ef1307db2c14071af06a687a34691d0d1008f2438"
+  },
+  {
+    "scan": 100,
+    "text": "manus ſuas:& non extendit pedes membris ſuis,omnibus exiſtentibus ſanis, ſicut dicitur.",
+    "unclear": false,
+    "notes": "",
+    "sourceLine": "bsb10140241-00100-002-running-head",
+    "originalOcr": "manus ſuas: & non extendit pedes membris ſuis, omnibus exiſtentibus ſanis, ſicut dicitur.",
+    "classificationImageSha256": "92937ed68de51f6f56d39f983ec30f7571b82c20ae99ea27a26f94388079d99a",
+    "cropSha256": "f50fca6d94f99262e23323bae6989e0600d59afa5571a2aa869edc5e6925dee1"
+  },
+  {
+    "scan": 106,
+    "text": "minator illarū ſunt virtutes cœleſtes:& poſitiones materiæ ſunt de cœlo,ſicut Ariſtot. fecit",
+    "unclear": false,
+    "notes": "The initial minator is a carried-over fragment. Ariſtot. is abbreviated in print.",
+    "sourceLine": "bsb10140241-00106-001-running-head",
+    "originalOcr": "minator illarū ſunt virtutes cœleſtes: & poſitiones materiæ ſunt de cœlo, ſicut Ariſtot. fecit",
+    "classificationImageSha256": "57aa0942ecd330be217ba474ce8e8ff11075a862dfc1120c2f486ab7be4dfd8c",
+    "cropSha256": "a62f2bbdaf7a8d5c76c35df9c9f91beb558d227a1e80f4875be94eb058c0c05d"
+  },
+  {
+    "scan": 108,
+    "text": "uenit aſperitas,& lęuitas,durities,& mollities,denſitas,& raritas. Nec eſt dubium quin ca¬",
+    "unclear": false,
+    "notes": "The initial uenit is a carried-over fragment. The final ca has a printed division mark.",
+    "sourceLine": "bsb10140241-00108-001-running-head",
+    "originalOcr": "uenit aſperitas, & lęuitas, durities, & mollities, denſitas, & raritas. Nec eſt dubium quin ca¬",
+    "classificationImageSha256": "2daa8986a845b285ed63295da2bde47419113b660cb59e39858df4a16069435f",
+    "cropSha256": "c4a832ba77474f56510b8ba3feb3eea21b03ac69c3269f52e316b4612f7df321"
+  },
+  {
+    "scan": 119,
+    "text": "magnus & terribilis.Et erit omnis quicunqꝫ inuocauerit nomen Domini ſaluus:quia in mō",
+    "unclear": false,
+    "notes": "The q-like abbreviation ends in a joined sign transcribed qꝫ. The final mō continues with te on the next line.",
+    "sourceLine": "bsb10140241-00119-003-running-head",
+    "originalOcr": "magiius & terribilis. Et erit omnís quicunq inuocauerit nomen Domini faluus: quia in mõ",
+    "classificationImageSha256": "38744d3a0045c1671c97df327e80cbc578f2d7fd9a7ebbbc6ec0825f3fe1083a",
+    "cropSha256": "4c52219cb28258d5999300345a379e0db269cae4a6342cf7b52473913a599ba7"
+  },
+  {
+    "scan": 146,
+    "text": "abſtulit ita reſtituat:vel fuerunt varietates ſicut dixit Dauid.Fortaſſis videbit Dñs in ocu¬",
+    "unclear": false,
+    "notes": "The final ocu has a printed division mark.",
+    "sourceLine": "bsb10140241-00146-001-running-head",
+    "originalOcr": "abſtulit ita reſtituat: vel fuerunt varietates ſicut dixit Dauid. Fortaſſis videbit Dñs in ocu¬",
+    "classificationImageSha256": "d9285403f7ec2c5f5322b08feaa842565c89030cc193859c37a50ca900127233",
+    "cropSha256": "76fd75b4d8eb1381169ff2aee440b8b1b40ed56b5530fad775e25371f07e0a85"
+  },
+  {
+    "scan": 147,
+    "text": "Opus eſt vt doceā te ſuꝑ rōne mētis Ionathę ꝗ quod vidit fecit ſcire cū diceret.Rotas",
+    "unclear": false,
+    "notes": "The decorated initial is O. The q after Ionathę has a visible stroke through its descender.",
+    "sourceLine": "bsb10140241-00147-007-running-head",
+    "originalOcr": "Pus eſt vt doceā te ſuꝑ rōne mētis Ionathę ꝗ quod vidit fecit ſcire cū diceret. Rotas",
+    "classificationImageSha256": "cfc80e4f66e04d202b98b743cd00c50b05ce427b765059917f7c3aef60df9290",
+    "cropSha256": "cf98a0a68723c5ea7c985609d37eb176ee4e3df637adde2db057d2adabe1951b"
+  },
+  {
+    "scan": 148,
+    "text": "Scito ꝙ ratio iſta grādis & difficilis quā Ezechiel incepit nos docere de rōne Merca¬",
+    "unclear": false,
+    "notes": "The decorated initial is S. The final Merca has a printed division mark.",
+    "sourceLine": "bsb10140241-00148-001-running-head",
+    "originalOcr": "Cito ꝙ ratio iſta grādis & difficilis quā Ezechiel incepit nos docere de rōne Merca¬",
+    "classificationImageSha256": "556ecc15d4e97b5cacff3f1f3dcb65465ea4506d729f163d10e114b271d40803",
+    "cropSha256": "00b9cb8b5ca1da42497e928f4af4dd38b3db441bc71b9c29dbd8a7326166276e"
+  },
+  {
+    "scan": 156,
+    "text": "hoc enī eſt probatio ſuper intentione factoris vel aptatoris: vel aſcendit in cor intentio cum",
+    "unclear": false,
+    "notes": "",
+    "sourceLine": "bsb10140241-00156-002-running-head",
+    "originalOcr": "hoc enī eſt probatio ſuper intentione factoris vel aptatoris: vel aſcendit in cor intentio cum",
+    "classificationImageSha256": "4deb3906aa440975e882483bf855e24bb93482397ad0687848d15184756020cc",
+    "cropSha256": "16e5b8c6a1ac3fb812d9d9e942950c7e28c125ef670d2b038669542f90007553"
+  },
+  {
+    "scan": 167,
+    "text": "manus meas. in fine vero rationis dicit, Exiſtimaui vt cognoſcerē, hic labor eſt in oculis meis",
+    "unclear": false,
+    "notes": "The overbar belongs to the final e of cognoſcerē.",
+    "sourceLine": "bsb10140241-00167-003-running-head",
+    "originalOcr": "manus meas. in fine vero rationis dicit, Exiſtimaui vt cognoſcerē, hic labor eſt in oculis meis",
+    "classificationImageSha256": "bba631a1edb9e18a94e824934d4a7aa4d266c0cb05010b5ce9e9f6f530e2caca",
+    "cropSha256": "08c252bf6a23a9bf63d3f821747362b2e0f090ba97b737fa2bdda1804ef6f001"
+  },
+  {
+    "scan": 173,
+    "text": "autē cogitabat in principio ꝙ iſti ſucceſſus & ꝓſperitates imaginabiles erant finis qui requi¬",
+    "unclear": false,
+    "notes": "The printed line-end mark follows requi.",
+    "sourceLine": "bsb10140241-00173-002-running-head",
+    "originalOcr": "autē cogitabat in principio ꝙ iſti ſucceſſus & ꝓſperitates imaginabiles erant finis qui requi¬",
+    "classificationImageSha256": "76a36cdf00c4969904c0fd711b79bd6928b36fde24fb2079ada9385859d5ef6f",
+    "cropSha256": "60b2440bbd8ab3575385a61e223f47672f56daf9adb82cb6d9a08f68c3bc6029"
+  },
+  {
+    "scan": 174,
+    "text": "recipietur oratio eius, & ruina eius alleuiabitur, & euadet, & reuertetur ad bonitatē morū",
+    "unclear": false,
+    "notes": "",
+    "sourceLine": "bsb10140241-00174-001-running-head",
+    "originalOcr": "recipietur oratio eius, & ruina eius alleuiabitur, & euadet, & reuertetur ad bonitatē morū",
+    "classificationImageSha256": "ff4ab6ebca9315ba423a994f85d3137153cc0a040c8b6f9b7e5eb9918823d48a",
+    "cropSha256": "1505a1b6b72567683ac9fcdd083794a49e0c3db6d131d44a1f7b5e39d288365c"
+  },
+  {
+    "scan": 177,
+    "text": "animā ſuam vl’ faciat aliqua quorū finis eſt vt riſus moueat̉ ex eis. Et dicit̉ ꝙ tale opus eſt lu",
+    "unclear": false,
+    "notes": "One raised abbreviation hook follows vl. The t of moueat and dicit bears an abbreviation hook. No hyphen is visible after lu.",
+    "sourceLine": "bsb10140241-00177-003-running-head",
+    "originalOcr": "animā ſuam vl̓' faciat aliqua quorū finis eſt vt riſus moueat̉ ex eis. Et dicit̉ ꝙ tale opus eſt lu",
+    "classificationImageSha256": "4dee9f05bcd862d3230058d592bc79a0f7a6f44032c7c1988cf600355e88c532",
+    "cropSha256": "2dcd4519cfc408eb9a9eeaaca59526b8618e5a8dc0bbbb119a1b993c048a8b34"
+  },
+  {
+    "scan": 178,
+    "text": "prehēdimus, fecit debere eſſe mūdū iſtū de neceſſitate in ſuo eſſe vniuerſo ſicut eſt: & ꝙ ipſa",
+    "unclear": false,
+    "notes": "The first word is the visible continuation from the preceding page.",
+    "sourceLine": "bsb10140241-00178-001-running-head",
+    "originalOcr": "prehēdimus, fecit debere eſſe mūdū iſtū de neceſſitate in ſuo eſſe vniuerſo ſicut eſt: & ꝙ ipſa",
+    "classificationImageSha256": "bfb7d0f2ffc48c5e699a1542d3d8625279b397e2286c62d97359cd19fd84b658",
+    "cropSha256": "7e10a3488d99eee8b449a7eeb0b9df90844267aaba1f32b31e4bf998c074e6e1"
+  },
+  {
+    "scan": 179,
+    "text": "detur de aliquo illoꝝ ꝙ non ſit vtilitas in eo: defectus eſt in nobis & in intellectu noſtro. Tu",
+    "unclear": false,
+    "notes": "The terminal flourish belongs to ꝝ in illoꝝ.",
+    "sourceLine": "bsb10140241-00179-002-running-head",
+    "originalOcr": "detur de aliquo illoꝝe ꝙ non ſit vtilitas in eo: defectus eſt in nobis & in intellectu noſtro. Tu",
+    "classificationImageSha256": "cf91c74ff539d2a4b93b7af70a879b20e127707dd9000cfffdca5eaf03cba581",
+    "cropSha256": "f04debfab0c7c03469d590163b9e6348e249e22477a50b58598e27187995deec"
+  },
+  {
+    "scan": 193,
+    "text": "poteſt caſus foliorum nucum & aliarum arborum: & propter hęc omnia nota dixit in verbis",
+    "unclear": false,
+    "notes": "The e in hęc has a cauda.",
+    "sourceLine": "bsb10140241-00193-002-running-head",
+    "originalOcr": "poteſt caſus foliorum nucum & aliarum arborum: & propter hęc omnia nota dixit in verbis",
+    "classificationImageSha256": "e29e6cebe158f06c47a93650a10e8f22247046fcfd0c3ebd3188c74febf7541e",
+    "cropSha256": "5a3f9894cec129cda8334a577aaff2adfb882318eb99eac337885489feaca540"
+  },
+  {
+    "scan": 194,
+    "text": "vtilitatem aliquam percipiat ex operimentis idolorum, ſiue idololatitio, ſiue veſtimento, ſiue",
+    "unclear": false,
+    "notes": "The unusual printed form reads idololatitio.",
+    "sourceLine": "bsb10140241-00194-002-running-head",
+    "originalOcr": "vtilitatem aliquam percipiat ex operimentis idolorum, ſiue idololatitio, ſiue veſtimento, ſiue",
+    "classificationImageSha256": "f8f28e251472bd85d920b64b9ebf6246e416904152522125f4b4eefa53977441",
+    "cropSha256": "2506878e0d8e55b27b9bb91f477cc700455168c3506fb9f5c39eb59047bd828b"
+  },
+  {
+    "scan": 198,
+    "text": "Et quidam etiam præponunt pecuniam animæ ſuæ. Sed ęqualitas in ipſis eſt conſueta in pluri",
+    "unclear": false,
+    "notes": "The opening Et is printed. The initial e of ęqualitas has a cauda. No hyphen is visible after pluri.",
+    "sourceLine": "bsb10140241-00198-001-running-head",
+    "originalOcr": "Et quidam etiam præponunt pecuniam animæ ſuæ. Sed ęqualitas in ipſis eſt conſueta in pluri",
+    "classificationImageSha256": "cb65269fa1cd4b4ab238b3f2bf8ba420b6c9ec8efe454fb066fcf583f3ab28af",
+    "cropSha256": "3732fae83f4b02d70723d1bf59bb45f6c8740d9a1b5f6fe7d06289dacfaecb22"
+  },
+  {
+    "scan": 204,
+    "text": "terrarum. Et totum illud fuit de miſericordia creatoris, & propter implēdas promiſſiones ſuas",
+    "unclear": false,
+    "notes": "",
+    "sourceLine": "bsb10140241-00204-001-running-head",
+    "originalOcr": "terrarum. Et totum illud fuit de miſericordia creatoris, & propter implēdas promiſſiones ſuas",
+    "classificationImageSha256": "fd26c406f041153d14ad1fcf944121051fa2ed277f27acd9a6c98354abe7a430",
+    "cropSha256": "e67b35ce8b709c9caad470ea8c7b4420e9070b6d19d53132ca48ca6d9b0bbe6f"
+  },
+  {
+    "scan": 206,
+    "text": "tus capite neqꝫ pannoſus, et vt omnis qui deſeruierit in ſanctuario lauet manus ſuas et pedes.",
+    "unclear": false,
+    "notes": "The printed que abbreviation is represented as qꝫ.",
+    "sourceLine": "bsb10140241-00206-001-running-head",
+    "originalOcr": "tus capite neqꝫ pannoſus, et vt omnis qui deſeruierit in ſanctuario lauet manus ſuas et pedes.",
+    "classificationImageSha256": "5f7aaa740befcbcd0a8d1ab67017e925a7cb35f5d967288912773ae4929ecb6e",
+    "cropSha256": "127b16a0ad79e8e101b91f679d2dc35680d9f65d8cf87e17600a79813f6f0301"
+  },
+  {
+    "scan": 228,
+    "text": "Cantic. quę cõgruit iſti ratiõi. Videtis ꝙ nigra ſum: quia decolorauit me ſol: filii matris meæ",
+    "unclear": false,
+    "notes": "The visible marks over o are retained in cõgruit and ratiõi.",
+    "sourceLine": "bsb10140241-00228-001-running-head",
+    "originalOcr": "Cantic. quę cõgruit iſti ratiõi. Videtis ꝙ nigra ſum: quia decolorauit me ſol: filii matris meæ",
+    "classificationImageSha256": "ebee6fff24eb4f8becc5a026f27911936170f1f5bf3ab5dad3f664c36550b12f",
+    "cropSha256": "a12694c88212cc3b0d9a501b6a714c9bd5842f3d4d1d11c2ca4e62d921f6f775"
+  }
+]
