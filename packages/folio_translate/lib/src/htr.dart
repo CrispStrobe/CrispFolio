@@ -224,7 +224,10 @@ enum HtrRecognizerKind {
   eynollah,
 
   /// Experimental MiniCPM-OCR. Requires both MiniCPM and Qwen3.5 runtime gates.
-  minicpm;
+  minicpm,
+
+  /// Polytonic Greek compact x1 CTC line recognizer.
+  greekCompact;
 
   /// Whether this recognizer natively transcribes a full page image without
   /// needing a separate Kraken BLLA line segmenter.
@@ -477,6 +480,7 @@ HtrRecognizerKind detectHtrRecognizerKind(Uint8List ggufPrefix) {
       .toLowerCase();
   if (arch == 'eynollah_ocr') return HtrRecognizerKind.eynollah;
   if (arch == 'minicpm_ocr') return HtrRecognizerKind.minicpm;
+  if (arch == 'greek_compact') return HtrRecognizerKind.greekCompact;
   if (arch == 'trocr') return HtrRecognizerKind.trocr;
   if (arch == 'tesseract_lstm' || arch == 'tesseract') return HtrRecognizerKind.tesseract;
   if (arch == 'qwen2vl' || arch == 'qwen2_vl' || arch == 'qwen2_5_vl' || arch == 'qwen3vl') {

@@ -635,6 +635,10 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
               value: HtrRecognizerKind.ppocrv6,
               child: Text('PP-OCRv6 / Kraken CTC'),
             ),
+            const DropdownMenuItem(
+              value: HtrRecognizerKind.greekCompact,
+              child: Text('Greek Compact x1 (grc)'),
+            ),
             const DropdownMenuItem(value: HtrRecognizerKind.trocr, child: Text('TrOCR (medieval)')),
             const DropdownMenuItem(
               value: HtrRecognizerKind.qwen35,
