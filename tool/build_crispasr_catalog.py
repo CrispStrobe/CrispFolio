@@ -472,8 +472,32 @@ def source(path, repo, revision, filename, digest):
     return raw.decode()
 
 
+def omni_languages(header):
+    """Use the language rows and usual ISO aliases from the pinned runtime."""
+    table = header.split('static const char list[] =', 1)[1].split(';', 1)[0]
+    rows = re.findall(r'\b[a-z]{3}_[A-Z][a-z]{3}\w*', table)
+    if len(rows) != 1693 or len(set(rows)) != len(rows):
+        raise ValueError('Review the OmniASR language table')
+    aliases = header.split('static const char usual[] =', 1)[1].split(';', 1)[0]
+    names = {}
+    for short, key in re.findall(r'\b([a-z]{2})=([a-z]{3}_\w+)', aliases):
+        if key in rows:
+            names.setdefault(key[:3], short)
+    # The reader filters by primary code. Collapse script variants and prefer
+    # the runtime's two-letter names where available, keeping grc distinct from el.
+    return sorted({names.get(key[:3], key[:3]) for key in rows})
+
+
+def apply_omni_languages(assets, header):
+    codes = omni_languages(header)
+    for asset in assets:
+        if asset['kind'] == 'asr' and asset['backend'] in {'omniasr', 'omniasr-llm', 'omniasr-llm-unlimited'}:
+            asset['languages'] = codes
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--omni-languages', type=Path)
     parser.add_argument('--registry', type=Path)
     parser.add_argument('--weaver', type=Path)
     parser.add_argument('--cache', type=Path, default=Path('build/crispasr-metadata'))
@@ -491,6 +515,9 @@ def main():
     if not all(repos.values()):
         raise ValueError('Could not reproduce pinned metadata')
     output = combine(rows, repos, args.cache)
+    header = source(args.omni_languages, 'CrispASR', ASR, 'src/core/omniasr_langs.h',
+                    '53de1cda28db068fb0a9c794cee387298db10a5653b8c0b2a4f1b6d50231eb5f')
+    apply_omni_languages(output, header)
     for asset in output:
         if asset['bytes'] <= 0 or not SHA.fullmatch(asset['sha256']):
             raise ValueError(f'Incomplete download metadata for {asset["url"]}')

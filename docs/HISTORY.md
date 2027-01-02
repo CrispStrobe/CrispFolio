@@ -2,6 +2,14 @@
 
 Completed plan items and lanes, newest first.
 
+## 2027-01-02 · Speech recognition languages
+
+- Indexed the eleven OmniASR downloads by the 1,670 primary language codes
+  from the pinned runtime table. Ancient Greek and Modern Greek have separate
+  filters. Model details open a searchable list for large language sets.
+- Limited the Read Aloud language menu to available voices and the current
+  selection. Recognition models remain in the general asset catalog.
+
 ## 2027-01-01 · Desktop speech and voice metadata
 
 - Preserved all 704 existing download URLs and added 80 more. The catalog
