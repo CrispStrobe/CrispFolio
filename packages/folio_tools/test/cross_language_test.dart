@@ -38,7 +38,13 @@ MeaningIndex fixture(
   return index;
 }
 
-MeaningIndex quotationTarget(String first, String second, {String language = 'en'}) {
+MeaningIndex quotationTarget(
+  String first,
+  String second, {
+  String language = 'en',
+  String continuation = 'orchards blossom under blue skies',
+  bool sectionBreak = false,
+}) {
   final b = PackBuilder(
     PackInfo(
       id: 'target',
@@ -53,11 +59,11 @@ MeaningIndex quotationTarget(String first, String second, {String language = 'en
     'scarlet thread binds the gate',
     first,
     second,
-    'orchards blossom under blue skies',
+    continuation,
     'winter winds and summer rain',
     'build a shelter from stones',
   ].indexed) {
-    b.passage('p$i');
+    b.passage(sectionBreak && i >= 3 ? 'other.$i' : 'p$i');
     for (final word in text.split(' ')) {
       b.token(word);
     }
@@ -86,6 +92,61 @@ void main() {
       expect(hits.related.first.passage, expected, reason: phrase);
       expect(hits.related.first.score, hits.related[1].score);
     }
+  });
+
+  test('a phrase across a break needs ordered words in the same section', () {
+    final q = fixture('fr');
+    for (final (continuation, sectionBreak, expected) in [
+      ('binds the gate', false, 2),
+      ('gate before binds', false, 1),
+      ('binds the gate', true, 1),
+    ]) {
+      final target = quotationTarget(
+        'today scarlet thread',
+        'today scarlet thread',
+        continuation: continuation,
+        sectionBreak: sectionBreak,
+      );
+      final ranks = q.crossLanguageRankings(0, target);
+      expect(ranks.counterpart, 0);
+      expect(ranks.related.first.passage, expected, reason: '$continuation / $sectionBreak');
+      expect(ranks.related.first.score, ranks.related[1].score);
+    }
+  });
+
+  test('outer context keeps a sustained quotation available as a related hit', () {
+    MeaningIndex make(String lang, List<int> axes) {
+      final b = PackBuilder(
+        PackInfo(
+          id: lang,
+          title: lang,
+          language: lang,
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'test',
+          source: 'test',
+        ),
+      );
+      for (final (i, axis) in axes.indexed) {
+        b.passage('p$i');
+        for (final word in ['long', 'shared', 'phrase', 'number$axis']) {
+          b.token(word);
+        }
+      }
+      final index = MeaningIndex(Pack.open(b.build()), finishedModel);
+      for (final axis in axes) {
+        index.add(Float32List(7)..[axis] = 1);
+      }
+      return index;
+    }
+
+    // Both centres and immediate neighbours are identical. Only the second
+    // occurrence preserves the wider surroundings of the source.
+    final src = make('en', [0, 1, 2, 3, 4, 5, 6]);
+    final tgt = make('fr', [6, 1, 2, 3, 4, 5, 0, 0, 1, 2, 3, 4, 5, 6]);
+    final ranks = src.crossLanguageRankings(3, tgt);
+    expect(ranks.counterpart, 10);
+    expect(ranks.related.map((h) => h.passage), contains(3));
+    expect(ranks.related.map((h) => h.passage), isNot(contains(10)));
   });
 
   test('Spanish reporting language needs corroborating wording', () {
