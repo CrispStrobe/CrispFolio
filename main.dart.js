@@ -13600,7 +13600,7 @@ var $async$dnc=A.B(function(a,b){if(a===1)return A.C(b,r)
 for(;;)switch(s){case 0:s=3
 return A.q($.nv().mo("reader-index.tsv.gz"),$async$dnc)
 case 3:p=b
-q=A.ftW(J.fH(B.cG.gaf(p),p.byteOffset,p.byteLength),"9037b6b28b7437b6db3f5dd4fd9d5e8567f4d31a","3057688d55db196a5ca63ac15cc1a6a977750809")
+q=A.ftW(J.fH(B.cG.gaf(p),p.byteOffset,p.byteLength),"a6d099eb533a839bac419f25849fada9ef750647","23a7936e7532a5050536c8552e917b41fed96515")
 s=1
 break
 case 1:return A.D(q,r)}})
@@ -14823,7 +14823,7 @@ for(;;)switch(s){case 0:p=B.b.gN(a.split("."))
 o=t.lZ
 m=A
 s=4
-return A.q(A.i9(import(A.ve().ai("scan_document.mjs?v=9037b6b28").C(0)),o),$async$b1t)
+return A.q(A.i9(import(A.ve().ai("scan_document.mjs?v=a6d099eb5").C(0)),o),$async$b1t)
 case 4:s=3
 return A.q(m.i9(d.openScan(p.toLowerCase(),b),o),$async$b1t)
 case 3:n=d
@@ -15601,7 +15601,7 @@ for(;;)switch(s){case 0:if($.ba==null)A.eot()
 $.ba.toString
 q=v.G.document
 q=q.documentElement
-if(q!=null)q.setAttribute("data-reader-app","9037b6b28b7437b6db3f5dd4fd9d5e8567f4d31a|3057688d55db196a5ca63ac15cc1a6a977750809|2027-01-02T06:57:34Z")
+if(q!=null)q.setAttribute("data-reader-app","a6d099eb533a839bac419f25849fada9ef750647|23a7936e7532a5050536c8552e917b41fed96515|2027-01-02T07:16:36Z")
 $.e9H=A.ftJ()
 $.dnd.a9(0)
 $.b_L.a9(0)
@@ -15710,8 +15710,8 @@ cfh:function cfh(a){this.a=a},
 cfg:function cfg(a){this.a=a},
 aYN:function aYN(){},
 eCl(a){return A.an(a,!1).br(A.bM(new A.dVo(),null,t.H))},
-eDg(){var s=B.a.cv(B.a.cv("2027-01-02T06:57:34Z","T"," "),"Z"," UTC")
-return s.length===0?"Version 0.3.0+3 (gh 9037b6b28)":"Version 0.3.0+3 (gh 9037b6b28) \xb7 "+s},
+eDg(){var s=B.a.cv(B.a.cv("2027-01-02T07:16:36Z","T"," "),"Z"," UTC")
+return s.length===0?"Version 0.3.0+3 (gh a6d099eb5)":"Version 0.3.0+3 (gh a6d099eb5) \xb7 "+s},
 amq(a,b){return A.fAL(a,b)},
 fAL(a,b){var s=0,r=A.F(t.H),q,p=2,o=[],n,m,l,k,j,i,h,g
 var $async$amq=A.B(function(c,d){if(c===1){o.push(d)
@@ -25864,11 +25864,9 @@ _.d=d
 _.e=e
 _.f=f
 _.r=g},
-cyG:function cyG(a,b,c,d){var _=this
-_.a=a
-_.b=b
-_.c=c
-_.d=d},
+cyG:function cyG(a,b,c){this.a=a
+this.b=b
+this.c=c},
 cyH:function cyH(a,b,c){this.a=a
 this.b=b
 this.c=c},
@@ -98776,7 +98774,7 @@ n=B.a.n(A.W(b.h(0,"title")))
 m=A.U(b.h(0,"script"))
 l=m==null?null:B.a.n(m)
 m=n.length===0?"CrispFolio Reproducible Methods Appendix":n
-k=A.dEl(o,l!=null&&l.length!==0?l:null,m,"CrispFolio 0.3.0+3 (gh 9037b6b28)")
+k=A.dEl(o,l!=null&&l.length!==0?l:null,m,"CrispFolio 0.3.0+3 (gh a6d099eb5)")
 switch(h){case"markdown":m=k.eF()
 break
 case"zenodo":m=A.di(k.aSk(),null,"  ")
@@ -99508,8 +99506,8 @@ s=9
 break
 case 11:g=g.aKq(a5,i)
 case 8:if(c1==="to-script"||o==="folio")b9=g.a53(p)
-else if(o==="markdown")b9=g.aS7(p,j,"CrispFolio 0.3.0+3 (gh 9037b6b28)")
-else if(o==="bundle")b9=A.di(g.aSd(p,j,"CrispFolio 0.3.0+3 (gh 9037b6b28)"),null,"  ")
+else if(o==="markdown")b9=g.aS7(p,j,"CrispFolio 0.3.0+3 (gh a6d099eb5)")
+else if(o==="bundle")b9=A.di(g.aSd(p,j,"CrispFolio 0.3.0+3 (gh a6d099eb5)"),null,"  ")
 else b9=o==="json"?A.di(g.a55(p),null,"  "):null
 c0=g.akW(p)
 i=A.n(t.N,t.X)
@@ -103458,7 +103456,7 @@ throw A.t(k)}}else if(J.y(n,"verify"))throw A.t(B.aF4)
 d0=A.U(f3.h(0,"table"))
 if(d0!=null&&!b0.J(d0)){k=A.a5("Choose a table from "+b0.gb7().v(0,", "))
 throw A.t(k)}d1=A.n(d9,e0)
-J.bx(d1,"engine","0.3.0+3 (gh 9037b6b28)")
+J.bx(d1,"engine","0.3.0+3 (gh a6d099eb5)")
 J.bx(d1,"format",n)
 d2=A.bJ(m,d9,e0)
 J.bx(d2,"text",J.fW(c,new A.dtm(),d9).v(0,","))
@@ -162767,7 +162765,7 @@ T8(a,b,c,d,e,f){return this.bVG(a,b,c,d,e,f)},
 bVG(a,b,c,d,e,f){var s=0,r=A.F(t.oG),q,p,o,n,m
 var $async$T8=A.B(function(g,h){if(g===1)return A.C(h,r)
 for(;;)switch(s){case 0:s=3
-return A.q(A.i9(import(A.ve().ai("ocr_browser.mjs?v=9037b6b28").C(0)),t.lZ),$async$T8)
+return A.q(A.i9(import(A.ve().ai("ocr_browser.mjs?v=a6d099eb5").C(0)),t.lZ),$async$T8)
 case 3:p=h
 o=A
 n=t.f
@@ -165243,7 +165241,7 @@ A.mX.prototype={
 bBR(){var s,r,q,p=this,o=new A.dc(new A.bs($.bm,t.KQ),t.ak)
 p.c=o
 s=o
-try{r=new v.G.Worker("worker.js?v=9037b6b28")
+try{r=new v.G.Worker("worker.js?v=a6d099eb5")
 r.onmessage=A.jc(new A.bbG(p,r,s))
 r.onerror=A.jc(new A.bbH(p,s,r))
 p.b=r}catch(q){p.d=!0
@@ -165255,7 +165253,7 @@ if(!q.gaOb())q.kE(a)}},
 bmu(a,b,c){var s,r,q,p,o=this,n=null
 if(c.length===1){if((b.a.a&30)!==0)return
 s=A.W(B.b.gaz(c))
-if(s!=="ready:9037b6b28b7437b6db3f5dd4fd9d5e8567f4d31a"){a.terminate()
+if(s!=="ready:a6d099eb533a839bac419f25849fada9ef750647"){a.terminate()
 o.b=null
 o.d=!0
 b.hP(n)
@@ -171072,7 +171070,7 @@ $1(a){return B.aqo},
 $S:1222}
 A.RI.prototype={
 V(a){var s=null,r=A.a_(a).ok,q=new A.b2x(r),p=A.i($.j).m("About CrispFolio",B.e),o=A.e6a(s,s,new A.a1y("assets/icon.png",s,s),!1),n=r.Q,m=t.p,l=A.a([A.p("CrispFolio",s,s,s,s,s,s,r.r,s,s,s),A.p(A.eDg(),s,s,s,s,s,s,n,s,s,s)],m)
-l.push(A.p("Dataset "+B.a.M("3057688d55db196a5ca63ac15cc1a6a977750809",0,12),s,s,s,s,s,s,n,s,s,s))
+l.push(A.p("Dataset "+B.a.M("23a7936e7532a5050536c8552e917b41fed96515",0,12),s,s,s,s,s,s,n,s,s,s))
 l.push(A.p(A.i($.j).m("Read, search and compare classical texts",B.e),s,s,s,s,s,s,s,s,s,s))
 o=A.a([A.b8(A.a([new A.FM(o,s,s,56,56,s,!0,s),B.jBv,A.bw(A.al(l,B.K,s,B.m,B.o,0),1)],m),B.u,B.m,B.o,0,s)],m)
 o.push(new A.bV(B.a0,s,s,A.dU(B.xg,s,A.p(A.i($.j).m("Hard reload",B.e),s,s,s,s,s,s,s,s,s,s),new A.b2v(a)),s))
@@ -171091,7 +171089,7 @@ o.push(new A.Dx(A.i($.j).m("Privacy policy",B.e),"https://crispstrobe.github.io/
 o.push(new A.el(A.i($.j).m("Licence",B.e),s))
 o.push(q.$1(A.i($.j).m('CrispFolio is free software under GNU AGPLv3 with a Section 7 app marketplace exception. It comes "as is", without warranty of any kind.\n\nTexts, dictionaries and models have licences of their own. Each is named under Texts, in the menu beside it.',B.e)))
 q=A.i($.j).m("Source code",B.e)
-o.push(new A.Dx(q,"https://github.com/CrispStrobe/CrispFolio/tree/9037b6b28b7437b6db3f5dd4fd9d5e8567f4d31a",s))
+o.push(new A.Dx(q,"https://github.com/CrispStrobe/CrispFolio/tree/a6d099eb533a839bac419f25849fada9ef750647",s))
 q=A.iI(s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,B.x,s,s,s,s,s,s,s,s)
 o.push(new A.bV(B.ch,s,s,A.aX(!1,A.p(A.i($.j).m("Software and font licences",B.e),s,s,s,s,s,s,s,s,s,s),s,s,!0,s,s,s,new A.b2w(a),s,q),s))
 return new A.iu(p,o,s,s)}}
@@ -210023,21 +210021,21 @@ o=g.length
 if(o!==0){o=d.a.c
 n=$.j
 o=o.a.a.z==="bible"?A.i(n).m("Texts to download",B.e):A.i(n).m("Find editions",B.e)
-r.push(new A.bV(B.a0,e,e,A.cK(B.T1,e,A.p(o+" ("+g.length+")",e,e,e,e,e,e,e,e,e,e),new A.cyG(p,d,f.f,s),e),e))}}if(f.b.$1(B.iX))r.push(new A.hJ(d.at,new A.cyH(d,f.r,f.f),A.oi(),e,t.gf))
+r.push(new A.bV(B.a0,e,e,A.cK(B.T1,e,A.p(o+" ("+g.length+")",e,e,e,e,e,e,e,e,e,e),new A.cyG(p,f.f,s),e),e))}}if(f.b.$1(B.iX))r.push(new A.hJ(d.at,new A.cyH(d,f.r,f.f),A.oi(),e,t.gf))
 if(f.r===B.iX)r.push(d.azy(f.f,!1))
 return r},
 $S:119}
 A.cyG.prototype={
 $0(){var s=0,r=A.F(t.H),q=this,p,o
 var $async$$0=A.B(function(a,b){if(a===1)return A.C(b,r)
-for(;;)switch(s){case 0:p=q.c
+for(;;)switch(s){case 0:p=q.b
 s=2
 return A.q(A.ebz(p,q.a.a),$async$$0)
 case 2:o=b
-s=o!=null&&q.b.c!=null?3:4
+s=o!=null&&p.e!=null?3:4
 break
 case 3:s=5
-return A.q(A.dMr(p,q.d,o),$async$$0)
+return A.q(A.dMr(p,q.c,o),$async$$0)
 case 5:case 4:return A.D(null,r)}})
 return A.E($async$$0,r)},
 $S:8}
@@ -311835,8 +311833,8 @@ c3=c2.fS("op")
 c4=c2.wX("id",c3)
 a9=A.r("^[A-Za-z][A-Za-z0-9_-]*$",!0,!1,!1,!1)
 if(!a9.b.test(c4)||!b9.u(0,c4))throw A.t(A.ai(u.Az+c4+'"',null,null))
-b8.push(new A.YO(c0,c4,c3,c1,A.ftv("0.3.0+3 (gh 9037b6b28)",a4,a5,c1)))}c5=d0<0?0:d0
-c6=A.ftw("0.3.0+3 (gh 9037b6b28)",a4,a5,A.R(["memory_budget_mb",B.h.a7(d2,16,4096),"batch_size",c5],n,m),c9)
+b8.push(new A.YO(c0,c4,c3,c1,A.ftv("0.3.0+3 (gh a6d099eb5)",a4,a5,c1)))}c5=d0<0?0:d0
+c6=A.ftw("0.3.0+3 (gh a6d099eb5)",a4,a5,A.R(["memory_budget_mb",B.h.a7(d2,16,4096),"batch_size",c5],n,m),c9)
 if(d1==null||B.a.n(d1).length===0){c7=B.a.n(c6).toLowerCase()
 c8="study-"+(c7.length>=12?B.a.M(c7,0,12):c7)}else c8=B.a.n(d1)
 if(!A.y5(c8))throw A.t(A.ai('Invalid job_id "'+c8+'"',null,null))
@@ -311889,7 +311887,7 @@ case 5:s=2
 break
 case 8:s=3
 break
-case 4:q=A.eyQ(a5,null,"0.3.0+3 (gh 9037b6b28)",null,a2,a3,null)
+case 4:q=A.eyQ(a5,null,"0.3.0+3 (gh a6d099eb5)",null,a2,a3,null)
 s=1
 break
 case 1:return A.D(q,r)
@@ -312071,7 +312069,7 @@ c=A.a([],i3)
 for(i4=g.Q,i5=i4.length,i6=0;i6<i4.length;i4.length===i5||(0,A.k)(i4),++i6){b=i4[i6]
 J.aK(c,b.b)}i4=l
 i4=i4==null?null:i4.k1
-g7.a=A.e6u((i4==null?0:i4)+1,i1,null,null,null,h2,0,"0.3.0+3 (gh 9037b6b28)",null,h0,null,h7,h8,g8,i0,h9,0,B.ani,"Validating "+h1+" target text(s)\u2026",h4,h6,1,B.d,h3,B.uu,B.eRY,c,h5,i2,B.d,f)
+g7.a=A.e6u((i4==null?0:i4)+1,i1,null,null,null,h2,0,"0.3.0+3 (gh a6d099eb5)",null,h0,null,h7,h8,g8,i0,h9,0,B.ani,"Validating "+h1+" target text(s)\u2026",h4,h6,1,B.d,h3,B.uu,B.eRY,c,h5,i2,B.d,f)
 s=l!=null?14:15
 break
 case 14:c=l
@@ -312079,7 +312077,7 @@ g8=g.w
 h0=g.y
 h1=g.c
 h2=B.h.a7(g.as.a,16,4096)
-a=A.eyQ(c,g.at,"0.3.0+3 (gh 9037b6b28)",h1,g8,h0,h2)
+a=A.eyQ(c,g.at,"0.3.0+3 (gh a6d099eb5)",h1,g8,h0,h2)
 s=a.a&&!k2&&!k9?16:17
 break
 case 16:a0=l.aKC(a.b,B.uv,f)
@@ -402349,7 +402347,7 @@ for(q=$.mw(),p=q.length,o=0;o<q.length;q.length===p||(0,A.k)(q),++o){n=q[o]
 m=A.fN(n)
 if(m.z==="bible")l.i(0,m.a,n)}return l})
 s($,"fNq","eM9",()=>A.ey("catalogueEntryInfo"))
-s($,"fYZ","an9",()=>{var q,p,o,n=A.a([],t.WR),m=B.a.gaD("9037b6b28b7437b6db3f5dd4fd9d5e8567f4d31a")
+s($,"fYZ","an9",()=>{var q,p,o,n=A.a([],t.WR),m=B.a.gaD("a6d099eb533a839bac419f25849fada9ef750647")
 if(m)n.push($.a11())
 for(m=$.u2(),q=m.length,p=0;p<m.length;m.length===q||(0,A.k)(m),++p){o=m[p]
 if(!o.x||o.y)n.push(o)}return n})
