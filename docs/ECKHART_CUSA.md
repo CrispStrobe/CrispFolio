@@ -136,3 +136,71 @@ HF_TOKEN=... PYTHONPATH=. python3 tool/private_research_vault.py \
   export-htr-pagemap --id bav-vat-lat-1086 --out-dir /tmp/htr_vat1086
 ```
 
+---
+
+## 6. Cross-Edition & Multilingual Stand-Off Alignments
+
+CrispFolio aligns Nicholas of Cusa's Latin treatises against historical German and English translations (and across Latin witnesses such as Wikisource vs. the Paris 1514 Badius/Lefèvre edition) and aligns Meister Eckhart's Middle High German sermon collections against each other and English translations using the [`EC-01` concordance](#1-multi-edition-meister-eckhart-concordance) as non-monotonic section anchors.
+
+All alignments are stored as offset-only, SHA-256-verified `AlignmentExchangeDocument` (`schemaVersion: 2`, `.align.json.gz`) files under `alignments/` in `cstr/crispfolio-sources`—zero copyrighted or third-party text is copied into alignment files, and every pack is validated against CrispFolio's four reader modes (side-by-side panes, aligned sentences, word hover links, and interlinear glosses).
+
+### Concordance-Anchored Sermon Alignment (`tool/align_eckhart_cusa.py`)
+
+Because Meister Eckhart's sermons appear in completely different orders across *Paradisus anime intelligentis* (Strauch 1919), Pfeiffer (1857/1906), and Claud Field (1909), standard monotonic paragraph aligners misalign unrelated sermons. Setting `"anchorMode"` on a pair entry in `tool/standoff_alignment_pairs.json` resolves canonical sermon spans via `tool/eckhart_concordance.json` before aligning paragraphs, sentences, and words inside each shared sermon, leaving unshared sermons honestly omitted (`1:0` / `0:1`):
+
+| `anchorMode` | Source Witness | Target Witness | Canonical Anchor Basis |
+|---|---|---|---|
+| `eckhart-paradisus-pfeiffer` | *Paradisus* Eckhart sermons (`gmh`) | Pfeiffer *Deutsche Predigten* (`gmh`) | 12 shared `DW` / `Paradisus` / `Pfeiffer` sermons |
+| `eckhart-pfeiffer-field` | Pfeiffer *Deutsche Predigten* (`gmh`) | Claud Field 1909 *Sermons* (`en`) | 4 text-verified biblical-lemma sermons (`Pf. 68, 69, 88, 96`) |
+| `eckhart-abegescheidenheit-field` | *Von abegescheidenheit* (`DW V` / `Pf. Tr. IX`, `gmh`) | Claud Field 1909 Sermon VI (`en`) | Treatise span (`ST Luke x. 42` / *Ich hân vil geschrift gelesen*) |
+
+### Building, Verifying & Publishing Alignments
+
+```bash
+# Dry-run: export real CrispFolio packs (including dataset-etext.* HF works),
+# align all 18 Eckhart & Cusa pairs, and verify all 4 Dart reader views locally
+python3 tool/publish_standoff_alignments.py \
+  --encoder none \
+  --lane EC-05 \
+  --only cusanus-de-docta-ignorantia-la-de,eckhart-paradisus-pfeiffer-gmh,eckhart-abegescheidenheit-gmh-en
+
+# Publish with multilingual-e5-small semantic embeddings (also available via
+# GitHub Actions workflow `.github/workflows/publish-standoff-alignments.yml`)
+HF_TOKEN=... python3 tool/publish_standoff_alignments.py \
+  --encoder e5 --lane EC-05 --publish --only <comma-separated-pair-ids>
+```
+
+---
+
+## 7. Two-Pass Oracle-Guarded Medieval HTR Workflow
+
+When transcribing digitized medieval manuscripts (`Vat. lat. 1086`, `Vat. lat. 1244`/`1245`, `Basel B VI 16`) with `tool/manuscript_htr.py` or CrispEmbed's native `pylaia-home-alcar` / `trocr-medieval` recognizers, comparing Pass-1 HTR output against a critical or historical edition requires strict protection against silently erasing genuine manuscript variants.
+
+[`tool/htr_oracle_guard.py`](../tool/htr_oracle_guard.py) implements a two-pass triage and anti-hallucination audit:
+
+1. **Pass 1 (Blind Reading):** Transcribe manuscript folios with two independent engines (e.g. `pylaia-home-alcar` + `trocr-medieval` or Kraken `CATMuS-Medieval`), recording per-line text, alternative reading, and minimum character confidence.
+2. **Oracle Alignment & Four-Way Triage (`triage`):** Align Pass-1 lines against a reference edition using medieval orthography normalization (`u/v`, `i/j`, `ae/e`, `ti/ci`, long-s `ſ`):
+   - `clean_training_seed`: high confidence (`>= 0.80`), engine agreement, and low normalized CER (`<= 0.08`) vs. oracle — safe to export for manuscript-adapted Pass-2 fine-tuning, **always training on the manuscript's own spelling** rather than copying the oracle.
+   - `paleographical_variant_candidate`: high confidence and engine agreement, yet substantive divergence from the oracle (`CER > 0.08`) — preserved for critical apparatus review and **never** overwritten by the oracle.
+   - `ocr_error_candidate`: low confidence or engine disagreement — held out from Pass-2 training and re-read after adaptation.
+   - `unaligned_or_marginalia`: rubrics, marginal glosses, or witness-only passages with no oracle match.
+3. **Pass-2 Verification (`audit`):** Measure CER reduction on held-out `ocr_error_candidate` lines while verifying that `paleographical_variant_candidate` readings were not silently overwritten toward the printed edition.
+
+```bash
+# Step 1: Triage Pass-1 HTR JSON against a reference edition oracle and export Pass-2 training seeds
+python3 tool/htr_oracle_guard.py triage \
+  --pass1 /tmp/htr_vat1086/pass1.json \
+  --oracle /tmp/oracle_quaestiones.txt \
+  --lang la \
+  --out /tmp/htr_vat1086/triage.json \
+  --seed-jsonl /tmp/htr_vat1086/pass2_seeds.jsonl
+
+# Step 2: Audit Pass-2 HTR output for held-out CER improvement and zero variant erasure
+python3 tool/htr_oracle_guard.py audit \
+  --triage /tmp/htr_vat1086/triage.json \
+  --pass2 /tmp/htr_vat1086/pass2.json \
+  --lang la \
+  --out /tmp/htr_vat1086/pass2_audit.json
+```
+
+
