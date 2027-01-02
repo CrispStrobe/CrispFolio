@@ -590,12 +590,12 @@ All are public domain in the US and EU/UK. `tool/porete_tei.py` remains as a wra
 
 - **Terms.** Authors died by 1929 and translators by 1940, as far as they are named; the latest print is from 1927 (Teresa's *Vida*, whose text and letter of Luis de León are of the sixteenth century).
   Nobody is named as translator of the *Príncipe* (1854), of Rousseau's *Contrato* (1819 and 1836), of Darwin (1880) and of Engels' *Origen de la familia*; *Desigualdad* (1820) is by "M***".
-- **How exact.** The volunteers compared every page with the scan, a fifth of them twice. A comparison of every page found some 200 letters of 7 million that are not in the files, all of them formulas and layout.
+- **How exact.** The volunteers compared every page with the scan, a sixth of them twice. A comparison of every page found some 200 letters of 7 million that are not in the files, all of them formulas and layout.
   On some forty pages of Rousseau's *Desigualdad* and on part of the *Príncipe* the volunteers wrote the accents of today; the words are those of the print.
 - **Places** are the pages of the print and the paragraphs that begin on them. In the Bible every verse is a paragraph with its number; the second of its volumes counts its pages anew after 1 Corinthians: `XV.194`.
-- **Not complete.** Torres Amat's Bible: the four Gospels, Acts, Romans, 1 Corinthians, James to Revelation. Azcárate's Plato: *Eutifrón*, *Apología*, *Critón* and *El Banquete*. First volumes only: the *Republic* of 1805, Pi y Margall's
-  *Reacción*, Confucius, Voltaire's novels; the second only: Rousseau's *Pensamientos*. Nobody has transcribed Goya y Muniain's notes to the *Poetics*. `[página no corregida]` stands for eleven pages of notes to the *Republic*.
-- **Not taken:** Diogenes Laertius by Ortiz y Sanz (1792), because most of the transcription does not have the spelling of the print; Astete's catechism (1787), with many errors of the scanner; Balmes' *La relijión demostrada*, half of which is missing;
+- **Not complete.** Torres Amat's Bible: the four Gospels, Acts, Romans, 1 Corinthians, James to Revelation. Azcárate's Plato: *Eutifrón*, *Apología*, *Critón* and *El Banquete*. First volumes only: the *Republic* of 1805,
+  Confucius, Voltaire's novels; the second only: Rousseau's *Pensamientos*. Nobody has transcribed Goya y Muniain's notes to the *Poetics*. `[página no corregida]` stands for eleven pages of notes to the *Republic*.
+- **Not taken:** Diogenes Laertius by Ortiz y Sanz (1792), because most of the transcription does not have the spelling of the print; Astete's catechism (1787), with many errors of the scanner; Balmes' *La relijion demostrada*, half of which is missing;
   Saco's history of slavery, because the edition is of 1938. Feijoo, Gracián and Donoso Cortés have no finished volume there.
 
 ### Church Fathers in German
