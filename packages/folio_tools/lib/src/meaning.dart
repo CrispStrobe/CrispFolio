@@ -382,13 +382,68 @@ class MeaningIndex {
       _ => false,
     };
     if (!hasCounterpart) {
+      // On non-parallel Semitic corpora (e.g. Arabic <-> Hebrew/Syriac), fuse
+      // cross-lingual vectors with rare Semitic cognate alignment (suppressing
+      // high-parallelomania generic tropes) without deleting the top hit.
+      final srcSem = SemiticLanguage.parse(pack.info.language.split('-').first);
+      final tgtSem = SemiticLanguage.parse(target.pack.info.language.split('-').first);
+      if (srcSem != null && tgtSem != null && srcSem != tgtSem) {
+        final srcText = pack.passageText(passage);
+        final cogScores = <int, double>{};
+        for (final h in candidates) {
+          final report = alignSemiticCognates(
+            srcText,
+            srcSem,
+            target.pack.passageText(h.passage),
+            tgtSem,
+          );
+          if (report.distinctiveCount >= 2 &&
+              report.parallelomaniaRisk != 'high' &&
+              report.distinctiveScore > 0.15) {
+            cogScores[h.passage] = report.distinctiveScore;
+          }
+        }
+        if (cogScores.isNotEmpty) {
+          final reranked = List<MeaningHit>.of(candidates);
+          final byX = {for (final (i, h) in candidates.indexed) h.passage: i + 1};
+          final byCogList = [
+            for (final h in candidates)
+              if (cogScores.containsKey(h.passage)) h,
+          ]..sort((a, b) => cogScores[b.passage]!.compareTo(cogScores[a.passage]!));
+          final byCog = {for (final (i, h) in byCogList.indexed) h.passage: i + 1};
+          double fuseSem(MeaningHit h) {
+            var s = 1.0 / (25 + byX[h.passage]!);
+            if (byCog[h.passage] case final r?) s += 1.0 / (15 + r);
+            return s;
+          }
+          final scores = {for (final h in reranked) h.passage: fuseSem(h)};
+          reranked.sort((a, b) {
+            final cmp = scores[b.passage]!.compareTo(scores[a.passage]!);
+            return cmp == 0 ? a.passage.compareTo(b.passage) : cmp;
+          });
+          return (
+            semantic: semantic,
+            contextual: semantic,
+            related: reranked.take(limit).toList(),
+            counterpart: null,
+          );
+        }
+      }
       return (semantic: semantic, contextual: semantic, related: semantic, counterpart: null);
     }
 
-    // Suppress the confirmed counterpart and any contiguous split-verse
-    // spillover in large aligned editions.
+    // Suppress the confirmed counterpart and its immediate pericope window
+    // (anchor ± 2) in large aligned editions so adjacent verses from the same
+    // passage on screen do not crowd out genuine cross-book parallels.
     final excluded = <int>{anchor.passage};
-    if (target.pack.passageCount > 20) {
+    if (target.pack.passageCount > 30) {
+      for (final d in [-2, -1, 1, 2]) {
+        final adj = anchor.passage + d;
+        if (adj >= 0 && adj < target.pack.passageCount) {
+          excluded.add(adj);
+        }
+      }
+    } else if (target.pack.passageCount > 20) {
       final candidateMap = {for (final h in candidates) h.passage: h};
       for (final adj in [anchor.passage - 1, anchor.passage + 1]) {
         final hit = candidateMap[adj];
@@ -480,11 +535,11 @@ class MeaningIndex {
     if (!anchorProfile.isEmpty) {
       for (final h in pool) {
         var s = lexicalHits[h.passage] ?? lexical.containment(anchorProfile, h.passage);
-        if (s > 0.12) {
+        if (s >= 0.16) {
           if (cue != null &&
-              s >= 0.25 &&
+              s >= 0.22 &&
               cue.hasMatch(fold(target.pack.passageText(h.passage), target.pack.info.language))) {
-            s += 0.15;
+            s += 0.18;
           }
           lexScores[h.passage] = s;
         }
@@ -514,11 +569,15 @@ class MeaningIndex {
       var score = 1.0 / (25 + xlingRank[p]!);
       if (pivotRank[p] case final r?) score += 1.15 / (25 + r);
       if (lexRank[p] case final r?) {
-        // Scale lexical RRF smoothly by asymmetric IDF containment so weak
-        // overlaps cannot displace strong semantic parallels, while high-IDF
-        // embedded quotations rise even when full-verse vectors are diluted.
-        final strength = min(1.0, (lexScores[p] ?? 0.0) / 0.35);
-        score += (1.6 * strength) / (10 + r);
+        // Scale lexical RRF smoothly by asymmetric IDF containment and require
+        // minimal semantic support unless wording overlap is very strong, so
+        // cliché bigrams with near-zero semantic similarity cannot displace
+        // genuine parallels or paraphrases.
+        final lexVal = lexScores[p] ?? 0.0;
+        final strength = min(1.0, lexVal / 0.36);
+        final semSupport =
+            (h.score >= 0.14 || (nearby[p] ?? 0.0) >= 0.28 || lexVal >= 0.45) ? 1.0 : 0.45;
+        score += (1.6 * strength * semSupport) / (10 + r);
       }
       return score;
     }
@@ -941,9 +1000,10 @@ class _LexicalIndex {
       for (final e in stemDf.entries) e.key: log((n + 1.0) / (e.value + 1.0)),
     };
 
-    // Build inverted postings only for distinctive terms (<= 4% of corpus) so
-    // ubiquitous vocabulary cannot flood candidate recall.
-    final maxDf = max(80, n ~/ 25);
+    // Build inverted postings for distinctive terms (<= 8% of corpus) so core
+    // quotation words (e.g. father, mother, hear, see) remain recallable while
+    // ultra-high-frequency vocabulary cannot flood candidate generation.
+    final maxDf = max(80, n ~/ 12);
     _exactPostings = <String, List<int>>{};
     _stemPostings = <String, List<int>>{};
     _totalIdfPerPassage = Float64List(n);
@@ -1031,8 +1091,13 @@ class _LexicalIndex {
       if (candExact.contains(t.exact)) {
         matchedIdf += t.exactIdf;
         matchedCount++;
-      } else if (t.stem != null && candStems.contains(t.stem)) {
-        matchedIdf += 0.75 * t.stemIdf;
+      } else if (candStems.contains(t.exact)) {
+        // Bare anchor root matches inflected candidate form (e.g. Vater <-> Vaters).
+        matchedIdf += 0.80 * t.exactIdf;
+        matchedCount++;
+      } else if (t.stem != null && (candStems.contains(t.stem) || candExact.contains(t.stem))) {
+        // Inflected anchor matches inflected or bare candidate (e.g. ehren <-> ehre, Vaters <-> Vater).
+        matchedIdf += 0.75 * max(t.stemIdf, _exactIdf[t.stem!] ?? 0.0);
         matchedCount++;
       }
     }
@@ -1090,9 +1155,9 @@ class _LexicalIndex {
 
     for (final t in anchor.terms) {
       final matchedHere = <int>{};
-      final ePosts = _exactPostings[t.exact];
-      if (ePosts != null) {
-        for (final p in ePosts) {
+      for (final posts in [_exactPostings[t.exact], _stemPostings[t.exact]]) {
+        if (posts == null) continue;
+        for (final p in posts) {
           if (exclude.contains(p)) continue;
           if (matchedHere.add(p)) {
             seenCount[p] = (seenCount[p] ?? 0) + 1;
@@ -1101,13 +1166,14 @@ class _LexicalIndex {
         }
       }
       if (t.stem case final st?) {
-        final sPosts = _stemPostings[st];
-        if (sPosts != null) {
-          for (final p in sPosts) {
+        final w = 0.75 * max(t.stemIdf, _exactIdf[st] ?? 0.0);
+        for (final posts in [_stemPostings[st], _exactPostings[st]]) {
+          if (posts == null) continue;
+          for (final p in posts) {
             if (exclude.contains(p)) continue;
             if (matchedHere.add(p)) {
               seenCount[p] = (seenCount[p] ?? 0) + 1;
-              roughScore[p] = (roughScore[p] ?? 0.0) + 0.75 * t.stemIdf;
+              roughScore[p] = (roughScore[p] ?? 0.0) + w;
             }
           }
         }
@@ -1132,7 +1198,7 @@ class _LexicalIndex {
   /// Lightweight inflection stemmer to recover German, Latin, French, Greek,
   /// English, Spanish and Semitic morphological variants without external NLP.
   static String? _stem(String w, String lang) {
-    if (w.length < 5) return null;
+    if (w.length < 4) return null;
     if (lang == 'ar') {
       if (w.startsWith('ال') && w.length >= 5) return w.substring(2);
       if (w.length >= 4 && 'وفبل'.contains(w[0])) return w.substring(1);

@@ -337,6 +337,18 @@ const meaningModels = [
     sha256: '30d86626b15209ccabd0ff286153b32cfa3e7509e787a8e7d85d031275722abf',
   ),
   MeaningSearchModel(
+    id: 'meaning-semitic',
+    title: 'CrispEmbed Semitic Reception (Q8_0, 768-d, anti-parallelomania E5-base)',
+    megabytes: 289,
+    licence: 'MIT',
+    credit:
+        'Fine-tuned from multilingual-e5-base (MIT) on Tier A public-domain and CC-BY-4.0 corpora by CrispFolio',
+    address:
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+        'f9e7e423e1ca0d334b0a0d8a18fc4cab081417c5/models/semitic-aligner/crispembed-semitic-e5-base-q8_0.gguf',
+    sha256: 'bfa197a0020aad4284ce3492df0e9783672e2aa1be9f764d0e2961390a840f94',
+  ),
+  MeaningSearchModel(
     id: 'meaning',
     title: 'multilingual-e5-small (Q8_0, 384-d, ~100 languages)',
     megabytes: 132,
