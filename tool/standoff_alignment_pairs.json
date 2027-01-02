@@ -607,5 +607,134 @@
     "author": "Philo of Alexandria",
     "sourceId": "tlg0018.tlg027.1st1k-grc1",
     "targetId": "tlg0018.tlg027.1st1k-eng1"
+  },
+  {
+    "id": "cusanus-de-docta-ignorantia-la-de",
+    "work": "De docta ignorantia",
+    "author": "Nicholas of Cusa",
+    "sourceId": "vetera-library-a.de-docta-ignorantia-la-section-view",
+    "targetId": "dataset-etext.6a7fa94b8288c93171f1a5e1eeb910f065e905e6a6a89eaa868ae76487ccd974"
+  },
+  {
+    "id": "cusanus-de-docta-ignorantia-la-badius",
+    "work": "De docta ignorantia",
+    "author": "Nicholas of Cusa",
+    "sourceId": "vetera-library-a.de-docta-ignorantia-la-section-view",
+    "targetId": "dataset-etext.6cc7cd925c136d8e1494ee84d7775722b6db3e0683561a0a6a22307c09545dc2"
+  },
+  {
+    "id": "cusanus-de-visione-dei-la-de",
+    "work": "De visione Dei",
+    "author": "Nicholas of Cusa",
+    "sourceId": "vetera-library-a.de-visione-dei-la-section-view",
+    "targetId": "dataset-etext.299f684f8564a7c84c79f194af23efb5b56c89cc8c4067699d9d04f8db8b9a67"
+  },
+  {
+    "id": "cusanus-de-visione-dei-la-en-1646",
+    "work": "De visione Dei",
+    "author": "Nicholas of Cusa",
+    "sourceId": "vetera-library-a.de-visione-dei-la-section-view",
+    "targetId": "dataset-etext.4ab378ec995e32bc0bd8d3016f0e7ee02e7cee971fac4fc36251321fc55b8bc9"
+  },
+  {
+    "id": "cusanus-cribratio-alkorani-la-de",
+    "work": "Cribratio Alkorani",
+    "author": "Nicholas of Cusa",
+    "sourceId": "dataset-etext.e7610f275fd24276b98194a240cad3a0d8fceccb6df9ddd66cc7cdc019807d2e",
+    "targetId": "dataset-etext.f4a89e50c0e80cc5bf2d286ab0fec01d3795807aa94cc0b179bdcd91f81921e5"
+  },
+  {
+    "id": "cusanus-cribratio-alkorani-la-badius",
+    "work": "Cribratio Alkorani",
+    "author": "Nicholas of Cusa",
+    "sourceId": "dataset-etext.e7610f275fd24276b98194a240cad3a0d8fceccb6df9ddd66cc7cdc019807d2e",
+    "targetId": "dataset-etext.c6d435564ec792788254bd42981b8139417b27694629d7540fb3d5338d8b72ae"
+  },
+  {
+    "id": "cusanus-de-beryllo-la-badius",
+    "work": "De beryllo",
+    "author": "Nicholas of Cusa",
+    "sourceId": "dataset-etext.cc711d81c95068ef2bbce6a3a76817f13f0f8dc6bedf3372c428342da9c88e2b",
+    "targetId": "dataset-etext.c3f0e3b2b4b9ab034ad0df919046153136fb1bfda2b0cc7648c6afeb11f5fc6b"
+  },
+  {
+    "id": "cusanus-de-coniecturis-la-de",
+    "work": "De coniecturis",
+    "author": "Nicholas of Cusa",
+    "sourceId": "dataset-etext.cba79500dffbc042457ad437b970fa3c98ab04b31924a86a3eb26fb71c3b2fab",
+    "targetId": "dataset-etext.ca8fad26d939e636a9fac0f5d4c2ef3aba4990fbedbb4675522a115bef406310"
+  },
+  {
+    "id": "cusanus-de-dato-patris-luminum-la-de",
+    "work": "De dato patris luminum",
+    "author": "Nicholas of Cusa",
+    "sourceId": "dataset-etext.98033c49fb9214c70764d616d18613f53d59df7920a8cbcfd3aa778edd2e2076",
+    "targetId": "dataset-etext.faa06017656ae7dcc5eac2ae1839c848987eea7899e0e6c4ad8dbca18718e1bb"
+  },
+  {
+    "id": "cusanus-de-genesi-la-de",
+    "work": "De genesi",
+    "author": "Nicholas of Cusa",
+    "sourceId": "dataset-etext.9b9c3150cc066900a083b2257bcce257d66886b18d966675ec436497db81a8de",
+    "targetId": "dataset-etext.8189b27a2a132ca90674250b4290e2c50d69c353f9fa862d46978515d33517f1"
+  },
+  {
+    "id": "cusanus-de-ludo-globi-la-de",
+    "work": "De ludo globi",
+    "author": "Nicholas of Cusa",
+    "sourceId": "dataset-etext.3f71d9fad2cae2ef6a5f09b188a0ea70309a750a5d331f381def935ccc978233",
+    "targetId": "dataset-etext.4fd59b883626e058dc977e11b402fb8d0835f9c93b6f19063a74efa1e6edc56a"
+  },
+  {
+    "id": "cusanus-de-pace-fidei-la-de",
+    "work": "De pace fidei",
+    "author": "Nicholas of Cusa",
+    "sourceId": "dataset-etext.750755b144748b67b0a3c87cb7cd307276cefddd16803a395ef235b74d176f9c",
+    "targetId": "dataset-etext.cfc30eaa3ecfedd9e043bdf662be094545c54329d975e872161da2eaaba7f2c6"
+  },
+  {
+    "id": "cusanus-de-quaerendo-deum-la-de",
+    "work": "De quaerendo Deum",
+    "author": "Nicholas of Cusa",
+    "sourceId": "dataset-etext.27f2d23dff3bc9b77634ec7998f5547d274403490f09fbddcc84f87132edf93e",
+    "targetId": "dataset-etext.a033e94c2c37d8bb757289fb1057e9a50cb4d9432324bfb425012da1f01e7e47"
+  },
+  {
+    "id": "cusanus-de-venatione-sapientiae-la-de",
+    "work": "De venatione sapientiae",
+    "author": "Nicholas of Cusa",
+    "sourceId": "dataset-etext.a674b251bb5a6246e5371dd15c79a887ec9005f61ab7351995c70e885c295b7b",
+    "targetId": "dataset-etext.9a4dc9c79d7acd9c0aa25b1e366d3f8d794241baa96af32a1048433c8587da63"
+  },
+  {
+    "id": "cusanus-trialogus-de-possest-la-de",
+    "work": "Trialogus de possest",
+    "author": "Nicholas of Cusa",
+    "sourceId": "dataset-etext.1b2283a6c321f65845ba5b6d9082afaed618b00740a294a347dc5813f076f8a0",
+    "targetId": "dataset-etext.1a332f6519cfd22d5a28686e92680c5b6e18def33476c207b87581b536ce8203"
+  },
+  {
+    "id": "eckhart-paradisus-pfeiffer-gmh",
+    "work": "Paradisus anime intelligentis ↔ Deutsche Predigten (Pfeiffer)",
+    "author": "Meister Eckhart",
+    "sourceId": "dataset-etext.ad9a208e82bdf21d90d414f917c760b151bf62174518f70e06d3b613ecd30a40",
+    "targetId": "dataset-etext.e8c20198f7a76c8d2440098231e93a683f31b59af6687dbd2ac720de69ee7b78",
+    "anchorMode": "eckhart-paradisus-pfeiffer"
+  },
+  {
+    "id": "eckhart-pfeiffer-field-gmh-en",
+    "work": "Deutsche Predigten (Pfeiffer) ↔ Sermons (Claud Field 1909)",
+    "author": "Meister Eckhart",
+    "sourceId": "dataset-etext.e8c20198f7a76c8d2440098231e93a683f31b59af6687dbd2ac720de69ee7b78",
+    "targetId": "speculative-philosophy-b.eckhart-sermons-field-en",
+    "anchorMode": "eckhart-pfeiffer-field"
+  },
+  {
+    "id": "eckhart-abegescheidenheit-gmh-en",
+    "work": "Von abegescheidenheit (DW V / Pf. Tr. IX)",
+    "author": "Meister Eckhart",
+    "sourceId": "dataset-etext.f8d76dce6553bdd2df1eb47ab6c5783d11a406738e1cee3e8a037f17e7a55db3",
+    "targetId": "speculative-philosophy-b.eckhart-sermons-field-en",
+    "anchorMode": "eckhart-abegescheidenheit-field"
   }
 ]
