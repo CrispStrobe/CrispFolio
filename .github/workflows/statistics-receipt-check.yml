@@ -3,6 +3,8 @@ name: Statistical receipt and scope regression
 on:
   pull_request:
     paths:
+      - 'packages/folio_core/lib/src/textometry.dart'
+      - 'packages/folio_core/test/scoped_textometry_test.dart'
       - 'packages/folio_tools/lib/src/commands/dh_commands.dart'
       - 'packages/folio_tools/test/statistics_receipt_test.dart'
       - '.github/workflows/statistics-receipt-check.yml'
@@ -25,11 +27,11 @@ jobs:
       - run: dart pub get
       - name: Format touched sources
         run: |
-          dart format packages/folio_tools/lib/src/commands/dh_commands.dart packages/folio_tools/test/statistics_receipt_test.dart
+          dart format packages/folio_core/lib/src/textometry.dart packages/folio_core/test/scoped_textometry_test.dart packages/folio_tools/lib/src/commands/dh_commands.dart packages/folio_tools/test/statistics_receipt_test.dart
           git diff --binary > "$RUNNER_TEMP/statistics-format.patch"
       - uses: actions/upload-artifact@v4
         with:
           name: statistics-format
           path: ${{ runner.temp }}/statistics-format.patch
-      - run: dart test packages/folio_tools/test/statistics_receipt_test.dart packages/folio_tools/test/lexical_selection_commands_test.dart
-      - run: dart analyze packages/folio_tools
+      - run: dart test packages/folio_core/test/scoped_textometry_test.dart packages/folio_core/test/textometry_test.dart packages/folio_tools/test/statistics_receipt_test.dart packages/folio_tools/test/lexical_selection_commands_test.dart
+      - run: dart analyze packages/folio_core packages/folio_tools

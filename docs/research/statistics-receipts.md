@@ -26,13 +26,28 @@ Two correctness safeguards:
   than silently comparing the corpus to itself. For explicitly overlapping
   or same-edition structural comparisons, the receipt discloses overlapping
   pack IDs and both actual input roles; overlap is not independent evidence.
-- Direct `textometry` cannot yet constrain its collocation, dispersion or
-  correspondence-analysis helper by a TEI/graph selector. A scoped analysis
-  can return richness, but rejects combinations that would otherwise return
-  full-pack values under a scoped label. Similarly, a scoped word sketch does
-  not silently export an unscoped collocation network. Separate validation
-  is needed before implementing genuinely scoped window geometry and
-  denominators.
+- Direct `textometry` constrains collocations, dispersion and correspondence
+  analysis by an exact passage/part, TEI selector or CorpusGraph selector
+  (combined by intersection). The receipt records the retained original-token
+  count for every pack. Query spans must be wholly retained; collocation
+  windows end at the first unselected token or passage boundary. There is no
+  artificial adjacency across removed spans. Dispersion uses eligible part
+  sizes; correspondence analysis uses only selected features and nonempty
+  rows. Scoped sketch relations require retained endpoints and bridge tokens;
+  every hop of the optional lexical graph uses the same scoped windows.
+  KWIC retains full-document context and original offsets intentionally, but
+  counts only wholly selected nodes and uses selected-token dispersion
+  denominators (reported separately from barcode document length).
+  MATTR describes the retained token sequence, not original window geometry.
+
+The legacy collocation statistics count a word type once per query window,
+but use corpus token frequency for its marginal. Overlapping windows can
+share occurrences; these quantities are not necessarily a proper disjoint
+2×2 contingency table. Do not interpret collocation G² as an inferential
+test until an independently validated opportunity model is introduced.
+This scope change does not revise the established unscoped metric convention.
+Reader-only statistical panels and exports still require separate scope
+and provenance verification.
 
 No global lexical filtering is added to stylometry, trends or concordance,
 and no existing raw export columns are changed.
