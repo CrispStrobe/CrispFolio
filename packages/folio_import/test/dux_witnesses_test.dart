@@ -27,7 +27,22 @@ void main() {
     expect(offers.map((entry) => entry.info().id).toSet().length, offers.length);
     expect(offers.map((entry) => entry.info().id), contains('maimonides-dux-munich-clm-7936b'));
     final printOffers = offers.where((entry) => entry.info().id.startsWith('maimonides-dux-1520-'));
-    expect(printOffers.length, storeBuild ? 0 : 4);
+    final printIds = printOffers.map((entry) => entry.info().id);
+    expect(
+      printIds,
+      storeBuild
+          ? isEmpty
+          : unorderedEquals([
+              for (final copy in [
+                'bamberg',
+                'munich',
+                'munich-layout-repaired',
+                'regensburg',
+                'paris',
+              ])
+                'maimonides-dux-1520-$copy',
+            ]),
+    );
     for (final entry in offers) {
       final info = entry.info();
       expect(
