@@ -425,6 +425,9 @@ const frenchTitles = {
   'The Septuagint in English': 'La Septante en anglais',
   'L. C. L. Brenton, Greek text': 'L. C. L. Brenton, texte grec',
   'Smith and Van Dyck': 'Smith et Van Dyck',
+  'Tanzil, Uthmani': 'Tanzil, écriture uthmanienne',
+  'Tanzil, Simple clean': 'Tanzil, texte simple sans voyelles',
+  'Tanzil, Uthmani minimal': 'Tanzil, écriture uthmanienne avec signes réduits',
   'Tanzil, simple text with vowel signs': 'Tanzil, texte simple avec voyelles',
 
   'Mishnah': 'Mishna',

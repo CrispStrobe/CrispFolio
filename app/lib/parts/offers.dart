@@ -43,8 +43,9 @@ Future<void> _readQuranSource(Shelf shelf, PackInfo info, Uri source) async {
     final response = await client
         .send(http.Request('GET', source))
         .timeout(const Duration(seconds: 20));
-    if (response.statusCode != 200)
+    if (response.statusCode != 200) {
       throw http.ClientException('HTTP ${response.statusCode}', source);
+    }
     final bytes = BytesBuilder(copy: false);
     await for (final chunk in response.stream.timeout(const Duration(seconds: 20))) {
       if (shelf.offlineOnly) throw UserError(tr('Offline-only mode is enabled'));

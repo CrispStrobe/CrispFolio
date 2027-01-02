@@ -1324,7 +1324,7 @@ class _BesideChoiceState extends State<_BesideChoice> {
     ShelfScope.of(context);
     final others = widget.others();
     final offers = isQuran(widget.pack)
-        ? scriptureEditions(ShelfScope.read(context), widget.pack, widget.pack.refs.first)
+        ? availableQuranEditions(ShelfScope.read(context), widget.pack.info)
         : const <CatalogueEntry>[];
     return ListView(
       controller: widget.controller,

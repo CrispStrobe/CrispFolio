@@ -2,6 +2,12 @@
 
 Completed plan items and lanes, newest first.
 
+## 2027-01-02 · Quran reading and comparison
+
+- The toolbar opens the surah browser. Search in Arabic or transliteration, choose an ayah from the grid, or type a reference such as `٢:٢٥٥`. The current position follows the same ayah across translations.
+- Ten public-domain translations and eight verified private imports appear in the reader. Each catalogue edition must contain the complete ordered set of 6,236 ayahs. Restricted copies can be opened from a file or fetched directly from the source with the reader’s consent. The importer checks the file digest before saving it locally.
+- Run `node tool/reader_quran_smoke.mjs` with playwright-core and an existing Chromium to check the published Palmer and Pickthall comparison.
+
 ## 2027-01-02 · Speech recognition languages
 
 - Indexed the eleven OmniASR downloads by the 1,670 primary language codes

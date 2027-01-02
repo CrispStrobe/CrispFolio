@@ -236,6 +236,9 @@ final _localQuranFiles = {
 
 Uri? localQuranSource(String id) => _localQuranFiles[id]?.$1;
 
+ImportResult _completeQuran(String json, PackInfo info) =>
+    importQuran(json, info, requireComplete: true);
+
 ImportResult importLocalQuran(String id, List<int> bytes) {
   final info = catalogue.singleWhere((e) => e.info().id == id).info();
   final file = _localQuranFiles[id];
@@ -244,7 +247,7 @@ ImportResult importLocalQuran(String id, List<int> bytes) {
   }
   final json = utf8.decode(bytes);
   final notice = (jsonDecode(json) as List).first['notice'] as String?;
-  return importQuran(
+  return _completeQuran(
     json,
     PackInfo.fromJson({
       ...info.toJson(),
@@ -269,7 +272,7 @@ CatalogueEntry _tanzil(String id, String file, String style) => CatalogueEntry(
     references: 'plain',
     notes: const ['The text may be passed on only unchanged and with a link to tanzil.net.'],
   ),
-  (info, fetch) async => importQuran(await fetch(_quran('text/$file')), info),
+  (info, fetch) async => _completeQuran(await fetch(_quran('text/$file')), info),
 );
 
 final List<CatalogueEntry> _quranTranslations = [
@@ -288,7 +291,7 @@ final List<CatalogueEntry> _quranTranslations = [
       source: 'https://quranenc.com/en/browse/german_rwwad/',
       notes: const ['May be passed on only unchanged and with credit to QuranEnc.com.'],
     ),
-    (info, fetch) async => importQuran(await fetch(_quran('translations/de-rwwad')), info),
+    (info, fetch) async => _completeQuran(await fetch(_quran('translations/de-rwwad')), info),
   ),
   CatalogueEntry(
     2,
@@ -302,7 +305,7 @@ final List<CatalogueEntry> _quranTranslations = [
       source: 'https://quranenc.com/en/browse/german_aburida/',
       notes: const ['May be passed on only unchanged and with credit to QuranEnc.com.'],
     ),
-    (info, fetch) async => importQuran(await fetch(_quran('translations/de-aburida')), info),
+    (info, fetch) async => _completeQuran(await fetch(_quran('translations/de-aburida')), info),
   ),
   _koran('quran-en-palmer', 'en-palmer', 'The Koran', 'E. H. Palmer'),
   _koran('quran-en-sale', 'en-sale', 'The Koran', 'George Sale'),
@@ -324,7 +327,7 @@ final List<CatalogueEntry> _quranTranslations = [
       source: 'https://quranenc.com/en/browse/french_hameedullah/',
       notes: const ['May be passed on only unchanged and with credit to QuranEnc.com.'],
     ),
-    (info, fetch) async => importQuran(await fetch(_quran('translations/fr-hameedullah')), info),
+    (info, fetch) async => _completeQuran(await fetch(_quran('translations/fr-hameedullah')), info),
   ),
   _koran('pickthall', 'en-pickthall', 'The Meaning of the Glorious Koran', 'Marmaduke Pickthall'),
   _koran('rodwell', 'en-rodwell', 'The Koran', 'J. M. Rodwell'),
@@ -340,7 +343,7 @@ final List<CatalogueEntry> _quranTranslations = [
       source: 'https://quranenc.com/en/browse/german_bubenheim',
       notes: const ['May be passed on only unchanged and with credit to QuranEnc.com.'],
     ),
-    (info, fetch) async => importQuran(await fetch(_quran('translations/de-bubenheim')), info),
+    (info, fetch) async => _completeQuran(await fetch(_quran('translations/de-bubenheim')), info),
   ),
 ];
 
@@ -360,7 +363,7 @@ CatalogueEntry _koran(String id, String file, String title, String author) => Ca
     attribution: 'Public domain, from risan/quran-json',
     source: 'https://quran.datatins.com/translations/$file/',
   ),
-  (info, fetch) async => importQuran(await fetch(_quran('translations/$file')), info),
+  (info, fetch) async => _completeQuran(await fetch(_quran('translations/$file')), info),
 );
 
 Map<String, Object?> _object(String json) => jsonDecode(json) as Map<String, Object?>;
