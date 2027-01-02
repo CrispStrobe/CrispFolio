@@ -244,6 +244,7 @@ Future<Json> _runQuran(Library library, Json a) async {
           'tier': e.tier.name,
           'numberingSystem': e.numberingSystem.label,
           'crosswalkRequired': e.crosswalkRequired,
+          if (e.readerId != null) 'readerId': e.readerId,
         },
     ];
   }

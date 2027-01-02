@@ -98,6 +98,12 @@ LOCATION\tFORM\tTAG\tFEATURES
       quranLocalPresets.map((p) => p.id),
       containsAll(['tanzil-uthmani', 'qul-wbw', 'qac-morphology']),
     );
+    for (final entry in quranEditionRegistry) {
+      if (entry.readerId case final id?) {
+        final reader = quranEditions.singleWhere((e) => e.info().id == id);
+        expect(reader.info().language, entry.language);
+      }
+    }
     final rodwell = quranEditionRegistry.singleWhere((e) => e.id == 'rodwell');
     expect(rodwell.numberingSystem, VerseNumberingSystem.fluegel);
     expect(rodwell.crosswalkRequired, isTrue);

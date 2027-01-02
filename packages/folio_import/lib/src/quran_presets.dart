@@ -155,6 +155,7 @@ class QuranEditionDescriptor {
     required this.numberingSystem,
     this.script = 'translation',
     this.crosswalkRequired = false,
+    this.readerId,
   });
 
   final String id;
@@ -167,6 +168,10 @@ class QuranEditionDescriptor {
   final String script;
   final bool crosswalkRequired;
 
+  /// Catalogue route for the digital text. Historical editions without a
+  /// reviewed reader counterpart remain bibliographic entries only.
+  final String? readerId;
+
   Licence get licence => Licence.parse(licenceId);
   CorpusTier get tier => licence.corpusTier;
 }
@@ -176,6 +181,7 @@ class QuranEditionDescriptor {
 const List<QuranEditionDescriptor> quranEditionRegistry = [
   QuranEditionDescriptor(
     id: 'pickthall',
+    readerId: 'pickthall',
     title: 'The Meaning of the Glorious Koran',
     author: 'Marmaduke Pickthall',
     language: 'en',
@@ -185,6 +191,7 @@ const List<QuranEditionDescriptor> quranEditionRegistry = [
   ),
   QuranEditionDescriptor(
     id: 'rodwell',
+    readerId: 'rodwell',
     title: 'The Koran',
     author: 'J. M. Rodwell',
     language: 'en',
@@ -195,6 +202,7 @@ const List<QuranEditionDescriptor> quranEditionRegistry = [
   ),
   QuranEditionDescriptor(
     id: 'yusuf-ali-1934',
+    readerId: 'quran-en-yusuf-ali',
     title: "The Holy Qur'an (1934 original)",
     author: 'Abdullah Yusuf Ali',
     language: 'en',
@@ -204,6 +212,7 @@ const List<QuranEditionDescriptor> quranEditionRegistry = [
   ),
   QuranEditionDescriptor(
     id: 'sale-1734',
+    readerId: 'quran-en-sale',
     title: 'The Koran',
     author: 'George Sale',
     language: 'en',
@@ -213,6 +222,7 @@ const List<QuranEditionDescriptor> quranEditionRegistry = [
   ),
   QuranEditionDescriptor(
     id: 'palmer-1880',
+    readerId: 'quran-en-palmer',
     title: "The Qur'ân",
     author: 'E. H. Palmer',
     language: 'en',

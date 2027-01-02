@@ -32,6 +32,19 @@ try {
   await enable();
   await tap(/^Download and read$/);
   await page.getByRole('button', {name: 'Details of 1.1', exact: true}).waitFor();
+  if (process.env.FOLIO_AUDIO_LIVE === '1') {
+    const clips = new Set();
+    page.on('response', r => {
+      const url = new URL(r.url());
+      if (url.hostname === 'everyayah.com' && r.ok()) clips.add(url.pathname.split('/').pop());
+    });
+    await tap(/Quran recitation/);
+    await tap(/Play ayah/);
+    await page.waitForURL(/quran-en-palmer\/1\.2$/);
+    await tap(/^Stop( Stop)?$/);
+    assert.ok(clips.has('001001.mp3') && clips.has('001002.mp3'));
+    await page.getByRole('button', {name: /Play ayah/}).waitFor();
+  }
   await page.reload();
   await enable();
   await tap(/^Suras$/);

@@ -4,6 +4,12 @@ CrispFolio provides an offline-first scholarly workbench for Quranic texts, *taf
 
 ---
 
+### Reading and source quality
+
+The historical registry uses `readerId` for available digital editions. Readers can use that ID with `#/read/`. A historical record alone makes no claim of an available text. The English Palmer, Sale and Yusuf Ali reader routes retain their original IDs. Both feeds truncate some chapter initials. Palmer also has seven editorial gap labels. New imports keep these notices visible in brackets and exclude them from word counts. Reimport older copies to apply the change.
+
+Choose Quran recitation to stream one ayah at a time from EveryAyah.com. Playback stops at the end of the sura. Offline-only mode prevents streaming. To check playback and automatic advance, set `FOLIO_AUDIO_LIVE=1` when running `tool/reader_quran_smoke.mjs`. Set `FOLIO_LIVE=1` for external Quran source tests.
+
 ## 1. Two-Tier HF Dataset Policy (`cstr/crispfolio-sources`)
 
 See [`CORPUS_LICENCE_TIERS.md`](CORPUS_LICENCE_TIERS.md) and [`tool/quran_clearance.json`](../tool/quran_clearance.json). A wrapper repository’s code licence (e.g. MIT on repackaged JSON/SQL dumps) **never** clears underlying Arabic text, translation, image, or audio content.
@@ -43,7 +49,7 @@ Published atomically to [`cstr/crispfolio-sources`](https://huggingface.co/datas
 
 ## 2. Quranic Divisions, Verse-Numbering Crosswalks & Paleographic Rasm
 
-- **Divisions (`folio_core`):** 114 suras (with Egyptian 1924 revelation order and Meccan/Medinan flags), 30 *juzʾ*, 7 *manzil*, 15 *sajdat al-tilāwa* loci (with school-specific legal annotations), 29 *muqaṭṭaʿāt* suras, Basmala metadata, and annotation-backed `Page 1..604`, `Hizb 1..60`, and `Ruku` navigation.
+- **Divisions (`folio_core`):** 114 suras (with Egyptian 1924 revelation order and Meccan/Medinan flags), 30 *juzʾ*, 7 *manzil*, 15 *sajdat al-tilāwa* loci (with school-specific legal annotations), 29 *muqaṭṭaʿāt* suras, Basmala metadata, and verified Medina page and hizb boundaries, and annotation-backed `Ruku` navigation.
 - **Verse-Numbering Crosswalks:** Supports Kufan (Cairo 1924, 6,236), Madinan I/II, Meccan, Syrian, Basran, and Gustav Flügel (1834, 6,238) via `AyahCrosswalk` (`AyahCrosswalk.parseTsv`) with explicit disclosure on historical translations (`Rodwell`, `Palmer`, `Rückert`, `Kazimirski`, `Marracci`).
 - **Paleographic *Rasm*:** `stripQuranicMarks()` and position-aware `toArabicRasm()` map initial/medial denticles (`ب ت ث ن ي ئ`) to dotless `ٮ` while keeping final `ں` and `ى` distinct, powering `classifyQuranicDiff()` (`identical`, `vocalization`, `dotting`, `rasm`).
 
