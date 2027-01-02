@@ -11,6 +11,13 @@ Iterable<Widget> _quranStudyActions(
 }) sync* {
   final ref = pack.refs[passage];
   final keys = verseKeys(ref);
+  if (keys.length == 1 && isQuran(pack)) {
+    yield TextButton.icon(
+      icon: const Icon(Icons.account_tree_outlined, size: 18),
+      label: Text(tr('Roots, themes and parallel ayahs')),
+      onPressed: () => openQuranStudy(context, pack, keys.first),
+    );
+  }
   if (inspect != null && !shelf.offlineOnly && keys.length == 1) {
     final parts = keys.single.split('.');
     final address = Uri.https('corpus.quran.com', '/treebank.jsp', {

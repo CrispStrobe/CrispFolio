@@ -317,10 +317,14 @@ class ReaderController extends ChangeNotifier {
 
   /// Jumps to [passage], recording the previous position in history.
   /// Returns true if the anchor changed.
-  bool jump(int passage) {
+  bool jump(int passage, {bool remember = true}) {
     if (passage == current.value || passage < 0 || passage >= _pack.passageCount) return false;
-    _earlier.add(current.value);
-    _later.clear();
+    // Automatic recitation can loop indefinitely. Keep navigation history
+    // reserved for the reader's own jumps.
+    if (remember) {
+      _earlier.add(current.value);
+      _later.clear();
+    }
     _moveTo(passage);
     return true;
   }

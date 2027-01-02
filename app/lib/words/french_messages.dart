@@ -60,6 +60,7 @@ const frenchMessages = {
       "Aucun repère temporel de verset valide dans OpenSLR SLR132.",
   "Expected QUL audio alignment JSON with \"verses\" list":
       "L’alignement audio QUL attend du JSON avec une liste « verses ».",
+  "Invalid Quran recording or timing data": "Enregistrement du Coran ou minutage non valide.",
   "No valid QUL audio alignment cues found":
       "Aucun repère temporel valide pour l’alignement audio QUL.",
   "Expected <quran> root element in Tanzil XML":

@@ -10,6 +10,33 @@ The historical registry uses `readerId` for available digital editions. Readers 
 
 Choose Quran recitation to stream one ayah at a time from EveryAyah.com. Playback stops at the end of the sura. Offline-only mode prevents streaming. To check playback and automatic advance, set `FOLIO_AUDIO_LIVE=1` when running `tool/reader_quran_smoke.mjs`. Set `FOLIO_LIVE=1` for external Quran source tests.
 
+### Finding roots, themes and parallel ayahs
+
+Open **Roots, themes and parallel ayahs** from the reader menu or the **Words** panel. **Quran roots** puts roots in this ayah first, shows occurrence counts and opens the corresponding search. When the current text has no indexed Arabic roots, the reader can use an installed Quranic Arabic Corpus morphology edition or open the private QAC importer. Estimated roots are identified as estimates. **Themes** searches the curated comparative passages by topic, reference or tradition. Selecting one opens its entire Quran range. **Parallel ayahs** compares repeated Arabic wording and opens the chosen ayah alongside the current translation when applicable. Use the book button to compare tafsir at the original ayah.
+
+### Repetition and local word timings
+
+- **Repeat** offers the current ayah and the whole sura. For an inclusive loop, use **Go to** with a same-sura range such as `2:255-257`, then choose **Repeat selection**. Moving outside the loop stops it. Pause and resume preserve the current position. Automatic verse changes leave navigation history intact.
+- In an Arabic Quran, open **Quran recitation**, tap the reciter name, then **Open ayah MP3 and timings JSON**. Select both files together. Offline-only mode offers this directly. Local playback covers one ayah, supports **Repeat ayah** and keeps both files on the device. Opening the files does not start playback.
+- Use an authorized single-ayah recording and its corresponding QUL word segments. The JSON needs the fields below. The example uses dummy values for illustration. Calculate the SHA-256 values over the exact exported uncompressed `.folio` and MP3 bytes. Use lowercase hexadecimal. The MP3 limit is 16 MiB and the JSON limit is 256 KiB.
+
+```json
+{
+  "edition": "quran-wikisource",
+  "editionSha256": "<64 hexadecimal characters>",
+  "recordingSha256": "<64 hexadecimal characters>",
+  "narrator": "<reciter>",
+  "credit": "<recording credit>",
+  "source": "<recording source>",
+  "recordingLicence": "<recording licence identifier>",
+  "verses": [
+    {"verse_key": "1:1", "segments": [[1, 0, 500], [2, 550, 940], [3, 960, 1250], [4, 1300, 2000]]}
+  ]
+}
+```
+
+Each segment contains a one-based token number followed by its start and exclusive end in milliseconds from the beginning of the file. The reader checks both digests, the exact reference, complete token coverage, order and non-overlap. Silence clears the highlight. These checks bind a supplied alignment to a particular edition and recording. They cannot establish that the supplied timestamps were measured correctly. Streaming playback continues to follow whole ayahs because EveryAyah URLs alone do not identify a verified word alignment.
+
 ## 1. Two-Tier HF Dataset Policy (`cstr/crispfolio-sources`)
 
 See [`CORPUS_LICENCE_TIERS.md`](CORPUS_LICENCE_TIERS.md) and [`tool/quran_clearance.json`](../tool/quran_clearance.json). A wrapper repository’s code licence (e.g. MIT on repackaged JSON/SQL dumps) **never** clears underlying Arabic text, translation, image, or audio content.

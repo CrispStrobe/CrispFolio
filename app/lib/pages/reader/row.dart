@@ -339,6 +339,7 @@ class _Row extends StatefulWidget {
     required this.beside,
     this.extraColumns = const [],
     required this.marked,
+    this.recitedWord,
     this.reveal,
     this.inRange = false,
     required this.onWord,
@@ -357,6 +358,7 @@ class _Row extends StatefulWidget {
   final Pack? beside;
   final List<Pack> extraColumns;
   final List<Span> marked;
+  final ValueListenable<int?>? recitedWord;
   final TokenReveal? reveal;
   final bool inRange;
   final void Function(Pack pack, int token) onWord;
@@ -372,6 +374,28 @@ class _RowState extends State<_Row> {
   static final _headRef = RegExp(r'^head\d*$');
 
   bool _wasHighlighted = false;
+  int? _recited;
+
+  int? get _currentWord {
+    final token = widget.recitedWord?.value;
+    if (token == null ||
+        token < widget.pack.start(widget.passage) ||
+        token >= widget.pack.end(widget.passage))
+      return null;
+    return token;
+  }
+
+  void _wordChanged() {
+    final token = _currentWord;
+    if (_recited != token) setState(() => _recited = token);
+  }
+
+  List<Span> get _marks {
+    final token = _recited;
+    if (token == null) return widget.marked;
+    return [...widget.marked, (start: token, end: token + 1)]
+      ..sort((a, b) => a.start.compareTo(b.start));
+  }
 
   bool _isHighlighted() {
     final d = widget.controller.detail;
@@ -443,12 +467,19 @@ class _RowState extends State<_Row> {
   void initState() {
     super.initState();
     widget.rows[widget.passage] = context;
+    _recited = _currentWord;
+    widget.recitedWord?.addListener(_wordChanged);
     widget.controller.detailChanges.addListener(_onDetailChanged);
   }
 
   @override
   void didUpdateWidget(_Row oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (oldWidget.recitedWord != widget.recitedWord) {
+      oldWidget.recitedWord?.removeListener(_wordChanged);
+      widget.recitedWord?.addListener(_wordChanged);
+    }
+    _recited = _currentWord;
     if (oldWidget.controller != widget.controller) {
       oldWidget.controller.detailChanges.removeListener(_onDetailChanged);
       widget.controller.detailChanges.addListener(_onDetailChanged);
@@ -457,6 +488,7 @@ class _RowState extends State<_Row> {
 
   @override
   void dispose() {
+    widget.recitedWord?.removeListener(_wordChanged);
     widget.controller.detailChanges.removeListener(_onDetailChanged);
     if (widget.rows[widget.passage] == context) widget.rows.remove(widget.passage);
     super.dispose();
@@ -576,7 +608,7 @@ class _RowState extends State<_Row> {
           glosses: rs.showGlosses,
           points: rs.showPoints,
           caseEndings: rs.showCaseEndings || isQuran(pack),
-          marked: widget.marked,
+          marked: _marks,
           reveal: widget.reveal,
           selected: _selected(pack),
           counterparts: _counterparts(pack),
@@ -601,7 +633,7 @@ class _RowState extends State<_Row> {
       isSource: true,
       knownPassage: widget.passage,
       notes: sourceNotes,
-      marked: widget.marked,
+      marked: _marks,
     );
   }
 

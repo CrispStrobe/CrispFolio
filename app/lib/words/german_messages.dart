@@ -60,6 +60,7 @@ const germanMessages = {
       "Keine gültigen Zeitmarken für Verse in OpenSLR SLR132 gefunden.",
   "Expected QUL audio alignment JSON with \"verses\" list":
       "Für die QUL-Audiozuordnung wird JSON mit einer Liste „verses“ benötigt.",
+  "Invalid Quran recording or timing data": "Koranaufnahme oder Zeitangaben ungültig.",
   "No valid QUL audio alignment cues found":
       "Keine gültigen Zeitmarken für die QUL-Audiozuordnung gefunden.",
   "Expected <quran> root element in Tanzil XML":

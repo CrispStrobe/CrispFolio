@@ -21,6 +21,7 @@ import 'package:folio_import/folio_import.dart'
         CatalogueEntry,
         localQuranSource,
         quranEditions,
+        quranMorphologyEdition,
         CorpusText,
         CitedCounterpartRange,
         citedCounterpartEditions,
@@ -91,7 +92,9 @@ import 'patristic_links.dart';
 import 'proofread_page.dart' deferred as proofread_page;
 import 'reader/controller.dart';
 import 'reading_plan_dialog.dart';
+import 'import_page.dart' show ImportPage;
 import 'learn_page.dart';
+import 'library_page.dart' show ScriptureSources;
 import 'screen_page.dart';
 import 'search_page.dart';
 import 'sessions_page.dart';
@@ -112,6 +115,7 @@ part 'reader/row.dart';
 part 'reader/shared_citations.dart';
 part 'reader/states.dart';
 part 'reader/tafsir.dart';
+part 'reader/quran_study.dart';
 part 'reader/view_bar.dart';
 part 'reader/workspaces.dart';
 

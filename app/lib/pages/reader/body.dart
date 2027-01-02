@@ -29,6 +29,7 @@ class _ReaderState extends State<_Reader> {
   Pack get _pack => _controller!.pack;
   PackInfo get _info => _pack.info;
   bool _recitation = false;
+  final _recitedWord = ValueNotifier<int?>(null);
   bool get _scripture => _info.references == 'bible' || isQuran(_pack);
 
   Daf? get _currentDaf => Daf.parse(
@@ -353,6 +354,7 @@ class _ReaderState extends State<_Reader> {
     _layoutCache.clear();
     _selectionDelegate.dispose();
     _scroll.dispose();
+    _recitedWord.dispose();
     _updates.dispose();
     _controller?.layoutChanges.removeListener(_onControllerChanged);
     _controller?.dispose();
@@ -433,11 +435,11 @@ class _ReaderState extends State<_Reader> {
     if (top != null) _controller!.trackPassage(top);
   }
 
-  void _jump(int passage) {
+  void _jump(int passage, {bool remember = true}) {
     _clearTokenReveal();
     _saveTimer?.cancel();
     _placeDirty = false;
-    if (!_controller!.jump(passage)) {
+    if (!_controller!.jump(passage, remember: remember)) {
       if (mounted) setState(() {});
       return;
     }
@@ -1868,10 +1870,7 @@ class _ReaderState extends State<_Reader> {
     final asideShown = _wide && (!scanOpen || MediaQuery.sizeOf(context).width >= 1200);
     void toggleScan() => setState(() => _showScan = !(_showScan ?? _wide));
     void recite() {
-      if (shelf.offlineOnly) {
-        shelf.notices.say(tr('Offline-only mode is enabled'));
-        return;
-      }
+      _recitedWord.value = null;
       setState(() => _recitation = !_recitation);
     }
 
@@ -2084,6 +2083,12 @@ class _ReaderState extends State<_Reader> {
                   ),
                 );
               },
+            ),
+          if (isQuran(_pack))
+            (
+              Icons.account_tree_outlined,
+              tr('Roots, themes and parallel ayahs'),
+              () => openQuranStudy(context, _pack, _pack.refs[controller.current.value]),
             ),
           if (isQuran(_pack) || isTafsir(_pack) || _info.references == 'bible')
             (
@@ -2409,13 +2414,16 @@ class _ReaderState extends State<_Reader> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (_recitation && !shelf.offlineOnly && isQuran(_pack))
+                  if (_recitation && isQuran(_pack))
                     QuranAudio(
                       key: ObjectKey(controller),
                       pack: _pack,
+                      word: _recitedWord,
+                      selection: controller.citedRange,
+                      offlineOnly: shelf.offlineOnly,
                       current: controller.current,
                       onVerse: (at) {
-                        _jump(at);
+                        if (at != controller.current.value) _jump(at, remember: false);
                         controller.followStudy();
                       },
                       close: () => setState(() => _recitation = false),
@@ -2822,6 +2830,7 @@ class _ReaderState extends State<_Reader> {
       beside: beside,
       extraColumns: extraColumns,
       marked: marked,
+      recitedWord: _recitation ? _recitedWord : null,
       reveal: reveal,
       inRange: controller.isInCitedRange(passage),
       citations: _citationsFor(passage),
