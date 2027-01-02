@@ -127,6 +127,7 @@ Executes a structural `GraphQuery` template across overlapping hierarchies, disc
 | `text` | string | yes | — | Edition ID, comma-separated IDs, `"all"`, or `"scope:<name\|facet-expr>"` |
 | `query` | string | yes | — | `GraphQuery` template string |
 | `count_only` | string | no | `"no"` | `"yes"` to return exact hit counts without listing matches |
+| `dry_run` | string | no | `"no"` | `"yes"` to parse and validate syntax, node types, features, edges, and `fmt` without scanning |
 | `offset` | integer | no | `0` | Matches to skip for pagination |
 | `limit` | integer | no | `25` | Maximum matches per edition (1–500) |
 | `format` | string | no | `"text"` | `"text"`, `"tsv"`, or `"json"` |

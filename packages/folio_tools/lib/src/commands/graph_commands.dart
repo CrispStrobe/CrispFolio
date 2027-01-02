@@ -292,9 +292,10 @@ final List<Command> _graphCommands = [
     'graph-search',
     'search_graph',
     'Run a declarative structural and topological graph query (Text-Fabric template syntax) '
-        'across overlapping hierarchies, discontinuous spans, directed edges, and quantifiers '
-        '(/without/, /with/, /or/). Supports count_only dry-run, pagination, and reusable '
-        'named search scopes (scope:<name|facet-expr>).',
+        'across overlapping hierarchies, discontinuous spans, k-near proximity (<k:, :k>, =k:, '
+        ':k=, :k:), directed/bidirectional edges, and quantifiers (/without/, /with/ ... /or/, '
+        '/where/ ... /have/). Supports dry_run validation, count_only, pagination, and named '
+        'search scopes (scope:<name|facet-expr>).',
     const [
       Param(
         'text',
@@ -307,6 +308,11 @@ final List<Command> _graphCommands = [
         required: true,
       ),
       Param('count_only', 'yes: return exact hit counts without listing matches', fallback: 'no'),
+      Param(
+        'dry_run',
+        'yes: parse and validate the template against the corpus schema without running a search',
+        fallback: 'no',
+      ),
       Param('offset', 'Matches to skip for pagination', type: 'integer', fallback: 0),
       Param('limit', 'Maximum matches to return per text', type: 'integer', fallback: 25),
       Param('format', 'text, tsv, or json', fallback: 'text'),
@@ -324,13 +330,8 @@ final List<Command> _graphCommands = [
       final textFmt = (a['fmt'] as String?)?.trim();
       final reqFeatures = _parseGraphFeatures(a['features']);
       final rawQuery = a['query'] as String;
-      final GraphQuery parsed;
-      try {
-        parsed = GraphQuery.parse(rawQuery);
-      } on FormatException catch (e) {
-        throw UserError('Invalid graph query: ${e.message}');
-      }
-      final countOnly = (a['count_only'] as String).toLowerCase() == 'yes';
+      final dryRun = ((a['dry_run'] as String?) ?? 'no').toLowerCase() == 'yes';
+      final countOnly = ((a['count_only'] as String?) ?? 'no').toLowerCase() == 'yes';
       final offset = a['offset'] as int;
       final limit = (a['limit'] as int).clamp(1, 500);
       final rawText = (a['text'] as String).trim();
@@ -346,6 +347,54 @@ final List<Command> _graphCommands = [
         final all = wanted.contains('all');
         ids = all ? _readable(library) : wanted;
         singleExplicit = !all && wanted.length == 1;
+      }
+
+      if (dryRun) {
+        final checks = <Json>[];
+        for (final id in ids) {
+          final pack = singleExplicit ? await library.open(id) : await openOnce(library, id);
+          final overlays = await _overlaysOf(library, pack.info.id);
+          final g = CorpusGraph.of(pack, overlays: overlays);
+          final check = GraphQuery.inspect(rawQuery, g);
+          var valid = check.valid;
+          var error = check.error;
+          if (valid &&
+              textFmt != null &&
+              textFmt.isNotEmpty &&
+              !g.textFormats.containsKey(textFmt)) {
+            valid = false;
+            error = 'Unknown text format "$textFmt". Available: ${g.textFormats.keys.join(', ')}';
+          }
+          if (valid) {
+            if (_validateGraphFeatures(g, reqFeatures) case final featErr?) {
+              valid = false;
+              error = featErr;
+            }
+          }
+          checks.add({
+            'source': _source(pack.info),
+            if (overlays.isNotEmpty) 'overlays': _overlaySources(overlays),
+            ...check.toJson(),
+            'valid': valid,
+            'error': ?error,
+          });
+        }
+        final payload = singleExplicit
+            ? {...checks.single, 'query': rawQuery}
+            : <String, Object?>{
+                'query': rawQuery,
+                'results': checks,
+                if (resolvedScope != null) 'scope': resolvedScope.toJson(),
+              };
+        if (fmt == 'json') return {...payload, 'format': 'json'};
+        return payload;
+      }
+
+      final GraphQuery parsed;
+      try {
+        parsed = GraphQuery.parse(rawQuery);
+      } on FormatException catch (e) {
+        throw UserError('Invalid graph query: ${e.message}');
       }
 
       final results = <Json>[];
@@ -423,6 +472,14 @@ final List<Command> _graphCommands = [
         return const JsonEncoder.withIndent('  ').convert(copy);
       }
       String formatOne(Json item) {
+        if (item.containsKey('valid')) {
+          if (item['valid'] == true) {
+            return 'Valid query (${item['atomCount']} atoms, '
+                '${item['relationCount']} relations, '
+                '${item['quantifierCount']} quantifiers)\n${_credit(item)}';
+          }
+          return 'Invalid query: ${item['error']}\n${_credit(item)}';
+        }
         if (item['totalMatches'] != null) {
           return '${item['totalMatches']} matches\n${_credit(item)}';
         }
