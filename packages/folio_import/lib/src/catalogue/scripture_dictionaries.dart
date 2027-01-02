@@ -3,6 +3,10 @@ part of '../catalogue.dart';
 /// Dictionary source bytes mirrored in cstr/crispfolio-sources at this commit.
 /// See tool/mirror_lexicon_sources.py and tool/lexicon_sources_published.json.
 const _lexiconSourcesRevision = 'be07fef1976cf25d31b996ddce7e3a37e78b8322';
+const _seferHeArukhPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/4fab5a68a1ada387794a37a61e67c5feea038964/packs';
+const _radakShorashimPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/76749cc435842d893d83d14b4cda7de3dc0aac5f/packs';
 const _jastrowPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/65069618f934382520f2a0264c48c0e596c78f56/packs';
 const _qamusPacks =
@@ -10,13 +14,17 @@ const _qamusPacks =
 const _geseniusBuhlPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ca5e19cac20ccf3528ccda34fa47c89a042d78a1/packs';
 const _freeDictPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/26f52e2af4cea1cfdb4feeb8c309e8bdf04f5fc9/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c51ade6f9c661167f0f2b4def5e4c0e071cacdda/packs';
+const _dehkhodaFullPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/a1a53c36e9ff5f0aecd6ebcf38dd7bd1cde53dff/packs';
 const _dehkhodaPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ca5e19cac20ccf3528ccda34fa47c89a042d78a1/packs';
 const _senPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/4a7585ad42452204f2f6668f675c083b25b489ab/packs';
 const _ingerslevPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ca5e19cac20ccf3528ccda34fa47c89a042d78a1/packs';
+const _georges1843Packs =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/1f93780a1c750172e2330b210f12f804bac3f249/packs';
 const _redhousePacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/4a7585ad42452204f2f6668f675c083b25b489ab/packs';
 const _wahrmundPacks =
@@ -44,29 +52,31 @@ const _latinWordnetPacks =
 const _strongsGreekPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ca5e19cac20ccf3528ccda34fa47c89a042d78a1/packs';
 const _camenaDuCangePacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/885068444b8330722ba93ce80a83bdb19bd1e509/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8f67eaa0dceadf180fb13db508a2466a7b077222/packs';
+const _duCange1736Packs =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/a365296286db9e4d5a89b2ec08f410afde0cfaa0/packs';
 const _classicalLexicaPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/912ba8edce5e7e063578bf264ce7e00d2ce3541c/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8c1a55b203db664e3f7bb044af966771b8e2abfe/packs';
 const _camenaWave2Packs =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/98f6c9b1e367be88e8a5a930058cccc734e78f3e/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8f67eaa0dceadf180fb13db508a2466a7b077222/packs';
 const _classicalLexicaWave2Packs =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b6f111c0213bd552e7cfddc198779d986b808c28/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8c1a55b203db664e3f7bb044af966771b8e2abfe/packs';
 const _camenaWave3Packs =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/9eb986adb30da9dda330e79185d0fd28bc996975/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8f67eaa0dceadf180fb13db508a2466a7b077222/packs';
 const _camenaWave4Packs =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ee76751293c94a1b70d047a88e039b386bbcb6fc/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8f67eaa0dceadf180fb13db508a2466a7b077222/packs';
 const _camenaWave5Packs =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f0d7efb5e509e3ba441c07ecc8861f9daf4ebcbf/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8f67eaa0dceadf180fb13db508a2466a7b077222/packs';
 const _camenaWave6Packs =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/d350bb484934eb20c9278900fa68684ec364dc89/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8f67eaa0dceadf180fb13db508a2466a7b077222/packs';
 const _multiscriptOcrPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/64ca0a23f7f07a75927de608ebc64358ee5b0bed/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8c1a55b203db664e3f7bb044af966771b8e2abfe/packs';
 const _multiscriptOcrBatch2Packs =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/6ca1e086f3030cc1d7d4fe0df33c5256a8572108/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8c1a55b203db664e3f7bb044af966771b8e2abfe/packs';
 const _multiscriptOcrBatch3Packs =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/cfea75fcfc2d4f12d41d0730dfd15d81e442fd7b/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8c1a55b203db664e3f7bb044af966771b8e2abfe/packs';
 const _multiscriptOcrBatch4Packs =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/d9eb9332433ce72fc165207429c2eb0d217fb776/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8c1a55b203db664e3f7bb044af966771b8e2abfe/packs';
 const _multiscriptOcrBatch5Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8b00f860195c0fd86e7e7fcd7e0ee4904da53cfa/packs';
 const _multiscriptOcrBatch6Packs =
@@ -166,6 +176,61 @@ final _jastrow = CatalogueEntry.made(
   madeAt: _jastrowPacks,
   madeSha256: 'fdd494f4fc87235aba712a3b8ca8c0cfceb804c226e7e9ede80282315d594b24',
 );
+final _radakShorashim = CatalogueEntry.made(
+  3.1,
+  () => PackInfo(
+    id: 'radak-shorashim',
+    title: 'Radak · Sefer HaShorashim (ספר השרשים)',
+    author: 'Rabbi David Kimchi (Radak)',
+    edition: 'Berlin 1847 · Sefaria Public Domain digitization · 2,101 entries',
+    language: 'he',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Rabbi David Kimchi (Radak), Sefer HaShorashim (The Book of Roots), Berlin 1847 edition. '
+        'Digital text from Sefaria (https://www.sefaria.org/Sefer_HaShorashim), version '
+        '"Sefer HaShorashim, Berlin 1847", source https://www.nli.org.il/he/books/NNL_ALEPH001750891/NLI, '
+        'marked Public Domain by Sefaria. Converted to plain text and packed by CrispFolio.',
+    source: 'https://www.sefaria.org/Sefer_HaShorashim',
+    revision: 'Berlin 1847 · Sefaria Public Domain',
+    references: 'lexicon',
+    notes: const [
+      'Medieval Hebrew root dictionary by Radak (13th c.), covering Biblical and Rabbinic Hebrew and Biblical Aramaic roots.',
+      'Plain-text conversion of the Sefaria Berlin 1847 digitization; HTML markup and links removed, line breaks normalized. Entries are roots/headwords with commentary; check the printed edition before quoting.',
+      'Raw JSONL with original HTML and metadata are mirrored under lexicons/a/radak-shorashim/.',
+    ],
+  ),
+  madeAt: _radakShorashimPacks,
+  madeSha256: '296ff2eef1ebcc8897481432d9dafddb8ec6b967ae070345b71b117fd9421b86',
+);
+final _seferHeArukh = CatalogueEntry.made(
+  4.5,
+  () => PackInfo(
+    id: 'sefer-hearukh',
+    title: 'Sefer HeArukh · הערוך (Rabbinic dictionary)',
+    author: 'Rabbi Natan ben Yehiel',
+    edition: 'Lublin 1883 · Sefaria Public Domain digitization · 8,329 entries',
+    language: 'he',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Rabbi Natan ben Yehiel, Sefer HeArukh (the Arukh), Lublin 1883 edition. Digital text '
+        'from Sefaria (https://www.sefaria.org/Sefer_HeArukh), version "Sefer HeArukh, Lublin 1883", '
+        'marked Public Domain by Sefaria. Converted to plain text and packed by CrispFolio.',
+    source: 'https://www.sefaria.org/Sefer_HeArukh',
+    revision: 'Lublin 1883 · Sefaria Public Domain',
+    references: 'lexicon',
+    notes: const [
+      'Earliest comprehensive dictionary of rabbinic literature (compiled c. 1100), covering Talmudic Hebrew, Aramaic and loanwords with German/Yiddish glosses in the Lublin 1883 edition.',
+      'Plain-text conversion of the Sefaria Public Domain digitization; HTML markup/links removed, line breaks normalized. Check the printed edition before quoting.',
+      'Raw JSONL with original HTML and metadata are mirrored under lexicons/a/sefer-hearukh/.',
+    ],
+  ),
+  madeAt: _seferHeArukhPacks,
+  madeSha256: '989c80945d436172600b50c15f344ca7e33e17b0f1d87a2d3a1c7d96f35f9f5a',
+);
+
+
+
+
 
 final _abbottSmith = _scriptureDictionary(
   path: 'a/abbott-smith/abbott-smith.tei.xml',
@@ -665,6 +730,35 @@ final _ingerslevDe = CatalogueEntry.made(
   madeSha256: '17c6e6bd55b4984993771b29a3c1b0d297c08f6f62802a0e56e11e110e99be3b',
 );
 
+
+final _georges1843 = CatalogueEntry.made(
+  21.2,
+  () => PackInfo(
+    id: 'georges-1843',
+    title: 'Georges 1843 · Lateinisch-deutsches Handwörterbuch (OCR, needs review)',
+    author: 'Karl Ernst Georges',
+    edition: 'Leipzig 1843 · ETH Zürich Rar 45845 · PDM 1.0 · 33,595 OCR candidate entries',
+    language: 'la',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Karl Ernst Georges, Lateinisch-deutsches Handwörterbuch (Leipzig 1843). '
+        'ETH-Bibliothek Zürich, Rar 45845, DOI 10.3931/e-rara-102286, Public Domain Mark 1.0. '
+        'OCR transcription from the ETH ALTO/IIIF scans by CrispFolio, marked needs_review; '
+        'not independently collated.',
+    source: 'https://doi.org/10.3931/e-rara-102286',
+    revision:
+        'Leipzig 1843 · ETH Rar 45845 · OCR TEI SHA-256 b5930964fc46ef9eafc16c729fa3b96a516f6c33eb5402d43474864c3fc9f4b4',
+    references: 'lexicon',
+    notes: const [
+      'Tier A PDM 1.0 print; full OCR candidate pack from both ETH volumes. Senses are labelled "OCR ungeprüft"; the 67 reviewed senses remain distinguishable.',
+      'All 33,595 entries retain source canvas/page links and original OCR text; OCR errors, continuation fragments and column artifacts remain. Check the cited scans before quoting.',
+      'Raw candidate JSONL, full OCR TEI and the separate reviewed sample are mirrored under lexicons/a/georges-1843/.',
+    ],
+  ),
+  madeAt: _georges1843Packs,
+  madeSha256: '6a97abdd2d22e2dd9a6709aab13d9c2eb2060fdb1fdbedabc20aa3c652e213c1',
+);
+
 final _redhouseOtaEn = CatalogueEntry.made(
   26.4,
   () => PackInfo(
@@ -784,8 +878,37 @@ final _dehkhodaFaEn = CatalogueEntry.made(
   madeSha256: '0936439f08c6baf99661979e4de7ad1881c618e1732181cccd317380a847ed60',
 );
 
+
+final _dehkhodaFa = CatalogueEntry.made(
+  256.5,
+  () => PackInfo(
+    id: 'dehkhoda-fa',
+    title: 'Dehkhoda Dictionary · لغت‌نامهٔ دهخدا (full Persian–Persian)',
+    author: 'Ali-Akbar Dehkhoda and collaborators',
+    edition: 'University of Tehran website dump · DehkhodaProject CC0 release 1.0 · 343,308 entries',
+    language: 'fa',
+    licence: Licence.parse('CC0-1.0'),
+    attribution:
+        'Ali-Akbar Dehkhoda, Loghatnameh (Dehkhoda Dictionary). Scraped release by '
+        'DehkhodaProject/DehkhodaProject 1.0, released under CC0 1.0 '
+        '(https://github.com/DehkhodaProject/DehkhodaProject). Converted by CrispFolio '
+        'without the original website navigation or footnotes (which the source never '
+        'published). Check the print dictionary before quoting.',
+    source: 'https://github.com/DehkhodaProject/DehkhodaProject/releases/tag/1.0',
+    revision: 'release 1.0 · dehkhoda.zip · 343,308 extracted entries (514 malformed/empty files and 506 printed entries absent)',
+    references: 'lexicon',
+    notes: const [
+      'Full Persian–Persian Dehkhoda from the CC0 DehkhodaProject release; separate from the AI-assisted Maani Persian–English subset.',
+      'Output of the original University of Tehran website scrape: 506 printed entries and footnotes are absent; 514 malformed/empty source files were skipped; poetry line breaks are joined in the clean text. Search and definitions are marked needs_review.',
+      'Raw release ZIP, derived JSONL.gz and metadata are mirrored under lexicons/a/dehkhoda-fa/.',
+    ],
+  ),
+  madeAt: _dehkhodaFullPacks,
+  madeSha256: '2d40025b831798af1c0e09a7f7ede1456d23f4f9cb51cf7e8a680aa88b49caed',
+);
+
 final _freeDictAraEng = CatalogueEntry.made(
-  4.6,
+  11.5,
   () => PackInfo(
     id: 'freedict-ara-eng',
     title: 'Arabic–English FreeDict Dictionary',
@@ -807,11 +930,11 @@ final _freeDictAraEng = CatalogueEntry.made(
     ],
   ),
   madeAt: _freeDictPacks,
-  madeSha256: '942047c106b47137e73eb3e454c1117a060fcdc71e0dfb0a50e09e26bc91a12e',
+  madeSha256: '3249adc71b09fbf82206b99b511a17d25019df852b5ce099f84a1c6bea5b8493',
 );
 
 final _freeDictTurEng = CatalogueEntry.made(
-  0.1,
+  0.2,
   () => PackInfo(
     id: 'freedict-tur-eng',
     title: 'Turkish–English FreeDict Dictionary',
@@ -832,11 +955,11 @@ final _freeDictTurEng = CatalogueEntry.made(
     ],
   ),
   madeAt: _freeDictPacks,
-  madeSha256: '8d1e23e09a5ceb7b1278b15a413cc4bb288177f67548968f0fc5ea4c21b5d7d7',
+  madeSha256: '0761a2d5a0ae442c6ff0af03ac96d24600ad1c7e1366a6df66e35e2b6781186b',
 );
 
 final _freeDictTurDeu = CatalogueEntry.made(
-  0.1,
+  0.2,
   () => PackInfo(
     id: 'freedict-tur-deu',
     title: 'Turkish–German FreeDict Dictionary',
@@ -858,11 +981,11 @@ final _freeDictTurDeu = CatalogueEntry.made(
     ],
   ),
   madeAt: _freeDictPacks,
-  madeSha256: '2fa17b877a9f88f924a0e7b71b8ab2cacc09d28ae6d59562f9ca601a83fd5ca8',
+  madeSha256: 'c1558a5c84cb0f8be470156d1f38417acc410519b02e99280ad73224ff33d05b',
 );
 
 final _freeDictEllDeu = CatalogueEntry.made(
-  1.8,
+  4.5,
   () => PackInfo(
     id: 'freedict-ell-deu',
     title: 'Greek–German FreeDict+WikDict Dictionary',
@@ -885,11 +1008,11 @@ final _freeDictEllDeu = CatalogueEntry.made(
     ],
   ),
   madeAt: _freeDictPacks,
-  madeSha256: '6f3b0c5e40d7b84b729d383e60c67bb802ca6b219683fe45059ffd07e452460e',
+  madeSha256: '4d1a0a9feb44271c69f5b2a7a4028b8531aff5ccf38d6d7f3fddf07f1e1559e4',
 );
 
 final _freeDictEllEng = CatalogueEntry.made(
-  3.9,
+  9.5,
   () => PackInfo(
     id: 'freedict-ell-eng',
     title: 'Greek–English FreeDict+WikDict Dictionary',
@@ -912,11 +1035,11 @@ final _freeDictEllEng = CatalogueEntry.made(
     ],
   ),
   madeAt: _freeDictPacks,
-  madeSha256: '63ecfe28e882e77e25fa2ab676135dac89f0bccda58b6f6cd1c24df1c6cc919d',
+  madeSha256: '8aff319d35c392bae35551f895d0169bec91466fe065f59e7c8de2f4dbe30d3f',
 );
 
 final _freeDictDeuLat = CatalogueEntry.made(
-  1.7,
+  5.0,
   () => PackInfo(
     id: 'freedict-deu-lat',
     title: 'German–Latin FreeDict+WikDict Dictionary',
@@ -939,11 +1062,11 @@ final _freeDictDeuLat = CatalogueEntry.made(
     ],
   ),
   madeAt: _freeDictPacks,
-  madeSha256: '4289db1911b29db4af0b57a8f748b0c5fd4b72ea6f2a5c536308f08fa3a2ca74',
+  madeSha256: 'a3d97fd60ac36c02d94ad6adfc70449196ff6deb0c262002ee6b23af15d8ef1b',
 );
 
 final _freeDictEngLat = CatalogueEntry.made(
-  0.3,
+  0.6,
   () => PackInfo(
     id: 'freedict-eng-lat',
     title: 'English–Latin FreeDict Dictionary',
@@ -965,11 +1088,11 @@ final _freeDictEngLat = CatalogueEntry.made(
     ],
   ),
   madeAt: _freeDictPacks,
-  madeSha256: 'c7811c204da3fe9a31c4186d2f0ae0ec97f7e8cfa6381dbc10b51fd2fd302812',
+  madeSha256: '36e0b9eda1df931ffa5bac60b3c0d28c7e6924e0b8fb1159e6cddf6aafc10942',
 );
 
 final _freeDictEllLat = CatalogueEntry.made(
-  1.0,
+  2.4,
   () => PackInfo(
     id: 'freedict-ell-lat',
     title: 'Greek–Latin FreeDict+WikDict Dictionary',
@@ -992,11 +1115,11 @@ final _freeDictEllLat = CatalogueEntry.made(
     ],
   ),
   madeAt: _freeDictPacks,
-  madeSha256: '02175c509582ba2ba00437cc365a47a7ac6a9630b2b94c865c26bff6cdcb1228',
+  madeSha256: 'e35b6fcf29cf25da65e84fcd6c822db023bf3dff9de94bb6c3a7177290cd530b',
 );
 
 final _freeDictLatDeu = CatalogueEntry.made(
-  0.5,
+  1.3,
   () => PackInfo(
     id: 'freedict-lat-deu',
     title: 'Latin–German FreeDict Dictionary',
@@ -1018,11 +1141,11 @@ final _freeDictLatDeu = CatalogueEntry.made(
     ],
   ),
   madeAt: _freeDictPacks,
-  madeSha256: 'b4b4015d58d55d4f4737907201a098be7124c956534caa47ef6cbbdae56d08c9',
+  madeSha256: '104cdb08910ae437007525078e23d02af8d941c124b6bbec2431cedc4598d17f',
 );
 
 final _freeDictLatEng = CatalogueEntry.made(
-  0.2,
+  0.5,
   () => PackInfo(
     id: 'freedict-lat-eng',
     title: 'Latin–English FreeDict Dictionary',
@@ -1044,7 +1167,7 @@ final _freeDictLatEng = CatalogueEntry.made(
     ],
   ),
   madeAt: _freeDictPacks,
-  madeSha256: '0e46480538267cb9560208169a3142428a8adfc278f8e2ec0a896a83621044cc',
+  madeSha256: 'cd1de52972b13b9e792e1dbddb7a6a0a3d2f351ae13d450f1f7fd37a38ba8857',
 );
 
 final _geseniusBuhlDe = CatalogueEntry.made(
@@ -1158,7 +1281,7 @@ final _ramminger = _scriptureDictionary(
 );
 
 final _camenaGesner1749 = CatalogueEntry.made(
-  7.7,
+  22.8,
   () => PackInfo(
     id: 'camena-gesner-1749',
     title: 'Novus Linguae et Eruditionis Romanae Thesaurus (Estienne / Gesner, 1749)',
@@ -1182,11 +1305,11 @@ final _camenaGesner1749 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaDuCangePacks,
-  madeSha256: '05905eb3dc64ff3127977dbebf8242e08a9afcf78fec66a5554ee9fc57ff3c03',
+  madeSha256: '3a2e5b7f459b8b9390650eb0f619d5d3e39ffb13e2d29b9e8492dc7a14877afc',
 );
 
 final _camenaNolte1744 = CatalogueEntry.made(
-  2.0,
+  6.5,
   () => PackInfo(
     id: 'camena-nolte-1744',
     title: 'Lexicon Latinae Linguae Antibarbarum Quadripartitum (Nolte, 1744)',
@@ -1209,11 +1332,11 @@ final _camenaNolte1744 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaDuCangePacks,
-  madeSha256: '6100e23930d7c2544563a62af435550fbc04e0729830a5f5821fd8b3fe0195fa',
+  madeSha256: 'a1cdfeff40f288e071115315a3fedb4c1fec7f5b8474822da5dc11907e0effd5',
 );
 
 final _camenaJunius1606 = CatalogueEntry.made(
-  1.9,
+  5.8,
   () => PackInfo(
     id: 'camena-junius-1606',
     title: 'Nomenclator octilinguis (Hadrianus Junius, 1606)',
@@ -1236,11 +1359,11 @@ final _camenaJunius1606 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaDuCangePacks,
-  madeSha256: 'c5444a870e265f0b083bcf27418d79cd8f693f1cf8ac87b3bc3ec928960420a7',
+  madeSha256: '0e1a2495d80fd47b7d13888cf1549f569809000e34b6c53c4f580ff1ab57f15f',
 );
 
 final _camenaDausque1677 = CatalogueEntry.made(
-  0.9,
+  2.7,
   () => PackInfo(
     id: 'camena-dausque-1677',
     title: 'Orthographia Latini Sermonis Vetus et Nova · Vol. 2 (Dausque, 1677)',
@@ -1263,11 +1386,11 @@ final _camenaDausque1677 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaDuCangePacks,
-  madeSha256: '4166fd33e871e898172c3ab0aaa184b87b9f5d8fb085d59f4ec952e0119fd018',
+  madeSha256: '05ddc34cdf31d011015a4bd18ab84c9179c12c5578dc42414115baf8e4b2117b',
 );
 
 final _camenaHackspan1664 = CatalogueEntry.made(
-  0.5,
+  1.5,
   () => PackInfo(
     id: 'camena-hackspan-1664',
     title: 'Termini, Distinctiones et Divisiones Philosophico-Theologicae (Hackspan, 1664)',
@@ -1290,11 +1413,11 @@ final _camenaHackspan1664 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaDuCangePacks,
-  madeSha256: '01b63ab643d3907882256f9688931bcd0372614993219a7fd2a5839b1faf725e',
+  madeSha256: '6f90527682edc29cc34b4299e9be6e815231f01a1956729ba21b9a53f9a66817',
 );
 
 final _camenaKahl1612 = CatalogueEntry.made(
-  2.3,
+  5.9,
   () => PackInfo(
     id: 'camena-kahl-1612',
     title: 'Lexicon Iuridicum Iuris Caesarei simul et Canonici · A–T excerpts (Kahl, 1612)',
@@ -1317,11 +1440,11 @@ final _camenaKahl1612 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaDuCangePacks,
-  madeSha256: '6612d33e652a24c2bb002bc2c7b80d32246828598481de8065394dd9459f6c91',
+  madeSha256: '2f47f0a3265f836390ec0c1cac043a5a71af904fce7117488ccadbdca2101ac6',
 );
 
 final _camenaHofmannNomenclator1698 = CatalogueEntry.made(
-  2.0,
+  4.7,
   () => PackInfo(
     id: 'camena-hofmann-nomenclator-1698',
     title: 'Lexicon Universale · Nomenclator Mixoglottos (Hofmann, 1698)',
@@ -1344,11 +1467,11 @@ final _camenaHofmannNomenclator1698 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaDuCangePacks,
-  madeSha256: '62ad8b9dc31c75c31f90eb83d343a60240797c5a320066c6986013d12f9752cb',
+  madeSha256: '264ae8932c88a34dde8e885d017141ee1124e296cb3401a8cfb81d3eda215c6a',
 );
 
 final _camenaDuCange1710 = CatalogueEntry.made(
-  3.0,
+  8.3,
   () => PackInfo(
     id: 'camena-ducange-1710',
     title: 'Glossarium Mediae et Infimae Latinitatis · 1710 partial excerpts (Du Cange / CAMENA)',
@@ -1372,11 +1495,11 @@ final _camenaDuCange1710 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaDuCangePacks,
-  madeSha256: 'b1e8ca80130996e3d34c99745de948c163fe83452323ba439546f7252d7da3e2',
+  madeSha256: '7239ab42b539b9f81b3b9c317628b53142f56ce177813efad54ff4bd1caa8265',
 );
 
 final _duCange1736Ocr = CatalogueEntry.made(
-  16.4,
+  53.1,
   () => PackInfo(
     id: 'ducange-1736-ocr',
     title: 'Du Cange Glossarium Mediae et Infimae Latinitatis · 1736–1740 (OCR, needs review)',
@@ -1402,12 +1525,12 @@ final _duCange1736Ocr = CatalogueEntry.made(
       'Generated TEI, candidate JSONL, and per-volume SHA-256 provenance metadata are mirrored under lexicons/a/ducange-1736-ocr/.',
     ],
   ),
-  madeAt: _camenaDuCangePacks,
-  madeSha256: 'ad70613e3cfcc8c367af998b63563db247b87579c611a4c1f83899a2458f74e7',
+  madeAt: _duCange1736Packs,
+  madeSha256: '2ffbf4dd742b2ed9132a3da92b0c5b1578debfe52a911b837666583d2255f31c',
 );
 
 final _forcelliniDeVitOcr = CatalogueEntry.made(
-  44.7,
+  49.3,
   () => PackInfo(
     id: 'forcellini-devit-ocr',
     title: 'Forcellini Lexicon Totius Latinitatis · De-Vit 1864–1875 (OCR, needs review)',
@@ -1431,11 +1554,11 @@ final _forcelliniDeVitOcr = CatalogueEntry.made(
     ],
   ),
   madeAt: _classicalLexicaPacks,
-  madeSha256: '3f35cf0b1ea48edf788009c1ad748b3ea72bb78cc83f98f0cc01999d5a4d65f6',
+  madeSha256: 'cefcd09f696bdadf4dd9231098b47c934b79b30f88a55b181b80e37c581cde16',
 );
 
 final _steingass1892Ocr = CatalogueEntry.made(
-  17.5,
+  21.4,
   () => PackInfo(
     id: 'steingass-1892-ocr',
     title: 'Steingass Persian–English Dictionary · 1892 (romanized OCR, needs review)',
@@ -1460,11 +1583,11 @@ final _steingass1892Ocr = CatalogueEntry.made(
     ],
   ),
   madeAt: _classicalLexicaPacks,
-  madeSha256: 'd9ca45f362a8976749e9252890ed12b1b20ca7b2177e40375fcbede1ccdb337e',
+  madeSha256: '95bafc8f38c605a687bdea20e5137c5367f28cf3fcea173ae1460a4896e8d86a',
 );
 
 final _payneSmith1903Ocr = CatalogueEntry.made(
-  7.4,
+  8.9,
   () => PackInfo(
     id: 'payne-smith-1903-ocr',
     title: 'Payne Smith Compendious Syriac Dictionary · 1903 (OCR, needs review)',
@@ -1489,11 +1612,11 @@ final _payneSmith1903Ocr = CatalogueEntry.made(
     ],
   ),
   madeAt: _classicalLexicaPacks,
-  madeSha256: '2ac52ffde8aa83de490a555df66d8549a03b8dce19889e4cc007530edc0e407c',
+  madeSha256: '1c32ee6d7d37e6b79991f9d3ef7a3c6ce62c506669c02ff502c4f93a56f6e5a1',
 );
 
 final _camenaTixier1607 = CatalogueEntry.made(
-  3.9,
+  4.3,
   () => PackInfo(
     id: 'camena-tixier-1607',
     title: 'Epithetorum Opus Absolutissimum (Ravisius Textor / Tixier, 1607)',
@@ -1516,11 +1639,11 @@ final _camenaTixier1607 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave2Packs,
-  madeSha256: '17d15841fcbf8c504685b9777d76cea5cd485a0279d1b1d175208b5c65964628',
+  madeSha256: '26f0381a585fcf568572d9e2ab4ff13c3b1ed84efde969eb5b97aa475f765c6f',
 );
 
 final _camenaWeinrich1677 = CatalogueEntry.made(
-  5.7,
+  6.3,
   () => PackInfo(
     id: 'camena-weinrich-1677',
     title: 'Aerarium Poeticum · Latin–German Poetic Thesaurus (Weinrich, 1677)',
@@ -1543,11 +1666,11 @@ final _camenaWeinrich1677 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave2Packs,
-  madeSha256: 'b86571681057925c8f7bb389551935b6a73a502d88ef43073b45d6cb6edfe347',
+  madeSha256: 'f7e87d312c3b33af288b2a10db73dfcffdf498b9ef3db3145bad1a31f764f802',
 );
 
 final _camenaKoenig1678 = CatalogueEntry.made(
-  8.4,
+  9.6,
   () => PackInfo(
     id: 'camena-koenig-1678',
     title: 'Bibliotheca Vetus et Nova · Author Lexicon (König, 1678)',
@@ -1570,11 +1693,11 @@ final _camenaKoenig1678 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave2Packs,
-  madeSha256: '36388e16bfe2789932b550309c6bab0af5bc9b35648d40e73466342b1c2946d9',
+  madeSha256: '2ae73c4b575dd6a1463e2ed2257766e7411a08db92bf81c2e03431d503fa4c5a',
 );
 
 final _camenaManutiusAdagia1603 = CatalogueEntry.made(
-  6.8,
+  7.5,
   () => PackInfo(
     id: 'camena-manutius-adagia-1603',
     title: 'Adagia Optimorum Utriusque Linguae Scriptorum (Erasmus / Manuzio, 1603)',
@@ -1598,11 +1721,11 @@ final _camenaManutiusAdagia1603 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave2Packs,
-  madeSha256: '207c673ddc65b765686c1a9aaea12513a2801e7cda78f9690039104c277ad69c',
+  madeSha256: '0b3c9a5fd8f95e2171139dbdd7a6f69517c238ae934a98db8d3b83f57fe3bdef',
 );
 
 final _smithHall1871Ocr = CatalogueEntry.made(
-  13.8,
+  15.6,
   () => PackInfo(
     id: 'smith-hall-1871-ocr',
     title: 'Smith & Hall English–Latin Dictionary · 1871 (OCR, needs review)',
@@ -1626,11 +1749,11 @@ final _smithHall1871Ocr = CatalogueEntry.made(
     ],
   ),
   madeAt: _classicalLexicaWave2Packs,
-  madeSha256: 'e99a5db0dfbb79b86c20aea6b75ee88b8d41bc2e676352e1adc02a4f2160cb16',
+  madeSha256: '624b89f7167496bd2f0f64f6ade39b2b2062d57ea7e7ea6d034671d46f80a058',
 );
 
 final _steingass1884Ocr = CatalogueEntry.made(
-  8.1,
+  10.2,
   () => PackInfo(
     id: 'steingass-1884-ocr',
     title: 'Steingass Student’s Arabic–English Dictionary · 1884 (OCR, needs review)',
@@ -1654,11 +1777,11 @@ final _steingass1884Ocr = CatalogueEntry.made(
     ],
   ),
   madeAt: _classicalLexicaWave2Packs,
-  madeSha256: 'd26be9ea2d7dc70dd5635f4d8df90de7d0e8f382e62e532e54284c4ad9b0b48a',
+  madeSha256: '222aa766c2dc6b9e1f57aa69c8d2ce68731f694043ab44c05ba2faccae3493c8',
 );
 
 final _kazimirski1860Ocr = CatalogueEntry.made(
-  8.0,
+  10.0,
   () => PackInfo(
     id: 'kazimirski-1860-ocr',
     title: 'Kazimirski Dictionnaire arabe–français · 1860 (2 vols., OCR, needs review)',
@@ -1682,11 +1805,11 @@ final _kazimirski1860Ocr = CatalogueEntry.made(
     ],
   ),
   madeAt: _classicalLexicaWave2Packs,
-  madeSha256: '0a34a2abef6ef5c6d7c78601daaf23d17a6ba3fb4c5d9d78372c409b9adbbba2',
+  madeSha256: 'd1b2c9f728d54ed68d352aafdf342003d4f671622945be42c597efcc66bd2410',
 );
 
 final _camenaTeissier1686 = CatalogueEntry.made(
-  3.0,
+  3.6,
   () => PackInfo(
     id: 'camena-teissier-1686',
     title: 'Catalogus Auctorum qui Librorum Catalogos scriptis consignarunt (Teissier, 1686)',
@@ -1710,11 +1833,11 @@ final _camenaTeissier1686 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave3Packs,
-  madeSha256: 'd376553091e0ffd56a83da39c7ee7883d07f92882378685ed39f9e7cab2a1b31',
+  madeSha256: '41bf70214e5cd851f7b6b14adefdc76417a52ab866f20f56c3d25fc0bc31e3f9',
 );
 
 final _camenaAlegambe1643 = CatalogueEntry.made(
-  3.1,
+  3.4,
   () => PackInfo(
     id: 'camena-alegambe-1643',
     title: 'Bibliotheca Scriptorum Societatis Iesu (Alegambe, 1643)',
@@ -1737,11 +1860,11 @@ final _camenaAlegambe1643 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave3Packs,
-  madeSha256: 'f0a479eac61b3bb3e4477be7243323f43763498ec818982a1d8cee4c796ea47c',
+  madeSha256: '8535e626dcb07e4ab9cf3cd99a1fab70286ded150fff767d63ffa23d0bab5d9e',
 );
 
 final _camenaLycosthenes1602 = CatalogueEntry.made(
-  2.7,
+  2.9,
   () => PackInfo(
     id: 'camena-lycosthenes-1602',
     title: 'Apophthegmata ex Probatis Graecae Latinaeque Linguae Scriptoribus (Lycosthenes, 1602)',
@@ -1764,11 +1887,11 @@ final _camenaLycosthenes1602 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave3Packs,
-  madeSha256: '15687b796b04a709ac989317ad07bfe4d8a5a00498775d6400dc92872d681d13',
+  madeSha256: '24050f54e694f151d779488fa0ab486a64d79822fd23a72dc56666e1ec6ed5fb',
 );
 
 final _camenaPenaLobel1571 = CatalogueEntry.made(
-  2.2,
+  2.4,
   () => PackInfo(
     id: 'camena-pena-lobel-1571',
     title: 'Stirpium Adversaria Nova · Botanical Lexicon (Pena & L’Obel, 1571)',
@@ -1791,11 +1914,11 @@ final _camenaPenaLobel1571 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave4Packs,
-  madeSha256: '15ebd4fb35a127bfee89c6e1c57ceb1ea1ff519675870d5a2fccb82bde2a1553',
+  madeSha256: 'bbe4f194c282046f811b00a57987ec51b5055b992bb1a53467438a9a6b23e718',
 );
 
 final _camenaGiovio1596 = CatalogueEntry.made(
-  1.7,
+  1.8,
   () => PackInfo(
     id: 'camena-giovio-1596',
     title: 'Elogia Virorum Illustrium (Paolo Giovio, 1596)',
@@ -1818,7 +1941,7 @@ final _camenaGiovio1596 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave4Packs,
-  madeSha256: '8ec5ab00457f7a557c67adbce16bc91ed926548490b404f8b3df9515f7daa5ad',
+  madeSha256: '5342c422a1b8bc78e9c04d65fbc582588ca6af683940261e9975a61878df96c5',
 );
 
 final _camenaLycosthenesParabolae1602 = CatalogueEntry.made(
@@ -1845,11 +1968,11 @@ final _camenaLycosthenesParabolae1602 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave4Packs,
-  madeSha256: 'f3aac0a67e1a664b0501860a3492055e96898ac0bdd5d524449b1d6c759636ed',
+  madeSha256: 'fbbd06b6f054ecd6963e4d4b146e818f4be2ef62550199f9b57223b4cff2156b',
 );
 
 final _camenaRossi1645 = CatalogueEntry.made(
-  2.1,
+  2.2,
   () => PackInfo(
     id: 'camena-rossi-1645',
     title: 'Pinacotheca Imaginum Illustrium (Gian Vittorio Rossi, 1645)',
@@ -1872,7 +1995,7 @@ final _camenaRossi1645 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave4Packs,
-  madeSha256: '89e2d682e247256e8f5ee6494d67e23ed295dd9b5c319a0577d21a6088544710',
+  madeSha256: 'df09582e74fe37067fbc37face45c932abe1ff6982783cbd7a512766e6a3105d',
 );
 
 final _camenaLonitzer1551 = CatalogueEntry.made(
@@ -1899,11 +2022,11 @@ final _camenaLonitzer1551 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave4Packs,
-  madeSha256: '9ef58b9160946c513b80aad0cbf7afd68d01efcd41937a9694d844115b20be75',
+  madeSha256: '3483f483ea05f8ac549c353adad6a4ffe332822280d8324abd8ce98d94d828f8',
 );
 
 final _camenaCartari1581 = CatalogueEntry.made(
-  0.9,
+  1.2,
   () => PackInfo(
     id: 'camena-cartari-1581',
     title: 'Imagines Deorum qui ab Antiquis Colebantur (Cartari, 1581)',
@@ -1926,11 +2049,11 @@ final _camenaCartari1581 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave4Packs,
-  madeSha256: '78c957209268153a7d54e01763cd6d8eb82bd764fbcf80e1b76dc360c40f2abb',
+  madeSha256: '3bbf1f7d777f25c5dc5c2dd4d9a464a5b013611ccf1ac0ee497731de2d1654c8',
 );
 
 final _camenaDupuy1634 = CatalogueEntry.made(
-  3.8,
+  4.6,
   () => PackInfo(
     id: 'camena-dupuy-1634',
     title: 'Nominum Propriorum Index (Dupuy / de Thou, 1634)',
@@ -1954,11 +2077,11 @@ final _camenaDupuy1634 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave5Packs,
-  madeSha256: '32689148cebb340a8569871dc0b52d9f84ffb09b40ed60eac3ac1d1aac54af6c',
+  madeSha256: 'bb42c3317c7af609b9eaed57700840d68988db311c5babb159b7b7858a4d9fe1',
 );
 
 final _camenaPexenfelderJuridica1704 = CatalogueEntry.made(
-  0.4,
+  0.5,
   () => PackInfo(
     id: 'camena-pexenfelder-juridica-1704',
     title: 'Apparatus Eruditionis · Juridica Vocabula (Pexenfelder, 1704)',
@@ -1981,11 +2104,11 @@ final _camenaPexenfelderJuridica1704 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave5Packs,
-  madeSha256: '9593fb29b8f7cce080c730243b2e4beeb2f7d5ff1bc7a3dec8fde578f2f1a318',
+  madeSha256: 'd571c5ec86e6ca981def0158dc6a1875e4e64299715f91c7e661a27874c572cd',
 );
 
 final _camenaPexenfelderDeLa1704 = CatalogueEntry.made(
-  1.1,
+  1.3,
   () => PackInfo(
     id: 'camena-pexenfelder-de-la-1704',
     title: 'Apparatus Eruditionis · Index Germanico-Latinus (Pexenfelder, 1704)',
@@ -2008,11 +2131,11 @@ final _camenaPexenfelderDeLa1704 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave5Packs,
-  madeSha256: '2470029c221e2c6ec64dac5459b57ebb2132fb1de89cd8482034f05f06b9bb6e',
+  madeSha256: '055a6453a7aa0b2d089252f4330cbc311fa66f857c12c29ea3ac7a16d279ee0c',
 );
 
 final _camenaLauterbachCompendium = CatalogueEntry.made(
-  2.0,
+  2.3,
   () => PackInfo(
     id: 'camena-lauterbach-compendium',
     title: 'Compendium Juris (Wolfgang Adam Lauterbach, c. 1697)',
@@ -2036,11 +2159,11 @@ final _camenaLauterbachCompendium = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave5Packs,
-  madeSha256: '5ab61c3777ff1dd0cb5ead5848353f3dc26cbc636eea8c11c662acafe84d0b27',
+  madeSha256: '6a9e967a173da1a329f1a535b27bdc2c8b433e8e3a6ffdc30b613d9dcea57a9f',
 );
 
 final _camenaLotichius1625 = CatalogueEntry.made(
-  0.9,
+  1.0,
   () => PackInfo(
     id: 'camena-lotichius-1625',
     title: 'Bibliotheca Poetica (Johann Peter Lotichius, 1625–1628)',
@@ -2063,7 +2186,7 @@ final _camenaLotichius1625 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave5Packs,
-  madeSha256: '2b1241149f378b3ca641101a9af8e6adeabf914989355e216ccc1657bb7c3962',
+  madeSha256: '2debac1f8db03ddb9a06736388863163ba7deaabd343111f637a191ab78a7e02',
 );
 
 final _camenaBeze1580 = CatalogueEntry.made(
@@ -2091,7 +2214,7 @@ final _camenaBeze1580 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave5Packs,
-  madeSha256: '4829e82486cb0a5ff52261a1d1eb7988f998cf96105921f273e65a97a29db5ab',
+  madeSha256: 'c2beed15537395caf0909bf94fbfdea4ee28e146f2fbb8035c97e6b11f63ef65',
 );
 
 final _camenaReusner1719 = CatalogueEntry.made(
@@ -2118,11 +2241,11 @@ final _camenaReusner1719 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave5Packs,
-  madeSha256: '640fa4ecc6c7ac59ae9bfae06d5de32b2fe8096db7a17b5460a9bc17f673cc97',
+  madeSha256: '22b1d2a130cc860ade1cc9f55b2956d10ca4ef746aa26d1fc76280cae5ffa2a2',
 );
 
 final _sen1841Ocr = CatalogueEntry.made(
-  2.2,
+  2.7,
   () => PackInfo(
     id: 'sen-1841-ocr',
     title: 'Ramdhun Sen Persian–English Dictionary · 1841 (column OCR, needs review)',
@@ -2145,11 +2268,11 @@ final _sen1841Ocr = CatalogueEntry.made(
     ],
   ),
   madeAt: _multiscriptOcrPacks,
-  madeSha256: 'acecd6e25188c4dcfc76afcc0888ba96703f7abb1a7d8fbc3741ce17e054b2e6',
+  madeSha256: '0f1e95f40ec257707cfc98341aba524263736223edb06916b0f9ee42ee4048f0',
 );
 
 final _barb1886Ocr = CatalogueEntry.made(
-  0.55,
+  0.7,
   () => PackInfo(
     id: 'barb-1886-ocr',
     title: 'Barb Persisch–Deutsches Glossar · 1886 (column OCR, needs review)',
@@ -2173,11 +2296,11 @@ final _barb1886Ocr = CatalogueEntry.made(
     ],
   ),
   madeAt: _multiscriptOcrPacks,
-  madeSha256: '2bdca116daeeb6f3501ba7a5e55daa25d364240ea810aea050623c76af8ea930',
+  madeSha256: 'f49b7cd436fadb7ff25f89b86e1a167226364443563f5b505776bb32af7e07f2',
 );
 
 final _wahrmund1870Ocr = CatalogueEntry.made(
-  3.1,
+  3.7,
   () => PackInfo(
     id: 'wahrmund-1870-ocr',
     title: 'Wahrmund Deutsch–Neuarabisches Handwörterbuch · 1870 (column OCR, needs review)',
@@ -2202,11 +2325,11 @@ final _wahrmund1870Ocr = CatalogueEntry.made(
     ],
   ),
   madeAt: _multiscriptOcrPacks,
-  madeSha256: '725ba428d832a95e646f3000eb0736fee022e40cee2990f161223ce3cdbf883e',
+  madeSha256: 'd032785b58d026de995a0c01dd63ca9fb9b0d558d04bc0c75a6ef3d426f4571b',
 );
 
 final _camenaJuniusAppendix1606 = CatalogueEntry.made(
-  0.5,
+  0.6,
   () => PackInfo(
     id: 'camena-junius-appendix-1606',
     title: 'Nomenclator · Greek–Latin Topical Appendix (Junius, 1606)',
@@ -2229,11 +2352,11 @@ final _camenaJuniusAppendix1606 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave6Packs,
-  madeSha256: '50f2621d9e0e980b6bd05de18c0384e1bbe62155cf3ae5cb0178c69f92dd6437',
+  madeSha256: '154a3415969de6333e7afab1cdff2962445cd3ef06685ba3126005a2f49fffb2',
 );
 
 final _camenaKahlAppendix1612 = CatalogueEntry.made(
-  0.7,
+  0.9,
   () => PackInfo(
     id: 'camena-kahl-appendix-1612',
     title: 'Lexicon Iuridicum · Formulae Antiquae & De Verbis Feudalibus (Kahl, 1612)',
@@ -2256,11 +2379,11 @@ final _camenaKahlAppendix1612 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave6Packs,
-  madeSha256: '69577ee5ed0b3602fa1c6766c47dfb57e84329bac90aa5071e2edebb7162c3f8',
+  madeSha256: '51dc1c5518c5a0b394a4205f0719694f1369caf7309da2c78a3f925d50e4dcc9',
 );
 
 final _camenaJonston1650 = CatalogueEntry.made(
-  4.7,
+  5.2,
   () => PackInfo(
     id: 'camena-jonston-1650',
     title: 'Historia Naturalis · Zoological Encyclopedia (Jonston, 1650–1653)',
@@ -2284,7 +2407,7 @@ final _camenaJonston1650 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave6Packs,
-  madeSha256: '3be3e98ef09b14b0a167e3ab4ddb66c0598d679b2bc4b1dfb8ac08ca2ddfeb22',
+  madeSha256: 'bfc6e546dcc6b8ce4be38d5b6e7e05aea1fbac90e18a58be5eb0b31c2070e8dc',
 );
 
 final _camenaSjPrivilegia1615 = CatalogueEntry.made(
@@ -2311,11 +2434,11 @@ final _camenaSjPrivilegia1615 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave6Packs,
-  madeSha256: '2d34e443603643d0420fe0d0be7369451fe14d2321754147c2faadfa046e4add',
+  madeSha256: '26824a1f4201712b1f79f498e4433f5943bb532617f262f83256311d4bb5de30',
 );
 
 final _camenaBartholin1660 = CatalogueEntry.made(
-  0.8,
+  0.9,
   () => PackInfo(
     id: 'camena-bartholin-1660',
     title: 'Anatomia Reformata · Anatomical Reference (Bartholin, 1660)',
@@ -2339,11 +2462,11 @@ final _camenaBartholin1660 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave6Packs,
-  madeSha256: 'b95d0cb8d3bbe1157ed6d79ff63decc19525d6ee704648e1e73491a508988d01',
+  madeSha256: '189fe62a109924604ba2a664f54e63e708691992ad1c41f02669fbd04913ef93',
 );
 
 final _camenaPexenfelderApparatus1670 = CatalogueEntry.made(
-  1.7,
+  1.9,
   () => PackInfo(
     id: 'camena-pexenfelder-apparatus-1670',
     title: 'Apparatus Eruditionis tam Rerum quam Verborum (Pexenfelder, 1670)',
@@ -2367,11 +2490,11 @@ final _camenaPexenfelderApparatus1670 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave6Packs,
-  madeSha256: '249ed88b313dcdffe57dc4746dd75a70a589dc70f14c199d02429e5021cfbdc4',
+  madeSha256: 'ca4e74d65b0c4e8e147b2604d83ebc3187925596bceddb1c7f577dfe28a61c25',
 );
 
 final _camenaZwinger1724 = CatalogueEntry.made(
-  1.8,
+  2.4,
   () => PackInfo(
     id: 'camena-zwinger-1724',
     title: 'Compendium Medicinae Universae (Theodor Zwinger, 1724)',
@@ -2394,11 +2517,11 @@ final _camenaZwinger1724 = CatalogueEntry.made(
     ],
   ),
   madeAt: _camenaWave6Packs,
-  madeSha256: '189168cb26ddef34efacc17761024948e54bb1b62df8f343c837d1f99c09b46d',
+  madeSha256: 'cf03277e40e3e61d96fbb78727f462e77243d2587f5a5d0bbfb5259f3279a759',
 );
 
 final _freytag1837Ocr = CatalogueEntry.made(
-  6.0,
+  7.0,
   () => PackInfo(
     id: 'freytag-1837-ocr',
     title: 'Freytag Lexicon Arabico-Latinum · 1837 (column OCR, needs review)',
@@ -2422,11 +2545,11 @@ final _freytag1837Ocr = CatalogueEntry.made(
     ],
   ),
   madeAt: _multiscriptOcrBatch2Packs,
-  madeSha256: '5ad6da0a156e9e2a71cf4c7c814c61e659bf3cba4720b6217b9ca1729505921a',
+  madeSha256: '4864b76be4b333f6e95cf07d0cffac184f805323a92a69cfa75b4937797a5226',
 );
 
 final _wahrmund1887ArDeOcr = CatalogueEntry.made(
-  9.0,
+  11.2,
   () => PackInfo(
     id: 'wahrmund-1887-ar-de-ocr',
     title:
@@ -2452,11 +2575,11 @@ final _wahrmund1887ArDeOcr = CatalogueEntry.made(
     ],
   ),
   madeAt: _multiscriptOcrBatch2Packs,
-  madeSha256: '8bc7eecbe8809155940213252faadec74ef1aac38199ebdcd99464e0064fee4a',
+  madeSha256: '2d7ee5e2112155ebcd4f3d3670dda855623905f61f542a9525bfb14f4abb3dc0',
 );
 
 final _zenker1866Ocr = CatalogueEntry.made(
-  26.2,
+  26.9,
   () => PackInfo(
     id: 'zenker-1866-ocr',
     title:
@@ -2483,11 +2606,11 @@ final _zenker1866Ocr = CatalogueEntry.made(
     ],
   ),
   madeAt: _multiscriptOcrBatch3Packs,
-  madeSha256: 'fe887fbf0e88c517ba981ade5212d791196bea9e6abfa3e5a5d3d44768df668c',
+  madeSha256: 'ccfc954307cab9550952f55d8804c8c6073cd11f6bd6499a535b552cd86bd631',
 );
 
 final _vullers1855Ocr = CatalogueEntry.made(
-  14.3,
+  14.9,
   () => PackInfo(
     id: 'vullers-1855-ocr',
     title:
@@ -2514,7 +2637,7 @@ final _vullers1855Ocr = CatalogueEntry.made(
     ],
   ),
   madeAt: _multiscriptOcrBatch3Packs,
-  madeSha256: '3cacb651c87fd5ebaa9363fc52d7630a416ec713ed97a1fd579f70d178b10c50',
+  madeSha256: '6b01d849e20ebde9e100975d77b9a9a22415d09edd91ee51c8e1eb5f3e732bde',
 );
 
 final _vullers1864Vol2Ocr = CatalogueEntry.made(
@@ -2546,7 +2669,7 @@ final _vullers1864Vol2Ocr = CatalogueEntry.made(
     ],
   ),
   madeAt: _multiscriptOcrBatch4Packs,
-  madeSha256: '9ca02614286d7df3d1b0d9269aedbfe633b18b9f0da646b48ff12fa499cba742',
+  madeSha256: '6a7311ad98b706da31ea4148101dd95eecc4c249ab27bdf0392ac3bf7429ae16',
 );
 
 final _pape1864Ocr = CatalogueEntry.made(

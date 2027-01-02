@@ -113,7 +113,7 @@ Compared [Codex Archives 1.0.6][ca-overview] with [CrispFolio at review time](ht
 Use the [edition and rights audit](docs/LEXICON_SOURCES.md) for all imports.
 
 - [ ] Check public releases for a Georges TextGrid object with reuse terms or an unambiguous UZH licence and documented transcription source.
-- [ ] Extend the 22-entry Georges 1843 sample across both ETH volumes. Measure headword recall, sense boundaries and citation accuracy against a second reading. Keep homographs, scan coordinates and corrections separate.
+- [ ] Independently review the integrated full-volume `georges-1843` OCR candidate pack (33,595 entries, `needs_review`) across both ETH volumes. Measure headword recall, sense boundaries and citation accuracy against a second reading. Keep homographs, scan coordinates and corrections separate from the 22-entry scan sample and the 12-article reviewed extract.
 
 
 ### Scan extraction and cross-language study

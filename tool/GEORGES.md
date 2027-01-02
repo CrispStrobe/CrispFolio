@@ -98,7 +98,10 @@ the 12-article reviewed sample `Georges-1843.xml` (27,496 bytes, SHA-256
 parent and file digests. `tool/mirror_georges1843.py` verifies and
 republishes the staged files. The two volumes yield 33,688 candidate
 articles, 63,646 senses and 54,454 snippets; 67 reviewed senses remain
-separate from unreviewed OCR, and no app catalogue entry was added. Use
+separate from unreviewed OCR. The full 33,595-entry OCR TEI is now published
+as the catalogue candidate pack `georges-1843` (21.2 MB, HF
+`1f93780a1c750172e2330b210f12f804bac3f249`, labelled `needs_review`); the
+reviewed 12-article extract and 22-entry scan sample remain separate. Use
 only `reviewed` senses as checked text; the mirrored corpus is
 provenance-preserving candidate OCR, not a gold-label lexicon.
 
