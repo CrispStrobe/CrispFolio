@@ -2,11 +2,28 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from build_dataset_index import (additional_reader_rows, compact_catalog, dataset_parser,
+from build_dataset_index import (additional_reader_rows, catalogue_review, compact_catalog, dataset_parser,
                                  reader_gap_ledger, reader_rows, reviewed_openiti)
 
 
 class DatasetIndexTest(unittest.TestCase):
+    def test_catalogue_review_separates_works_and_flags_ambiguous_routes(self):
+        authors = [{"id": "a"}]
+        works = [{"id": "a/w"}, {"id": "a/empty"}]
+        sources = [{"id": "a/w/s"}]
+        v = dict(id="a/w/s/v", author="a", work="w", source="s", path="authors/a/book")
+        reader = [("en", "one\ten\t1\tA\tB\tE\tauthors/a/book|pin")]
+        self.assertEqual(catalogue_review(authors, works, sources, [v], reader), [])
+        catalog = compact_catalog(authors, works, [v], reader, "a"*40, sources)
+        self.assertEqual(catalog["counts"]["works"], 2)
+        self.assertEqual(catalog["counts"]["worksWithReader"], 1)
+        self.assertEqual(catalog["works"][0][4], [])
+        reader.append(("en", "one\ten\t1\tA\tB\tE\tauthors/a/other"))
+        issues = catalogue_review(authors, works, sources, [v, dict(v, work="bad")], reader)
+        self.assertCountEqual([row["reason"] for row in issues], [
+            "duplicate-variant", "duplicate-path", "variant-without-source",
+            "variant-without-work", "reader-path-outside-index", "conflicting-reader-paths"])
+
     def test_exact_dispatcher_shards_and_path_mapping(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
