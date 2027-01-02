@@ -80,8 +80,19 @@ Compared [Codex Archives 1.0.6][ca-overview] with [CrispFolio at review time](ht
   | Further reception cases | 72 | 0 / 16 | 9 / 17 | 10 / 19 |
 
   Removing the inferred translation accounts for most first-place gains. Expansion added 19 top-five hits and lost 3 relative to removal alone. The extra reception cases remain difficult. For direct translation use Context and wording (119/120 top-five hits). Three targeted ranking tests passed and static analysis passed for the reader, engine, tests and benchmark. Runtime verification of the new switch is pending.
-- [ ] **CA-08 harder reception check.** Reserve these 12 source → target pairs before tuning. Score both English and French queries in the same six edition directions as above. Keep the existing 24 reception pairs for development. Check source numbering, especially Micah 5:2, before scoring.
+- [x] **CA-08 harder reception check.** [Reserved twelve source → target pairs before tuning](https://github.com/CrispStrobe/CrispFolio/commit/05b6a7fce68bc886cbb992f345a6a15e99be2589). The existing 24 reception pairs were development data. Segond uses Micah 5:1 for the Bethlehem oracle at KJV Micah 5:2. The benchmark checks the source wording before scoring.
   - GEN.22.17 → HEB.6.14, GEN.25.23 → ROM.9.12, EXO.9.16 → ROM.9.17, EXO.33.19 → ROM.9.15, LEV.11.44 → 1PE.1.16, DEU.18.15 → ACT.3.22, 2SA.7.14 → HEB.1.5, 1KI.19.18 → ROM.11.4, ISA.7.14 → MAT.1.23, ISA.29.13 → MRK.7.6, ISA.61.1 → LUK.4.18, MIC.5.2 → MAT.2.6.
+  - **What changed.** [Related passages](packages/folio_tools/lib/src/meaning.dart) now uses the target edition's word index to find short fragments inside longer passages. It checks up to 24 uncommon terms and 100 candidate passages, rewards shared adjacent word pairs and allows a reporting cue to contribute only after independent wording evidence. The two original rankings keep their scores. No canonical reference or curated cross-reference enters the matcher.
+  - **Reproduce.** Run the [expanded benchmark](packages/folio_tools/tool/benchmark_cross_language.dart) with the two sets of stems above, appending `reina-valera` to each. Compare the same benchmark with the engine at d4fa520 and 71c26e2. [All 608 ranks](docs/reception_ranks.csv) include direct translation controls. A zero indicates absence from the five Related passages. The Spanish Reina-Valera 1909 pack was rebuilt from eBible spaRV1909 USFM and matched all 31,102 pieces of its published vector index by digest. Spanish was tested after freezing the algorithm and has no reporting-cue list.
+
+  | Set | Established six directions, top five before → after | Spanish target, top five before → after |
+  | --- | ---: | ---: |
+  | Earlier reception | 39 → 58 / 72 | 13 → 22 / 24 |
+  | Harder reception | 19 → 39 / 72 | 8 → 14 / 24 |
+  | Reserved reception | 41 → 50 / 72 | 13 → 16 / 24 |
+  | Gospel parallels | 101 → 114 / 120 | 38 → 38 / 40 |
+
+  Across all 288 reception probes, top-five hits rose from 133 to 199. The 96 held-back probes cover just twelve distinct pairs in eight language directions. Ten gains and one loss occurred in the original six directions. Segond Micah 5:1 → KJV Matthew 2:6 dropped out. Exodus 20:12 → Ephesians 6:2 and Genesis 1:27 → Matthew 19:4 still missed in all six. Review those failures, check false positives on independently judged negatives and test nonbiblical texts before generalizing. Four ranking tests and targeted Dart analysis passed. No reader UI changes in this pass.
 - [ ] **CA-08 validation and performance.** Three Athanasius probes against 612 sampled paragraphs yielded 75/87/28 thematic candidates before tightening coverage and 2/11/8 after. No wording or paraphrase hits for those probes. Review matched and missed pairs blind across languages, including genuine paraphrases and recurring formulas. Measure precision at 10 and recall. Profile full shelves on web and mobile before automatic scanning. Consider a persistent index, semantic vector retrieval, language-specific stop lists and preview centering. Verify cancellation during large pack opens, translate labels and check the 60-result cap for category starvation.
 
 ### First steps in the reader
