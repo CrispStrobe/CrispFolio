@@ -13437,7 +13437,7 @@ var $async$dvT=A.B(function(a,b){if(a===1)return A.C(b,r)
 for(;;)switch(s){case 0:s=3
 return A.p($.o_().mA("reader-index.tsv.gz"),$async$dvT)
 case 3:p=b
-q=A.fJw(J.fM(B.cD.gaf(p),p.byteOffset,p.byteLength),"f5ab582a12364c808a700704301126b099ed5a8e","2284056edc39f9729aaf358c3049138fdca9e711")
+q=A.fJw(J.fM(B.cD.gaf(p),p.byteOffset,p.byteLength),"f5ab582a12364c808a700704301126b099ed5a8e","809484de90680852d785712daad588db377c546f")
 s=1
 break
 case 1:return A.D(q,r)}})
@@ -15431,7 +15431,7 @@ for(;;)switch(s){case 0:if($.bd==null)A.eAz()
 $.bd.toString
 q=v.G.document
 q=q.documentElement
-if(q!=null)q.setAttribute("data-reader-app","f5ab582a12364c808a700704301126b099ed5a8e|2284056edc39f9729aaf358c3049138fdca9e711|2027-01-02T12:47:30Z")
+if(q!=null)q.setAttribute("data-reader-app","f5ab582a12364c808a700704301126b099ed5a8e|809484de90680852d785712daad588db377c546f|2027-01-02T13:13:18Z")
 $.el5=A.fJh()
 $.dvV.a9(0)
 $.b25.a9(0)
@@ -15540,7 +15540,7 @@ ckn:function ckn(a){this.a=a},
 ckm:function ckm(a){this.a=a},
 b02:function b02(){},
 ePg(a){return A.ap(a,!1).bB(A.bY(new A.e56(),null,t.H))},
-eQe(){var s=B.a.cs(B.a.cs("2027-01-02T12:47:30Z","T"," "),"Z"," UTC")
+eQe(){var s=B.a.cs(B.a.cs("2027-01-02T13:13:18Z","T"," "),"Z"," UTC")
 return s.length===0?"Version 0.4.0+4 (gh f5ab582a1)":"Version 0.4.0+4 (gh f5ab582a1) \xb7 "+s},
 ao6(a,b){return A.fR2(a,b)},
 fR2(a,b){var s=0,r=A.F(t.H),q,p=2,o=[],n,m,l,k,j,i,h,g
@@ -144574,7 +144574,7 @@ $1(a){return B.atw},
 $S:2102}
 A.T8.prototype={
 V(a){var s=null,r=A.a2(a).ok,q=new A.b57(r),p=A.i($.j).m("About CrispFolio",B.d),o=A.ehh(s,s,new A.a3f("assets/icon.png",s,s),!1),n=r.Q,m=t.p,l=A.a([A.o("CrispFolio",s,s,s,s,s,s,r.r,s,s,s),A.o(A.eQe(),s,s,s,s,s,s,n,s,s,s)],m)
-l.push(A.o("Dataset "+B.a.M("2284056edc39f9729aaf358c3049138fdca9e711",0,12),s,s,s,s,s,s,n,s,s,s))
+l.push(A.o("Dataset "+B.a.M("809484de90680852d785712daad588db377c546f",0,12),s,s,s,s,s,s,n,s,s,s))
 l.push(A.o(A.i($.j).m("Read, search and compare classical texts",B.d),s,s,s,s,s,s,s,s,s,s))
 o=A.a([A.b9(A.a([new A.GZ(o,s,s,56,56,s,!0,s),B.k4_,A.bu(A.an(l,B.J,s,B.m,B.o,0),1)],m),B.t,B.m,B.o,0,s)],m)
 o.push(new A.bX(B.a0,s,s,A.dU(B.rL,s,A.o(A.i($.j).m("Hard reload",B.d),s,s,s,s,s,s,s,s,s,s),new A.b55(a)),s))
