@@ -1,16 +1,16 @@
 {
   "dataset": "cstr/crispfolio-sources",
-  "revision": "ebdfd933e43a2564160279c338bc1c03c4a74622",
-  "readerCommit": "23ddaead809e92bebf0bf4bd737ccb4abdd1f06a",
-  "authors": 8367,
-  "works": 24360,
-  "variants": 26304,
-  "sources": 25611,
-  "exactReaderPathMatches": 25148,
-  "readerRows": 45320,
-  "worksWithReader": 23526,
+  "revision": "1fbfe93ddbd72e1a5438dabd10416c9215c8ee32",
+  "readerCommit": "5c6873c7ecb99409ccaf16ea47bcf8058922400d",
+  "authors": 8426,
+  "works": 24459,
+  "variants": 26404,
+  "sources": 25710,
+  "exactReaderPathMatches": 25248,
+  "readerRows": 45420,
+  "worksWithReader": 23625,
   "readerStatusCounts": {
-    "reader-mapped": 25148,
+    "reader-mapped": 25248,
     "unedited-metadata-review": 143,
     "facsimile-needs-text": 47,
     "rights-evidence-missing-or-held": 88,
@@ -23,7 +23,7 @@
     "unsupported-language-or-path": 2,
     "source-licence-mismatch": 1
   },
-  "genericEtextReaders": 10946,
+  "genericEtextReaders": 11046,
   "correctedFormatVariants": 5953,
   "correctedFormatReaders": 5953
 }
