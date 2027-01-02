@@ -228,10 +228,6 @@ final _seferHeArukh = CatalogueEntry.made(
   madeSha256: '989c80945d436172600b50c15f344ca7e33e17b0f1d87a2d3a1c7d96f35f9f5a',
 );
 
-
-
-
-
 final _abbottSmith = _scriptureDictionary(
   path: 'a/abbott-smith/abbott-smith.tei.xml',
   id: 'abbott-smith',
@@ -730,7 +726,6 @@ final _ingerslevDe = CatalogueEntry.made(
   madeSha256: '17c6e6bd55b4984993771b29a3c1b0d297c08f6f62802a0e56e11e110e99be3b',
 );
 
-
 final _georges1843 = CatalogueEntry.made(
   21.2,
   () => PackInfo(
@@ -878,14 +873,14 @@ final _dehkhodaFaEn = CatalogueEntry.made(
   madeSha256: '0936439f08c6baf99661979e4de7ad1881c618e1732181cccd317380a847ed60',
 );
 
-
 final _dehkhodaFa = CatalogueEntry.made(
   256.5,
   () => PackInfo(
     id: 'dehkhoda-fa',
     title: 'Dehkhoda Dictionary · لغت‌نامهٔ دهخدا (full Persian–Persian)',
     author: 'Ali-Akbar Dehkhoda and collaborators',
-    edition: 'University of Tehran website dump · DehkhodaProject CC0 release 1.0 · 343,308 entries',
+    edition:
+        'University of Tehran website dump · DehkhodaProject CC0 release 1.0 · 343,308 entries',
     language: 'fa',
     licence: Licence.parse('CC0-1.0'),
     attribution:
@@ -895,7 +890,8 @@ final _dehkhodaFa = CatalogueEntry.made(
         'without the original website navigation or footnotes (which the source never '
         'published). Check the print dictionary before quoting.',
     source: 'https://github.com/DehkhodaProject/DehkhodaProject/releases/tag/1.0',
-    revision: 'release 1.0 · dehkhoda.zip · 343,308 extracted entries (514 malformed/empty files and 506 printed entries absent)',
+    revision:
+        'release 1.0 · dehkhoda.zip · 343,308 extracted entries (514 malformed/empty files and 506 printed entries absent)',
     references: 'lexicon',
     notes: const [
       'Full Persian–Persian Dehkhoda from the CC0 DehkhodaProject release; separate from the AI-assisted Maani Persian–English subset.',
