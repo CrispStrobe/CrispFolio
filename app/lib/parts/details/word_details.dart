@@ -1507,6 +1507,8 @@ class _WordDetailsState extends State<_WordDetails> {
             ArabicPronounDetails(split)
           else if (particle?.mood == null && summaryFeatures.isNotEmpty)
             Text(summaryFeatures),
+          if (root != null && summary)
+            _arabicLink(token, ArabicKey.root, root, true, camelFamily: root, studyDialog: context),
           if (root != null)
             ArabicRootSummary(
               root: root,
@@ -2145,12 +2147,17 @@ class _WordDetailsState extends State<_WordDetails> {
       ArabicKey.spelling => tr('Exact spelling · {0}', [value]),
       ArabicKey.lemma => tr('Lemma concordance · {0}', [value]),
       ArabicKey.headword => tr('Headword concordance · {0}', [value]),
+      ArabicKey.root when studyDialog != null && camelFamily != null => tr(
+        'Related headwords and passages · {0}',
+        [value],
+      ),
       ArabicKey.root => tr('Root concordance · {0}', [value]),
       ArabicKey.lexiconRoot => tr('Related headwords in Lane · {0}', [value.split('').join(' ')]),
       ArabicKey.possibleRoot => tr('Possible root matches · {0}', [value]),
     };
     Future<void> open() async {
       final other = widget.beside?.call(_pack);
+      final readings = <int, List<Json>>{};
       final matches = camelFamily == null
           ? key.occurrences(_pack, token)
           : arabicFormMatches(
@@ -2158,8 +2165,13 @@ class _WordDetailsState extends State<_WordDetails> {
               root: camelFamily,
               lemma: key == ArabicKey.lemma ? value : null,
               pos: camelPos,
-            ).then((hits) => [for (final h in hits) h.sample]);
-      final selected = await Navigator.of(context).push<int>(
+            ).then((hits) {
+              for (final hit in hits) {
+                readings[hit.sample.token] = hit.readings;
+              }
+              return [for (final h in hits) h.sample];
+            });
+      final selected = await Navigator.of(studyDialog ?? context).push<int>(
         MaterialPageRoute(
           builder: (_) => FutureBuilder(
             future: matches,
@@ -2180,6 +2192,8 @@ class _WordDetailsState extends State<_WordDetails> {
                 false,
                 token,
                 (t) => other == null ? null : _studyParallel(t, other),
+                arabicReadings: readings,
+                meaning: (t) => _studyMeaning(t, other),
                 arabic: (
                   key: key,
                   camel: camelFamily != null,
@@ -2423,6 +2437,8 @@ class _WordDetailsState extends State<_WordDetails> {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
           ),
+          if (_arabic)
+            if (_studyMeaning(sample.token, other) case final meaning?) Text(meaning),
           if (other != null)
             if (_studyParallel(sample.token, other) case final parallel?)
               Text(
@@ -2513,6 +2529,7 @@ class _WordDetailsState extends State<_WordDetails> {
                           byForm,
                           widget.detail.word!.$2 + index,
                           (t) => other == null ? null : _studyParallel(t, other),
+                          meaning: _arabic ? (t) => _studyMeaning(t, other) : null,
                           candidates: possible ? study : null,
                           multipleLemmas: multiple,
                         ),
@@ -2701,6 +2718,29 @@ class _WordDetailsState extends State<_WordDetails> {
 
   String _dictionaryTitle(String id) =>
       _shelf.packs.where((p) => p.id == id).firstOrNull?.dictionaryCredit ?? id;
+
+  // A passage alignment alone is never evidence for a word's meaning.
+  String? _studyMeaning(int token, Pack? other) {
+    final sense = _pack.layer('sense')?.value(token).trim() ?? '';
+    final gloss = _pack.layer('gloss')?.value(token).trim() ?? '';
+    final words = <String>[];
+    if (other != null) {
+      final text = other.layer('text')!;
+      var previous = -1;
+      for (final link in concordanceLinksOf(_pack, _pack.passageOf(token), other)) {
+        if (link.source != token || link.word == previous) continue;
+        if (previous != -1 && link.word != previous + 1) words.add('…');
+        words.add('${text.value(link.word)}${link.sure ? '' : ' ?'}');
+        previous = link.word;
+      }
+    }
+    final parts = [
+      if (sense.isNotEmpty) tr('Meaning here: {0}', [sense]),
+      if (gloss.isNotEmpty && gloss != sense) '${tr('Edition gloss')} · $gloss',
+      if (words.isNotEmpty) tr('Aligned words · {0}', [words.join(' ')]),
+    ];
+    return parts.isEmpty ? null : parts.join('\n');
+  }
 
   String? _studyParallel(int token, Pack other) {
     for (final line in alignedLines(_pack, _pack.passageOf(token), other)) {

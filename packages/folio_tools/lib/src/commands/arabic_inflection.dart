@@ -56,6 +56,68 @@ Future<List<ArabicFormMatch>> arabicFormMatches(
   return matches;
 }
 
+/// Preserve vowels and word class. A homograph may enter several branches,
+/// but syncretic cases of one headword count once per token in that branch.
+typedef ArabicHeadword = ({String lemma, String pos});
+
+ArabicHeadword? arabicHeadword(Json reading) {
+  final lemma = reading['lex'], pos = reading['pos'];
+  if (lemma is! String || lemma.isEmpty || pos is! String || pos.isEmpty) return null;
+  return (lemma: compose(lemma), pos: pos);
+}
+
+Map<ArabicHeadword, Set<int>> arabicFamilyBranches(Map<int, List<Json>> matches) {
+  final members = <ArabicHeadword, Set<int>>{};
+  for (final hit in matches.entries) {
+    for (final row in hit.value) {
+      final key = arabicHeadword(row);
+      if (key != null) (members[key] ??= {}).add(hit.key);
+    }
+  }
+  final keys = members.keys.toList()
+    ..sort((a, b) {
+      final count = members[b]!.length.compareTo(members[a]!.length);
+      if (count != 0) return count;
+      final lemma = a.lemma.compareTo(b.lemma);
+      return lemma == 0 ? a.pos.compareTo(b.pos) : lemma;
+    });
+  return {for (final key in keys) key: members[key]!};
+}
+
+/// Conditional on the root and optional headword. Only count a feature when
+/// every surviving parse of this token supplies the same value. Thus a noun
+/// with three possible cases can still contribute its unambiguous number.
+Map<String, int> arabicFamilyGrammar(Iterable<List<Json>> matches, {ArabicHeadword? headword}) {
+  const values = {
+    'cas': {'n': 'nominative', 'a': 'accusative', 'g': 'genitive'},
+    'num': {'s': 'singular', 'd': 'dual', 'p': 'plural'},
+    'asp': {'i': 'imperfective', 'p': 'perfective', 'c': 'imperative'},
+    'vox': {'a': 'active', 'p': 'passive'},
+    'mod': {'i': 'indicative', 's': 'subjunctive', 'j': 'jussive'},
+  };
+  final counts = <String, int>{};
+  for (final match in matches) {
+    final rows = headword == null
+        ? match
+        : match.where((r) => arabicHeadword(r) == headword).toList();
+    if (rows.isEmpty) continue;
+    for (final field in values.entries) {
+      if (field.key != 'num' && field.key != 'cas' && rows.any((r) => r['pos'] != 'verb')) continue;
+      final code = rows.first[field.key];
+      // Older CAMeL packs also use mod=i on perfect verbs.
+      if (field.key == 'mod' && code == 'i' && rows.any((r) => r['asp'] != 'i')) continue;
+      final label = field.value[code];
+      if (label != null && rows.every((r) => r[field.key] == code)) {
+        counts.update(label, (n) => n + 1, ifAbsent: () => 1);
+      }
+    }
+  }
+  return {
+    for (final field in values.values)
+      for (final label in field.values) label: ?counts[label],
+  };
+}
+
 /// Merge only *identical* surface forms with identical features. A syncretic
 /// form still occupies separate cells when case, person or voice differs.
 List<Json> distinctArabicForms(Iterable<Json> readings) {
