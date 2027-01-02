@@ -24,3 +24,22 @@ In [the Latin demonstration](CASE_STUDIES.md#3-voice-and-recurring-wording-in-la
 ## Leave a reproducible record
 
 Save the [resolved recipe](RESEARCH.md), inputs or permitted identifiers, exported table, methods report and any exclusions. Include a positive control and an expected absence. Preserve disagreements before adjudication. Explain which conclusions survive alternative settings and which rely on a particular edition. See [validation](VALIDATION.md) and [citation](CITING.md).
+
+## Record a reading
+
+Copy this table once per comparison in the [research cookbook](RESEARCH_COOKBOOK.md). Preserve the initial proposal even when you reject it. For private material, retain the evidence locally and publish only what the licence and consent permit.
+
+| Field | What a second reader needs |
+|---|---|
+| Source | Edition, editor or transcriber, revision, licence, stable reference and boundaries. Identify the image separately from its transcription. |
+| Input | Exact string or file digest, Unicode normalisation, punctuation, tokenisation and any omitted marks. Save a reversible mapping where offsets change. |
+| Procedure | Build or commit, interface, query and scope. For a model, include the upstream checkpoint, converted file and revision, quantisation, runtime, selected options and available donor texts. For display, identify the font and shaping options. |
+| Observation | Raw output, alternatives, rank, counts and exclusions. Mark a failed load or absent layer as unavailable. |
+| Intervention | Proposed correction, editor, date, reason, supporting witness and an alternative reading. Record unresolved disagreements. |
+| Comparison | State which factor changed, what remained fixed and what observation would weaken your interpretation. |
+
+### Worked decision
+
+In the [Arabic dependency exercise](TRY_IT.md#2-arabic-syntax), the earlier *Al-Siyāsa* run assigned token 3 as the head of token 4. An editor might prefer token 2 because both epithets qualify the same noun. Preserve the two head indices in distinct fields. If the editor consulted the prediction first, disclose that dependence when reporting agreement.
+
+For an evaluation, select passages before examining predictions. Keep passages from the same witness or near-duplicate editions together when separating development and evaluation data. Report how many decisions were eligible, attempted, agreed, disputed and omitted. Give the scoring rule for partial matches. A ranked candidate list alone gives no calibrated probability. For [model provenance](MODELS.md), check the exact file used. A repository can distribute several checkpoints trained on different corpora.

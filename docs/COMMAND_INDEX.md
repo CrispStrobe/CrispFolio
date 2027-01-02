@@ -2,7 +2,7 @@
 
 Generated from the Dart registry by [document_commands.dart](../tool/document_commands.dart). For CLI-only operations and worked examples, see the [command guide](CLI_REFERENCE.md).
 
-The registry contains 151 shared commands. An asterisk marks a required argument. Defaults appear after an equals sign. Use `folio help NAME` or MCP `tools/list` for descriptions and types.
+The registry contains 152 shared commands. An asterisk marks a required argument. Defaults appear after an equals sign. Use `folio help NAME` or MCP `tools/list` for descriptions and types.
 
 | CLI | MCP tool | Parameters |
 |---|---|---|

@@ -10,7 +10,7 @@ In **Texts**, look under **Downloaded and recent** for *Al-Siyāsa (attributed)*
 
 - To investigate the spelling, try [switching the Arabic prose font](TRY_IT.md#1-arabic-vowel-signs).
 - To examine the proposed governor, follow [the syntax exercise](TRY_IT.md#2-arabic-syntax).
-- If the example is absent from your library, begin with the Greek edition below.
+- If the example is absent from your library, [import the two-line practice text](TRY_IT.md#prepare-the-arabic-example).
 
 ### Install texts and dictionaries
 
