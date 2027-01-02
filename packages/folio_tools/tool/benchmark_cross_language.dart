@@ -66,9 +66,8 @@ const transfer = [
   ('MAL.3.1', 'MAT.11.10'),
 ];
 
-// Twelve harder reception pairs reserved in PLAN.md before v2 tuning.
-// Use --reserved only after finalizing algorithm changes.
-const reservedReception = [
+// Twelve harder reception pairs reserved in PLAN.md before tuning.
+const fresh = [
   ('GEN.22.17', 'HEB.6.14'),
   ('GEN.25.23', 'ROM.9.12'),
   ('EXO.9.16', 'ROM.9.17'),
@@ -150,7 +149,6 @@ int? _resolveRef(Pack pack, String ref) {
 Future<void> main(List<String> args) async {
   final flags = {for (final a in args) if (a.startsWith('--')) a};
   final stems = [for (final a in args) if (!a.startsWith('--')) a];
-  final includeReserved = flags.contains('--reserved');
   final includeNegatives = flags.contains('--negatives');
   final nonParallelOnly = flags.contains('--non-parallel');
 
@@ -167,22 +165,27 @@ Future<void> main(List<String> args) async {
       ],
       ('reception', reception),
       ('transfer', transfer),
-      if (includeReserved) ('reserved', reservedReception),
+      ('fresh', fresh),
       if (includeNegatives) ('negative', negativeControls),
     ];
     for (final (name, probes) in groups) {
       final counts = List.filled(10, 0);
       var cpConfirmed = 0;
       var evaluated = 0;
-      for (final (ref, expected) in probes) {
-        final from = _resolveRef(source.pack, ref);
+      for (final (locus, expected) in probes) {
+        final from = _resolveRef(source.pack, locus);
         final expIdx = _resolveRef(target.pack, expected);
         if (from == null || expIdx == null) {
           if (!nonParallelOnly) {
-            throw StateError('Missing $ref ($from) or $expected ($expIdx) in $path');
+            throw StateError('Missing $locus ($from) or $expected ($expIdx) in $path');
           }
           continue;
         }
+        if (locus == 'MIC.5.2' &&
+            !source.pack.passageText(from).toLowerCase().contains('beth')) {
+          throw StateError('Check Micah numbering for ${source.pack.info.id}');
+        }
+        final ref = source.pack.refs[from];
         evaluated++;
         final rankings = source.crossLanguageRankings(from, target, limit: 300);
         if (rankings.counterpart != null) cpConfirmed++;

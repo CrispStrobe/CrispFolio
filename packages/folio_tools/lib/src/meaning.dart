@@ -311,9 +311,10 @@ class MeaningIndex {
         .toList();
   }
 
-  /// Related passages omit the inferred counterpart when neighbourhood alignment
-  /// confirms that [target] contains a running translation of this work. All
-  /// three rankings use the original similarity score for the [minimum] cutoff.
+  /// Three views of one retrieval. Related passages omit the inferred
+  /// counterpart when neighbourhood alignment confirms that [target] contains a
+  /// running translation of this work. Raw scores are preserved so that
+  /// evidence from neighbouring passages never changes the [minimum] cutoff.
   ({
     List<MeaningHit> semantic,
     List<MeaningHit> contextual,
@@ -470,14 +471,23 @@ class MeaningIndex {
         counterpart: anchor.passage,
       );
     }
-
     // Compute IDF-weighted asymmetric containment for all pooled candidates so
     // semantic candidates also get exact lexical corroboration in rank fusion.
+    // A reporting cue (e.g. "written", "fulfilled") contributes only when
+    // independent multi-term wording evidence is already present.
     final lexScores = <int, double>{};
+    final cue = _attribution[target.pack.info.language.split('-').first.toLowerCase()];
     if (!anchorProfile.isEmpty) {
       for (final h in pool) {
-        final s = lexicalHits[h.passage] ?? lexical.containment(anchorProfile, h.passage);
-        if (s > 0.12) lexScores[h.passage] = s;
+        var s = lexicalHits[h.passage] ?? lexical.containment(anchorProfile, h.passage);
+        if (s > 0.12) {
+          if (cue != null &&
+              s >= 0.25 &&
+              cue.hasMatch(fold(target.pack.passageText(h.passage), target.pack.info.language))) {
+            s += 0.15;
+          }
+          lexScores[h.passage] = s;
+        }
       }
     }
 
@@ -530,6 +540,14 @@ class MeaningIndex {
   }
 
   _LexicalIndex _lexicalIndex() => _lexical ??= _LexicalIndex(pack);
+
+  // The cue only modifies a passage with independent wording evidence.
+  static final _attribution = {
+    'en': RegExp(r'\b(?:written|fulfilled|scripture|prophet)\b'),
+    'fr': RegExp(r'\b(?:ecrit|accompli|prophete)\b'),
+    'de': RegExp(r'\b(?:geschrieben|erfullt|propheten)\b'),
+    'la': RegExp(r'\b(?:scriptum|impleretur|prophetam)\b'),
+  };
 
   static final _echoBreaks = RegExp(r'[^\p{L}]+', unicode: true);
 

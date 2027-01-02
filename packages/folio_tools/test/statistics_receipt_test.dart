@@ -102,8 +102,56 @@ void main() {
       final rows = (result['collocations'] as List).cast<Json>();
       expect(rows.map((r) => r['word']), isNot(contains('outside')));
       expect(rows.map((r) => r['word']), containsAll(['left', 'right']));
+      expect(result['collocation_opportunity'], 'token-context');
+      expect(result['collocation_population'], {
+        'query_matches': 4,
+        'excluded_node_tokens': 4,
+        'eligible_tokens': 4,
+        'context_tokens': 4,
+        'background_tokens': 0,
+      });
+      for (final row in rows) {
+        expect(row['contingency'], {
+          'near_term': 2,
+          'near_other': 2,
+          'far_term': 0,
+          'far_other': 0,
+        });
+        expect(row['ll'], 0);
+      }
+      final legacy = await run('textometry', {
+        'text': 'parts',
+        'structure': 'quote',
+        'query': 'anchor',
+        'opportunity': 'legacy-window',
+      }, lib);
+      expect(legacy['collocation_opportunity'], 'legacy-window');
+      expect(legacy['collocation_population'], isNull);
+      expect(
+        (legacy['collocations'] as List).cast<Json>().every((r) => !r.containsKey('contingency')),
+        isTrue,
+      );
+
       final ca = result['correspondence_analysis'] as Json;
       expect((ca['columns'] as Json).keys, unorderedEquals(['anchor', 'left', 'right']));
+      final population = ca['population'] as Json;
+      expect(population['source_rows'], 2);
+      expect(population['retained_rows'], ['1', '2']);
+      expect(population['input_tokens'], 8);
+      expect(population['retained_tokens'], 8);
+      final limited = await run('textometry', {
+        'text': 'parts',
+        'structure': 'quote',
+        'ca': 'yes',
+        'ca_max_rows': 1,
+        'ca_max_columns': 2,
+      }, lib);
+      final limitedCa = limited['correspondence_analysis'] as Json;
+      final limitedPopulation = limitedCa['population'] as Json;
+      expect(limitedPopulation['source_rows'], 2);
+      expect(limitedPopulation['retained_rows'], ['1']);
+      expect(limitedCa['rows'], isEmpty);
+
       final receipt = result['methods_receipt'] as Json;
       expect(receipt['effective_selection'], {'parts': 8});
 

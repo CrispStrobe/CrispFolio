@@ -5,8 +5,16 @@ on:
     paths:
       - 'packages/folio_core/lib/src/textometry.dart'
       - 'packages/folio_core/test/scoped_textometry_test.dart'
+      - 'packages/folio_core/test/textometry_test.dart'
       - 'packages/folio_tools/lib/src/commands/dh_commands.dart'
       - 'packages/folio_tools/test/statistics_receipt_test.dart'
+      - 'app/lib/pages/statistics_page.dart'
+      - 'app/lib/pages/word_sketch_page.dart'
+      - 'app/test/dh_workbench_ui_test.dart'
+      - 'tool/study23_correspondence_analysis.*'
+      - 'tool/test_study23_correspondence_analysis.py'
+      - 'tool/study24_collocation_opportunity.*'
+      - 'tool/test_study24_collocation_opportunity.py'
       - '.github/workflows/statistics-receipt-check.yml'
   workflow_dispatch:
 
@@ -25,13 +33,42 @@ jobs:
           channel: stable
           cache: true
       - run: dart pub get
+      - run: flutter pub get
+        working-directory: app
       - name: Format touched sources
         run: |
-          dart format packages/folio_core/lib/src/textometry.dart packages/folio_core/test/scoped_textometry_test.dart packages/folio_tools/lib/src/commands/dh_commands.dart packages/folio_tools/test/statistics_receipt_test.dart
+          dart format packages/folio_core/lib/src/textometry.dart packages/folio_core/test/scoped_textometry_test.dart packages/folio_core/test/textometry_test.dart packages/folio_tools/lib/src/commands/dh_commands.dart packages/folio_tools/test/statistics_receipt_test.dart tool/study24_collocation_opportunity.dart tool/study23_correspondence_analysis.dart
+          (cd app && dart format lib/pages/statistics_page.dart lib/pages/word_sketch_page.dart test/dh_workbench_ui_test.dart)
           git diff --binary > "$RUNNER_TEMP/statistics-format.patch"
       - uses: actions/upload-artifact@v4
         with:
           name: statistics-format
           path: ${{ runner.temp }}/statistics-format.patch
-      - run: dart test packages/folio_core/test/scoped_textometry_test.dart packages/folio_core/test/textometry_test.dart packages/folio_tools/test/statistics_receipt_test.dart packages/folio_tools/test/lexical_selection_commands_test.dart
+      - run: dart test packages/folio_core/test/scoped_textometry_test.dart packages/folio_core/test/textometry_test.dart packages/folio_tools/test/statistics_receipt_test.dart packages/folio_tools/test/lexical_selection_commands_test.dart packages/folio_tools/test/cross_language_test.dart
       - run: dart analyze packages/folio_core packages/folio_tools
+      - name: Word Sketch and correspondence analysis UI regression
+        working-directory: app
+        run: |
+          flutter test --no-pub test/dh_workbench_ui_test.dart --name 'DH-(14|17): (WordSketchPage|StatisticsPage)'
+      - name: Independent SciPy differential
+        run: |
+          python3 -m venv "$RUNNER_TEMP/study24"
+          "$RUNNER_TEMP/study24/bin/python" -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0
+          dart run tool/study24_collocation_opportunity.dart study24-observations.json
+          PYTHONPATH=tool "$RUNNER_TEMP/study24/bin/python" -B -m unittest tool/test_study24_collocation_opportunity.py -v
+          "$RUNNER_TEMP/study24/bin/python" tool/study24_collocation_opportunity.py study24-observations.json study24-receipt.json
+          dart run tool/study23_correspondence_analysis.dart study23-ca-observations.json
+          PYTHONPATH=tool "$RUNNER_TEMP/study24/bin/python" -B -m unittest tool/test_study23_correspondence_analysis.py -v
+          "$RUNNER_TEMP/study24/bin/python" tool/study23_correspondence_analysis.py study23-ca-observations.json study23-ca-receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: study24-collocation-opportunity
+          path: |
+            study24-observations.json
+            study24-receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: study23-correspondence-analysis
+          path: |
+            study23-ca-observations.json
+            study23-ca-receipt.json

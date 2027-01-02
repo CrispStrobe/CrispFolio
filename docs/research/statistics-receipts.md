@@ -40,14 +40,47 @@ Two correctness safeguards:
   denominators (reported separately from barcode document length).
   MATTR describes the retained token sequence, not original window geometry.
 
-The legacy collocation statistics count a word type once per query window,
-but use corpus token frequency for its marginal. Overlapping windows can
-share occurrences; these quantities are not necessarily a proper disjoint
-2×2 contingency table. Do not interpret collocation G² as an inferential
-test until an independently validated opportunity model is introduced.
-This scope change does not revise the established unscoped metric convention.
-Reader-only statistical panels and exports still require separate scope
-and provenance verification.
+Direct textometry now defaults to `opportunity=token-context`. All selected
+lexical positions except the union of retained query-node positions are the
+population. Context is the union of the original contiguous windows; each
+position belongs to near or far exactly once. The result exports query-match,
+excluded-node, context and background counts and one four-cell table per
+candidate. The signed likelihood ratio is positive for enrichment, negative
+for depletion and zero with a degenerate margin. LogDice, MI, MI³ and t-score
+use the context-token and term marginals, not the traditional hit-window
+population. These are descriptive statistics; individual spatially dependent
+corpus tokens are not independent trials. Stopword exclusions only hide
+candidate rows and never change the contingency margins.
+
+For old results, explicitly select `opportunity=legacy-window`. The legacy
+method counts a word type once per query window but uses corpus token
+frequency as the marginal. Overlaps can share occurrences, so it is only a
+ranking heuristic, not a proper disjoint contingency table. The library's
+existing `collocationsFor` default preserves legacy replay; use
+`collocationContextAnalysis` for the table or explicitly select
+`CollocationOpportunity.uniqueTokenContext`. The undirected lexical network
+retains its legacy convention (labeled as such); grammatical word-sketch
+relations are separate. Reader collocation tables use the new context
+ranking, but full Reader scope/export provenance remains a follow-up.
+
+### Correspondence analysis
+
+Direct textometry and Reader use the same scoped original-token table: per
+part for one pack, per pack for multiple packs, normalized lemma or word
+(form fallback). The JSON result includes population metadata (source row
+count before row cap, selected/excluded row labels, selected features, and
+input/retained lexical-token counts after row/column selection). A row with
+no mass in the selected columns is removed, not placed at the origin.
+Rank-zero/one-margin tables have no plotted axes. Percent inertia is already
+a percentage, not a fraction. The CLI exports unrounded coordinates for all
+selected features and exact total inertia; human display rounds its values.
+
+The Reader intentionally uses first 24 nonempty part rows and top 60 terms.
+Replay this with `ca=yes ca_max_rows=24 ca_max_columns=60` and the same
+part or TEI selection. The CLI default remains all nonempty rows and the
+top 100 features; the feature limit is explicit. Changing the feature
+population changes CA itself, unlike candidate-only term exclusion in
+collocations. No automatic stopword exclusions are applied.
 
 No global lexical filtering is added to stylometry, trends or concordance,
 and no existing raw export columns are changed.

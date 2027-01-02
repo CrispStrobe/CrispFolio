@@ -8,6 +8,10 @@ on:
       - 'tool/study12_keyness_fixture.*'
       - 'tool/study17_lexical_selection.*'
       - 'tool/study19_multilingual_*'
+      - 'tool/study23_correspondence_analysis.*'
+      - 'tool/test_study23_correspondence_analysis.py'
+      - 'tool/study24_collocation_opportunity.*'
+      - 'tool/test_study24_collocation_opportunity.py'
       - 'tool/study25_sklearn_dfm.py'
       - 'tool/test_study25_sklearn_dfm.py'
       - 'tool/test_study19_multilingual_prepare.py'
@@ -68,6 +72,14 @@ jobs:
           "$RUNNER_TEMP/study25/bin/python" --version
           PYTHONPATH=tool "$RUNNER_TEMP/study25/bin/python" -B -m unittest tool/test_study25_sklearn_dfm.py -v
           "$RUNNER_TEMP/study25/bin/python" tool/study25_sklearn_dfm.py study19-multilingual-input.json study19-multilingual-observations.json study12-quanteda-output/study25-sklearn-receipt.json
+      - name: Independent unique-token context association comparison
+        run: |
+          dart run tool/study24_collocation_opportunity.dart study12-quanteda-output/study24-observations.json
+          "$RUNNER_TEMP/study25/bin/python" tool/study24_collocation_opportunity.py study12-quanteda-output/study24-observations.json study12-quanteda-output/study24-receipt.json
+      - name: Independent direct SVD correspondence analysis
+        run: |
+          dart run tool/study23_correspondence_analysis.dart study12-quanteda-output/study23-ca-observations.json
+          "$RUNNER_TEMP/study25/bin/python" tool/study23_correspondence_analysis.py study12-quanteda-output/study23-ca-observations.json study12-quanteda-output/study23-ca-receipt.json
       - name: Archive independent reference outputs
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4

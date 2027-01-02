@@ -19,6 +19,29 @@ class ReportTest(unittest.TestCase):
         self.put("study12-cqp-reference/study19-window-receipt.json", {"passed": True})
         self.put("study12-quanteda-keyness/study17-historical-receipt.json", {"passed": True})
         self.put("study12-quanteda-keyness/study19-multilingual-receipt.json", {"passed": True})
+        self.put("study12-quanteda-keyness/study25-sklearn-receipt.json", {
+            "protocol": "study25-sklearn-dfm-v1", "passed": True,
+            "corpora": {lang: {"passed": True, "policies": {
+                policy: {"passed": True, "documents": 2, "features": 3, "cells_compared": 18,
+                         "max_abs_errors": {"raw": 0, "per10k": 0, "tfidf": 1e-16}}
+                for policy in ("none", "preset", "adaptive", "combined")}}
+                for lang in ("grc", "ar", "de", "en")}})
+        self.put("study12-quanteda-keyness/study24-observations.json", {"test": True})
+        self.put("study12-quanteda-keyness/study24-receipt.json", {
+            "protocol": "study24-collocation-opportunity-v1", "passed": True,
+            "tables_compared": 520, "production_fixture_rows": 2, "max_absolute_error": 1e-12,
+            "observations_sha256": hashlib.sha256(
+                (self.root / "study12-quanteda-keyness/study24-observations.json").read_bytes()
+            ).hexdigest()})
+        self.put("study12-quanteda-keyness/study23-ca-observations.json", {"test": True})
+        self.put("study12-quanteda-keyness/study23-ca-receipt.json", {
+            "protocol": "study23-correspondence-svd-v1", "passed": True,
+            "cases_compared": 57, "production_cases": 1, "axes_compared": 60,
+            "reconstruction_cases": 40,
+            "max_absolute_errors": {"eigen": 1e-12, "percent": 1e-10, "geometry": 1e-10},
+            "observations_sha256": hashlib.sha256(
+                (self.root / "study12-quanteda-keyness/study23-ca-observations.json").read_bytes()
+            ).hexdigest()})
         (self.root / "study12-quanteda-keyness/keyness.csv").write_text(
             "case_id,target,feature,passed\nc1,a,word,TRUE\n", encoding="utf-8")
         for side in ("baseline", "candidate"):
@@ -48,8 +71,30 @@ class ReportTest(unittest.TestCase):
         self.assertTrue(r["passed"])
         self.assertEqual(r["lanes"]["grammar"]["status"], "not_requested")
         self.assertEqual(r["lanes"]["quanteda"]["measurements"]["keyness_comparisons"], 1)
+        self.assertEqual(r["lanes"]["quanteda"]["measurements"]["sklearn_cells_compared"], 288)
+        self.assertEqual(r["lanes"]["quanteda"]["measurements"]["scipy_collocation_tables"], 520)
+        self.assertEqual(r["lanes"]["quanteda"]["measurements"]["scipy_ca_cases"], 57)
         self.assertEqual(len(r["lanes"]["paired_scale"]["evidence"]), 3)
         self.assertIn(self.commit, markdown(r))
+
+    def test_missing_context_or_matrix_receipt_fails(self):
+        for name in ("study24-receipt.json", "study25-sklearn-receipt.json", "study23-ca-receipt.json"):
+            path = self.root / "study12-quanteda-keyness" / name
+            raw = path.read_bytes()
+            path.unlink()
+            self.assertFalse(self.report()["passed"])
+            path.write_bytes(raw)
+
+    def test_ca_observation_digest_and_tolerance_rejected(self):
+        path = self.root / "study12-quanteda-keyness/study23-ca-receipt.json"
+        value = json.loads(path.read_text())
+        value["max_absolute_errors"]["percent"] = 1
+        self.put("study12-quanteda-keyness/study23-ca-receipt.json", value)
+        self.assertFalse(self.report()["passed"])
+        value["max_absolute_errors"]["percent"] = 0
+        self.put("study12-quanteda-keyness/study23-ca-receipt.json", value)
+        self.put("study12-quanteda-keyness/study23-ca-observations.json", {"tampered": True})
+        self.assertFalse(self.report()["passed"])
 
     def test_failed_or_skipped_required_job_fails(self):
         for status in ("failure", "skipped", "cancelled"):

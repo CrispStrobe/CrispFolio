@@ -40,6 +40,130 @@ void main() {
     expect(network.nodes, unorderedEquals(['anchor', 'left', 'bridge', 'right']));
   });
 
+  test('unique context counts and scope are disjoint', () {
+    final result = collocationContextAnalysis(
+      [pack],
+      query,
+      window: 4,
+      minFreq: 1,
+      tokenScope: scope,
+    );
+    expect(result.queryMatches, 2);
+    expect(result.excludedNodeTokens, 2);
+    expect(result.eligibleTokens, 3);
+    expect(result.contextTokens, 3);
+    expect(result.rows.map((r) => r.score.word), unorderedEquals(['left', 'bridge', 'right']));
+    for (final row in result.rows) {
+      expect(row.table.toJson(), {'near_term': 1, 'near_other': 2, 'far_term': 0, 'far_other': 0});
+      expect(row.score.logLikelihood, 0);
+    }
+    final filtered = collocationContextAnalysis(
+      [pack],
+      query,
+      minFreq: 1,
+      tokenScope: scope,
+      excludeTerms: ['left'],
+    );
+    expect(filtered.eligibleTokens, result.eligibleTokens);
+    expect(filtered.contextTokens, result.contextTokens);
+    expect(filtered.rows.map((r) => r.score.word), unorderedEquals(['bridge', 'right']));
+    expect(collocationContextAnalysis([pack], query, tokenScope: {}).eligibleTokens, 0);
+  });
+
+  test('overlapping windows count repeated occurrences and shared positions once', () {
+    final builder = PackBuilder(pack.info)..passage('1');
+    for (final word in ['anchor', 'x', 'anchor', 'x', 'the', 'z', 'z', 'z', 'x', 'x', 'x']) {
+      builder.token(word);
+    }
+    builder.passage('2');
+    builder.token('adjacent');
+    final p = Pack.open(builder.build());
+    final result = collocationContextAnalysis(
+      [p],
+      query,
+      window: 2,
+      minFreq: 1,
+      sortBy: AssociationMetric.logLikelihood,
+    );
+    expect(result.queryMatches, 2);
+    expect(result.excludedNodeTokens, 2);
+    expect(result.eligibleTokens, 10);
+    expect(result.contextTokens, 3);
+    final rows = {for (final row in result.rows) row.score.word: row};
+    expect(rows['x']!.table.toJson(), {
+      'near_term': 2,
+      'near_other': 1,
+      'far_term': 3,
+      'far_other': 4,
+    });
+    expect(rows['the']!.table.toJson(), {
+      'near_term': 1,
+      'near_other': 2,
+      'far_term': 0,
+      'far_other': 7,
+    });
+    expect(rows.keys, unorderedEquals(['x', 'the']));
+    final filtered = collocationContextAnalysis(
+      [p],
+      query,
+      window: 2,
+      minFreq: 1,
+      excludeTerms: ['the'],
+    );
+    expect(filtered.eligibleTokens, 10);
+    expect(filtered.contextTokens, 3);
+    expect(filtered.rows.single.table.toJson(), rows['x']!.table.toJson());
+    expect(filtered.rows.single.score, rows['x']!.score);
+    expect(
+      collocationsFor(
+        [p],
+        query,
+        window: 2,
+        minFreq: 1,
+        opportunity: CollocationOpportunity.uniqueTokenContext,
+      ),
+      unorderedEquals(result.rows.map((row) => row.score)),
+    );
+  });
+
+  test('unique contexts never bridge excluded positions or passage boundaries', () {
+    final builder = PackBuilder(pack.info)..passage('1');
+    for (final word in ['far', 'gap', 'anchor', 'near']) {
+      builder.token(word);
+    }
+    builder.passage('2');
+    builder.token('adjacent');
+    final p = Pack.open(builder.build());
+    final result = collocationContextAnalysis(
+      [p],
+      query,
+      window: 4,
+      minFreq: 1,
+      tokenScope: {
+        p: {0, 2, 3, 4},
+      },
+    );
+    expect(result.eligibleTokens, 3);
+    expect(result.contextTokens, 1);
+    expect(result.rows.single.score.word, 'near');
+    expect(result.rows.single.table.toJson(), {
+      'near_term': 1,
+      'near_other': 0,
+      'far_term': 0,
+      'far_other': 2,
+    });
+  });
+
+  test('signed G² distinguishes attraction and repulsion, handles zero cells', () {
+    final positive = CollocationContingency(8, 2, 2, 8);
+    final negative = CollocationContingency(2, 8, 8, 2);
+    expect(positive.signedG2, closeTo(7.7097902808703, 1e-12));
+    expect(negative.signedG2, closeTo(-positive.signedG2, 1e-12));
+    expect(CollocationContingency(0, 5, 5, 0).signedG2, closeTo(-20 * 0.6931471805599453, 1e-12));
+    expect(CollocationContingency(0, 0, 5, 9).signedG2, 0);
+    expect(() => CollocationContingency(-1, 2, 2, 2), throwsArgumentError);
+  });
+
   test('scoped dispersion excludes partial spans and uses scoped denominator', () {
     final hits = <Hit>[
       (passage: 0, spans: [(start: 1, end: 3), (start: 4, end: 5)]),

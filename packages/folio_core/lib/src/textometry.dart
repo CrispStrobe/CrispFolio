@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'corpus_graph.dart';
 import 'fold.dart';
@@ -406,6 +407,197 @@ typedef CollocationScore = ({
   return (logDice: logDice, mi: mi, mi3: mi3, tScore: tScore, logLikelihood: g2);
 }
 
+/// The old window-presence score and the disjoint token-context population.
+enum CollocationOpportunity { legacyWindowPresence, uniqueTokenContext }
+
+/// A disjoint 2x2 table: near/far from a retained query span, by term/other.
+class CollocationContingency {
+  CollocationContingency(this.nearTerm, this.nearOther, this.farTerm, this.farOther) {
+    if ([nearTerm, nearOther, farTerm, farOther].any((n) => n < 0)) {
+      throw ArgumentError('Collocation contingency cells must be nonnegative');
+    }
+  }
+
+  final int nearTerm, nearOther, farTerm, farOther;
+
+  int get total => nearTerm + nearOther + farTerm + farOther;
+
+  Map<String, int> toJson() => {
+    'near_term': nearTerm,
+    'near_other': nearOther,
+    'far_term': farTerm,
+    'far_other': farOther,
+  };
+
+  /// Signed likelihood-ratio statistic: negative for underrepresentation.
+  /// A degenerate margin supplies no contrast, so its score is zero.
+  double get signedG2 {
+    final n = total;
+    final near = nearTerm + nearOther;
+    final far = farTerm + farOther;
+    final term = nearTerm + farTerm;
+    final other = nearOther + farOther;
+    if (near == 0 || far == 0 || term == 0 || other == 0) return 0;
+    double contribution(int observed, double expected) =>
+        observed == 0 ? 0 : observed * math.log(observed / expected);
+    final g2 = math.max(
+      0.0,
+      2 *
+          (contribution(nearTerm, near * term / n) +
+              contribution(nearOther, near * other / n) +
+              contribution(farTerm, far * term / n) +
+              contribution(farOther, far * other / n)),
+    );
+    final determinant = nearTerm * farOther - nearOther * farTerm;
+    return determinant < 0
+        ? -g2
+        : determinant == 0
+        ? 0
+        : g2;
+  }
+}
+
+typedef ContextCollocationRow = ({CollocationScore score, CollocationContingency table});
+
+typedef CollocationContextResult = ({
+  int queryMatches,
+  int excludedNodeTokens,
+  int eligibleTokens,
+  int contextTokens,
+  List<ContextCollocationRow> rows,
+});
+
+/// Measures enrichment within the union of context positions around retained
+/// query spans, against the rest of the same selected lexical-token population.
+/// Each occurrence counts once, even in overlapping windows. All matched node
+/// positions are excluded from both margins. Exclusions filter candidates only.
+/// This is descriptive association, not an independence test on corpus tokens.
+CollocationContextResult collocationContextAnalysis(
+  List<Pack> packs,
+  Query query, {
+  int window = 5,
+  AssociationMetric sortBy = AssociationMetric.logDice,
+  int minFreq = 2,
+  int limit = 40,
+  bool? lemmas,
+  List<String> excludeTerms = const [],
+  Map<Pack, Set<int>>? tokenScope,
+}) {
+  if (window < 0 || minFreq < 1 || limit < 0) {
+    throw ArgumentError('Invalid collocation window, frequency or limit');
+  }
+  final exclusions = LexicalExclusions.forLanguages(
+    excludeTerms,
+    packs.map((p) => p.info.language),
+  );
+  final whole = <String, int>{};
+  final near = <String, int>{};
+  final shownForm = <String, String>{};
+  var queryMatches = 0;
+  var excludedNodeTokens = 0;
+  var eligibleTokens = 0;
+  var contextTokens = 0;
+
+  for (final pack in packs) {
+    final allowed = tokenScope == null ? null : tokenScope[pack] ?? const <int>{};
+    final useLemmas = lemmas ?? pack.layerNames.contains('lemma~');
+    final keys = useLemmas
+        ? (pack.layer('lemma~') ?? pack.layer('form')!)
+        : (pack.layer('word') ?? pack.layer('form')!);
+    final shown = pack.layer(useLemmas && pack.hasLayer('lemma') ? 'lemma' : 'text')!;
+    // Bit 0 marks all node positions; bit 1 marks the union of windows.
+    final flags = Uint8List(pack.tokenCount);
+    for (final hit in query.run(pack)) {
+      for (final span in hit.spans) {
+        if (!_spanInScope(span, allowed)) continue;
+        queryMatches++;
+        for (var t = span.start; t < span.end; t++) {
+          flags[t] |= 1;
+        }
+        final left = math.max(pack.start(hit.passage), span.start - window);
+        final right = math.min(pack.end(hit.passage), span.end + window);
+        for (var t = span.start - 1; t >= left; t--) {
+          if (allowed != null && !allowed.contains(t)) break;
+          flags[t] |= 2;
+        }
+        for (var t = span.end; t < right; t++) {
+          if (allowed != null && !allowed.contains(t)) break;
+          flags[t] |= 2;
+        }
+      }
+    }
+    for (var t = 0; t < pack.tokenCount; t++) {
+      if (allowed != null && !allowed.contains(t)) continue;
+      final key = keys.value(t);
+      if (key.isEmpty) continue;
+      if ((flags[t] & 1) != 0) {
+        excludedNodeTokens++;
+        continue;
+      }
+      eligibleTokens++;
+      whole.update(key, (n) => n + 1, ifAbsent: () => 1);
+      shownForm.putIfAbsent(key, () => shown.value(t));
+      if ((flags[t] & 2) != 0) {
+        contextTokens++;
+        near.update(key, (n) => n + 1, ifAbsent: () => 1);
+      }
+    }
+  }
+
+  final rows = <ContextCollocationRow>[];
+  near.forEach((key, fxy) {
+    if (fxy < minFreq || exclusions.matches(key)) return;
+    final fy = whole[key]!;
+    final table = CollocationContingency(
+      fxy,
+      contextTokens - fxy,
+      fy - fxy,
+      eligibleTokens - contextTokens - fy + fxy,
+    );
+    final values = associationScores(
+      fxy: fxy,
+      fx: contextTokens,
+      fy: fy,
+      totalTokens: eligibleTokens,
+    );
+    rows.add((
+      score: (
+        word: shownForm[key] ?? key,
+        cooccurrence: fxy,
+        corpusFreq: fy,
+        logDice: values.logDice,
+        mi: values.mi,
+        mi3: values.mi3,
+        tScore: values.tScore,
+        logLikelihood: table.signedG2,
+      ),
+      table: table,
+    ));
+  });
+
+  double rankKey(CollocationScore c) => switch (sortBy) {
+    AssociationMetric.logDice => c.logDice,
+    AssociationMetric.mi => c.mi,
+    AssociationMetric.mi3 => c.mi3,
+    AssociationMetric.tScore => c.tScore,
+    AssociationMetric.logLikelihood => c.logLikelihood,
+  };
+
+  rows.sort((a, b) {
+    final cmp = rankKey(b.score).compareTo(rankKey(a.score));
+    if (cmp != 0) return cmp;
+    final frequency = b.score.cooccurrence.compareTo(a.score.cooccurrence);
+    return frequency != 0 ? frequency : a.score.word.compareTo(b.score.word);
+  });
+  return (
+    queryMatches: queryMatches,
+    excludedNodeTokens: excludedNodeTokens,
+    eligibleTokens: eligibleTokens,
+    contextTokens: contextTokens,
+    rows: rows.take(limit).toList(),
+  );
+}
+
 /// Computes multi-metric collocations around [query] across all [packs].
 ///
 /// A non-null [tokenScope] restricts both corpus marginals and whole query
@@ -421,7 +613,21 @@ List<CollocationScore> collocationsFor(
   bool? lemmas,
   List<String> excludeTerms = const [],
   Map<Pack, Set<int>>? tokenScope,
+  CollocationOpportunity opportunity = CollocationOpportunity.legacyWindowPresence,
 }) {
+  if (opportunity == CollocationOpportunity.uniqueTokenContext) {
+    return collocationContextAnalysis(
+      packs,
+      query,
+      window: window,
+      sortBy: sortBy,
+      minFreq: minFreq,
+      limit: limit,
+      lemmas: lemmas,
+      excludeTerms: excludeTerms,
+      tokenScope: tokenScope,
+    ).rows.map((row) => row.score).toList();
+  }
   final exclusions = LexicalExclusions.forLanguages(
     excludeTerms,
     packs.map((p) => p.info.language),
@@ -1295,53 +1501,106 @@ class CorrespondenceAnalysisResult {
     required this.explainedInertia,
     required this.rowCoords,
     required this.colCoords,
+    this.retainedRows = const [],
+    this.retainedColumns = const [],
+    this.excludedRows = const [],
+    this.inputTokens = 0,
+    this.retainedTokens = 0,
+    this.totalInertia = 0,
   });
 
   final List<double> eigenvalues;
+
+  /// Percentages, not fractions, of total inertia in the retained table.
   final List<double> explainedInertia;
   final Map<String, List<double>> rowCoords;
   final Map<String, List<double>> colCoords;
+  final List<String> retainedRows, retainedColumns, excludedRows;
+  final int inputTokens, retainedTokens;
+  final double totalInertia;
+}
+
+/// Builds a shared, scoped lexical-frequency table for correspondence analysis.
+/// One pack is grouped by its original part IDs; multiple packs by pack ID.
+/// A positive [maxRows] keeps the first nonempty rows in corpus order (0 = all).
+/// [sourceRows] counts all nonempty rows before this optional display cap.
+/// Missing packs in a non-null scope contribute no tokens.
+({Map<String, Map<String, int>> table, int sourceRows}) correspondenceInput(
+  List<Pack> packs, {
+  Map<Pack, Set<int>>? tokenScope,
+  int maxRows = 0,
+}) {
+  if (maxRows < 0) throw ArgumentError.value(maxRows, 'maxRows');
+  final table = <String, Map<String, int>>{};
+  final seenRows = <String>{};
+  for (final pack in packs) {
+    final allowed = tokenScope == null ? null : tokenScope[pack] ?? const <int>{};
+    final layer = pack.layer('lemma~') ?? pack.layer('word') ?? pack.layer('form')!;
+    for (var p = 0; p < pack.passageCount; p++) {
+      final label = packs.length > 1 ? pack.info.id : pack.partOf(p);
+      for (var t = pack.start(p); t < pack.end(p); t++) {
+        if (allowed != null && !allowed.contains(t)) continue;
+        final key = layer.value(t);
+        if (key.isEmpty) continue;
+        seenRows.add(label);
+        if (!table.containsKey(label) && maxRows > 0 && table.length >= maxRows) continue;
+        final counts = table.putIfAbsent(label, () => {});
+        counts.update(key, (n) => n + 1, ifAbsent: () => 1);
+      }
+    }
+  }
+  return (table: table, sourceRows: seenRows.length);
 }
 
 /// Pure-Dart Correspondence Analysis via Jacobi eigendecomposition of the
 /// standardized residual Gram matrix $S^T S$ (or $S S^T$ when rows < cols).
 ///
 /// [table] maps each row label (e.g. text/part/subcorpus) to a map of
-/// column label (word/lemma) -> frequency count.
+/// column label (word/lemma) -> nonnegative frequency count. After selecting
+/// columns, zero-mass rows are excluded rather than plotted at the origin.
 CorrespondenceAnalysisResult correspondenceAnalysis(
   Map<String, Map<String, int>> table, {
   int dims = 2,
   int maxColumns = 100,
 }) {
-  final rowLabels = [
-    for (final e in table.entries)
-      if (e.value.values.any((v) => v > 0)) e.key,
-  ];
-  if (rowLabels.length < 2) {
-    return const CorrespondenceAnalysisResult(
-      eigenvalues: [],
-      explainedInertia: [],
-      rowCoords: {},
-      colCoords: {},
-    );
+  if (dims < 1 || maxColumns < 1) {
+    throw ArgumentError('Correspondence analysis requires positive dimensions and column cap');
   }
-
-  // Select top [maxColumns] non-zero columns by total frequency.
   final colTotalsMap = <String, int>{};
-  for (final r in rowLabels) {
-    table[r]!.forEach((col, n) {
+  var inputTokens = 0;
+  for (final row in table.values) {
+    row.forEach((col, n) {
+      if (n < 0) throw ArgumentError('Correspondence analysis requires nonnegative counts');
+      inputTokens += n;
       if (n > 0) colTotalsMap.update(col, (v) => v + n, ifAbsent: () => n);
     });
   }
   final colEntries = colTotalsMap.entries.toList()
     ..sort((a, b) => b.value != a.value ? b.value.compareTo(a.value) : a.key.compareTo(b.key));
   final colLabels = [for (final e in colEntries.take(maxColumns)) e.key];
-  if (colLabels.length < 2) {
-    return const CorrespondenceAnalysisResult(
-      eigenvalues: [],
-      explainedInertia: [],
-      rowCoords: {},
-      colCoords: {},
+  final rowLabels = <String>[];
+  final excludedRows = <String>[];
+  var retainedTokens = 0;
+  for (final entry in table.entries) {
+    final mass = colLabels.fold(0, (n, col) => n + (entry.value[col] ?? 0));
+    if (mass > 0) {
+      rowLabels.add(entry.key);
+      retainedTokens += mass;
+    } else {
+      excludedRows.add(entry.key);
+    }
+  }
+  if (rowLabels.length < 2 || colLabels.length < 2) {
+    return CorrespondenceAnalysisResult(
+      eigenvalues: const [],
+      explainedInertia: const [],
+      rowCoords: const {},
+      colCoords: const {},
+      retainedRows: rowLabels,
+      retainedColumns: colLabels,
+      excludedRows: excludedRows,
+      inputTokens: inputTokens,
+      retainedTokens: retainedTokens,
     );
   }
 
@@ -1362,14 +1621,6 @@ CorrespondenceAnalysisResult correspondenceAnalysis(
       colMass[j] += v;
       grandTotal += v;
     }
-  }
-  if (grandTotal <= 0) {
-    return const CorrespondenceAnalysisResult(
-      eigenvalues: [],
-      explainedInertia: [],
-      rowCoords: {},
-      colCoords: {},
-    );
   }
   for (var i = 0; i < m; i++) {
     rowMass[i] /= grandTotal;
@@ -1417,7 +1668,8 @@ CorrespondenceAnalysisResult correspondenceAnalysis(
   final (:values, :vectors) = _jacobiEigen(gram);
   final order = [for (var i = 0; i < d; i++) i]..sort((a, b) => values[b].compareTo(values[a]));
 
-  final totalInertia = values.fold(0.0, (sum, v) => sum + (v > 1e-12 ? v : 0.0));
+  // The trace equals the sum of ALL squared standardized residuals, not just retained axes.
+  final totalInertia = s.fold(0.0, (sum, row) => sum + row.fold(0.0, (n, v) => n + v * v));
   final maxRank = math.min(dims, math.min(m, n) - 1);
   final kept = <int>[];
   for (final idx in order) {
@@ -1481,8 +1733,14 @@ CorrespondenceAnalysisResult correspondenceAnalysis(
   return CorrespondenceAnalysisResult(
     eigenvalues: eigenvalues,
     explainedInertia: explainedInertia,
-    rowCoords: rowCoords,
-    colCoords: colCoords,
+    rowCoords: kept.isEmpty ? const {} : rowCoords,
+    colCoords: kept.isEmpty ? const {} : colCoords,
+    retainedRows: rowLabels,
+    retainedColumns: colLabels,
+    excludedRows: excludedRows,
+    inputTokens: inputTokens,
+    retainedTokens: retainedTokens,
+    totalInertia: totalInertia,
   );
 }
 

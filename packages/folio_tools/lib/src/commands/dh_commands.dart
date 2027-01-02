@@ -183,6 +183,7 @@ Future<Json> _sketch(Library library, Json a) async {
     final net = collocationNetwork(packs, word, depth: 2, maxNeighbors: 6, tokenScope: tokenScope);
     netJson = {
       'seed': net.seed,
+      'opportunity': 'legacy-window',
       'nodes': net.nodes,
       'edges': [
         for (final e in net.edges)
@@ -275,7 +276,7 @@ String _showSketch(Json r) {
   if (r['network'] case final Json net) {
     final edges = (net['edges'] as List).cast<Json>();
     lines.add(
-      '  Collocation network (${(net['nodes'] as List).length} nodes, ${edges.length} edges):',
+      '  Legacy window collocation network (${(net['nodes'] as List).length} nodes, ${edges.length} edges):',
     );
     for (final e in edges.take(20)) {
       lines.add(
@@ -442,7 +443,14 @@ const _textometryCommand = Command(
       fallback: 'logdice',
     ),
     Param('window', 'Collocation window radius in tokens (1-20)', type: 'integer', fallback: 5),
+    Param(
+      'opportunity',
+      'Collocation population: token-context or legacy-window',
+      fallback: 'token-context',
+    ),
     Param('ca', 'yes: compute 2D Correspondence Analysis across texts/parts', fallback: 'no'),
+    Param('ca_max_rows', 'First nonempty CA rows (0 = all)', type: 'integer', fallback: 0),
+    Param('ca_max_columns', 'Most frequent CA features (1..200)', type: 'integer', fallback: 100),
     Param('limit', 'Most collocates to return, up to 100', type: 'integer', fallback: 25),
   ],
   _textometry,
@@ -463,11 +471,20 @@ Future<Json> _textometry(Library library, Json a) async {
     'll' => AssociationMetric.logLikelihood,
     _ => throw UserError('Unknown metric "$metricName": use logdice, mi, mi3, tscore, or ll'),
   };
+  final opportunity = (a['opportunity'] as String).trim().toLowerCase();
+  if (!const {'token-context', 'legacy-window'}.contains(opportunity)) {
+    throw UserError('Unknown opportunity "$opportunity": use token-context or legacy-window');
+  }
   final window = a['window'] as int;
   if (window < 1 || window > 20) throw UserError('Window must be between 1 and 20');
   final limit = a['limit'] as int;
-  if (limit > 100) throw UserError('At most 100 collocates');
+  if (limit < 0 || limit > 100) throw UserError('Expected 0 to 100 collocates');
   final runCa = (a['ca'] as String).trim().toLowerCase() == 'yes';
+  final caMaxRows = a['ca_max_rows'] as int;
+  final caMaxColumns = a['ca_max_columns'] as int;
+  if (caMaxRows < 0 || caMaxColumns < 1 || caMaxColumns > 200) {
+    throw UserError('CA row cap must be nonnegative and column cap between 1 and 200');
+  }
 
   final subName = [
     if (part != null && part.isNotEmpty) part,
@@ -526,29 +543,53 @@ Future<Json> _textometry(Library library, Json a) async {
     } on FormatException catch (e) {
       throw UserError(e.message);
     }
-    final colls = collocationsFor(
-      packs,
-      q,
-      window: window,
-      sortBy: metric,
-      limit: limit,
-      excludeTerms: excludeTerms,
-      tokenScope: tokenScope,
-    );
+    final context = opportunity == 'token-context'
+        ? collocationContextAnalysis(
+            packs,
+            q,
+            window: window,
+            sortBy: metric,
+            limit: limit,
+            excludeTerms: excludeTerms,
+            tokenScope: tokenScope,
+          )
+        : null;
+    final colls =
+        context?.rows.map((row) => row.score).toList() ??
+        collocationsFor(
+          packs,
+          q,
+          window: window,
+          sortBy: metric,
+          limit: limit,
+          excludeTerms: excludeTerms,
+          tokenScope: tokenScope,
+        );
     if (excludeTerms.isNotEmpty) out['exclude_terms'] = excludeTerms;
     out['query'] = rawQuery;
     out['metric'] = metricName;
+    out['collocation_opportunity'] = opportunity;
+    if (context != null) {
+      out['collocation_population'] = {
+        'query_matches': context.queryMatches,
+        'excluded_node_tokens': context.excludedNodeTokens,
+        'eligible_tokens': context.eligibleTokens,
+        'context_tokens': context.contextTokens,
+        'background_tokens': context.eligibleTokens - context.contextTokens,
+      };
+    }
     out['collocations'] = [
-      for (final c in colls)
+      for (var i = 0; i < colls.length; i++)
         {
-          'word': c.word,
-          'cooccurrence': c.cooccurrence,
-          'corpus_freq': c.corpusFreq,
-          'log_dice': double.parse(c.logDice.toStringAsFixed(2)),
-          'mi': double.parse(c.mi.toStringAsFixed(2)),
-          'mi3': double.parse(c.mi3.toStringAsFixed(2)),
-          't_score': double.parse(c.tScore.toStringAsFixed(2)),
-          'll': double.parse(c.logLikelihood.toStringAsFixed(2)),
+          'word': colls[i].word,
+          'cooccurrence': colls[i].cooccurrence,
+          'corpus_freq': colls[i].corpusFreq,
+          'log_dice': double.parse(colls[i].logDice.toStringAsFixed(2)),
+          'mi': double.parse(colls[i].mi.toStringAsFixed(2)),
+          'mi3': double.parse(colls[i].mi3.toStringAsFixed(2)),
+          't_score': double.parse(colls[i].tScore.toStringAsFixed(2)),
+          'll': double.parse(colls[i].logLikelihood.toStringAsFixed(2)),
+          if (context != null) 'contingency': context.rows[i].table.toJson(),
         },
     ];
     if (packs.length == 1) {
@@ -569,44 +610,25 @@ Future<Json> _textometry(Library library, Json a) async {
   }
 
   if (runCa) {
-    final table = <String, Map<String, int>>{};
-    if (packs.length > 1) {
-      for (final p in packs) {
-        final layer = p.layer('lemma~') ?? p.layer('form')!;
-        final counts = <String, int>{};
-        for (var t = 0; t < p.tokenCount; t++) {
-          if (tokenScope != null && !tokenScope[p]!.contains(t)) continue;
-          final k = layer.value(t);
-          if (k.isNotEmpty) counts.update(k, (n) => n + 1, ifAbsent: () => 1);
-        }
-        table[p.info.id] = counts;
-      }
-    } else if (packs.length == 1) {
-      final p = packs.single;
-      final layer = p.layer('lemma~') ?? p.layer('form')!;
-      for (var i = 0; i < p.passageCount; i++) {
-        final part = p.partOf(i);
-        final counts = table.putIfAbsent(part, () => {});
-        for (var t = p.start(i); t < p.end(i); t++) {
-          if (tokenScope != null && !tokenScope[p]!.contains(t)) continue;
-          final k = layer.value(t);
-          if (k.isNotEmpty) counts.update(k, (n) => n + 1, ifAbsent: () => 1);
-        }
-      }
-    }
-    final ca = correspondenceAnalysis(table);
+    final input = correspondenceInput(packs, tokenScope: tokenScope, maxRows: caMaxRows);
+    final ca = correspondenceAnalysis(input.table, maxColumns: caMaxColumns);
     out['correspondence_analysis'] = {
-      'eigenvalues': [for (final v in ca.eigenvalues) double.parse(v.toStringAsFixed(4))],
-      'explained_inertia_pct': [
-        for (final v in ca.explainedInertia) double.parse(v.toStringAsFixed(2)),
-      ],
-      'rows': {
-        for (final e in ca.rowCoords.entries)
-          e.key: [for (final v in e.value) double.parse(v.toStringAsFixed(4))],
-      },
-      'columns': {
-        for (final e in ca.colCoords.entries.take(30))
-          e.key: [for (final v in e.value) double.parse(v.toStringAsFixed(4))],
+      'eigenvalues': ca.eigenvalues,
+      'explained_inertia_pct': ca.explainedInertia,
+      'total_inertia': ca.totalInertia,
+      'rows': ca.rowCoords,
+      'columns': ca.colCoords,
+      'population': {
+        'source_rows': input.sourceRows,
+        'row_cap': caMaxRows,
+        'column_cap': caMaxColumns,
+        'retained_rows': ca.retainedRows,
+        'retained_columns': ca.retainedColumns,
+        'excluded_zero_mass_rows': ca.excludedRows,
+        'input_tokens': ca.inputTokens,
+        'retained_tokens': ca.retainedTokens,
+        'feature_unit': 'lemma-else-word-else-form',
+        'grouping': packs.length > 1 ? 'pack' : 'part',
       },
     };
   }
@@ -628,6 +650,13 @@ String _showTextometry(Json r) {
     );
   }
   final colls = _list(r, 'collocations');
+  if (r['collocation_opportunity'] case final String opportunity) {
+    lines.add(
+      opportunity == 'token-context'
+          ? 'Unique-token contexts; signed G² and context LogDice are descriptive.'
+          : 'Legacy window presence; corpus-token margins may be incompatible (heuristic only).',
+    );
+  }
   if (colls.isNotEmpty) {
     lines.add('Collocations (sorted by ${r['metric']}):');
     for (final c in colls) {
@@ -638,11 +667,24 @@ String _showTextometry(Json r) {
     }
   }
   if (r['correspondence_analysis'] case final Json ca) {
-    final inertia = (ca['explained_inertia_pct'] as List).join('%, ');
+    final inertia = (ca['explained_inertia_pct'] as List)
+        .map((v) => (v as num).toStringAsFixed(2))
+        .join('%, ');
     final rows = (ca['rows'] as Map).cast<String, Object?>();
-    lines.add('Correspondence Analysis (inertia: $inertia%):');
+    lines.add(
+      inertia.isEmpty
+          ? 'Correspondence Analysis: no nonzero axes.'
+          : 'Correspondence Analysis (inertia: $inertia%):',
+    );
+    if (ca['population'] case final Json population) {
+      lines.add(
+        '  Retained ${(population['retained_rows'] as List).length}/${population['source_rows']} rows; ${population['retained_tokens']}/${population['input_tokens']} input tokens.',
+      );
+    }
     for (final e in rows.entries) {
-      lines.add('  ${e.key}: ${(e.value as List).join(', ')}');
+      lines.add(
+        '  ${e.key}: ${(e.value as List).map((v) => (v as num).toStringAsFixed(4)).join(', ')}',
+      );
     }
   }
   return lines.join('\n');
