@@ -142,7 +142,11 @@ try {
     await page.waitForTimeout(500);
   }
   await expectText('Model catalogue');
+  // Scroll one extra step so the button sits clear of the bottom StatusBar.
+  await page.mouse.wheel(0, 240);
+  await page.waitForTimeout(600);
   await tap(/Model catalogue/);
+  await expectText('Search models');
   await filter(/Search models/, 'ugarit');
   await expectText('UGARIT grc-alignment');
   await page.keyboard.press('ControlOrMeta+a');

@@ -19,7 +19,7 @@ const PRECACHE_URLS = /*__CRISPFOLIO_PRECACHE_URLS__*/ [
 ];
 const VERSIONED_MANIFESTS = new Set(['version.json', 'reader-release.json', 'model-inventory.json']);
 const SKIP_PATH = /^(sources|readings|models|packs|meaning|dataset-index)\//;
-const WORKER_PATH = /^worker(_bootstrap)?\.(m?js|wasm)$/;
+const WORKER_PATH = /^worker(_bootstrap|_module\d+)?\.(m?js|wasm)$/;
 
 const DOCUMENT_LOADERS = new Set(['scan_document.mjs', 'ocr_browser.mjs']);
 
@@ -36,25 +36,82 @@ function supportsWasmGc() {
   }
 }
 
-function selectPrecacheUrls(urls, wasmGc) {
+// Match Flutter's own Blink detection in flutter_bootstrap.js so install only
+// precaches the single CanvasKit/Skwasm graphics engine this browser uses.
+function hasChromiumBreakIterators() {
+  try {
+    return typeof Intl === 'object' &&
+      typeof Intl.v8BreakIterator !== 'undefined' &&
+      typeof Intl.Segmenter !== 'undefined';
+  } catch {
+    return false;
+  }
+}
+
+function preferredUiLanguage() {
+  try {
+    return (self.navigator?.language || '').split('-')[0].toLowerCase();
+  } catch {
+    return '';
+  }
+}
+
+function selectPrecacheUrls(
+  urls,
+  wasmGc,
+  isBlink = hasChromiumBreakIterators(),
+  uiLang = preferredUiLanguage(),
+) {
   const hasWasmApp = urls.includes('./main.dart.wasm') && urls.includes('./main.dart.mjs');
   const hasJsApp = urls.includes('./main.dart.js');
   const hasWasmWorker = urls.includes('./worker.wasm') && urls.includes('./worker.mjs');
   const hasJsWorker = urls.includes('./worker.js');
+  const hasSkwasm = urls.includes('./canvaskit/skwasm.wasm');
+  const hasSkwasmHeavy = urls.includes('./canvaskit/skwasm_heavy.wasm');
+  const hasCk = urls.includes('./canvaskit/canvaskit.wasm');
+  const hasCkBlink = urls.includes('./canvaskit/chromium/canvaskit.wasm');
   const skip = new Set();
   if (wasmGc) {
-    if (hasWasmApp) skip.add('./main.dart.js');
+    if (hasWasmApp) {
+      skip.add('./main.dart.js');
+      if (isBlink && hasSkwasm) {
+        skip.add('./canvaskit/skwasm_heavy.js');
+        skip.add('./canvaskit/skwasm_heavy.wasm');
+        skip.add('./canvaskit/canvaskit.js');
+        skip.add('./canvaskit/canvaskit.wasm');
+        skip.add('./canvaskit/chromium/canvaskit.js');
+        skip.add('./canvaskit/chromium/canvaskit.wasm');
+      } else if (!isBlink && hasSkwasmHeavy) {
+        skip.add('./canvaskit/skwasm.js');
+        skip.add('./canvaskit/skwasm.wasm');
+        skip.add('./canvaskit/canvaskit.js');
+        skip.add('./canvaskit/canvaskit.wasm');
+        skip.add('./canvaskit/chromium/canvaskit.js');
+        skip.add('./canvaskit/chromium/canvaskit.wasm');
+      }
+    }
     if (hasWasmWorker) skip.add('./worker.js');
   } else {
     if (hasJsApp) {
       skip.add('./main.dart.wasm');
       skip.add('./main.dart.mjs');
+      if (isBlink && hasCkBlink) {
+        skip.add('./canvaskit/canvaskit.js');
+        skip.add('./canvaskit/canvaskit.wasm');
+      } else if (!isBlink && hasCk) {
+        skip.add('./canvaskit/chromium/canvaskit.js');
+        skip.add('./canvaskit/chromium/canvaskit.wasm');
+      }
     }
     if (hasJsWorker) {
       skip.add('./worker.wasm');
       skip.add('./worker.mjs');
       skip.add('./worker.support.js');
     }
+  }
+  if (uiLang) {
+    if (uiLang !== 'de') skip.add('./assets/ui-de.json');
+    if (uiLang !== 'fr') skip.add('./assets/ui-fr.json');
   }
   return urls.filter(path => {
     if (skip.has(path)) return false;

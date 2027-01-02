@@ -6,7 +6,8 @@ import '../data/asset_store.dart';
 import '../data/grc_voice.dart';
 import '../data/learning_voice.dart';
 import '../data/speech_assets.dart';
-import '../pages/asset_manager_page.dart';
+import '../pages/asset_manager_page.dart'
+    if (dart.library.js_interop) '../pages/asset_manager_web.dart';
 import '../data/read_aloud.dart';
 import '../words/words.dart';
 

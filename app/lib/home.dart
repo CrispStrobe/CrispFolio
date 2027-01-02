@@ -6,11 +6,11 @@ import 'package:material_ui/material_ui.dart';
 import 'data/routes.dart';
 import 'data/shelf.dart';
 import 'pages/library_page.dart';
-import 'pages/learn_page.dart';
-import 'pages/lookup_page.dart';
+import 'pages/learn_page.dart' if (dart.library.js_interop) 'pages/learn_web.dart';
+import 'pages/lookup_page.dart' if (dart.library.js_interop) 'pages/lookup_web.dart';
 import 'pages/quote_page.dart';
 import 'pages/search_all_page.dart';
-import 'pages/settings_page.dart';
+import 'pages/settings_page.dart' if (dart.library.js_interop) 'pages/settings_web.dart';
 
 import 'parts/hits.dart';
 import 'parts/status_bar.dart';

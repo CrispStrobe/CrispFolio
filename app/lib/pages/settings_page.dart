@@ -15,9 +15,9 @@ import '../parts/service_settings.dart';
 import '../theme.dart';
 import '../words/words.dart';
 import 'about_page.dart';
-import 'asset_manager_page.dart';
+import 'asset_manager_page.dart' if (dart.library.js_interop) 'asset_manager_web.dart';
 import 'marks_page.dart';
-import 'model_catalogue_page.dart';
+import 'model_catalogue_page.dart' if (dart.library.js_interop) 'model_catalogue_web.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
