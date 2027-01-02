@@ -495,5 +495,117 @@
     "author": "Philo of Alexandria",
     "sourceId": "tlg0018.tlg029.1st1k-grc1",
     "targetId": "tlg0018.tlg029.1st1k-eng1"
+  },
+  {
+    "id": "dionysius-divine-names-grc-fr",
+    "work": "De divinis nominibus",
+    "author": "Pseudo-Dionysius",
+    "sourceId": "vetera-novis.on-the-divine-names",
+    "targetId": "speculative-philosophy-b.dionysius-divine-names-darboy-fr"
+  },
+  {
+    "id": "dionysius-celestial-hierarchy-grc-fr",
+    "work": "De caelesti hierarchia",
+    "author": "Pseudo-Dionysius",
+    "sourceId": "vetera-novis.the-celestial-hierarchy",
+    "targetId": "speculative-philosophy-b.dionysius-celestial-hierarchy-darboy-fr"
+  },
+  {
+    "id": "dionysius-mystical-theology-grc-fr",
+    "work": "De mystica theologia",
+    "author": "Pseudo-Dionysius",
+    "sourceId": "vetera-novis.mystical-theology",
+    "targetId": "speculative-philosophy-b.dionysius-mystical-theology-darboy-fr"
+  },
+  {
+    "id": "dionysius-ecclesiastical-hierarchy-en-fr",
+    "work": "De ecclesiastica hierarchia",
+    "author": "Pseudo-Dionysius",
+    "sourceId": "speculative-philosophy-b.dionysius-ecclesiastical-hierarchy-parker-en",
+    "targetId": "speculative-philosophy-b.dionysius-ecclesiastical-hierarchy-darboy-fr"
+  },
+  {
+    "id": "dionysius-epistles-en-fr",
+    "work": "Epistolae X",
+    "author": "Pseudo-Dionysius",
+    "sourceId": "speculative-philosophy-b.dionysius-epistles-parker-en",
+    "targetId": "speculative-philosophy-b.dionysius-epistles-darboy-fr"
+  },
+  {
+    "id": "dionysius-epistles-grc-en",
+    "work": "Epistolae X",
+    "author": "Pseudo-Dionysius",
+    "sourceId": "pg3.epistolae",
+    "targetId": "speculative-philosophy-b.dionysius-epistles-parker-en"
+  },
+  {
+    "id": "dionysius-epistles-grc-fr",
+    "work": "Epistolae X",
+    "author": "Pseudo-Dionysius",
+    "sourceId": "pg3.epistolae",
+    "targetId": "speculative-philosophy-b.dionysius-epistles-darboy-fr"
+  },
+  {
+    "id": "descartes-meditationes-la-fr",
+    "work": "Meditationes de prima philosophia",
+    "author": "René Descartes",
+    "sourceId": "speculative-philosophy-b.descartes-meditationes-at-la",
+    "targetId": "speculative-philosophy-b.descartes-meditationes-luynes-fr"
+  },
+  {
+    "id": "descartes-meditationes-fr-en",
+    "work": "Meditationes de prima philosophia",
+    "author": "René Descartes",
+    "sourceId": "speculative-philosophy-b.descartes-meditationes-luynes-fr",
+    "targetId": "eebo.descartes-meditations-molyneux"
+  },
+  {
+    "id": "philo-de-confusione-linguarum-grc-en",
+    "work": "De Confusione Linguarum",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg013.1st1k-grc1",
+    "targetId": "tlg0018.tlg013.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-migratione-abrahami-grc-en",
+    "work": "De Migratione Abrahami",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg014.1st1k-grc1",
+    "targetId": "tlg0018.tlg014.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-congressu-grc-en",
+    "work": "De Congressu Eruditionis Gratia",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg016.1st1k-grc1",
+    "targetId": "tlg0018.tlg016.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-fuga-et-inventione-grc-en",
+    "work": "De Fuga Et Inventione",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg017.1st1k-grc1",
+    "targetId": "tlg0018.tlg017.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-mutatione-nominum-grc-en",
+    "work": "De Mutatione Nominum",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg018.1st1k-grc1",
+    "targetId": "tlg0018.tlg018.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-praemiis-et-poenis-grc-en",
+    "work": "De Praemiis Et Poenis",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg026.1st1k-grc1",
+    "targetId": "tlg0018.tlg026.1st1k-eng1"
+  },
+  {
+    "id": "philo-quod-omnis-probus-grc-en",
+    "work": "Quod Omnis Probus Liber Sit",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg027.1st1k-grc1",
+    "targetId": "tlg0018.tlg027.1st1k-eng1"
   }
 ]
