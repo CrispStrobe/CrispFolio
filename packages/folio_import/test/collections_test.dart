@@ -167,7 +167,7 @@ void main() {
       final imported = await entry.build(Files({path: bytes}).call);
       expect(imported.pack.tokenCount, greaterThan(0), reason: parser);
       if (parser == 'bkv') {
-        expect(imported.pack.passageText(0), 'I. Kapitel');
+        expect(Pack.open(imported.pack.build()).passageText(0), 'I. Kapitel');
       }
       if (parser == 'openiti') {
         expect(entry.info().licence.availableInCorpus(forStore: true), isFalse);
