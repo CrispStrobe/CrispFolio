@@ -1,0 +1,9 @@
+{
+  "source": "c964e7c48182ed505789d9674aec48d21348a049",
+  "ggml": "1954f130d2ba20a40cd026b321edb61603b67906",
+  "byt5_stream": "3b6df2b82",
+  "canine_repack": true,
+  "threads": 2,
+  "smoke_exact_windows": 12,
+  "wall_seconds": 754.924443257
+}

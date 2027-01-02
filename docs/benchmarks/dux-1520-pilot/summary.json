@@ -1,0 +1,68 @@
+{
+  "bodyLines": 642,
+  "splitSha256": "1c3a8191e69fe241ab0dff0e0f515362cbc4b5488887dc2745455aee09749b3e",
+  "candidateCounts": {
+    "context-edits": 153,
+    "expansion": 175,
+    "lines-queued": 183,
+    "join": 111,
+    "unmarked-edit": 8
+  },
+  "layoutCandidates": [
+    {
+      "id": "bsb10140241-00047-002-running-head",
+      "bbox": [
+        183,
+        153,
+        1343,
+        197
+      ],
+      "text": "ſunt abeo remouenda: non ꝙ attribuatur ei aliquid nõ additũ ſuper ſubſtantiã eius: vel ꝙ id",
+      "priorRegion": "other",
+      "group": "dux-1520-045",
+      "beforeSourceRef": "47.1",
+      "source": "https://www.digitale-sammlungen.de/en/view/bsb10140241?page=47"
+    },
+    {
+      "id": "bsb10140241-00227-002-running-head",
+      "bbox": [
+        152,
+        149,
+        1328,
+        195
+      ],
+      "text": "eſt qđ probat ea quæ recipimus ex lege, ex ipſis potētiis aialibus. Quicquid autem inueneris",
+      "priorRegion": "other",
+      "group": "dux-1520-225",
+      "beforeSourceRef": "227.1",
+      "source": "https://www.digitale-sammlungen.de/en/view/bsb10140241?page=227"
+    }
+  ],
+  "jointlyLabeledBoundaries": 33,
+  "agreedLabelScores": {
+    "v2": {
+      "tn": 19,
+      "tp": 10,
+      "fn": 4
+    },
+    "canine": {
+      "tn": 17,
+      "fp": 2,
+      "tp": 14
+    }
+  },
+  "editorFiles": {
+    "maimonides-dux-1520-pilot-review.xml": {
+      "sha256": "4c04d9ee3c49b3cc40dd15c4ae8e21e37df291265e16647ae6c00d9d85587f2a",
+      "bytes": 311698
+    },
+    "maimonides-dux-1520-pilot-reading.xml": {
+      "sha256": "b03d34d2afc4f37aa2b976077f4e866c9bc4b7fd9b7f0167491c0f7679ea74c5",
+      "bytes": 142425
+    },
+    "review.json": {
+      "sha256": "5cbffda6bbd6440f5364e159885707980d4227e76c662310b9e6525da7072284",
+      "bytes": 751001
+    }
+  }
+}
