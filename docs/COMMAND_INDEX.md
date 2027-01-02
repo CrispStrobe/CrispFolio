@@ -137,7 +137,7 @@ The registry contains 151 shared commands. An asterisk marks a required argument
 | `folio tei-extract` | `extract_tei_elements` | `text*`, `selector=cit`, `children=quote,bibl,ref`, `where_attr`, `where_pattern`, `limit=100`, `format=table` |
 | `folio tei-network` | `tei_cooccurrence_network` | `text*`, `tag=persName`, `group_by=auto`, `unit=passage`, `min_weight=1`, `format=table` |
 | `folio terms` | `terminology_concordance` | `query`, `domain`, `language`, `text`, `ref`, `with`, `profile_with`, `glossary`, `progression`, `bins=8`, `matrix`, `per_thousand=no`, `similar=no`, `format=text` |
-| `folio textometry` | `corpus_textometry` | `text*`, `query`, `exclude_terms`, `structure`, `graph_node`, `metric=logdice`, `window=5`, `ca=no`, `limit=25` |
+| `folio textometry` | `corpus_textometry` | `text*`, `query`, `part`, `exclude_terms`, `structure`, `graph_node`, `metric=logdice`, `window=5`, `ca=no`, `limit=25` |
 | `folio texts` | `list_texts` | — |
 | `folio themes` | `thematic_dossiers` | `topic` |
 | `folio thesaurus` | `word_thesaurus` | `text*`, `word*`, `window=3`, `limit=20` |
