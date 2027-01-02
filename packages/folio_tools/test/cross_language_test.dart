@@ -36,7 +36,56 @@ MeaningIndex fixture(
   return index;
 }
 
+MeaningIndex quotationTarget(String first, String second) {
+  final b = PackBuilder(
+    PackInfo(
+      id: 'target',
+      title: 'Target',
+      language: 'en',
+      licence: Licence.parse('CC0-1.0'),
+      attribution: 'test',
+      source: 'test',
+    ),
+  );
+  for (final (i, text) in [
+    'scarlet thread binds the gate',
+    first,
+    second,
+    'orchards blossom under blue skies',
+    'winter winds and summer rain',
+    'build a shelter from stones',
+  ].indexed) {
+    b.passage('p$i');
+    for (final word in text.split(' ')) {
+      b.token(word);
+    }
+  }
+  final index = MeaningIndex(Pack.open(b.build()), finishedModel);
+  for (final v in <List<double>>[
+    [1, 0],
+    [1, 1],
+    [1, 1],
+    [-1, 0],
+    [-1, -1],
+    [-1, -1],
+  ]) {
+    index.add(Float32List.fromList(v));
+  }
+  return index;
+}
+
 void main() {
+  test('a reporting cue breaks a tie only with independent quotation evidence', () {
+    final q = fixture('fr');
+    for (final (phrase, expected) in [('scarlet thread binds', 2), ('scarlet alone appears', 1)]) {
+      final target = quotationTarget('today they repeat $phrase', 'written they repeat $phrase');
+      final hits = q.crossLanguageRankings(0, target);
+      expect(hits.counterpart, 0);
+      expect(hits.related.first.passage, expected, reason: phrase);
+      expect(hits.related.first.score, hits.related[1].score);
+    }
+  });
+
   final source = fixture('en');
   test('context can reorder neighbours without changing their raw scores', () {
     MeaningIndex make(String lang, List<List<double>> vectors) {
