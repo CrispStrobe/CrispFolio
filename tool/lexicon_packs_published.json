@@ -1001,6 +1001,23 @@
           "sha256": "989c80945d436172600b50c15f344ca7e33e17b0f1d87a2d3a1c7d96f35f9f5a"
         }
       ]
+    },
+    {
+      "revision": "296aef0dde2e4bafd563ae276ed99440327b605d",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53171073893",
+      "note": "Column-OCR Batch 7 Tier A lexica: Steingass 1892 Persian-script fa->en (38,231 articles / 89,920 senses) and Steingass 1882 en->ar (10,983 articles / 28,557 senses).",
+      "files": [
+        {
+          "path": "packs/steingass-1892-fa-ocr.folio.gz",
+          "bytes": 26780443,
+          "sha256": "8e334a5c7d3b98eaf0d0804646ce2cedda273276f95345685379e5de6837f8fb"
+        },
+        {
+          "path": "packs/steingass-1882-en-ar-ocr.folio.gz",
+          "bytes": 6400424,
+          "sha256": "ff2836ee0365dcbd4d5efd09fb52da00b27cbcd3669c1bf65d6fceb0776c9e43"
+        }
+      ]
     }
   ]
 }

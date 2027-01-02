@@ -214,13 +214,19 @@ void main() {
     );
     expect(
       ids(_info('en'), AidKind.dictionary),
-      containsAll(['horae-latinae', 'freedict-eng-lat', 'smith-hall-1871-ocr', 'smith-hall-en-la']),
+      containsAll([
+        'horae-latinae',
+        'freedict-eng-lat',
+        'smith-hall-1871-ocr',
+        'smith-hall-en-la',
+        'steingass-1882-en-ar-ocr',
+      ]),
     );
     expect(ids(_info('de'), AidKind.machine), contains('german-english'));
     expect(ids(_info('fa'), AidKind.dictionary), [
       'wikt-fa',
       'dehkhoda-fa-en',
-      'dehkhoda-fa',
+      'steingass-1892-fa-ocr',
       'steingass-1892-ocr',
       'sen-1841-ocr',
       'barb-1886-ocr',
