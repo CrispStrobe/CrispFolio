@@ -3,6 +3,20 @@ import 'package:folio_core/folio_core.dart' show storeBuild;
 /// Titles and editions of the works in the catalogue, in German. They are looked
 /// up as a whole, so that the titles of other texts stay as they are.
 const germanTitles = {
+  'Radak · Sefer HaShorashim (ספר השרשים)':
+      'Radak · Sefer HaShorashim (ספר השרשים, Buch der Wurzeln)',
+  'Berlin 1847 · Sefaria Public Domain digitization · 2,101 entries':
+      'Berlin 1847 · gemeinfreies Digitalisat von Sefaria · 2.101 Einträge',
+  'Sefer HeArukh · הערוך (Rabbinic dictionary)': 'Sefer HeArukh · הערוך (rabbinisches Wörterbuch)',
+  'Lublin 1883 · Sefaria Public Domain digitization · 8,329 entries':
+      'Lublin 1883 · gemeinfreies Digitalisat von Sefaria · 8.329 Einträge',
+  'Georges 1843 · Lateinisch-deutsches Handwörterbuch (OCR, needs review)':
+      'Georges 1843 · Lateinisch-deutsches Handwörterbuch (OCR, Prüfung erforderlich)',
+  'Leipzig 1843 · ETH Zürich Rar 45845 · PDM 1.0 · 33,595 OCR candidate entries':
+      'Leipzig 1843 · ETH Zürich Rar 45845 · PDM 1.0 · 33.595 mögliche OCR-Einträge',
+  'Dehkhoda Dictionary · لغت‌نامهٔ دهخدا (full Persian–Persian)':
+      'Wörterbuch von Dehkhoda · لغت‌نامهٔ دهخدا (Persisch–Persisch, vollständig)',
+  'University of Tehran website dump · DehkhodaProject CC0 release 1.0 · 343,308 entries': 'Datenabzug der Website der Universität Teheran · DehkhodaProject CC0, Version 1.0 · 343.308 Einträge',
   "Hebrew WordNet": "Hebräisches WordNet",
   "Modern Hebrew definitions and synonyms from Open Multilingual WordNet":
       "Neuhebräische Definitionen und Synonyme aus Open Multilingual WordNet",
