@@ -32,13 +32,15 @@
   <select id="availability">
     <option value="reader">Reader e-texts</option>
     <option value="all">All source records</option>
+    <option value="missing">Works without a reader text</option>
     <option value="gaps">Needs conversion or review</option>
     <option value="evidence">Source evidence with reader</option>
   </select>
   <p id="count" aria-live="polite"></p>
+  <p id="coverage" class="muted"></p>
   <div id="results"></div>
   <button id="more" hidden>Show more</button>
-  <p><a href="catalog.json">Machine-readable catalogue</a> · <a href="summary.json">Revision and counts</a> · <a href="reader-gaps.jsonl">Gap ledger (JSONL)</a></p>
+  <p><a href="catalog.json">Machine-readable catalogue</a> · <a href="summary.json">Revision and counts</a> · <a href="reader-gaps.jsonl">Gap ledger (JSONL)</a> · <a href="review.json">Metadata conflicts and missing links</a></p>
   <script>
     'use strict';
     const el = id => document.getElementById(id);
@@ -70,17 +72,34 @@
       const lang = el('language').value;
       const availability = el('availability').value;
       const statusOf = v => v[8] || (v[6].length ? 'reader-mapped' : 'unclassified');
+      const readable = v => statusOf(v) === 'reader-mapped' && v[6].length > 0;
+      const evidence = v => ['facsimile-with-reader', 'source-markup-with-reader'].includes(statusOf(v));
       const available = v => {
         if (lang && v[2] !== lang) return false;
-        const status = statusOf(v);
-        if (availability === 'reader') return status === 'reader-mapped' && v[6].length;
-        if (availability === 'evidence') return status === 'facsimile-with-reader' || status === 'source-markup-with-reader';
-        if (availability === 'gaps') return status !== 'reader-mapped' && status !== 'facsimile-with-reader' && status !== 'source-markup-with-reader';
+        if (availability === 'reader') return readable(v);
+        if (availability === 'evidence') return evidence(v);
+        if (availability === 'gaps') return !readable(v) && !evidence(v);
         return true;
       };
-      matches = indexed.filter(({key, row}) =>
-        (exact ? exact.has(row[1]) : q.every(word => key.includes(' ' + word))) &&
-        row[4].some(available));
+      // Count all matching works before applying the availability filter.
+      // Empty works have no known language and must remain visible in All.
+      let total = 0, mapped = 0, records = 0, texts = 0;
+      matches = indexed.filter(({key, row}) => {
+        if (exact ? !exact.has(row[1]) : !q.every(word => key.includes(' ' + word))) return false;
+        const variants = lang ? row[4].filter(v => v[2] === lang) : row[4];
+        if (lang && !variants.length) return false;
+        total++;
+        records += variants.length;
+        const count = variants.reduce((n, v) => n + Number(readable(v)), 0);
+        texts += count;
+        if (count) mapped++;
+        if (availability === 'missing') return !count;
+        return availability === 'all' || variants.some(available);
+      });
+      el('coverage').textContent = 'Across this search and language, ' +
+        mapped.toLocaleString() + ' of ' + total.toLocaleString() + ' works and ' +
+        texts.toLocaleString() + ' of ' + records.toLocaleString() +
+        ' source variants link to a reader text. Passage alignment and downloads are not measured here.';
       const fragment = document.createDocumentFragment();
       for (const {row} of matches.slice(0, limit)) {
         const [id, authorId, author, title, variants] = row;
@@ -88,6 +107,7 @@
         const shown = variants.filter(available);
         item.append(text('summary', title + ' — ' + author + ' (' + shown.length + ' of ' + variants.length + ' variants)'));
         item.append(text('small', id));
+        if (!variants.length) item.append(text('p', 'No source variants recorded yet.'));
         const list = document.createElement('ul');
         for (const v of shown) {
           const [vid, path, language, licence, format, bytes, readers, sourceId, status, quality] = v;

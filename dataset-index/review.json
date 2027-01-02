@@ -1,0 +1,13 @@
+{
+  "revision": "dceed8b5197a933cf879cc1e64dba825abe78e6c",
+  "issues": [
+    {
+      "reason": "reader-path-outside-index",
+      "key": "persian-en.hafez-divan-clarke-ocr-1"
+    },
+    {
+      "reason": "reader-path-outside-index",
+      "key": "persian-en.hafez-divan-clarke-ocr-2"
+    }
+  ]
+}
