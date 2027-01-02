@@ -365,7 +365,7 @@ ct <- folio_graph_aggregate(
 )
 ```
 
-Available read-only `/graph/*` bridge endpoints: `/graph/profile`, `/graph/features`, `/graph/values`, `/graph/search` (`format=json|tsv`), `/graph/node`, `/graph/traverse`, and `/graph/aggregate` (`format=json|tsv|csv`).
+Available read-only `/graph/*` bridge endpoints: `/graph/profile`, `/graph/features`, `/graph/values`, `/graph/check` (dry-run syntax & schema validation), `/graph/search` (`format=json|tsv`), `/graph/node`, `/graph/traverse`, and `/graph/aggregate` (`format=json|tsv|csv`).
 
 ---
 
@@ -465,12 +465,13 @@ Place an explicit relation line (`aliasA <op> aliasB`) after declaring both alia
 | `a == b` | `a` and `b` occupy the exact same slot set | Co-extensive nodes across two layers |
 | `a \|\| b` | `a` and `b` are disjoint (share no slots) | Non-overlapping spans |
 | `a <: b` | `a` immediately precedes `b` (`lastSlot(a) + 1 == firstSlot(b)`) | Adjacent words or phrases |
-| `a :> b` | `a` immediately follows `b` | Reverse adjacency |
+| `a <k: b` | `a` precedes `b` with at most `k` intervening slots (`0 ≤ firstSlot(b) - lastSlot(a) - 1 ≤ k`, index-narrowed) | Verb within 2 words before a preposition (`v <2: p`) |
+| `a :> b` / `a :k> b` | `a` immediately follows `b` (or within `k` intervening slots) | Reverse adjacency / proximity |
 | `a << b` | `a` strictly precedes `b` (`lastSlot(a) < firstSlot(b)`) | Ordered constituents anywhere in context |
 | `a >> b` | `a` strictly follows `b` | Reverse strict precedence |
-| `a =: b` | Same first slot | Clause-initial word (`c =: w`) |
-| `a := b` | Same last slot | Clause-final word (`c := w`) |
-| `a :: b` | Same first **and** last slot (same outer bounds) | Outer boundary alignment |
+| `a =: b` / `a =k: b` | Same first slot (or first slots within `k` slots) | Clause-initial word (`c =: w`) or near-initial constituent (`c =2: w`) |
+| `a := b` / `a :k= b` | Same last slot (or last slots within `k` slots) | Clause-final word (`c := w`) or near-final constituent |
+| `a :: b` / `a :k: b` | Same outer bounds (or both first and last slots within `k` slots) | Outer boundary alignment |
 | `a # b` or `a != b` | Distinct nodes (`id(a) != id(b)`) | Two different words or clauses of the same type |
 
 ### 3.4 Cross-Node Feature Comparisons
@@ -493,31 +494,40 @@ Compare feature values directly between two aliased atoms (useful for grammatica
 | `a -edge[val]> b` | Outgoing edge whose label matches `val` (supports `a\|b` and `<edge[val]>`) | `w -dep[subj\|obj]> v` |
 | `a -edge*m..n> b` | Bounded transitive path of length `m` to `n` hops | `c -mother*1..3> root` |
 
-### 3.6 Quantifiers (`/without/`, `/with/`, `/or/`)
+### 3.6 Quantifiers (`/without/`, `/with/ ... /or/`, `/where/ ... /have/`)
 
-Quantifiers attach conditions to the immediately preceding parent atom and end with `/-/`:
+Quantifiers attach conditions to the immediately preceding atom (at the same indentation or indented beneath it) and end with `/-/`:
 
 ```text
 # Clauses that contain a verb but do NOT contain an explicit subject phrase
 clause
   word sp=verb
   /without/
-  phrase function=Subj
+    phrase function=Subj
   /-/
 
-# Clauses that contain EITHER a negated particle OR an imperative verb
+# Clauses that contain EITHER a negation particle OR an imperative verb
+# (standard Text-Fabric /with/ ... /or/ ... /-/; /or/ ... || ... /-/ also supported)
 clause
-  /or/
+/with/
   word sp=nega
-  ||
+/or/
   word mood=imperative
-  /-/
+/-/
+
+# Universal quantifier: clauses where EVERY phrase contains a finite verb
+clause
+/where/
+  phrase
+/have/
+  word sp=verb
+/-/
 
 # Verses that have at least one discontinuous clause overlapping them
 v:verse
   /with/
-  c:clause discontinuous=true
-  c && v
+    c:clause discontinuous=true
+    c && v
   /-/
 ```
 
@@ -660,6 +670,7 @@ folio graph-search <text|ids|all|scope:...> <query> [options]
 | `text` *(required)* | string | — | Edition ID, comma-separated IDs, `all`, or `scope:<name\|facet-expr>` |
 | `query` *(required)* | string | — | `GraphQuery` template |
 | `--count_only` | `yes` \| `no` | `no` | Return exact match counts without listing matches |
+| `--dry_run` | `yes` \| `no` | `no` | Parse and validate template syntax, node types, features, edges, and `--fmt` without executing a search |
 | `--offset` | integer | `0` | Number of matches to skip (pagination) |
 | `--limit` | integer (1–500) | `25` | Maximum matches returned per edition |
 | `--format` | `text` \| `tsv` \| `json` | `text` | Output format (`tsv` includes `# edition=… licence=…` header) |
