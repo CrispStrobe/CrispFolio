@@ -9,6 +9,10 @@ on:
     - cron: '30 2 * * *'
   workflow_dispatch:
     inputs:
+      ios_only:
+        description: 'Build only the unsigned iPhone and iPad app for local signing. No release or web publishing.'
+        type: boolean
+        default: false
       macos_only:
         description: 'Build only the direct universal macOS app from this ref. No release or web publishing.'
         type: boolean
@@ -119,7 +123,7 @@ jobs:
 
   measure:
     name: Verify deployed reader without publishing
-    if: github.event_name == 'workflow_dispatch' && !inputs.macos_only && !inputs.apple_tag && inputs.verify_reader && !inputs.deploy_web
+    if: github.event_name == 'workflow_dispatch' && !inputs.ios_only && !inputs.macos_only && !inputs.apple_tag && inputs.verify_reader && !inputs.deploy_web
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -188,7 +192,7 @@ jobs:
 
   web:
     name: Deploy Web App
-    if: github.event_name == 'push' || (!inputs.macos_only && !inputs.apple_tag && inputs.deploy_web)
+    if: github.event_name == 'push' || (!inputs.ios_only && !inputs.macos_only && !inputs.apple_tag && inputs.deploy_web)
     permissions:
       contents: write
       pages: write
@@ -302,14 +306,16 @@ jobs:
     needs: check
     if: >-
       !cancelled() && ((github.event_name == 'push' && needs.check.result == 'success') ||
-      inputs.macos_only || inputs.apple_tag || inputs.build_cli || inputs.build_apps || needs.check.outputs.changed == 'true')
+      inputs.ios_only || inputs.macos_only || inputs.apple_tag || inputs.build_cli || inputs.build_apps || needs.check.outputs.changed == 'true')
     strategy:
       fail-fast: false
       matrix:
         # A manual repair uses a single host. It checks out the original tag
         # and produces artifacts for review without changing the release.
         include: >-
-          ${{ fromJSON(inputs.macos_only &&
+          ${{ fromJSON(inputs.ios_only &&
+            '[{"os":"macos-26","target":"ios-arm64","ext":""}]' ||
+            inputs.macos_only &&
             '[{"os":"macos-26","target":"macos-universal","ext":""}]' ||
             inputs.apple_tag &&
             (inputs.apple_runner == 'macos-15-intel' &&
@@ -325,18 +331,18 @@ jobs:
               {"os":"windows-latest","target":"windows-x64","ext":".exe"}]') }}
     runs-on: ${{ matrix.os }}
     env:
-      CLI: ${{ !inputs.macos_only && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.apple_tag != '') || inputs.build_cli || needs.check.outputs.changed == 'true') }}
+      CLI: ${{ !inputs.ios_only && !inputs.macos_only && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.apple_tag != '') || inputs.build_cli || needs.check.outputs.changed == 'true') }}
       APPS: >-
-        ${{ !matrix.cli_only && (inputs.macos_only || github.event_name == 'push' || inputs.build_apps ||
+        ${{ !matrix.cli_only && (inputs.ios_only || inputs.macos_only || github.event_name == 'push' || inputs.build_apps ||
           (github.event_name == 'workflow_dispatch' && inputs.apple_tag != '' && !inputs.build_cli) ||
           needs.check.outputs.changed == 'true') }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          ref: ${{ !inputs.macos_only && inputs.apple_tag && format('refs/tags/{0}', inputs.apple_tag) || github.sha }}
+          ref: ${{ !inputs.ios_only && !inputs.macos_only && inputs.apple_tag && format('refs/tags/{0}', inputs.apple_tag) || github.sha }}
       - name: Verify the Apple recovery checkout
-        if: inputs.apple_tag && !inputs.macos_only
+        if: inputs.apple_tag && !inputs.ios_only && !inputs.macos_only
         env:
           TAG: ${{ inputs.apple_tag }}
         run: |
@@ -406,7 +412,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Compress-Archive -Path "build\windows\x64\runner\Release\*" -DestinationPath "..\dist\crispfolio-windows-x64.zip" -Force
       - name: Build macOS
-        if: "!cancelled() && runner.os == 'macOS' && steps.app.outcome == 'success'"
+        if: "!cancelled() && !inputs.ios_only && runner.os == 'macOS' && steps.app.outcome == 'success'"
         working-directory: app
         run: |
           nice -n 10 flutter build macos --release --no-pub --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)" --dart-define=BUILD_UTC="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
@@ -433,7 +439,7 @@ jobs:
           fi
           ditto -c -k --sequesterRsrc --keepParent "$bundle" ../dist/crispfolio-macos-universal.zip
       - name: Build macOS (App Store edition)
-        if: "!cancelled() && !inputs.macos_only && runner.os == 'macOS' && steps.app.outcome == 'success'"
+        if: "!cancelled() && !inputs.ios_only && !inputs.macos_only && runner.os == 'macOS' && steps.app.outcome == 'success'"
         working-directory: app
         run: |
           flutter build macos --release --no-pub \
@@ -448,12 +454,13 @@ jobs:
           test ! -e "$bundle/Contents/Helpers/crispasr-grc"
           ditto -c -k --sequesterRsrc --keepParent "$bundle" ../dist/crispfolio-macos-universal-appstore.zip
       - name: Build iOS unsigned (App Store edition)
-        if: "!cancelled() && !inputs.macos_only && runner.os == 'macOS' && steps.app.outcome == 'success'"
+        if: "!cancelled() && (inputs.ios_only || !inputs.macos_only) && runner.os == 'macOS' && steps.app.outcome == 'success'"
         working-directory: app
         run: |
-          flutter build ios --release --no-pub --no-codesign \
+          nice -n 10 flutter build ios --release --no-pub --no-codesign \
             --dart-define=FOLIO_STORE_BUILD=true \
             --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)" --dart-define=BUILD_UTC="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          lipo build/ios/iphoneos/Runner.app/Runner -verify_arch arm64
           mkdir -p Payload
           cp -R build/ios/iphoneos/Runner.app Payload/
           zip -qr ../dist/crispfolio-ios-appstore-unsigned.ipa Payload
@@ -476,7 +483,7 @@ jobs:
     name: Build App (Android)
     needs: check
     if: >-
-      !cancelled() && !inputs.macos_only && !inputs.apple_tag && ((github.event_name == 'push' && needs.check.result == 'success') ||
+      !cancelled() && !inputs.ios_only && !inputs.macos_only && !inputs.apple_tag && ((github.event_name == 'push' && needs.check.result == 'success') ||
       inputs.build_apps || needs.check.outputs.changed == 'true')
     runs-on: ubuntu-latest
     steps:
